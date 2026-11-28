@@ -1,12 +1,44 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Mets adding lefty reliever Vesia on 3-year deal (sources)",
+   "link": "https://www.mlb.com/news/alex-vesia-mets-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/p55xkmrkwmwdhojtv7ph",
+   "date": "2026-11-28T23:15:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Mets secure Benge with 8-year, $130M extension (source)",
+   "link": "https://www.mlb.com/news/carson-benge-mets-extension",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/t6pwsp3gyi67rwkg1j0d",
+   "date": "2026-11-28T23:12:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Blue Jays continue spree, add Morejon on 5-year, $115 million deal (source)",
+   "link": "https://www.mlb.com/news/adrian-morejon-blue-jays-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/adjgtnr36qcfnfvswupd",
+   "date": "2026-11-28T23:03:00Z"
+  },
+  {
    "source": "CBS",
-   "title": "MLB rumors: Yankees prioritizing Adrian Morejon, plus latest on Cardinals, D-backs, Orioles",
+   "title": "MLB rumors: Yankees miss out on Adrian Morejon, plus latest on Mets, White Sox, Cardinals, D-backs, Orioles",
    "link": "https://www.cbssports.com/mlb/news/mlb-rumors-yankees-adrian-morejon-cardinals-diamondbacks-orioles-kona-takahashi/",
    "summary": "Here are your hot stove rumors for Saturday, Nov. 28",
    "image": "https://sportshub.cbsistatic.com/i/2026/11/28/af34620d-454f-47bd-8df4-59a9addb4510/morejon-getty.png",
-   "date": "2026-11-28T16:02:54Z"
+   "date": "2026-11-28T22:43:03Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Hot Stove Rumors: Yankees, Blue Jays, Suzuki, Braves",
+   "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-28",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gzqh66vvsjzkbjuerin1",
+   "date": "2026-11-28T22:42:00Z"
   },
   {
    "source": "MLB",
@@ -14,7 +46,15 @@
    "link": "https://www.mlb.com/news/mlb-rumors-trades-and-signings",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ohww7kflprhko3e7nxdh",
-   "date": "2026-11-28T14:15:00Z"
+   "date": "2026-11-28T22:42:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "White Sox reach 2-year deal with veteran RHP Martinez (source)",
+   "link": "https://www.mlb.com/news/nick-martinez-white-sox-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/rl5ieirwkydud9wx2wd0",
+   "date": "2026-11-28T22:33:00Z"
   },
   {
    "source": "CBS",
@@ -22,80 +62,40 @@
    "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
    "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
    "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
-   "date": "2026-11-28T14:08:57Z"
+   "date": "2026-11-28T22:29:48Z"
   },
   {
    "source": "MLB",
-   "title": "Active Cubs agree on deal with lefty reliever Yarbrough (source)",
-   "link": "https://www.mlb.com/news/ryan-yarbrough-cubs-contract",
+   "title": "Right-hander Canning joins Cardinals on one-year deal (source)",
+   "link": "https://www.mlb.com/news/griffin-canning-cardinals-contract",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1795839407/mlb/ubwmnowm9l04yaguarj9",
-   "date": "2026-11-28T04:35:00Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gt6hvxaxivm5kh5jcapp",
+   "date": "2026-11-28T22:22:25Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Adrian Morejon signs with Blue Jays: Toronto adds top reliever on five-year, $115 million deal, per reports",
+   "link": "https://www.cbssports.com/mlb/news/adrian-morejon-blue-jays-free-agency-contract/",
+   "summary": "Morejon, a 27-year-old lefty, is coming off a dominant season for the Padres",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/05/87e4df63-105f-4459-b8e4-41b241e40219/morejon-getty-1.png",
+   "date": "2026-11-28T22:20:45Z"
   },
   {
    "source": "MLB",
-   "title": "Itoh, last of Big 3 from NPB, reaches deal with Cubs (source)",
-   "link": "https://www.mlb.com/news/hiromi-itoh-deal-cubs",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1795834197/mlb/sdgdvmhexaxwzahf8bde",
-   "date": "2026-11-28T03:46:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Casas makes GRAND long-awaited return to game action with LIDOM slam",
+   "title": "Casas' off-field gesture even grander than slam in return to game action",
    "link": "https://www.mlb.com/news/triston-casas-hits-grand-slam-in-dominican-winter-league",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1795835662/mlb/oe2xro96n5jnc5azx9ja",
-   "date": "2026-11-28T03:33:12Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Hot Stove Rumors: Padres, Cubs, Imanaga, Bieber, Cardinals",
-   "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-27",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1786239716/mlb/amdebdbvunq3rblofms4",
-   "date": "2026-11-28T03:13:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Each team's best single-game performance of '26",
-   "link": "https://www.mlb.com/news/each-team-s-best-single-game-performance-in-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/cncokwcun6grj2syt2ac",
-   "date": "2026-11-28T03:06:41Z"
-  },
-  {
-   "source": "MLB",
-   "title": "These milestones made 2026 a season to remember",
-   "link": "https://www.mlb.com/news/mlb-milestones-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/rh730uva7wv05bnivpo9",
-   "date": "2026-11-28T02:38:52Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Here's how Chisholm can find the sweet spot in Toronto",
-   "link": "https://www.mlb.com/news/how-jazz-chisholm-jr-impacts-blue-jays-2027",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/lpoakc5ap2yvuxrgpgrt",
-   "date": "2026-11-28T01:09:59Z"
+   "date": "2026-11-28T22:05:00Z"
   },
   {
    "source": "CBS",
-   "title": "Henry Davis trade grades: Pirates cut ties with former No. 1 pick, add utilityman Tim Tawa from Diamondbacks",
-   "link": "https://www.cbssports.com/mlb/news/henry-davis-trade-grades-pirates-diamondbacks-tim-tawa/",
-   "summary": "Davis went No. 1 overall to the Pirates in the 2021 draft, but never adapted to the highest level offensively",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/27/cd52eb7b-a2f4-497d-9d67-831579af8547/henry-davis-getty.png",
-   "date": "2026-11-27T22:08:08Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Jazz Chisholm Jr. signing with Blue Jays: Two-time All-Star staying in AL East on one-year deal, per reports",
-   "link": "https://www.cbssports.com/mlb/news/blue-jays-jazz-chisholm-free-agency-contract/",
-   "summary": "Chisholm was an All-Star for the Yankees in 2025 but his offensive production slipped badly in 2026",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/05/60e2ce32-e08f-4c5a-ba2e-3eb4eaa8a314/jazz-getty-1.png",
-   "date": "2026-11-27T21:31:11Z"
+   "title": "Braves re-sign Tyler Mahle, Mauricio Dubón on multi-year deals as they look to remain atop NL East",
+   "link": "https://www.cbssports.com/mlb/news/tyler-mahle-braves-contract-mlb-free-agency/",
+   "summary": "Mahle thrived as Atlanta's No. 2 starter, while Dubón appears in line for an everyday role at shortstop",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/28/ae52009f-e745-4c8e-b58f-62b0e43dd02f/mahle-getty.png",
+   "date": "2026-11-28T20:12:27Z"
   }
  ],
- "updated": "2026-11-28T16:54:52Z"
+ "updated": "2026-11-28T23:41:25Z"
 }
