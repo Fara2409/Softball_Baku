@@ -20,7 +20,8 @@
       if(x.b===pid){ const r=x.r;
         if(HIT.includes(r)||['BB','ROE','K'].includes(r)) L.push([R[r]||r,W[r]]);
         else if(r==='FC'&&!x.dp) L.push([R.FC,W.FC]);
-        else if(r!=='SAC') L.push([`${T('rbOut')} · ${R[r]||r}`,W.OUT]);
+        else if(r==='SAC') L.push([R.SAC||'SAC',W.SAC||0]);
+        else L.push([`${T('rbOut')} · ${R[r]||r}`,W.OUT]);
         if(x.rbi) L.push([`${T('rbRBI')}${x.rbi>1?' ×'+x.rbi:''}`,W.RBI*x.rbi]); }
       if((x.sc||[]).includes(pid)) L.push([T('rbRun'),W.R]);
       if(x.fpo===pid){ const k=(x.ofb||{})[pid]; L.push(of?[k===3?T('rbFPO3'):k===2?T('rbFPO2'):T('rbFPO'),k===3?W.OFF3:k===2?W.OFF2:W.OFPO]:[T('rbFPO'),W.FPO]); }
