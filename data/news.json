@@ -1,6 +1,86 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Giants adding closer Jansen on free-agent deal (source)",
+   "link": "https://www.mlb.com/news/kenley-jansen-giants-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/oidrq0eqfzkcr4yuqeuz",
+   "date": "2026-11-30T06:53:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "King returning to Padres on four-year, $108M deal (sources)",
+   "link": "https://www.mlb.com/news/michael-king-padres-free-agent-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/q2voq7jcrvp5mgejvj0s",
+   "date": "2026-11-30T05:51:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Padres land Seiya Suzuki in free-agent signing flurry (sources)",
+   "link": "https://www.mlb.com/news/seiya-suzuki-padres-free-agent-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wavhhsd1dtqgvjoapsof",
+   "date": "2026-11-30T05:32:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Padres go from quiet spectators to free agency bombshells in just an hour",
+   "link": "https://www.mlb.com/news/padres-multiple-free-agency-contracts",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/mvd20iivb5vselrvn5ax",
+   "date": "2026-11-30T04:27:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Keeping track of all the moves you might have missed over the holiday",
+   "link": "https://www.mlb.com/news/mlb-moves-thanksgiving-holiday-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/asxqtn5vgdcghaxfzhlg",
+   "date": "2026-11-30T04:19:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Hot Stove Rumors: Blue Jays, Yankees, Dylan Crews, Cardinals, Woodruff",
+   "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-29",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/j1wbwrlmorqtz9l8bgf3",
+   "date": "2026-11-30T03:52:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The latest MLB rumors and free-agent news",
+   "link": "https://www.mlb.com/news/mlb-rumors-trades-and-signings",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ohww7kflprhko3e7nxdh",
+   "date": "2026-11-30T03:24:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Burleson agrees to extension with Cardinals (source)",
+   "link": "https://www.mlb.com/news/alec-burleson-st-louis-cardinals-extension",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/dd2ttabgejy3apqkbobw",
+   "date": "2026-11-30T03:18:00Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Padres revamp roster with Seiya Suzuki, Michael King, Ty France, Shane Bieber and Bryan Abreu, per reports",
+   "link": "https://www.cbssports.com/mlb/news/padres-seiya-suzuki-michael-king-bryan-abreu-free-agency-contract/",
+   "summary": "The Padres took several of the top remaining free agents off the board in a Sunday night flurry",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/05/dc78ec46-ac3f-4e28-b81a-652152ed52cb/suzuki-getty.png",
+   "date": "2026-11-30T03:17:22Z"
+  },
+  {
+   "source": "CBS",
+   "title": "2026-27 MLB free agent tracker: Yankees add Luis Arraez; Padres splurge with Seiya Suzuki, Michael King",
+   "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
+   "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
+   "date": "2026-11-30T03:16:39Z"
+  },
+  {
    "source": "CBS",
    "title": "Yankees add Luis Arraez on three-year, $45 million deal: What that means for New York's infield alignment",
    "link": "https://www.cbssports.com/mlb/news/yankees-luis-arraez-free-agency-contract/",
@@ -9,93 +89,13 @@
    "date": "2026-11-29T22:29:50Z"
   },
   {
-   "source": "MLB",
-   "title": "Keeping track of all the moves you might have missed over the holiday",
-   "link": "https://www.mlb.com/news/mlb-moves-thanksgiving-holiday-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/asxqtn5vgdcghaxfzhlg",
-   "date": "2026-11-29T22:09:00Z"
-  },
-  {
    "source": "CBS",
    "title": "Jazz Chisholm Jr. signing with Blue Jays: Two-time All-Star staying in AL East on one-year deal",
    "link": "https://www.cbssports.com/mlb/news/blue-jays-jazz-chisholm-free-agency-contract/",
    "summary": "Chisholm was an All-Star for the Yankees in 2025 but his offensive production slipped badly in 2026",
    "image": "https://sportshub.cbsistatic.com/i/2026/11/05/60e2ce32-e08f-4c5a-ba2e-3eb4eaa8a314/jazz-getty-1.png",
    "date": "2026-11-29T22:08:37Z"
-  },
-  {
-   "source": "CBS",
-   "title": "2026-27 MLB free agent tracker: Yankees add Luis Arraez; Arozarena, King, more still available before lockout",
-   "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
-   "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
-   "date": "2026-11-29T22:00:16Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Yanks reach 3-year, $45M deal with 3-time batting champ Arraez (sources)",
-   "link": "https://www.mlb.com/news/luis-arraez-yankees-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nqpu1zzvl8ikrr2uowzg",
-   "date": "2026-11-29T21:58:52Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Rangers adding Imanaga to rotation on 3-year deal (sources)",
-   "link": "https://www.mlb.com/news/shota-imanaga-rangers-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yzfzppcszijkhaogj0p2",
-   "date": "2026-11-29T20:45:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Sato starts Cubs tenure with visits to Bulls, Blackhawks games ... with MVPCA in tow",
-   "link": "https://www.mlb.com/news/teruaki-sato-visits-bulls-blackhawks-games-with-pete-crow-armstrong",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ils8fhvcu0tzbnptgldc",
-   "date": "2026-11-29T20:34:58Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Busy Rangers bolster OF with deals for Raley, Mullins (source)",
-   "link": "https://www.mlb.com/news/luke-raley-rangers-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zzmmclrrozpbqqkhbukl",
-   "date": "2026-11-29T20:20:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Mahle staying with Braves on 2-year, $40 million deal",
-   "link": "https://www.mlb.com/news/tyler-mahle-braves-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/uisf2feud3jgf2mewzy0",
-   "date": "2026-11-29T20:09:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Jazz, Blue Jays agree to one-year deal with player option for '28",
-   "link": "https://www.mlb.com/news/jazz-chisholm-blue-jays-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ahulwuv86lfykgvpukk9",
-   "date": "2026-11-29T19:16:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Hot Stove Rumors: Blue Jays, Padres, Dylan Crews, Cardinals",
-   "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-29",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/j1wbwrlmorqtz9l8bgf3",
-   "date": "2026-11-29T19:08:28Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Rangers signing LHP Shota Imanaga on three-year, $51M deal as AL West finally gets on the free agency board",
-   "link": "https://www.cbssports.com/mlb/news/rangers-shota-imanaga-free-agency-contract-al-west/",
-   "summary": "Imanaga, who spent the last three seasons with the Cubs, should benefit from Texas' pitcher-friendly ballpark",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/29/31f25a05-4beb-4c66-ac70-78b7aac03cdb/shota-getty.png",
-   "date": "2026-11-29T15:32:53Z"
   }
  ],
- "updated": "2026-11-30T00:19:04Z"
+ "updated": "2026-11-30T11:37:27Z"
 }
