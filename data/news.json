@@ -1,20 +1,12 @@
 {
  "items": [
   {
-   "source": "MLB",
-   "title": "OF Luke Raley heading to Rangers on 1-year deal (source)",
-   "link": "https://www.mlb.com/news/luke-raley-rangers-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/jvpxaclqsfzfaoatkcak",
-   "date": "2026-11-29T16:08:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Rangers adding Imanaga to rotation on 3-year deal (sources)",
-   "link": "https://www.mlb.com/news/shota-imanaga-rangers-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yzfzppcszijkhaogj0p2",
-   "date": "2026-11-29T16:02:00Z"
+   "source": "CBS",
+   "title": "Yankees add Luis Arraez on three-year, $45 million deal: What that means for New York's infield alignment",
+   "link": "https://www.cbssports.com/mlb/news/yankees-luis-arraez-free-agency-contract/",
+   "summary": "Arraez's installation likely shifts Anthony Volpe or George Lombard Jr. around the dirt",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/29/4dd23c42-3bbc-4aee-afdb-2e755437796a/arraez-getty.png",
+   "date": "2026-11-29T22:29:50Z"
   },
   {
    "source": "MLB",
@@ -22,7 +14,79 @@
    "link": "https://www.mlb.com/news/mlb-moves-thanksgiving-holiday-2026",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/asxqtn5vgdcghaxfzhlg",
-   "date": "2026-11-29T15:59:00Z"
+   "date": "2026-11-29T22:09:00Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Jazz Chisholm Jr. signing with Blue Jays: Two-time All-Star staying in AL East on one-year deal",
+   "link": "https://www.cbssports.com/mlb/news/blue-jays-jazz-chisholm-free-agency-contract/",
+   "summary": "Chisholm was an All-Star for the Yankees in 2025 but his offensive production slipped badly in 2026",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/05/60e2ce32-e08f-4c5a-ba2e-3eb4eaa8a314/jazz-getty-1.png",
+   "date": "2026-11-29T22:08:37Z"
+  },
+  {
+   "source": "CBS",
+   "title": "2026-27 MLB free agent tracker: Yankees add Luis Arraez; Arozarena, King, more still available before lockout",
+   "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
+   "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
+   "date": "2026-11-29T22:00:16Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Yanks reach 3-year, $45M deal with 3-time batting champ Arraez (sources)",
+   "link": "https://www.mlb.com/news/luis-arraez-yankees-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nqpu1zzvl8ikrr2uowzg",
+   "date": "2026-11-29T21:58:52Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Rangers adding Imanaga to rotation on 3-year deal (sources)",
+   "link": "https://www.mlb.com/news/shota-imanaga-rangers-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yzfzppcszijkhaogj0p2",
+   "date": "2026-11-29T20:45:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Sato starts Cubs tenure with visits to Bulls, Blackhawks games ... with MVPCA in tow",
+   "link": "https://www.mlb.com/news/teruaki-sato-visits-bulls-blackhawks-games-with-pete-crow-armstrong",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ils8fhvcu0tzbnptgldc",
+   "date": "2026-11-29T20:34:58Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Busy Rangers bolster OF with deals for Raley, Mullins (source)",
+   "link": "https://www.mlb.com/news/luke-raley-rangers-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zzmmclrrozpbqqkhbukl",
+   "date": "2026-11-29T20:20:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Mahle staying with Braves on 2-year, $40 million deal",
+   "link": "https://www.mlb.com/news/tyler-mahle-braves-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/uisf2feud3jgf2mewzy0",
+   "date": "2026-11-29T20:09:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Jazz, Blue Jays agree to one-year deal with player option for '28",
+   "link": "https://www.mlb.com/news/jazz-chisholm-blue-jays-contract",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ahulwuv86lfykgvpukk9",
+   "date": "2026-11-29T19:16:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Hot Stove Rumors: Blue Jays, Padres, Dylan Crews, Cardinals",
+   "link": "https://www.mlb.com/news/mlb-rumors-and-2026-27-free-agent-news-november-29",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/j1wbwrlmorqtz9l8bgf3",
+   "date": "2026-11-29T19:08:28Z"
   },
   {
    "source": "CBS",
@@ -31,71 +95,7 @@
    "summary": "Imanaga, who spent the last three seasons with the Cubs, should benefit from Texas' pitcher-friendly ballpark",
    "image": "https://sportshub.cbsistatic.com/i/2026/11/29/31f25a05-4beb-4c66-ac70-78b7aac03cdb/shota-getty.png",
    "date": "2026-11-29T15:32:53Z"
-  },
-  {
-   "source": "CBS",
-   "title": "2026-27 MLB free agent tracker: Pre-Thanksgiving frenzy finds new homes for Skubal, Rogers, Peralta, more",
-   "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
-   "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
-   "date": "2026-11-29T15:25:21Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Twins, versatile veteran Sosa agree to 2-year contract (source)",
-   "link": "https://www.mlb.com/news/edmundo-sosa-twins-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ywadg8xnhmsav3tvi6f2",
-   "date": "2026-11-29T05:08:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "5 questions about free-agent market after flurry of moves",
-   "link": "https://www.mlb.com/news/mlb-free-agency-questions-entering-december-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/sgvjfrhzv7py3s5hqmo7",
-   "date": "2026-11-29T04:43:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Blue Jays continue spree, add Morejon on 5-year, $115 million deal (source)",
-   "link": "https://www.mlb.com/news/adrian-morejon-blue-jays-contract",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/adjgtnr36qcfnfvswupd",
-   "date": "2026-11-29T03:50:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "A 2026 performance from each team to be thankful for",
-   "link": "https://www.mlb.com/news/best-2026-performance-from-each-mlb-team",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/rumqgxif34kwtozpqtwc",
-   "date": "2026-11-29T03:09:30Z"
-  },
-  {
-   "source": "MLB",
-   "title": "How will Yankees pivot after losing out on pair of free-agent lefty relievers?",
-   "link": "https://www.mlb.com/news/yankees-free-agent-options-after-morejon-vesia-deals",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/esap3jsmw1ikxmvh7tlg",
-   "date": "2026-11-29T01:28:00Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Carson Benge agrees to eight-year, $130 million extension as Mets lock up another young outfielder, per report",
-   "link": "https://www.cbssports.com/mlb/news/carson-benge-new-york-mets-contract-extension/",
-   "summary": "New York now has promising young outfielders Benge and A.J. Ewing under contract for the next eight seasons",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/28/a013e86d-8a9c-4289-886a-d52ceb7a56b7/benge-getty.png",
-   "date": "2026-11-28T23:25:21Z"
-  },
-  {
-   "source": "CBS",
-   "title": "MLB rumors: Yankees miss out on Adrian Morejon, plus latest on Mets, White Sox, Cardinals, D-backs, Orioles",
-   "link": "https://www.cbssports.com/mlb/news/mlb-rumors-yankees-adrian-morejon-cardinals-diamondbacks-orioles-kona-takahashi/",
-   "summary": "Here are your hot stove rumors for Saturday, Nov. 28",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/28/af34620d-454f-47bd-8df4-59a9addb4510/morejon-getty.png",
-   "date": "2026-11-28T22:43:03Z"
   }
  ],
- "updated": "2026-11-29T16:57:00Z"
+ "updated": "2026-11-30T00:19:04Z"
 }
