@@ -40,7 +40,7 @@ For EVERY cell that contains a plate appearance output one object:
 {"inn": <inning column number>, "res": <one of "1B","2B","3B","HR","BB","SAC","E","FC","K","OUT">, "run": <true if diamond filled = scored>, "rbi": <integer 0..4>, "txt": "<short raw notation you see, e.g. 'F7 ①', '6-3 ②', 'circled 1B, filled', 'e6'>", "unsure": <true if you are not confident>}
 Rules for "res": a circled 1B/2B/3B/HR/BB/SAC label decides it. If no label is circled but the batter clearly reached base with a hit, choose the hit by how many base-path segments were drawn by the hit (when in doubt mark unsure). Any out made while batting (K, F, L, P, ground out x-y) is "K" for strikeouts or "OUT" otherwise. "E" for reached on error, "FC" for fielder's choice. A batter who reached base and later scored still gets his reaching result plus run:true.
 
-Return the result ONLY by calling the tool record_sheet (one call, all players, all cells).`;
+Return the result ONLY by calling the tool record_sheet exactly once, with all players and all cells. Do not write any other text.`;
 
 const CELL = {
   type: "object",
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: MODEL, max_tokens: 16000,
-        tools: [TOOL], tool_choice: { type: "tool", name: "record_sheet" },
+        tools: [TOOL], tool_choice: { type: "auto" },
         messages: [{ role: "user", content: [
           ...imgs.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mime, data: i.data } })),
           { type: "text", text: (imgs.length > 1 ? ZOOM : "") + PROMPT },
@@ -116,8 +116,14 @@ Deno.serve(async (req) => {
       console.error("anthropic", r.status, JSON.stringify(out).slice(0, 800));
       return json({ error: "ai", status: r.status, detail: (out.error && out.error.message) || "" }, 502);
     }
+    // обычно ответ приходит вызовом инструмента record_sheet; на случай текста — ищем в нём JSON
     const tu = (out.content || []).find((c: { type: string }) => c.type === "tool_use");
-    const data = tu && tu.input;
+    let data = tu && tu.input;
+    if (!data) {
+      const text = (out.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
+      const m = text.match(/\{[\s\S]*\}/);
+      if (m) { try { data = JSON.parse(m[0]); } catch { /* ниже вернём parse */ } }
+    }
     if (!data || !Array.isArray(data.players)) {
       console.error("parse", out.stop_reason, JSON.stringify(out.content).slice(0, 800));
       return json({ error: "parse", stop: out.stop_reason, detail: JSON.stringify(out.content || []).slice(0, 300) }, 502);
