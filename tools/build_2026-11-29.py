@@ -210,6 +210,7 @@ for t,plays in H:
             if far>=2: ofb=far; box[x['fpo']]['OFF3' if far==3 else 'OFF2']+=1
         tt=ev['t']+OFF+(HOLD if ev['t']>CUT else 0)
         y={'n':n,'i':inn[t],'h':'T' if t=='A' else 'B','b':b,'r':r,'o':outs,'s':[score['A'],score['B']],'t':int(last_t) if last_t and tt-last_t<45 else int(max(0,tt-15))}  # с начала эпизода (конец предыдущего), чтобы был виден удар (23.11.2026)
+        y['t']=max(y['t'],int(OFF)+(int(CUT+OFF+HOLD) - int(OFF) if ev['t']>CUT else 0))  # не начинаем с заставок
         if x['d']: y['d']=x['d']
         if x['bt']: y['bt']=x['bt']
         fl=list(dict.fromkeys(([x['fpo']] if x['fpo'] else [])+x['f']))
