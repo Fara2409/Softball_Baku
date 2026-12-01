@@ -128,7 +128,8 @@
    "E2": 0,
    "E3": 0,
    "OFF2": 0,
-   "OFF3": 0
+   "OFF3": 0,
+   "PFO": 8
   },
   {
    "player": "rasul-21",
@@ -638,7 +639,8 @@
    "E2": 0,
    "E3": 0,
    "OFF2": 0,
-   "OFF3": 0
+   "OFF3": 0,
+   "PFO": 11
   },
   {
    "player": "mushfig-ibrahimov",
