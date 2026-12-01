@@ -6,7 +6,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_PLAYERS = ["sergey-molchanov"];
 const LIMIT_PER_DAY = 20;
-const MODEL = "claude-sonnet-5-5";
+// модель можно сменить без правки кода: секрет SCORESHEET_MODEL (например claude-opus-5-5)
+const MODEL = Deno.env.get("SCORESHEET_MODEL") || "claude-sonnet-5-5";
 const MAX_B64 = 7_000_000; // ~5 МБ картинки
 
 const cors = {

@@ -128,11 +128,12 @@
     let img; try{ img=await createImageBitmap(file,{imageOrientation:'from-image'}); }
     catch(e){ img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=URL.createObjectURL(file); }); }
     const W=img.width||img.naturalWidth, H=img.height||img.naturalHeight, MAX=1568;
-    const cut=(x,y,w,h)=>{ const k=Math.min(1,MAX/Math.max(w,h)), cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+    const cut=(x,y,w,h,up)=>{ const k=up?MAX/Math.max(w,h):Math.min(1,MAX/Math.max(w,h)), cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
       const c=cv.getContext('2d'); c.imageSmoothingQuality='high'; c.drawImage(img,x,y,w,h,0,0,cv.width,cv.height); return {data:cv.toDataURL('image/jpeg',.9).split(',')[1],mime:'image/jpeg'}; };
     const out=[cut(0,0,W,H)];
-    if(Math.max(W,H)>MAX*1.15){ const cw=Math.round(W*.56), ch=Math.round(H*.56);
-      for(const [x,y] of [[0,0],[W-cw,0],[0,H-ch],[W-cw,H-ch]]) out.push(cut(x,y,cw,ch)); }
+    // четверти отправляем всегда; маленькие фото (например из WhatsApp) увеличиваем — ИИ видит кружки крупнее
+    const cw=Math.round(W*.56), ch=Math.round(H*.56);
+    for(const [x,y] of [[0,0],[W-cw,0],[0,H-ch],[W-cw,H-ch]]) out.push(cut(x,y,cw,ch,true));
     return out;
   }
   async function photo(inp){
