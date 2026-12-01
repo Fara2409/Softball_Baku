@@ -17,12 +17,15 @@ const cors = {
 const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+const ZOOM = `You get several images of the SAME scoresheet. Image 1 is the whole sheet (use it for layout: which row is which player, which column is which inning). The next images are ZOOMED quarters in full resolution, with some overlap: top-left, top-right, bottom-left, bottom-right. Use the zoomed images to read the small printed labels, which one is circled, and the handwritten notation. Each plate appearance must appear only once in your answer even if it is visible in two overlapping quarters.
+
+`;
 const PROMPT = `You are transcribing a handwritten amateur SOFTBALL scoresheet (one team's batting) from a photo.
 
 LAYOUT
 - Rows = batting order. Each row: number, player name (handwritten, Latin letters), "Sub." line (a substitute name may be written there), Pos column.
 - Columns = innings 1..13. Each cell = at most ONE plate appearance of that batter.
-- At the top of every cell the small printed labels "1B 2B 3B HR SAC BB" are pre-printed. The scorer CIRCLES one label to show how the batter reached base (1B single, 2B double, 3B triple, HR home run, SAC sacrifice, BB walk).
+- At the top of every cell the small printed labels "1B 2B 3B HR SAC BB" are pre-printed, in this order from LEFT to RIGHT. The scorer CIRCLES one label to show how the batter reached base (1B single, 2B double, 3B triple, HR home run, SAC sacrifice, BB walk). Look very carefully at WHICH label the circle surrounds: its horizontal position inside the cell's label strip decides it (left end = 1B, then 2B, 3B, HR, SAC, right end = BB). Doubles, triples and home runs are common — do not default to 1B. If the circle is ambiguous between two labels, also use the base-path lines drawn for that hit and set unsure:true.
 - In the middle of the cell is an imaginary diamond. Lines drawn from home along base paths show how far the runner advanced. A completely FILLED / colored-in diamond means the runner SCORED a run.
 
 NOTATION written in cells
@@ -91,8 +94,9 @@ Deno.serve(async (req) => {
       .eq("user_id", user.id).gte("created_at", since);
     if ((count ?? 0) >= LIMIT_PER_DAY) return json({ error: "limit" }, 429);
 
-    const { image, mime } = await req.json();
-    if (typeof image !== "string" || image.length > MAX_B64 || !/^image\/(jpeg|png|webp)$/.test(mime || "")) return json({ error: "bad_image" }, 400);
+    const body = await req.json();
+    const imgs: { data: string; mime: string }[] = Array.isArray(body.images) ? body.images : [{ data: body.image, mime: body.mime }];
+    if (!imgs.length || imgs.length > 6 || imgs.some((i) => typeof i.data !== "string" || i.data.length > MAX_B64 || !/^image\/(jpeg|png|webp)$/.test(i.mime || ""))) return json({ error: "bad_image" }, 400);
     await sb.from("scoresheet_log").insert({ user_id: user.id });
 
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -102,8 +106,8 @@ Deno.serve(async (req) => {
         model: MODEL, max_tokens: 16000,
         tools: [TOOL], tool_choice: { type: "tool", name: "record_sheet" },
         messages: [{ role: "user", content: [
-          { type: "image", source: { type: "base64", media_type: mime, data: image } },
-          { type: "text", text: PROMPT },
+          ...imgs.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mime, data: i.data } })),
+          { type: "text", text: (imgs.length > 1 ? ZOOM : "") + PROMPT },
         ] }],
       }),
     });

@@ -16,7 +16,7 @@
       ssMake:'⬇ Скачать Excel',ssMade:'Файл готов. Он же сохранён здесь как текущий — в следующий раз загружать не нужно.',ssExists:n=>`Лист «${n}» уже есть в файле — эта игра уже добавлена. Поменяйте дату или удалите лист в Excel.`,ssNoRows:'Сначала заполните сетку.',
       ssEdit:'Клетка',ssInn:'иннинг',ssRun:'Добежал до дома (пробежка)',ssRbi:'RBI',ssNone:'Пусто',ssSave:'Сохранить',ssSeen:'ИИ увидел:',
       ssErr:{forbidden:'Эта функция доступна только Сергею и админу.',limit:'Лимит на сегодня исчерпан (20 фото). Попробуйте завтра.',no_key:'Распознавание ещё не настроено: админ должен добавить ключ ANTHROPIC_API_KEY в Supabase.',nofn:'Распознавание ещё не подключено (Edge Function scoresheet). Напишите админу.',bad_image:'Не получилось прочитать фото. Попробуйте другое.',ai:'ИИ сейчас недоступен. Попробуйте через минуту.',parse:'ИИ ответил непонятно. Попробуйте ещё раз или сделайте фото ровнее.',def:'Не получилось распознать. Попробуйте ещё раз.'},
-      ssOnly:'Эта страница — для ведущего статистику.',ssLogin:'Войдите, чтобы открыть страницу.',ssXlErr:'Не получилось прочитать Excel. Это точно файл .xlsx?',ssTip:'Совет: снимайте сверху, при хорошем свете, чтобы бланк был целиком и ровно.'},
+      ssOnly:'Эта страница — для ведущего статистику.',ssLogin:'Войдите, чтобы открыть страницу.',ssXlErr:'Не получилось прочитать Excel. Это точно файл .xlsx?',ssTip:'Совет: снимайте прямо на сайте камерой телефона, сверху и при хорошем свете, чтобы бланк был целиком и ровно. Фото, пересланные через WhatsApp, сжаты — мелкие кружки 1B/2B/3B на них не видны.'},
     az:{ssNav:'Blank → Excel',ssEyebrow:'Statistika',ssTitle:'Blank → Excel',ssLead:'Oyundan sonra blankın şəklini çəkin — sayt xanaları köçürəcək, statistikanı hesablayacaq və Excel-i sizin formatda hazırlayacaq. Şəbəkəni yoxlayın və səhv varsa düzəldin.',
       ssStep1:'1. Blankın şəkli',ssPhoto:'📷 Şəkil çək və ya seç',ssDate:'Oyunun tarixi',ssBusy:'Blank oxunur… təxminən 30–60 saniyə',ssDone:'Hazırdır! Aşağıdakı xanaları yoxlayın — sarılar şübhəlidir.',
       ssStep2:'2. Xanaları yoxlayın',ssHint:'Düzəltmək üçün xanaya basın. ● — ran, | — RBI.',ssPlayer:'Blankda oyunçu',ssXl:'Excel-də ad',ssAddP:'+ oyunçu',ssAddI:'+ inninq',ssClear:'Təmizlə',ssClearQ:'Şəbəkə təmizlənsin?',ssDelP:'Oyunçu silinsin?',
@@ -24,7 +24,7 @@
       ssMake:'⬇ Excel-i yüklə',ssMade:'Fayl hazırdır. O, burada cari fayl kimi saxlanıldı — növbəti dəfə yükləmək lazım deyil.',ssExists:n=>`«${n}» vərəqi faylda artıq var — bu oyun artıq əlavə olunub. Tarixi dəyişin və ya vərəqi Excel-də silin.`,ssNoRows:'Əvvəlcə şəbəkəni doldurun.',
       ssEdit:'Xana',ssInn:'inninq',ssRun:'Evə çatdı (ran)',ssRbi:'RBI',ssNone:'Boş',ssSave:'Yadda saxla',ssSeen:'Süni intellekt gördü:',
       ssErr:{forbidden:'Bu funksiya yalnız Sergey və admin üçündür.',limit:'Bugünkü limit bitib (20 şəkil). Sabah yoxlayın.',no_key:'Tanıma hələ qurulmayıb: admin Supabase-ə ANTHROPIC_API_KEY əlavə etməlidir.',nofn:'Tanıma hələ qoşulmayıb (Edge Function scoresheet). Adminə yazın.',bad_image:'Şəkli oxumaq alınmadı. Başqasını yoxlayın.',ai:'Süni intellekt hazırda əlçatan deyil. Bir dəqiqədən sonra yoxlayın.',parse:'Cavab aydın deyil. Yenidən cəhd edin və ya şəkli düz çəkin.',def:'Tanımaq alınmadı. Yenidən cəhd edin.'},
-      ssOnly:'Bu səhifə statistikanı aparan üçündür.',ssLogin:'Səhifəni açmaq üçün daxil olun.',ssXlErr:'Excel-i oxumaq alınmadı. Bu .xlsx faylıdır?',ssTip:'Məsləhət: yuxarıdan, yaxşı işıqda çəkin ki, blank tam və düz görünsün.'},
+      ssOnly:'Bu səhifə statistikanı aparan üçündür.',ssLogin:'Səhifəni açmaq üçün daxil olun.',ssXlErr:'Excel-i oxumaq alınmadı. Bu .xlsx faylıdır?',ssTip:'Məsləhət: birbaşa saytda telefon kamerası ilə, yuxarıdan və yaxşı işıqda çəkin. WhatsApp ilə göndərilən şəkillər sıxılır — kiçik 1B/2B/3B dairələri görünmür.'},
     en:{ssNav:'Scoresheet → Excel',ssEyebrow:'Stats',ssTitle:'Scoresheet → Excel',ssLead:'Take a photo of the scoresheet after the game — the site transcribes the cells, computes the stats and builds the Excel in your format. Check the grid and fix anything misread.',
       ssStep1:'1. Scoresheet photo',ssPhoto:'📷 Take or choose a photo',ssDate:'Game date',ssBusy:'Reading the scoresheet… about 30–60 seconds',ssDone:'Done! Check the cells below — yellow ones are uncertain.',
       ssStep2:'2. Check the cells',ssHint:'Tap a cell to fix it. ● — run, | — RBI.',ssPlayer:'Player on sheet',ssXl:'Name in Excel',ssAddP:'+ player',ssAddI:'+ inning',ssClear:'Clear',ssClearQ:'Clear the grid?',ssDelP:'Remove player?',
@@ -32,7 +32,7 @@
       ssMake:'⬇ Download Excel',ssMade:'The file is ready and saved here as the current one — no need to upload it next time.',ssExists:n=>`Sheet “${n}” already exists — this game was already added. Change the date or delete the sheet in Excel.`,ssNoRows:'Fill in the grid first.',
       ssEdit:'Cell',ssInn:'inning',ssRun:'Scored a run',ssRbi:'RBI',ssNone:'Empty',ssSave:'Save',ssSeen:'AI saw:',
       ssErr:{forbidden:'This tool is only for Sergey and the admin.',limit:'Daily limit reached (20 photos). Try tomorrow.',no_key:'Recognition is not set up: the admin must add ANTHROPIC_API_KEY in Supabase.',nofn:'Recognition is not connected yet (Edge Function scoresheet). Message the admin.',bad_image:'Could not read the photo. Try another one.',ai:'The AI is unavailable right now. Try again in a minute.',parse:'The AI answer was unclear. Try again or take a straighter photo.',def:'Recognition failed. Try again.'},
-      ssOnly:'This page is for the stats keeper.',ssLogin:'Sign in to open this page.',ssXlErr:'Could not read the Excel. Is it an .xlsx file?',ssTip:'Tip: shoot from above in good light so the whole sheet is flat and visible.'}};
+      ssOnly:'This page is for the stats keeper.',ssLogin:'Sign in to open this page.',ssXlErr:'Could not read the Excel. Is it an .xlsx file?',ssTip:'Tip: shoot right here with the phone camera, from above in good light. Photos forwarded via WhatsApp are compressed and the small 1B/2B/3B circles get lost.'}};
   for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
 
   const ctx=()=>CL.ctx(), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -122,20 +122,25 @@
   }
 
   /* ---------- распознавание ---------- */
+  // обзор всего бланка + 4 увеличенные четверти (с перекрытием) — ИИ уменьшает каждую картинку примерно до 1568 px,
+  // и на целом бланке мелкие подписи «1B 2B 3B HR SAC BB» с кружками не читаются (01.12.2026)
   async function shrink(file){
     let img; try{ img=await createImageBitmap(file,{imageOrientation:'from-image'}); }
     catch(e){ img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=URL.createObjectURL(file); }); }
-    const w=img.width||img.naturalWidth, h=img.height||img.naturalHeight, k=Math.min(1,2200/Math.max(w,h));
-    const cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
-    const x=cv.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(img,0,0,cv.width,cv.height);
-    return cv.toDataURL('image/jpeg',.88).split(',')[1];
+    const W=img.width||img.naturalWidth, H=img.height||img.naturalHeight, MAX=1568;
+    const cut=(x,y,w,h)=>{ const k=Math.min(1,MAX/Math.max(w,h)), cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+      const c=cv.getContext('2d'); c.imageSmoothingQuality='high'; c.drawImage(img,x,y,w,h,0,0,cv.width,cv.height); return {data:cv.toDataURL('image/jpeg',.9).split(',')[1],mime:'image/jpeg'}; };
+    const out=[cut(0,0,W,H)];
+    if(Math.max(W,H)>MAX*1.15){ const cw=Math.round(W*.56), ch=Math.round(H*.56);
+      for(const [x,y] of [[0,0],[W-cw,0],[0,H-ch],[W-cw,H-ch]]) out.push(cut(x,y,cw,ch)); }
+    return out;
   }
   async function photo(inp){
     const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
     st('ss-st',`<span class="ss-spin"></span> ${T('ssBusy')}`);
     try{
-      const image=await shrink(f), {C}=ctx();
-      const {data,error}=await C.sb.functions.invoke('scoresheet',{body:{image,mime:'image/jpeg'}});
+      const images=await shrink(f), {C}=ctx();
+      const {data,error}=await C.sb.functions.invoke('scoresheet',{body:{images}});
       if(error){ let code='def'; try{ const r=error.context; if(r&&r.status===404) code='nofn'; else { const j=await r.json(); code=j.error||'def'; console.warn('[sheet] server',j); if(j.detail||j.stop) window.__ssDetail=(j.stop||'')+' '+(j.detail||''); } }catch(e){ if(/Failed to send|fetch/i.test(error.message||'')) code='nofn'; } throw Object.assign(new Error(code),{code}); }
       if(!data||!data.ok||!data.sheet) throw Object.assign(new Error('parse'),{code:'parse'});
       fill(data.sheet); st('ss-st',T('ssDone'),'ok');
