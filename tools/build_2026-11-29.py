@@ -3,6 +3,7 @@
 а на смене в низ 1-го видео стоит HOLD=9.25 с (заставка составов Gilavar/Bina): время на YouTube = t + 12.8 (+ 9.25 после 78.4 с).
 Новое (01.12.2026): ошибка бегуна BRE −0.2 (bre в plays); бегун-замена — ран тому, кого заменяет."""
 import json,sys
+# 01.12: эпизоды 11 и 12 раздельно, эп. 39 = две склейки (39+40)
 OFF=12.8; HOLD=9.25; CUT=78.4; VIDEO='https://youtu.be/l7NXzi98HTA'
 EM,FK,AN,DA,FA,RZ,MO,NA,SD='emilien','fakhri-eyvazov','sergey-antipov','danylo-shapovalov','farhad-eyvazov','ramiz-ismayilov','sergey-molchanov','nariman','sediyar-aliyev'
 MU,RD,RA,HK,VI,PA,RS,AL,RM,IH='mushfig-ibrahimov','rashid','rasul-21','hikmat','vidadi','parviz-ismayilov','rasul-4','alim','rasim','ilham'
@@ -240,7 +241,7 @@ G={'id':'2026-11-29','date':'2026-11-29','venue':'Amirajan, Baku','video':VIDEO,
    'teams':{'A':{'name':'Gilavar Baku','color':'#1f6fc0'},'B':{'name':'Bina Warriors','color':'#D85A30'}},
    'linescore':line,'score':score,'box':list(box.values()),
    'note':'Протокол по видео (диктовка 01.12.2026). Gilavar 20:19, 8 иннингов. Gilavar бьёт первым.',
-   'highlights':hl,'plays':pbp,'clips':True}
+   'highlights':hl,'plays':pbp,'clips':2}
 if VIDEO: G['video']=VIDEO
 else: G.pop('video',None)
 json.dump(G,open('data/games/2026-11-29.json','w'),ensure_ascii=False,indent=1)
