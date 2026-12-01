@@ -136,10 +136,10 @@
     try{
       const image=await shrink(f), {C}=ctx();
       const {data,error}=await C.sb.functions.invoke('scoresheet',{body:{image,mime:'image/jpeg'}});
-      if(error){ let code='def'; try{ const r=error.context; if(r&&r.status===404) code='nofn'; else { const j=await r.json(); code=j.error||'def'; } }catch(e){ if(/Failed to send|fetch/i.test(error.message||'')) code='nofn'; } throw Object.assign(new Error(code),{code}); }
+      if(error){ let code='def'; try{ const r=error.context; if(r&&r.status===404) code='nofn'; else { const j=await r.json(); code=j.error||'def'; console.warn('[sheet] server',j); if(j.detail||j.stop) window.__ssDetail=(j.stop||'')+' '+(j.detail||''); } }catch(e){ if(/Failed to send|fetch/i.test(error.message||'')) code='nofn'; } throw Object.assign(new Error(code),{code}); }
       if(!data||!data.ok||!data.sheet) throw Object.assign(new Error('parse'),{code:'parse'});
       fill(data.sheet); st('ss-st',T('ssDone'),'ok');
-    }catch(e){ console.warn('[sheet]',e); const E=T('ssErr'); st('ss-st',E[e.code]||E.def,'err'); }
+    }catch(e){ console.warn('[sheet]',e); const E=T('ssErr'); st('ss-st',(E[e.code]||E.def)+(window.__ssDetail?`<br><small class="muted">${esc(window.__ssDetail)}</small>`:''),'err'); window.__ssDetail=''; }
   }
   const norm=n=>String(n||'').toLowerCase().replace(/[^a-zа-яёəğıöşüç]/g,'');
   function guessWith(tn){ const N=tn.map(norm);

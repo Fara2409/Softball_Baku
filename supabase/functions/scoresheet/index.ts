@@ -37,8 +37,40 @@ For EVERY cell that contains a plate appearance output one object:
 {"inn": <inning column number>, "res": <one of "1B","2B","3B","HR","BB","SAC","E","FC","K","OUT">, "run": <true if diamond filled = scored>, "rbi": <integer 0..4>, "txt": "<short raw notation you see, e.g. 'F7 ①', '6-3 ②', 'circled 1B, filled', 'e6'>", "unsure": <true if you are not confident>}
 Rules for "res": a circled 1B/2B/3B/HR/BB/SAC label decides it. If no label is circled but the batter clearly reached base with a hit, choose the hit by how many base-path segments were drawn by the hit (when in doubt mark unsure). Any out made while batting (K, F, L, P, ground out x-y) is "K" for strikeouts or "OUT" otherwise. "E" for reached on error, "FC" for fielder's choice. A batter who reached base and later scored still gets his reaching result plus run:true.
 
-Output ONLY minified JSON, no prose, no markdown:
-{"innings": <highest inning number used>, "players":[{"row":1,"name":"<name as written>","sub":"<substitute name or null>","cells":[...]}], "date":"<date if written on the sheet else null>"}`;
+Return the result ONLY by calling the tool record_sheet (one call, all players, all cells).`;
+
+const CELL = {
+  type: "object",
+  properties: {
+    inn: { type: "integer" },
+    res: { type: "string", enum: ["1B", "2B", "3B", "HR", "BB", "SAC", "E", "FC", "K", "OUT"] },
+    run: { type: "boolean" },
+    rbi: { type: "integer" },
+    txt: { type: "string" },
+    unsure: { type: "boolean" },
+  },
+  required: ["inn", "res", "run", "rbi"],
+};
+const TOOL = {
+  name: "record_sheet",
+  description: "Record the transcribed scoresheet.",
+  input_schema: {
+    type: "object",
+    properties: {
+      innings: { type: "integer" },
+      date: { type: "string" },
+      players: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: { row: { type: "integer" }, name: { type: "string" }, sub: { type: "string" }, cells: { type: "array", items: CELL } },
+          required: ["name", "cells"],
+        },
+      },
+    },
+    required: ["players"],
+  },
+};
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -67,7 +99,8 @@ Deno.serve(async (req) => {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: MODEL, max_tokens: 8000,
+        model: MODEL, max_tokens: 16000,
+        tools: [TOOL], tool_choice: { type: "tool", name: "record_sheet" },
         messages: [{ role: "user", content: [
           { type: "image", source: { type: "base64", media_type: mime, data: image } },
           { type: "text", text: PROMPT },
@@ -75,11 +108,16 @@ Deno.serve(async (req) => {
       }),
     });
     const out = await r.json();
-    if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(out).slice(0, 500)); return json({ error: "ai", status: r.status }, 502); }
-    const text = (out.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
-    const m = text.match(/\{[\s\S]*\}/);
-    if (!m) return json({ error: "parse" }, 502);
-    let data; try { data = JSON.parse(m[0]); } catch { return json({ error: "parse" }, 502); }
+    if (!r.ok) {
+      console.error("anthropic", r.status, JSON.stringify(out).slice(0, 800));
+      return json({ error: "ai", status: r.status, detail: (out.error && out.error.message) || "" }, 502);
+    }
+    const tu = (out.content || []).find((c: { type: string }) => c.type === "tool_use");
+    const data = tu && tu.input;
+    if (!data || !Array.isArray(data.players)) {
+      console.error("parse", out.stop_reason, JSON.stringify(out.content).slice(0, 800));
+      return json({ error: "parse", stop: out.stop_reason, detail: JSON.stringify(out.content || []).slice(0, 300) }, 502);
+    }
     return json({ ok: true, sheet: data, usage: out.usage });
   } catch (e) {
     console.error(e); return json({ error: "server" }, 500);
