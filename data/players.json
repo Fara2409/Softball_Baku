@@ -54,7 +54,7 @@
    "positions": [
     "P"
    ],
-   "photo": "players/sergey-antipov.jpg?v=3"
+   "photo": "players/sergey-antipov.jpg?v=4"
   },
   {
    "id": "sediyar-aliyev",
@@ -124,7 +124,7 @@
    "positions": [
     "1B"
    ],
-   "photo": null
+   "photo": "players/hikmat-akhundov.jpg?v=1"
   },
   {
    "id": "rasul-4",
@@ -208,7 +208,7 @@
    "positions": [
     "P"
    ],
-   "photo": "players/rasim.jpg?v=1",
+   "photo": "players/rasim.jpg?v=2",
    "birthday": "11-19"
   },
   {
@@ -251,7 +251,7 @@
    "positions": [
     "RF"
    ],
-   "photo": null
+   "photo": "players/ilham-musayev.jpg?v=1"
   },
   {
    "id": "ramiz-ismayilov",
@@ -321,7 +321,7 @@
    "positions": [
     "2B"
    ],
-   "photo": null
+   "photo": "players/alim.jpg?v=1"
   },
   {
    "id": "mammad-aliyev",
@@ -347,7 +347,7 @@
    "last_az": "",
    "number": 1,
    "positions": [],
-   "photo": null,
+   "photo": "players/nariman.jpg?v=1",
    "rookie": true
   },
   {
