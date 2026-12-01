@@ -4,7 +4,7 @@
 Новое (01.12.2026): ошибка бегуна BRE −0.2 (bre в plays); бегун-замена — ран тому, кого заменяет."""
 import json,sys
 # 01.12: эпизоды 11 и 12 раздельно, эп. 39 = две склейки (39+40)
-OFF=12.8; HOLD=9.25; CUT=78.4; VIDEO='https://youtu.be/l7NXzi98HTA'
+OFF=12.8; HOLD=9.25; CUT=78.4; VIDEO='https://youtu.be/cTAxer5odPs'
 EM,FK,AN,DA,FA,RZ,MO,NA,SD='emilien','fakhri-eyvazov','sergey-antipov','danylo-shapovalov','farhad-eyvazov','ramiz-ismayilov','sergey-molchanov','nariman','sediyar-aliyev'
 MU,RD,RA,HK,VI,PA,RS,AL,RM,IH='mushfig-ibrahimov','rashid','rasul-21','hikmat','vidadi','parviz-ismayilov','rasul-4','alim','rasim','ilham'
 A_ord=[EM,FK,AN,DA,FA,RZ,MO,NA,SD]; B_ord=[MU,RD,RA,HK,VI,PA,RS,AL,RM,IH]
