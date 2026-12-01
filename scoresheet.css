@@ -1,0 +1,45 @@
+/* «Бланк → Excel» (01.12.2026) */
+.ss-card{margin-bottom:16px}
+.ss-card h3{margin:0 0 10px}
+.ss-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ss-tools{display:flex;gap:6px;flex-wrap:wrap}
+.ss-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ss-photo{cursor:pointer}
+.ss-date{display:flex;align-items:center;gap:8px;font-weight:600}
+.ss-date input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+.ss-st{margin-top:10px;font-size:14px;line-height:1.45}
+.ss-st.ok{color:#1E9E5A;font-weight:600}.ss-st.err{color:#D64541;font-weight:600}
+.ss-spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:#1F5FBF;border-radius:50%;animation:ssSpin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes ssSpin{to{transform:rotate(360deg)}}
+.ss-hint{margin:0 0 10px;font-size:13px}
+.ss-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ss-g,.ss-s{border-collapse:collapse;font-size:13px}
+.ss-g th,.ss-g td,.ss-s th,.ss-s td{border:1px solid var(--line);padding:0;text-align:center}
+.ss-g th{padding:6px 4px;background:var(--panel2);font-weight:700;min-width:46px}
+.ss-g .ss-n,.ss-g .ss-x{position:sticky;background:var(--panel);z-index:1;text-align:left}
+.ss-g .ss-n{left:0;min-width:118px}.ss-g .ss-x{left:118px;min-width:130px}
+.ss-g th.ss-n,.ss-g th.ss-x{background:var(--panel2);padding:6px 8px}
+.ss-g td.ss-n{display:flex;align-items:center}
+.ss-g input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;padding:8px;min-width:0}
+.ss-g input:focus{outline:2px solid #1F5FBF;outline-offset:-2px}
+.ss-del{border:0;background:none;color:var(--dim);font-size:16px;cursor:pointer;padding:0 6px}
+.ss-c{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:46px;border:0;background:none;cursor:pointer;color:var(--text);font:inherit;gap:1px;position:relative}
+.ss-c b{font-size:13px}.ss-c:hover{background:var(--panel2)}
+.ss-c.hit{background:rgba(30,158,90,.14)}.ss-c.bb{background:rgba(31,95,191,.12)}.ss-c.fc{background:rgba(245,165,36,.16)}.ss-c.out{color:var(--muted)}
+.ss-c.uns{box-shadow:inset 0 0 0 2px #F5C518;background:rgba(245,197,24,.18)}
+.ss-run{font-style:normal;color:#D64541;font-size:10px;line-height:1}
+.ss-rbi{font-style:normal;color:#1F5FBF;font-weight:800;font-size:11px;line-height:1;letter-spacing:1px}
+.ss-s th{padding:6px 8px;background:var(--panel2);color:#D64541;font-weight:800}
+.ss-s td{padding:6px 8px}.ss-s td:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.ss-base{margin:0 0 10px;line-height:1.5}
+.ss-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ss-chips label{cursor:pointer}.ss-chips input{position:absolute;opacity:0;pointer-events:none}
+.ss-chips span{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}
+.ss-chips input:checked+span{background:#1F5FBF;border-color:#1F5FBF;color:#fff}
+.ss-chk{display:flex!important;align-items:center;gap:8px;flex-direction:row!important;font-weight:600}
+.ss-rbiin{display:flex!important;align-items:center;gap:10px;flex-direction:row!important}
+.ss-rbiin input{width:80px}
+.card.ss-card{padding:18px 20px}
+.cl-form.ss-ed .ss-chk{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:10px;text-align:left}
+.cl-form.ss-ed .ss-chk input{width:20px!important;height:20px;margin:0;flex:0 0 auto}
+.cl-form.ss-ed .ss-rbiin{justify-content:flex-start!important}

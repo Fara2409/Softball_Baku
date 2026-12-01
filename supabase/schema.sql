@@ -567,6 +567,20 @@ drop policy if exists "avatars: видеть свои файлы" on storage.obj
 create policy "avatars: видеть свои файлы" on storage.objects for select to authenticated
   using (bucket_id = 'avatars' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
 
+-- ---------- 6m. Бланк → Excel: журнал распознаваний (01.12.2026) ----------
+-- Edge Function scoresheet пишет сюда строку на каждое фото, чтобы ограничить расход (20 фото в сутки на человека).
+create table if not exists public.scoresheet_log (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.scoresheet_log enable row level security;
+drop policy if exists "scoresheet_log: своё" on public.scoresheet_log;
+create policy "scoresheet_log: своё" on public.scoresheet_log for select to authenticated using (user_id = auth.uid() or public.is_admin());
+drop policy if exists "scoresheet_log: добавить своё" on public.scoresheet_log;
+create policy "scoresheet_log: добавить своё" on public.scoresheet_log for insert to authenticated with check (user_id = auth.uid());
+grant select, insert on public.scoresheet_log to authenticated;
+
 -- ---------- 7. Доступ сайта к таблицам ----------
 -- С 30.05.2026 Supabase в новых проектах не открывает таблицы автоматически —
 -- выдаём права явно. Что именно разрешено каждому — решают политики RLS выше.

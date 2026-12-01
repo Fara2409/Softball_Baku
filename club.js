@@ -270,6 +270,7 @@ function menu(ev){
     <a href="#me" onclick="CL.closeMenu()">${T('cProfile')}</a>
     ${isAdmin()?`<a href="#admin" onclick="CL.closeMenu()">${T('cAdmin')}${n?` <i class="acct-dot">${n}</i>`:''}</a>`:''}
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
+    ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
     <button onclick="CL.logout()">${T('cLogout')}</button>`;
   $id('acct').appendChild(m);
   setTimeout(()=>document.addEventListener('click',closeMenuOut),0);
