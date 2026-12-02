@@ -298,10 +298,10 @@ function player(id){
       h+=`<div class="section-title"><h2>${T('pitching')}</h2><span class="hint">${T('pitchHint')}: K ${sg(W.PK)} · BB ${sg(W.PBB)} · FO ${sg(W.PFO)}</span></div>
       <div class="kpis">${[[T('pG'),L.length],[T('pK'),sum('PK')],[T('pBB'),sum('PBB')],[T('pFO'),sum('PFO')],[T('pPts'),sg(pts)]].map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`; } }
   h+=`<div class="section-title"><h2>${T('byGame')}</h2><span class="hint">${T('dashed')}</span></div><div class="card chart">${chart(p)}</div>
-    <div class="section-title"><h2>${T('allGames')}</h2><span class="hint">${window.rbOpen?`<span class="rb-tip">👆 ${T('rbTapHint')}</span>`:''}</span></div><div class="card tablewrap"><table class="lb"><thead><tr><th class="l">${T('date')}</th><th class="l">${T('team')}</th><th class="l">${T('pos')}</th><th>${T('rating')}</th><th title="${T('rOff')}">${T('rOffS')}</th><th title="${T('rDef')}">${T('rDefS')}</th><th>AB</th><th>H</th><th>2B</th><th>3B</th><th>HR</th><th>R</th><th>RBI</th><th>BB</th><th>K</th><th>PO</th><th>A</th><th>E</th><th class="l">${T('result')}</th></tr></thead><tbody>`;
+    <div class="section-title"><h2>${T('allGames')}</h2><span class="hint">${window.rbOpen?`<span class="rb-tip">👆 ${T('rbTapHint')}</span>`:''}</span></div><div class="card tablewrap"><table class="lb"><thead><tr><th class="l">${T('date')}</th><th class="l">${T('team')}</th><th class="l">${T('pos')}</th><th>${T('rating')}</th><th title="${T('rOff')}">${T('rOffS')}</th><th title="${T('rDef')}">${T('rDefS')}</th><th>AB</th><th>R</th><th>H</th><th>2B</th><th>3B</th><th>HR</th><th>RBI</th><th>BB</th><th>K</th><th>PO</th><th>A</th><th>E</th><th class="l">${T('result')}</th></tr></thead><tbody>`;
   for(const {game:g,b} of [...p.log].reverse()){
     const tm=g.teams[b.team], res=g.winner===b.team?`<b style="color:var(--r-good)">${T('win')}</b>`:g.winner?`<b style="color:var(--r-low)">${T('loss')}</b>`:T('tie');
-    h+=`<tr onclick="location.hash='#game-${g.id}'"><td class="l nw">${fmtDate(g.date,innerWidth<700?{day:'numeric',month:'short'}:undefined)}</td><td class="l"><span class="chip" style="background:${tm.color}22;color:${tm.color}">${tm.name}</span></td><td class="l">${b.pos}</td><td><button type="button" class="rt-btn" title="${T('rbOpen')}" onclick="event.stopPropagation();rbOpen('${g.id}','${p.id}')">${rt(b.rating)}<span class="rt-go">${T('rbGo')}</span></button></td><td>${pts(b.rOff)}</td><td>${pts(b.rDef)}</td><td>${b.AB}</td><td>${b.H}</td><td>${b['2B']}</td><td>${b['3B']}</td><td>${b.HR}</td><td>${b.R}</td><td>${b.RBI}</td><td>${b.BB}</td><td>${b.K}</td><td>${b.PO}</td><td>${b.A}</td><td>${b.E}</td><td class="l">${res} ${g.score[b.team]}:${g.score[b.team==='A'?'B':'A']}</td></tr>`;
+    h+=`<tr onclick="location.hash='#game-${g.id}'"><td class="l nw">${fmtDate(g.date,innerWidth<700?{day:'numeric',month:'short'}:undefined)}</td><td class="l"><span class="chip" style="background:${tm.color}22;color:${tm.color}">${tm.name}</span></td><td class="l">${b.pos}</td><td><button type="button" class="rt-btn" title="${T('rbOpen')}" onclick="event.stopPropagation();rbOpen('${g.id}','${p.id}')">${rt(b.rating)}<span class="rt-go">${T('rbGo')}</span></button></td><td>${pts(b.rOff)}</td><td>${pts(b.rDef)}</td><td>${b.AB}</td><td>${b.R}</td><td>${b.H}</td><td>${b['2B']}</td><td>${b['3B']}</td><td>${b.HR}</td><td>${b.RBI}</td><td>${b.BB}</td><td>${b.K}</td><td>${b.PO}</td><td>${b.A}</td><td>${b.E}</td><td class="l">${res} ${g.score[b.team]}:${g.score[b.team==='A'?'B':'A']}</td></tr>`;
   }
   app().innerHTML=h+'</tbody></table></div>'+ex.bottom;
 }
@@ -328,7 +328,7 @@ function game(id){
 }
 /* Таблицы команд на странице игры: сортировка по нажатию на столбец (как в рейтинге на главной). По умолчанию — рейтинг ↓. */
 let gSortKey='rating', gSortDir=-1;
-const GCOLS=[['rating',()=>T('rating')],['AB'],['H'],['2B'],['3B'],['HR'],['R'],['RBI'],['BB'],['ROE'],['K'],['PO'],['A'],['E']];
+const GCOLS=[['rating',()=>T('rating')],['AB'],['R'],['H'],['2B'],['3B'],['HR'],['RBI'],['BB'],['ROE'],['K'],['PO'],['A'],['E']];
 function gameBox(g,k){
   const rows=g.box.filter(b=>b.team===k).map((b,i)=>({b,i}));
   if(gSortKey) rows.sort((x,y)=>gSortDir*(((x.b[gSortKey]||0)-(y.b[gSortKey]||0)))||(y.b.rating-x.b.rating)||(x.i-y.i));
