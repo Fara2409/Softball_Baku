@@ -6,7 +6,7 @@ const I18N={
   ru:{rating:'Рейтинг',games:'Игры',players:'Игроки',lastGame:'Последняя игра',potg:'Игрок матча',leaders:'Лидеры сезона',perSeason:y=>`Сезон ${y}`,perOff:y=>`Межсезонье ${y}`,leadersOff:y=>`Лидеры межсезонья ${y}`,offChip:'межсезонье',seasonNoGames:'Сезон ещё не начался — статистика тестовых игр во вкладке «Межсезонье».',avgPerGame:'средний рейтинг за игру',
     table:'Рейтинг игроков',qualSep:n=>`Для попадания в рейтинг нужно минимум ${n} ${plural('ru',n)}`,fewG:(g,n)=>`мало игр: ${g} из ${n}`,podWait:n=>`Подиум появится, когда кто-то сыграет ${n} ${plural('ru',n)}.`,qualHint:n=>`в рейтинге — от ${n} ${plural('ru',n)} · нажмите на столбец для сортировки`,player:'Игрок',position:'Позиция',pos:'Поз.',
     youtube:'Смотреть на YouTube',boxscore:'Протокол игры',season:'Сезон',avgRating:'Средний рейтинг',rOff:'Нападение',rDef:'Защита',rOffS:'Нап.',rDefS:'Защ.',rSplit:b=>`старт ${b} + очки за нападение и защиту в среднем за игру`,noRating:'Рейтинг появится после первой игры',
-    G:'Игры',W:'Победы',WL:'В-П',R:'Раны',PO:'Ауты в защите',byGame:'Рейтинг по играм',dashed:'пунктир — среднее за сезон',avgLbl:'среднее',allGames:'Все игры',
+    G:'Игры',W:'Победы',WL:'В-П',R:'Раны',PO:'Ауты в защите',pitching:'Подача',pitchHint:'очки питчера за подачу',pG:'Игр на подаче',pK:'Страйк-ауты',pBB:'BB отбивающим',pFO:'Флай-ауты после подачи',pPts:'Очки за подачу',byGame:'Рейтинг по играм',dashed:'пунктир — среднее за сезон',avgLbl:'среднее',allGames:'Все игры',
     date:'Дата',team:'Команда',result:'Итог',win:'Победа',loss:'Поражение',tie:'Ничья',winL:'победа',lossL:'поражение',tieL:'ничья',runs:'ран',
     seasonStarts:d=>`Сезон ${d.season} стартует ${d.start}`,daysLeft:n=>`До старта ${n} ${pluralDays('ru',n)}`,seasonGames:'Игры сезона',
     noGames:'Игр пока нет. Первая игра сезона появится здесь.',noStats:'Статистика появится после первой игры сезона.',mainPos:'основная позиция',rookie:'Новичок',rookieHint:(n,k)=>`Новичок: станет игроком после ${k} игр · сыграно ${n} из ${k}`,
@@ -14,7 +14,7 @@ const I18N={
   az:{rating:'Reytinq',games:'Oyunlar',players:'Oyunçular',lastGame:'Son oyun',potg:'Oyunun ən yaxşısı',leaders:'Mövsümün liderləri',perSeason:y=>`${y} mövsümü`,perOff:y=>`Mövsümlərarası ${y}`,leadersOff:y=>`Mövsümlərarası liderlər ${y}`,offChip:'mövsümlərarası',seasonNoGames:'Mövsüm hələ başlamayıb — sınaq oyunlarının statistikası «Mövsümlərarası» bölməsindədir.',avgPerGame:'oyun başına orta reytinq',
     table:'Oyunçuların reytinqi',qualSep:n=>`Reytinqə düşmək üçün ən azı ${n} oyun lazımdır`,fewG:(g,n)=>`az oyun: ${g} / ${n}`,podWait:n=>`Kimsə ${n} oyun oynayanda podium görünəcək.`,qualHint:n=>`reytinqdə — ən azı ${n} oyun · sıralamaq üçün sütuna toxunun`,player:'Oyunçu',position:'Mövqe',pos:'Mövqe',
     youtube:'YouTube-da izlə',boxscore:'Oyun protokolu',season:'Mövsüm',avgRating:'Orta reytinq',rOff:'Hücum',rDef:'Müdafiə',rOffS:'Hüc.',rDefS:'Müd.',rSplit:b=>`başlanğıc ${b} + oyun başına orta hücum və müdafiə balları`,noRating:'Reytinq ilk oyundan sonra görünəcək',
-    G:'Oyunlar',W:'Qələbələr',WL:'Q-M',R:'Ranlar',PO:'Müdafiədə autlar',byGame:'Oyunlar üzrə reytinq',dashed:'qırıq xətt — mövsüm ortalaması',avgLbl:'orta',allGames:'Bütün oyunlar',
+    G:'Oyunlar',W:'Qələbələr',WL:'Q-M',R:'Ranlar',PO:'Müdafiədə autlar',pitching:'Atış',pitchHint:'pitçerin atış xalları',pG:'Atışda oyunlar',pK:'Strayk-autlar',pBB:'Vuruşçuya BB',pFO:'Atışdan sonra flay-autlar',pPts:'Atış xalları',byGame:'Oyunlar üzrə reytinq',dashed:'qırıq xətt — mövsüm ortalaması',avgLbl:'orta',allGames:'Bütün oyunlar',
     date:'Tarix',team:'Komanda',result:'Nəticə',win:'Qələbə',loss:'Məğlubiyyət',tie:'Heç-heçə',winL:'qələbə',lossL:'məğlubiyyət',tieL:'heç-heçə',runs:'ran',
     seasonStarts:d=>`${d.season} mövsümü ${d.start} başlayır`,daysLeft:n=>`Başlanğıca ${n} gün qalıb`,seasonGames:'Mövsümün oyunları',
     noGames:'Hələ oyun yoxdur. Mövsümün ilk oyunu burada görünəcək.',noStats:'Statistika mövsümün ilk oyunundan sonra görünəcək.',mainPos:'əsas mövqe',rookie:'Yeni oyunçu',rookieHint:(n,k)=>`Yeni oyunçu: ${k} oyundan sonra əsas heyətə keçəcək · oynanılıb ${n} / ${k}`,
@@ -22,7 +22,7 @@ const I18N={
   en:{rating:'Ratings',games:'Games',players:'Players',lastGame:'Last game',potg:'Player of the game',leaders:'Season leaders',perSeason:y=>`Season ${y}`,perOff:y=>`Off-season ${y}`,leadersOff:y=>`Off-season leaders ${y}`,offChip:'off-season',seasonNoGames:'The season hasn’t started yet — test games are under “Off-season”.',avgPerGame:'average rating per game',
     table:'Player ratings',qualSep:n=>`At least ${n} games are needed to enter the rating`,fewG:(g,n)=>`few games: ${g} of ${n}`,podWait:n=>`The podium appears once someone has played ${n} ${plural('en',n)}.`,qualHint:n=>`qualified — ${n}+ ${plural('en',n)} · click a column to sort`,player:'Player',position:'Position',pos:'Pos',
     youtube:'Watch on YouTube',boxscore:'Box score',season:'Season',avgRating:'Average rating',rOff:'Offense',rDef:'Defense',rOffS:'Off.',rDefS:'Def.',rSplit:b=>`start ${b} + average offense and defense points per game`,noRating:'Rating appears after the first game',
-    G:'Games',W:'Wins',WL:'W-L',R:'Runs',PO:'Putouts',byGame:'Rating by game',dashed:'dashed line — season average',avgLbl:'avg',allGames:'Game log',
+    G:'Games',W:'Wins',WL:'W-L',R:'Runs',PO:'Putouts',pitching:'Pitching',pitchHint:'pitcher points for pitching',pG:'Games pitched',pK:'Strikeouts',pBB:'Walks allowed',pFO:'Flyouts off his pitch',pPts:'Pitching points',byGame:'Rating by game',dashed:'dashed line — season average',avgLbl:'avg',allGames:'Game log',
     date:'Date',team:'Team',result:'Result',win:'Win',loss:'Loss',tie:'Tie',winL:'win',lossL:'loss',tieL:'tie',runs:'runs',
     seasonStarts:d=>`Season ${d.season} starts ${d.start}`,daysLeft:n=>`${n} ${n===1?'day':'days'} to go`,seasonGames:'Season games',
     noGames:'No games yet. The first game of the season will appear here.',noStats:'Stats will appear after the first game of the season.',mainPos:'primary position',rookie:'Rookie',rookieHint:(n,k)=>`Rookie: becomes a full player after ${k} games · played ${n} of ${k}`,
@@ -129,6 +129,10 @@ async function load(){
   if(window.DEMO_MODE&&window.makeDemoGames){ S.demo=true; S.games=makeDemoGames(Object.values(S.players)); }
   else S.games=await Promise.all((idx.games||[]).map(id=>get(`data/games/${id}.json`)));
   S.games.sort((a,b)=>a.date.localeCompare(b.date));
+  // PFO (флай-ауты после подачи) — если в протоколе их нет (файл пересобран без поля), считаем по эпизодам FO
+  for(const g of S.games){ if(!g.plays||!g.plays.length||g.box.some(b=>b.PFO!=null)) continue;
+    const TM={},PT={}; g.box.forEach(b=>{TM[b.player]=b.team; if(String(b.pos||'').split(/[\/,\s]/)[0]==='P') PT[b.team]=b; });
+    for(const x of g.plays) if(x.r==='FO'&&TM[x.b]){ const pb=PT[TM[x.b]==='A'?'B':'A']; if(pb) pb.PFO=(pb.PFO||0)+1; } }
   calibrateErr(S.games,S.start); // цены ошибок по позициям — по играм межсезонья
   for(const g of S.games){
     g.winner=g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null;
@@ -287,6 +291,12 @@ function player(id){
   const X=window.playerExtras||(()=>({top:'',bottom:''})), ex=X(p);
   h+=ex.top;
   if(!has){ app().innerHTML=h+`<div class="card empty">${T('noStats')}</div>`+ex.bottom; return; }
+  { // подача: страйк-ауты, BB отбивающим, флай-ауты после подачи и очки за них (02.12.2026)
+    const L=p.log.filter(({b})=>String(b.pos||'').split(/[\/,\s]/)[0]==='P'||b.PK||b.PBB||b.PFO);
+    if(L.length){ const sum=k=>L.reduce((s,{b})=>s+(b[k]||0),0), pts=L.reduce((s,{b})=>s+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)+W.PFO*(b.PFO||0),0);
+      const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+      h+=`<div class="section-title"><h2>${T('pitching')}</h2><span class="hint">${T('pitchHint')}: K ${sg(W.PK)} · BB ${sg(W.PBB)} · FO ${sg(W.PFO)}</span></div>
+      <div class="kpis">${[[T('pG'),L.length],[T('pK'),sum('PK')],[T('pBB'),sum('PBB')],[T('pFO'),sum('PFO')],[T('pPts'),sg(pts)]].map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`; } }
   h+=`<div class="section-title"><h2>${T('byGame')}</h2><span class="hint">${T('dashed')}</span></div><div class="card chart">${chart(p)}</div>
     <div class="section-title"><h2>${T('allGames')}</h2><span class="hint">${window.rbOpen?`<span class="rb-tip">👆 ${T('rbTapHint')}</span>`:''}</span></div><div class="card tablewrap"><table class="lb"><thead><tr><th class="l">${T('date')}</th><th class="l">${T('team')}</th><th class="l">${T('pos')}</th><th>${T('rating')}</th><th title="${T('rOff')}">${T('rOffS')}</th><th title="${T('rDef')}">${T('rDefS')}</th><th>AB</th><th>H</th><th>2B</th><th>3B</th><th>HR</th><th>R</th><th>RBI</th><th>BB</th><th>K</th><th>PO</th><th>A</th><th>E</th><th class="l">${T('result')}</th></tr></thead><tbody>`;
   for(const {game:g,b} of [...p.log].reverse()){
