@@ -267,6 +267,7 @@ function menu(ev){
   const pr=C.profile||{}, n=isAdmin()?pendingCount():0;
   const m=document.createElement('div'); m.className='acct-menu';
   m.innerHTML=`<div class="am-who">${personAv(pr,'m')}<div><b>${esc(personName(pr))}</b><span>${esc(C.user.email||'')}</span>${roleBadge(pr.role)}</div></div>
+    ${plOf(pr)?`<a href="#player-${esc(pr.player_id)}" onclick="CL.closeMenu()">${T('rating')}</a>`:''}
     <a href="#me" onclick="CL.closeMenu()">${T('cProfile')}</a>
     ${isAdmin()?`<a href="#admin" onclick="CL.closeMenu()">${T('cAdmin')}${n?` <i class="acct-dot">${n}</i>`:''}</a>`:''}
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
