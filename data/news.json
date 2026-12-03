@@ -2,6 +2,38 @@
  "items": [
   {
    "source": "CBS",
+   "title": "When will MLB owners lift the lockout? Predicting the date of Opening Day 2027",
+   "link": "https://www.cbssports.com/mlb/news/mlb-lockout-opening-day-2027-predictions/",
+   "summary": "Opening Day is currently set for March 25, with a special Opening Night game on March 24, but the lockout has put that all in jeopardy",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/02/179d048c-c0df-48e2-8457-08af4b6312aa/opening-day-getty.png",
+   "date": "2026-12-03T15:45:21Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Grading every MLB team's pre-lockout offseason: Mets get an easy A; Yankees, Cubs haven't done enough (yet)",
+   "link": "https://www.cbssports.com/mlb/news/mlb-2026-offseason-grades-lockout/",
+   "summary": "Meanwhile, the Phillies get an F for a series of half-measures and most of the west coast is still sleeping",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/03/e06967e9-f33e-4934-a5b1-74af2c7e4470/mlboffseasongrades.png",
+   "date": "2026-12-03T14:00:05Z"
+  },
+  {
+   "source": "CBS",
+   "title": "2026-27 MLB free agent tracker: Who's left on the market as lockout shuts down offseason",
+   "link": "https://www.cbssports.com/mlb/news/mlb-free-agent-tracker-2026-27/",
+   "summary": "Where will the best players in free agency wind up? Follow along as we keep track of all the moves from an unusual offseason",
+   "image": "https://sportshub.cbsistatic.com/i/2026/11/22/9523f06c-5211-42e7-bc4b-339132386b75/skubal-getty-3.png",
+   "date": "2026-12-02T20:07:28Z"
+  },
+  {
+   "source": "CBS",
+   "title": "More than $3 billion spent during pre-lockout offseason: Who handed out the most and which teams were MIA",
+   "link": "https://www.cbssports.com/mlb/news/mlb-offseason-lockout-free-agency-spending-mets-angels-astros/",
+   "summary": "With business now shut down by the owners' lockout, let's do some final accounting",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/02/39cde8db-c6d3-4beb-9c17-d26e163df866/skubal-getty-7.png",
+   "date": "2026-12-02T16:55:54Z"
+  },
+  {
+   "source": "CBS",
    "title": "Snyder's Soapbox: MLB says a salary cap is about the fans, but we can barely afford to get in the gate",
    "link": "https://www.cbssports.com/mlb/news/snyders-soapbox-mlb-salary-cap-fans-ticket-prices/",
    "summary": "Baseball is an entertainment product, and that means the audience has to matter",
@@ -33,27 +65,11 @@
    "date": "2026-12-02T13:58:24Z"
   },
   {
-   "source": "CBS",
-   "title": "MLB's biggest issues to be solved in the new CBA: Salary cap, regular season schedule, drafts and more",
-   "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-salary-cap-regular-season-schedule-draft/",
-   "summary": "With the league shut down by the owners' lockout, labor negotiations hold the key to when (and how) baseball will return",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/30/a75e6287-3d57-481d-8f7b-1190c98087ee/draft-getty.png",
-   "date": "2026-12-02T13:45:22Z"
-  },
-  {
    "source": "MLB",
    "title": "Play Daily Walkoff: Trivia about your favorite team, 7 days a week",
    "link": "https://www.mlb.com/news/daily-walkoff-trivia-about-your-favorite-team",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xd4agdgxlz8aczh5wutz",
-   "date": "2026-12-02T05:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Australian Baseball League now available on MLB.TV",
-   "link": "https://www.mlb.com/news/australian-baseball-league-on-mlb-tv-for-2026-27-season",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wd0bewkal5gnurredxyu",
    "date": "2026-12-02T05:30:00Z"
   },
   {
@@ -79,23 +95,7 @@
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/fhqxtslolw90zjzudf8t",
    "date": "2026-12-02T05:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "FAQ on CBA negotiations between MLB and MLBPA",
-   "link": "https://www.mlb.com/news/why-is-there-a-lockout-in-mlb-2026-27",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ook55ujg0dxejoxfyu0w",
-   "date": "2026-12-02T05:05:34Z"
-  },
-  {
-   "source": "CBS",
-   "title": "MLB locks out players amid owners' push for salary cap: Inside the 10th work stoppage in league history",
-   "link": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/",
-   "summary": "The owners' lockout began minutes after the CBA expired at 11:59 p.m. on Dec. 1",
-   "image": "https://sportshub.cbsistatic.com/i/2026/11/29/32ff28e5-5046-4985-bc22-c1f07c7044d8/lockout-getty.png",
-   "date": "2026-12-02T05:05:28Z"
   }
  ],
- "updated": "2026-12-02T16:07:52Z"
+ "updated": "2026-12-03T18:11:13Z"
 }
