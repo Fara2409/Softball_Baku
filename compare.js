@@ -57,7 +57,7 @@
         +(of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0),
       err:-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)),
       bonus:(of?W.OFPOS:0)+(pos==='C'?W.CPOS:0),
-      pitch:W.PFO*(b.PFO||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)
+      pitch:W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)
     };
   }
   const CATS=[['hits','cHits'],['onb','cOnb'],['runs','cRuns'],['outs','cOuts'],['plays','cPlays'],['err','cErr'],['bonus','cBonus'],['pitch','cPitch']];

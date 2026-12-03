@@ -193,7 +193,7 @@ const bat=g=>g.half%2?'B':'A', fld=g=>g.half%2?'A':'B';
 function lineupOf(k){return S.teams[k].lineup}
 function batterOf(g){const L=lineupOf(bat(g));return L.length?L[g.idx[bat(g)]%L.length]:null}
 function atPos(g,pos){return lineupOf(fld(g)).find(id=>S.pos[id]===pos)}
-function blank(id,team){return {player:id,team,pos:S.pos[id]||'EH',PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,BB:0,K:0,R:0,RBI:0,ROE:0,SAC:0,PO:0,FPO:0,KPO:0,PK:0,PBB:0,A:0,E:0,E2:0,E3:0,OFF2:0,OFF3:0,RA:0,HA:0,HPO:0,PFO:0,AV:2}}
+function blank(id,team){return {player:id,team,pos:S.pos[id]||'EH',PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,BB:0,K:0,R:0,RBI:0,ROE:0,SAC:0,PO:0,FPO:0,KPO:0,PK:0,PBB:0,A:0,E:0,E2:0,E3:0,OFF2:0,OFF3:0,RA:0,HA:0,HPO:0,PFO:0,PGO:0,AV:2}}
 function bx(g,id,team){if(!g.box[id])g.box[id]=blank(id,team);return g.box[id]}
 function replay(){
  const g={half:0,outs:0,bases:[null,null,null],idx:{A:0,B:0},runs:{A:0,B:0},line:{A:[0],B:[]},box:{},over:false,steps:[]};
@@ -241,7 +241,7 @@ function apply(g,e){
    g.pre=g.bases[2]?3:g.bases[1]?2:g.bases[0]?1:0; // самый дальний бегун до розыгрыша (база), 0 — базы пусты
    const b=bx(g,e.batter,k),r=e.result;b.PA++;if(r!=='BB'&&r!=='SAC')b.AB++;if(r==='SAC')b.SAC=(b.SAC||0)+1; // сакрифайс: не AB, но идёт в знаменатель OBP
   
-   if(HITS[r]){b.H++;b[r]++}if(r==='BB'){b.BB++;const pp=atPos(g,'P');if(pp)bx(g,pp,fld(g)).PBB++}if(r==='FO'){const pp=atPos(g,'P');if(pp)bx(g,pp,fld(g)).PFO=(bx(g,pp,fld(g)).PFO||0)+1} /* флай-аут после подачи: питчеру +0.02 (01.12.2026) */if(r==='E')b.ROE++;if(r==='K')b.K++;
+   if(HITS[r]){b.H++;b[r]++}if(r==='BB'){b.BB++;const pp=atPos(g,'P');if(pp)bx(g,pp,fld(g)).PBB++}if(r==='FO'){const pp=atPos(g,'P');if(pp)bx(g,pp,fld(g)).PFO=(bx(g,pp,fld(g)).PFO||0)+1}if(r==='GO'){const pp=atPos(g,'P');if(pp)bx(g,pp,fld(g)).PGO=(bx(g,pp,fld(g)).PGO||0)+1} /* граунд-аут после подачи: питчеру +0.02 (03.12.2026) */ /* флай-аут после подачи: питчеру +0.02 (01.12.2026) */if(r==='E')b.ROE++;if(r==='K')b.K++;
    const fseq=e.fielders||[];
    // ошибка: сколько лишних баз из-за неё прошёл самый дальний бегун (включая отбивающего) — считается само по продвижению (13.11.2026)
    // ROE: от исходной базы (отбивающий — от 0); хит+ошибка и другие розыгрыши: сверх обычного продвижения при этом результате

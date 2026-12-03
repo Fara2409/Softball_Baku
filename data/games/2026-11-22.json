@@ -129,7 +129,8 @@
    "E3": 0,
    "OFF2": 0,
    "OFF3": 0,
-   "PFO": 8
+   "PFO": 8,
+   "PGO": 5
   },
   {
    "player": "rasul-21",
@@ -640,7 +641,8 @@
    "E3": 0,
    "OFF2": 0,
    "OFF3": 0,
-   "PFO": 11
+   "PFO": 11,
+   "PGO": 4
   },
   {
    "player": "mushfig-ibrahimov",

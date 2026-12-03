@@ -177,7 +177,8 @@
    "E": 0,
    "E2": 0,
    "E3": 0,
-   "PFO": 5
+   "PFO": 5,
+   "PGO": 4
   },
   {
    "player": "rashid",
@@ -514,7 +515,8 @@
    "E": 1,
    "E2": 0,
    "E3": 0,
-   "PFO": 10
+   "PFO": 10,
+   "PGO": 6
   },
   {
    "player": "mushfig-ibrahimov",
