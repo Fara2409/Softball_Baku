@@ -6,9 +6,9 @@
    Очки по категориям считаются теми же весами W, что и рейтинг: сумма категорий = нападение + защита. */
 (function(){
   const L3={
-    ru:{navCompare:'Сравнение',cmpTitle:'Сравнение игроков',cmpHint:'выберите двух игроков и что сравнить',cmpPick:'Выберите игрока',cmpSwap:'Поменять местами',
+    ru:{navCompare:'Сравнение',cmpAddMore:'Добавить игрока',cmpHint2:n=>`до ${n} игроков · лучшее значение выделено`,cmpLeader:'лучший рейтинг в сравнении',cmpBehind:'Отставание остальных и где больше всего теряют (очки за игру):',cmpTitle:'Сравнение игроков',cmpHint:'выберите двух игроков и что сравнить',cmpPick:'Выберите игрока',cmpSwap:'Поменять местами',
       cmpSecSum:'Итог',cmpSecCat:'Откуда очки',cmpSecStat:'Статистика',cmpSecChart:'По играм',cmpEmpty:'Выберите двух игроков, чтобы сравнить.',
-      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: разница ${d} за игру.`,cmpEq:'Рейтинги равны.',cmpWhy:'Больше всего разница здесь:',cmpPerGame:'очков за игру',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: разница ${d} за игру.`,cmpEq:'без заметной разницы',cmpWhy:'Больше всего разница здесь:',cmpPerGame:'очков за игру',
       cmpCat:'Категория',cmpStat:'Показатель',cmpBtn:'Сравнить',cmpGames:'игр',cmpNoGames:'нет игр за период',
       cHits:'Хиты',cOnb:'На базе без хита (BB, ROE, FC, SAC)',cRuns:'Раны и RBI',cOuts:'Ауты на бите, страйк-ауты, ошибки бегуна',cPlays:'Розыгрыши в защите',cErr:'Ошибки в защите',cBonus:'Бонус за позицию',cPitch:'Подача',
       sPlaysG:'Розыгрышей за игру',sErrG:'Ошибок за игру',sRel:'Надёжность в защите',sRat:'Рейтинг',
@@ -17,9 +17,9 @@
       tip:{hits:'Больше чистых хитов и экстра-баз: дабл стоит как два сингла, HR — как четыре.',onb:'Терпение на бите: не бить по неудобной подаче, чаще выходить на базу.',
         runs:'Активнее бегать с базы на базу и бить в поле, когда на базах есть бегуны.',outs:'Меньше лёгких флаев и слабых ударов: бить по линии и в промежутки между защитниками.',
         err:'Чище в защите: одна ошибка отнимает около полутора удачных розыгрышей своей позиции.'}},
-    az:{navCompare:'Müqayisə',cmpTitle:'Oyunçuların müqayisəsi',cmpHint:'iki oyunçu və nəyi müqayisə edəcəyinizi seçin',cmpPick:'Oyunçu seçin',cmpSwap:'Yerlərini dəyiş',
+    az:{navCompare:'Müqayisə',cmpAddMore:'Oyunçu əlavə et',cmpHint2:n=>`${n} oyunçuya qədər · ən yaxşı dəyər seçilib`,cmpLeader:'müqayisədə ən yüksək reytinq',cmpBehind:'Digərlərinin geriliyi və ən çox harada itirirlər (oyun başına xal):',cmpTitle:'Oyunçuların müqayisəsi',cmpHint:'iki oyunçu və nəyi müqayisə edəcəyinizi seçin',cmpPick:'Oyunçu seçin',cmpSwap:'Yerlərini dəyiş',
       cmpSecSum:'Nəticə',cmpSecCat:'Xallar haradan',cmpSecStat:'Statistika',cmpSecChart:'Oyunlar üzrə',cmpEmpty:'Müqayisə üçün iki oyunçu seçin.',
-      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: fərq oyun başına ${d}.`,cmpEq:'Reytinqlər bərabərdir.',cmpWhy:'Ən böyük fərq buradadır:',cmpPerGame:'xal oyun başına',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: fərq oyun başına ${d}.`,cmpEq:'nəzərəçarpan fərq yoxdur',cmpWhy:'Ən böyük fərq buradadır:',cmpPerGame:'xal oyun başına',
       cmpCat:'Kateqoriya',cmpStat:'Göstərici',cmpBtn:'Müqayisə et',cmpGames:'oyun',cmpNoGames:'dövr üzrə oyun yoxdur',
       cHits:'Hitlər',cOnb:'Hitsiz bazaya (BB, ROE, FC, SAC)',cRuns:'Ranlar və RBI',cOuts:'Vuruşda autlar, strayk-autlar, qaçış səhvləri',cPlays:'Müdafiədə oyunlar',cErr:'Müdafiə səhvləri',cBonus:'Mövqe bonusu',cPitch:'Atış',
       sPlaysG:'Oyun başına oyunlar',sErrG:'Oyun başına səhv',sRel:'Müdafiədə etibarlılıq',sRat:'Reytinq',
@@ -28,9 +28,9 @@
       tip:{hits:'Daha çox təmiz hit və əlavə baza: dabl iki sinql, HR dörd sinql dəyərindədir.',onb:'Vuruşda səbir: narahat atışa vurmamaq, bazaya daha tez-tez çıxmaq.',
         runs:'Bazadan bazaya daha fəal qaçmaq, bazalarda qaçışçı olanda sahəyə vurmaq.',outs:'Daha az asan flay və zəif vuruş: xətt üzrə və müdafiəçilər arasına vurmaq.',
         err:'Müdafiədə təmiz oyun: bir səhv öz mövqeyinin təxminən bir yarım uğurlu oyununu aparır.'}},
-    en:{navCompare:'Compare',cmpTitle:'Compare players',cmpHint:'pick two players and what to compare',cmpPick:'Pick a player',cmpSwap:'Swap',
+    en:{navCompare:'Compare',cmpAddMore:'Add a player',cmpHint2:n=>`up to ${n} players · best value highlighted`,cmpLeader:'top rating in this comparison',cmpBehind:'How far the others trail and where they lose most (points per game):',cmpTitle:'Compare players',cmpHint:'pick two players and what to compare',cmpPick:'Pick a player',cmpSwap:'Swap',
       cmpSecSum:'Summary',cmpSecCat:'Where points come from',cmpSecStat:'Stats',cmpSecChart:'By game',cmpEmpty:'Pick two players to compare.',
-      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: a gap of ${d} per game.`,cmpEq:'Ratings are equal.',cmpWhy:'The biggest gaps are here:',cmpPerGame:'points per game',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: a gap of ${d} per game.`,cmpEq:'no notable gap',cmpWhy:'The biggest gaps are here:',cmpPerGame:'points per game',
       cmpCat:'Category',cmpStat:'Stat',cmpBtn:'Compare',cmpGames:'games',cmpNoGames:'no games this period',
       cHits:'Hits',cOnb:'On base without a hit (BB, ROE, FC, SAC)',cRuns:'Runs and RBI',cOuts:'Outs at bat, strikeouts, baserunning errors',cPlays:'Defensive plays',cErr:'Fielding errors',cBonus:'Position bonus',cPitch:'Pitching',
       sPlaysG:'Plays per game',sErrG:'Errors per game',sRel:'Fielding reliability',sRat:'Rating',
@@ -72,58 +72,58 @@
   const nm=p=>pname(p);
   const players=()=>Object.values(S.players).filter(p=>(p.log||[]).length).sort((a,b)=>nm(a).localeCompare(nm(b)));
 
-  // ---------- страница сравнения ----------
-  const SEC=[['sum','cmpSecSum'],['cat','cmpSecCat'],['stat','cmpSecStat'],['chart','cmpSecChart']];
-  function secOn(){ try{ const v=JSON.parse(localStorage.getItem('sb.cmp')||'null'); if(v&&typeof v==='object') return v; }catch(e){} return {sum:1}; }
-  window.cmpSec=k=>{ const v=secOn(); v[k]=v[k]?0:1; try{localStorage.setItem('sb.cmp',JSON.stringify(v))}catch(e){} comparePage(cur()); };
+  // ---------- страница сравнения (2–5 игроков, все разделы сразу) ----------
+  const MAXP=5, PAL=['#2f80ed','#e8912d','#2fae66','#8b5cf6','#d9534f'];
   const cur=()=>{ const h=(location.hash||'').slice(1); return h.startsWith('compare-')?h.slice(8):''; };
-  window.cmpSet=(i,id)=>{ const [a,b]=(cur()||'').split('~'); const v=[a||'',b||'']; v[i]=id; location.hash='#compare-'+v.join('~'); };
-  window.cmpSwap=()=>{ const [a,b]=(cur()||'').split('~'); location.hash='#compare-'+(b||'')+'~'+(a||''); };
+  const ids=()=>[...new Set(cur().split('~').filter(id=>id&&S.players[id]))].slice(0,MAXP);
+  const go=v=>{ location.hash='#compare-'+v.join('~'); };
+  window.cmpAdd=id=>{ if(!id) return; const v=ids(); if(!v.includes(id)&&v.length<MAXP) v.push(id); go(v); };
+  window.cmpDel=id=>go(ids().filter(x=>x!==id));
+  const best=(vals,hi=true)=>{ const f=vals.filter(v=>v!=null&&isFinite(v)); if(f.length<2) return null; const m=hi?Math.max(...f):Math.min(...f); return f.filter(v=>v===m).length===f.length?null:m; };
+  const dot=i=>`<i class="cm-dot" style="background:${PAL[i]}"></i>`;
 
-  function comparePage(id){
-    const [ia,ib]=(id||'').split('~'), A=S.players[ia], B=S.players[ib], on=secOn(), ps=players();
-    const sel=(i,v)=>`<select class="cmp-sel" onchange="cmpSet(${i},this.value)"><option value="">${TT('cmpPick')}</option>${ps.map(p=>`<option value="${p.id}"${p.id===v?' selected':''}>${nm(p)} · #${p.number}</option>`).join('')}</select>`;
-    let h=periodTabs()+`<div class="section-title" style="margin-top:0"><h2>${TT('cmpTitle')}</h2><span class="hint">${TT('cmpHint')}</span></div>
-      <div class="card cmp-pick">${sel(0,ia)}<button type="button" class="btn cmp-swap" onclick="cmpSwap()" title="${TT('cmpSwap')}" aria-label="${TT('cmpSwap')}">⇄</button>${sel(1,ib)}</div>
-      <div class="cmp-secs">${SEC.map(([k,t])=>`<button type="button" class="chip cmp-chip${on[k]?' on':''}" onclick="cmpSec('${k}')">${TT(t)}</button>`).join('')}</div>`;
-    if(!A||!B){ app().innerHTML=h+`<div class="card empty">${TT('cmpEmpty')}</div>`; return; }
-    const pa=prof(A), pb=prof(B), ra=A.t.RAT, rb=B.t.RAT;
-    const head=p=>`<a class="cmp-hd" href="#player-${p.id}">${av(p)}<span><b>${nm(p)}</b><small>#${p.number} · ${(p.log||[]).length} ${TT('cmpGames')}</small></span>${rt(p.t.RAT==null?null:Math.round(p.t.RAT*100)/100,'lg')}</a>`;
-    h+=`<div class="card cmp-heads">${head(A)}<span class="cmp-vs">vs</span>${head(B)}</div>`;
-    if(!pa.n||!pb.n){ app().innerHTML=h+`<div class="card empty">${TT('cmpNoGames')}</div>`; return; }
-    const diffs=CATS.map(([k,t])=>({k,t,a:pa.avg[k],b:pb.avg[k],d:pa.avg[k]-pb.avg[k]}));
-    if(on.sum){
-      const d=(ra??0)-(rb??0), hi=d>=0?A:B, lo=d>=0?B:A;
-      const top=diffs.filter(x=>Math.abs(x.d)>=0.05).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,3);
-      h+=`<div class="section-title"><h2>${TT('cmpSecSum')}</h2></div><div class="card cmp-sum"><p class="cmp-big">${Math.abs(d)<0.005?TT('cmpEq'):TT('cmpDiff')(nm(hi),nm(lo),Math.abs(d).toFixed(2),(hi.t.RAT??0).toFixed(2),(lo.t.RAT??0).toFixed(2))}</p>
-        ${top.length?`<p class="muted">${TT('cmpWhy')}</p><ul class="cmp-why">${top.map(x=>`<li><b>${TT(x.t)}</b>: ${nm(A)} ${sg(x.a)}, ${nm(B)} ${sg(x.b)} <span class="${x.d>=0?'pos':'neg'}">(${sg(x.d)})</span></li>`).join('')}</ul>`:''}</div>`;
-    }
-    if(on.cat){
-      const mx=Math.max(0.3,...diffs.map(x=>Math.max(Math.abs(x.a),Math.abs(x.b))));
-      const bar=(v,c)=>`<span class="cmp-bar"><i style="width:${Math.min(100,Math.abs(v)/mx*100)}%;background:${v<0?'var(--r-low)':c}"></i></span>`;
-      h+=`<div class="section-title"><h2>${TT('cmpSecCat')}</h2><span class="hint">${TT('cmpPerGame')}</span></div><div class="card tablewrap"><table class="lb cmp-t"><thead><tr><th class="l">${TT('cmpCat')}</th><th>${nm(A)}</th><th>${nm(B)}</th><th>Δ</th></tr></thead><tbody>
-        ${diffs.filter(x=>Math.abs(x.a)>0.004||Math.abs(x.b)>0.004).map(x=>`<tr><td class="l">${TT(x.t)}</td><td>${sg(x.a)}${bar(x.a,'var(--r-great)')}</td><td>${sg(x.b)}${bar(x.b,'var(--r-mid)')}</td><td class="${x.d>=0?'pos':'neg'}"><b>${sg(x.d)}</b></td></tr>`).join('')}
-        <tr class="cmp-tot"><td class="l"><b>${TT('sRat')}</b></td><td><b>${ra!=null?ra.toFixed(2):'–'}</b></td><td><b>${rb!=null?rb.toFixed(2):'–'}</b></td><td><b>${ra!=null&&rb!=null?sg(ra-rb):''}</b></td></tr></tbody></table></div>`;
-    }
-    if(on.stat){
-      const ta=A.t, tb=B.t, f3=v=>avg3(v), pct=v=>v==null?'–':Math.round(v*100)+'%';
-      const rows=[['AVG',f3(ta.AVG),f3(tb.AVG),ta.AVG,tb.AVG],['OBP',f3(ta.OBP),f3(tb.OBP),ta.OBP,tb.OBP],['SLG',f3(ta.SLG),f3(tb.SLG),ta.SLG,tb.SLG],['OPS',f3(ta.OPS),f3(tb.OPS),ta.OPS,tb.OPS],
-        ['HR',ta.HR,tb.HR,ta.HR,tb.HR],['RBI',ta.RBI,tb.RBI,ta.RBI,tb.RBI],[T('R'),ta.R,tb.R,ta.R,tb.R],
-        [TT('sPlaysG'),pa.plays.toFixed(1),pb.plays.toFixed(1),pa.plays,pb.plays],[TT('sErrG'),pa.errs.toFixed(2),pb.errs.toFixed(2),-pa.errs,-pb.errs],[TT('sRel'),pct(pa.rel),pct(pb.rel),pa.rel??0,pb.rel??0]];
-      h+=`<div class="section-title"><h2>${TT('cmpSecStat')}</h2></div><div class="card tablewrap"><table class="lb cmp-t"><thead><tr><th class="l">${TT('cmpStat')}</th><th>${nm(A)}</th><th>${nm(B)}</th></tr></thead><tbody>
-        ${rows.map(([n,a,b,va,vb])=>`<tr><td class="l">${n}</td><td class="${va>vb?'win':''}">${a}</td><td class="${vb>va?'win':''}">${b}</td></tr>`).join('')}</tbody></table></div>`;
-    }
-    if(on.chart){
-      const ids=[...new Set([...A.log,...B.log].map(x=>x.game.id))].sort(), n=ids.length, W0=Math.max(innerWidth<700?360:900,n*90+80),H0=260,pad=40, x=i=>n<2?W0/2:pad+i*(W0-2*pad)/(n-1), y=v=>H0-34-((v-3)/7)*(H0-60);
-      const line=(p,c)=>{ const pts=ids.map((g,i)=>{const e=p.log.find(z=>z.game.id===g);return e?[x(i),y(e.b.rating),e.b.rating]:null}).filter(Boolean);
-        return `<polyline fill="none" stroke="${c}" stroke-width="3" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${c}"/><text x="${q[0]}" y="${q[1]-10}" font-size="12" text-anchor="middle" fill="${c}" font-weight="700">${q[2].toFixed(2)}</text>`).join(''); };
-      let s=`<svg viewBox="0 0 ${W0} ${H0}" role="img" aria-label="${TT('cmpSecChart')}">`;
-      for(const g of [4,6,8,10]) s+=`<line x1="${pad}" x2="${W0-pad}" y1="${y(g)}" y2="${y(g)}" stroke="#D9E1EC"/><text x="${pad-10}" y="${y(g)+4}" fill="#66758C" font-size="12" text-anchor="end">${g}</text>`;
-      ids.forEach((g,i)=>{ const gm=S.games.find(z=>z.id===g); s+=`<text x="${x(i)}" y="${H0-10}" fill="#66758C" font-size="12" text-anchor="middle">${fmtDate(gm.date,{day:'numeric',month:'short'})}</text>`; });
-      s+=line(A,'#2f80ed')+line(B,'#e8912d')+'</svg>';
-      h+=`<div class="section-title"><h2>${TT('cmpSecChart')}</h2><span class="hint"><span style="color:#2f80ed">●</span> ${nm(A)} &nbsp; <span style="color:#e8912d">●</span> ${nm(B)}</span></div><div class="card chart">${s}</div>`;
-    }
-    app().innerHTML=h;
+  function comparePage(){
+    const v=ids(), Ps=v.map(id=>S.players[id]), ps=players().filter(p=>!v.includes(p.id));
+    const rk=Ps.map(p=>p.t.RAT??-1), top=Math.max(...rk);
+    const tile=(p,i)=>`<div class="cm-tile${Ps.length>1&&p.t.RAT===top?' lead':''}" style="--pc:${PAL[i]}"><a href="#player-${p.id}" class="cm-who">${av(p)}<span><b>${nm(p)}</b><small>#${p.number} · ${(p.log||[]).length} ${TT('cmpGames')}</small></span></a>
+      ${rt(p.t.RAT==null?null:Math.round(p.t.RAT*100)/100,'lg')}<button type="button" class="cm-x" onclick="cmpDel('${p.id}')" aria-label="✕">✕</button></div>`;
+    const add=v.length<MAXP?`<label class="cm-tile cm-add"><span class="cm-plus">+</span><select onchange="cmpAdd(this.value)"><option value="">${v.length?TT('cmpAddMore'):TT('cmpPick')}</option>${ps.map(p=>`<option value="${p.id}">${nm(p)} · #${p.number}</option>`).join('')}</select></label>`:'';
+    let h=periodTabs()+`<div class="cm"><div class="cm-head"><h2>${TT('cmpTitle')}</h2><span>${TT('cmpHint2')(MAXP)}</span></div>
+      <div class="cm-tiles">${Ps.map(tile).join('')}${add}</div>`;
+    const P=Ps.map(prof);
+    if(Ps.length<2||P.some(x=>!x.n)){ app().innerHTML=h+`<div class="cm-card cm-empty">${Ps.length<2?TT('cmpEmpty'):TT('cmpNoGames')}</div></div>`; return; }
+    const th=`<tr><th class="l"></th>${Ps.map((p,i)=>`<th><span class="cm-nm">${dot(i)}${nm(p)}</span></th>`).join('')}</tr>`;
+    const row=(label,vals,fmt,hi=true,cls='',nob=false)=>{ const b=nob?null:best(vals,hi); return `<tr class="${cls}"><td class="l">${label}</td>${vals.map(x=>`<td class="${b!=null&&x===b?'win':''}">${fmt(x)}</td>`).join('')}</tr>`; };
+    const card=(t,hint,body)=>`<section class="cm-card"><div class="cm-ct"><h3>${t}</h3>${hint?`<span>${hint}</span>`:''}</div>${body}</section>`;
+    // 1. статистика
+    const f3=x=>avg3(x), pct=x=>x==null?'–':Math.round(x*100)+'%', T_=Ps.map(p=>p.t);
+    const stat=`<div class="cm-tw"><table class="cm-t"><thead>${th}</thead><tbody>
+      ${row('AVG',T_.map(t=>t.AVG),f3)}${row('OBP',T_.map(t=>t.OBP),f3)}${row('SLG',T_.map(t=>t.SLG),f3)}${row('OPS',T_.map(t=>t.OPS),f3)}
+      ${row('HR',T_.map(t=>t.HR),x=>x)}${row('RBI',T_.map(t=>t.RBI),x=>x)}${row(T('R'),T_.map(t=>t.R),x=>x)}
+      ${row(TT('sPlaysG'),P.map(x=>x.plays),x=>x.toFixed(1),true,'sep')}${row(TT('sErrG'),P.map(x=>x.errs),x=>x.toFixed(2),false)}${row(TT('sRel'),P.map(x=>x.rel),pct)}</tbody></table></div>`;
+    h+=card(TT('cmpSecStat'),'',stat);
+    // 2. откуда очки
+    const used=CATS.filter(([k])=>P.some(x=>Math.abs(x.avg[k])>0.004));
+    const cat=`<div class="cm-tw"><table class="cm-t"><thead>${th}</thead><tbody>
+      ${used.map(([k,t])=>row(TT(t),P.map(x=>x.avg[k]),sg,true,'',k==='bonus'||k==='pitch')).join('')}
+      ${row(`<b>${TT('sRat')}</b>`,Ps.map(p=>p.t.RAT),x=>x==null?'–':`<b>${x.toFixed(2)}</b>`,true,'tot')}</tbody></table></div>`;
+    h+=card(TT('cmpSecCat'),TT('cmpPerGame'),cat);
+    // 3. по играм
+    const gid=[...new Set(Ps.flatMap(p=>p.log.map(x=>x.game.id)))].sort(), n=gid.length, mob=innerWidth<700, W0=mob?420:760,H0=mob?280:240,pl=30,pr=34, x=i=>n<2?W0/2:pl+i*(W0-pl-pr)/(n-1), y=r=>H0-30-((r-3)/7)*(H0-48);
+    let sv=`<svg viewBox="0 0 ${W0} ${H0}" class="cm-svg" role="img" aria-label="${TT('cmpSecChart')}">`;
+    for(const g of [4,6,8,10]) sv+=`<line x1="${pl}" x2="${W0-pr}" y1="${y(g)}" y2="${y(g)}" class="cm-grid"/><text x="${pl-8}" y="${y(g)+4}" class="cm-ax" text-anchor="end">${g}</text>`;
+    gid.forEach((g,i)=>{ const gm=S.games.find(z=>z.id===g); sv+=`<text x="${x(i)}" y="${H0-8}" class="cm-ax" text-anchor="middle">${fmtDate(gm.date,{day:'numeric',month:'short'})}</text>`; });
+    Ps.forEach((p,k)=>{ const pts=gid.map((g,i)=>{const e=p.log.find(z=>z.game.id===g);return e?[x(i),y(e.b.rating),e.b.rating]:null}).filter(Boolean);
+      sv+=`<polyline fill="none" stroke="${PAL[k]}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${PAL[k]}"><title>${nm(p)}: ${q[2].toFixed(2)}</title></circle>`).join('')+(Ps.length<=2?pts.map(q=>`<text x="${q[0]}" y="${q[1]-9}" class="cm-lb" text-anchor="middle" fill="${PAL[k]}">${q[2].toFixed(2)}</text>`).join(''):''); });
+    sv+='</svg>';
+    h+=card(TT('cmpSecChart'),'',`<div class="cm-leg">${Ps.map((p,i)=>`<span>${dot(i)}${nm(p)}</span>`).join('')}</div>`+sv);
+    // 4. итог: каждый против лидера сравнения
+    const L0=Ps.reduce((a,p,i)=>(p.t.RAT??-1)>(Ps[a].t.RAT??-1)?i:a,0), LP=P[L0];
+    const lines=Ps.map((p,i)=>{ if(i===L0) return ''; const d=(Ps[L0].t.RAT??0)-(p.t.RAT??0);
+      const gaps=CATS.filter(([k])=>k!=='bonus'&&k!=='pitch').map(([k,t])=>({t,d:P[i].avg[k]-LP.avg[k]})).filter(g=>g.d<=-0.05).sort((a,b)=>a.d-b.d).slice(0,3);
+      return `<li>${dot(i)}<div><b>${nm(p)}</b> <span class="neg">−${d.toFixed(2)}</span><div class="cm-gaps">${gaps.map(g=>`${TT(g.t)} <span class="neg">${sg(g.d)}</span>`).join(' · ')||TT('cmpEq')}</div></div></li>`; }).join('');
+    h+=card(TT('cmpSecSum'),'',`<p class="cm-lead">${dot(L0)}<b>${nm(Ps[L0])}</b> — ${TT('cmpLeader')} (${(Ps[L0].t.RAT??0).toFixed(2)}). ${TT('cmpBehind')}</p><ul class="cm-sum">${lines}</ul>`);
+    app().innerHTML=h+'</div>';
   }
   window.comparePage=comparePage;
   (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).compare=comparePage;
@@ -150,18 +150,29 @@
   }
   const _pe=window.playerExtras;
   window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''};
-    const btn=`<div class="btns pextra"><a class="btn" href="#compare-${p.id}~">⇄ ${TT('cmpBtn')}</a></div>`;
+    const btn=`<div class="btns pextra"><a class="btn" href="#compare-${p.id}">⇄ ${TT('cmpBtn')}</a></div>`;
     let imp=''; try{ imp=improve(p); }catch(e){ console.warn('[compare]',e); }
     return {top:r.top+btn, bottom:imp+r.bottom}; };
 
   const st=document.createElement('style'); st.textContent=`
-  .cmp-pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cmp-sel{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#D9E1EC);background:var(--card,#fff);color:inherit;font:inherit}
-  .cmp-swap{padding:8px 14px}.cmp-secs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.cmp-chip{cursor:pointer;border:1px solid var(--line,#D9E1EC);background:transparent;padding:6px 12px;border-radius:999px;font:inherit;color:inherit}
-  .cmp-chip.on{background:var(--r-great,#2f80ed);border-color:var(--r-great,#2f80ed);color:#fff}
-  .cmp-heads{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cmp-hd{flex:1;display:flex;align-items:center;gap:10px;min-width:220px;color:inherit;text-decoration:none}.cmp-hd>.av{flex:0 0 auto}.cmp-hd>span:not(.av):not(.rt){flex:1;display:flex;flex-direction:column}.cmp-hd small{opacity:.65}.cmp-vs{font-weight:800;opacity:.5}
-  .cmp-big{font-size:18px;font-weight:700;margin:0 0 8px}.cmp-why{margin:6px 0 0 18px;padding:0}.cmp-why li{margin:4px 0}.pos{color:var(--r-good)}.neg{color:var(--r-low)}
-  table.lb.cmp-t{min-width:0}.cmp-t th{white-space:normal}.cmp-t td{white-space:nowrap}.cmp-t td.l{white-space:normal;min-width:120px}.cmp-bar{display:inline-block;width:60px;height:6px;margin-left:8px;border-radius:3px;background:rgba(127,140,160,.18);vertical-align:middle;overflow:hidden}.cmp-bar i{display:block;height:100%}
-  .cmp-t td.win{font-weight:800;color:var(--r-good)}.cmp-tot td{border-top:2px solid var(--line,#D9E1EC)}
-  .imp-l{margin:0 0 6px 20px;padding:0}.imp-l li{margin:0 0 12px}.imp-l .neg{font-weight:800;margin-left:6px}.imp-s{margin:6px 0 10px}@media(max-width:700px){.cmp-bar,.cmp-vs{display:none}.cmp-t{font-size:13px}.cmp-t td.l{min-width:0}.cmp-t td,.cmp-t th{padding:8px 5px}}`;
+  .cm{--pad:16px}.cm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}.cm-head h2{font-size:22px;font-weight:800;font-style:italic;letter-spacing:.5px;margin:0}.cm-head span{color:var(--muted);font-size:13px}
+  .cm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+  .cm-tile{position:relative;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 34px 10px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pc,var(--line));border-radius:var(--radius);min-height:68px}
+  .cm-tile.lead{box-shadow:0 0 0 2px var(--pc) inset}.cm-who{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:inherit;text-decoration:none}.cm-who>span:not(.av){display:flex;flex-direction:column;min-width:0}.cm-who b{line-height:1.2;overflow-wrap:anywhere}.cm-who small{color:var(--muted);font-size:12px}
+  .cm-who .av{flex:0 0 auto}.cm-tile .rt.lg{flex:0 0 auto;min-width:58px;height:38px;font-size:19px}.cm-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}.cm-x:hover{background:var(--panel2)}
+  .cm-add{border-style:dashed;border-left-width:1px;cursor:pointer;color:var(--muted);padding-right:12px}.cm-plus{font-size:24px;font-weight:300;width:40px;text-align:center}.cm-add select{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:8px 0}
+  .cm-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);margin-bottom:12px}.cm-ct{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .cm-ct h3{margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}.cm-ct>span{color:var(--muted);font-size:12px}.cm-empty{text-align:center;color:var(--muted);padding:28px}
+  .cm-tw{overflow-x:auto;margin:0 calc(-1*var(--pad))}.cm-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+  .cm-t th,.cm-t td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.cm-t th:first-child,.cm-t td:first-child{padding-left:var(--pad)}.cm-t th:last-child,.cm-t td:last-child{padding-right:var(--pad)}
+  .cm-t th{font-size:12px;font-weight:700;color:var(--muted);vertical-align:bottom}.cm-t .l{text-align:left;white-space:normal;color:var(--text,inherit)}.cm-t tbody tr:last-child td{border-bottom:0}
+  .cm-t td.win{color:var(--r-good);font-weight:800}.cm-t tr.sep td{border-top:2px solid var(--line)}.cm-t tr.tot td{border-top:2px solid var(--line);font-size:15px}
+  .cm-nm{display:inline-block;max-width:130px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;text-align:right;line-height:1.25}.cm-t td:first-child,.cm-t th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+  .cm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:0 0 auto}.cm-nm .cm-dot{display:block;margin:0 0 4px auto}
+  .cm-svg{width:100%;height:auto;display:block;max-height:320px}.cm-grid{stroke:var(--line)}.cm-ax{fill:var(--muted);font-size:11px}.cm-lb{font-size:11px;font-weight:800}.cm-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}.cm-leg span{display:inline-flex;align-items:center}
+  .cm-lead{margin:0 0 8px;font-size:15px;line-height:1.5}.cm-sum{list-style:none;margin:0;padding:0}.cm-sum li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.cm-sum li .cm-dot{margin-top:6px}
+  .cm-gaps{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}.pos{color:var(--r-good)}.neg{color:var(--r-low)}
+  @media(max-width:700px){.cm{--pad:12px}.cm-head h2{font-size:20px}.cm-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cm-tile{padding:8px 24px 8px 8px;gap:6px;min-height:58px}.cm-who{gap:0}.cm-who .av{display:none}.cm-who b{font-size:14px}.cm-tile .rt.lg{min-width:48px;height:32px;font-size:16px}.cm-add{padding:8px}.cm-plus{width:24px;font-size:20px}.cm-add select{font-size:13px}.cm-t{font-size:13px}.cm-t th,.cm-t td{padding:7px 6px}.cm-t .l{min-width:118px}.cm-nm{max-width:96px}.cm-add{grid-column:1/-1;min-height:46px}.cm-ax,.cm-lb{font-size:13px}}
+  .imp-l{margin:0 0 6px 20px;padding:0}.imp-l li{margin:0 0 12px}.imp-l .neg{font-weight:800;margin-left:6px}.imp-s{margin:6px 0 10px}`;
   document.head.appendChild(st);
 })();
