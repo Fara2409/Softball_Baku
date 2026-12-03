@@ -157,7 +157,7 @@ window.rulesPage=function(){
   h+=`<div class="rules-grid">${R.sec.slice(1,3).map(([t,b])=>`<div class="card rule"><h3>${t}</h3>${b}</div>`).join('')}</div>`;
   // рейтинг — веса берутся прямо из формулы в app.js
   const fmt=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(2).replace(/0$/,'');
-  const bat=['1B','2B','3B','HR','BB','ROE','FC','SAC','R','RBI','OUT','K','BRE'], def=['FPO','A','RA','HA','OFPO','OFF2','OFF3','OFA','OFPOS','CPOS','HPO','RPO','PK','PFO','PGO','TUP','TDN','PBB'];
+  const bat=['1B','2B','3B','HR','BB','ROE','FC','SAC','R','RBI','OUT','K','BRE'], def=['FPO','A','RA','HA','OFPO','OFF2','OFF3','OFA','OFPOS','CPOS','HPO','RPO','PK','TUP','TDN','PBB'];
   const errRows=()=>{ const ps=['SS','3B','2B','1B','P','OF','C'];
     return ps.map(p=>{const v=-(typeof errUnit==='function'?errUnit(p==='OF'?'LF':p):0.2);return `<div class="w-row"><span>${X.n.EP} · ${p}</span><b class="neg">${fmt(v)}</b></div>`}).join('')+`<div class="w-row muted small"><span>${X.n.EX}</span></div>`; };
   const row=k=>(k in W)?`<div class="w-row"><span>${X.n[k]}</span><b class="${W[k]>0?'pos':W[k]<0?'neg':''}">${fmt(W[k])}</b></div>`:'';
