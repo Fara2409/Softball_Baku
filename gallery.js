@@ -53,7 +53,7 @@
     let off=8; document.querySelectorAll('.top, header').forEach(h=>{ const cs=getComputedStyle(h); if(cs.position==='sticky'||cs.position==='fixed') off=Math.max(off,h.getBoundingClientRect().bottom+8); });
     scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'}); return false; };
   // фото команды — встроено, чтобы рисовать сразу, не дожидаясь gallery.json (страница не «прыгает» при загрузке)
-  const HERO={hero:true,type:'photo',src:'gallery/team-1.jpg',webp:['gallery/team-1-800.webp','gallery/team-1-1200.webp'],title:{ru:'Наша команда',az:'Komandamız',en:'Our team'}};
+  const HERO={hero:true,type:'photo',src:'gallery/team-2.jpg',webp:['gallery/team-2-800.webp','gallery/team-2-1200.webp'],title:{ru:'Наша команда',az:'Komandamız',en:'Our team'}};
   // ссылки на YouTube и TikTok в углу фото команды (24.11.2026)
   function socPills(){
     const L=S.links||{}, I=window.SOC_ICON||{};

@@ -2,8 +2,8 @@
  "items": [
   {
    "type": "photo",
-   "src": "gallery/team-1.jpg",
-   "thumb": "gallery/team-1-sm.jpg",
+   "src": "gallery/team-2.jpg",
+   "thumb": "gallery/team-2-sm.jpg",
    "title": {
     "ru": "Наша команда",
     "az": "Komandamız",
@@ -12,8 +12,8 @@
    "date": "",
    "hero": true,
    "webp": [
-    "gallery/team-1-800.webp",
-    "gallery/team-1-1200.webp"
+    "gallery/team-2-800.webp",
+    "gallery/team-2-1200.webp"
    ]
   },
   {
