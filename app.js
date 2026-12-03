@@ -452,7 +452,7 @@ function setLang(l){ LANG=l; try{localStorage.setItem('lang',LANG);}catch(e){} i
 function route(){
   const h=(location.hash||'').slice(1), i=h.indexOf('-');
   const page=i<0?h:h.slice(0,i), id=i<0?'':h.slice(i+1);
-  const navKey={games:'games',game:'games',teams:'teams',records:'records',rules:'rules'}[page]||'home';
+  const navKey={games:'games',game:'games',teams:'teams',records:'records',rules:'rules',compare:'compare'}[page]||'home';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===navKey));
   const FR=window.FEATURE_ROUTES||{};
   if(page==='player') player(id); else if(page==='game') game(id); else if(page==='games') games(); else if(FR[page]) FR[page](id); else home();
