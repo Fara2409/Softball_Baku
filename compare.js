@@ -141,7 +141,7 @@
     const weak=gaps.filter(g=>g.d>=0.1).sort((a,b)=>b.d-a.d).slice(0,3);
     const strong=gaps.filter(g=>g.d<=-0.1).sort((a,b)=>a.d-b.d)[0];
     const leader=Object.values(S.players).filter(q=>q.t&&q.t.qual&&q.t.RAT!=null&&q.id!==p.id).sort((a,b)=>b.t.RAT-a.t.RAT)[0];
-    let h=`<div class="section-title"><h2>${TT('impTitle')}</h2><span class="hint">${TT('impHint')}</span></div><div class="card imp">`;
+    let h=`<div class="section-title"><h2 data-ic="target">${TT('impTitle')}</h2><span class="hint">${TT('impHint')}</span></div><div class="card imp">`;
     if(inTop) h+=`<p class="muted small">${TT('impTop')}</p>`;
     h+=weak.length?`<ol class="imp-l">${weak.map(g=>`<li><b>${TT(names[g.k])}</b> <span class="neg">${sg(-g.d)}</span><div class="muted small">${TT('impYou')} ${sg(g.me)} · ${TT('impBest')} ${sg(g.best)}</div><div>${tip(g.k)}</div></li>`).join('')}</ol>`:`<p class="imp-ok">${TT('impNone')}</p>`;
     if(strong) h+=`<p class="imp-s"><span class="ic" aria-hidden="true">💪</span><span><b>${TT('impStrong')}:</b> ${TT(names[strong.k])} — ${TT('impYou')} ${sg(strong.me)}, ${TT('impBest')} ${sg(strong.best)}</span></p>`;
@@ -152,7 +152,8 @@
   window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''};
     const btn=`<div class="btns pextra"><a class="btn" href="#compare-${p.id}">⇄ ${TT('cmpBtn')}</a></div>`;
     let imp=''; try{ imp=improve(p); }catch(e){ console.warn('[compare]',e); }
-    return {top:r.top+btn, bottom:imp+r.bottom}; };
+    const top=/<\/div>\s*$/.test(r.top)?r.top.replace(/<\/div>\s*$/,`<a class="btn" href="#compare-${p.id}">⇄ ${TT('cmpBtn')}</a></div>`):r.top+btn;
+    return {top, bottom:imp+r.bottom}; };
 
   const st=document.createElement('style'); st.textContent=`
   .cm{--pad:16px}.cm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}.cm-head h2{font-size:22px;font-weight:800;font-style:italic;letter-spacing:.5px;margin:0}.cm-head span{color:var(--muted);font-size:13px}

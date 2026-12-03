@@ -274,11 +274,12 @@ function gdCard(d){
   </div>`;
 }
 function section(compact){
+  if(compact&&W.err&&!W.data) return ''; // на главной не показываем пустую карточку с ошибкой
   const L=W.data?days(compact?8:16):[];
   GW._map={}; L.forEach((d,j)=>GW._map[d.ymd]=j);
   if(GW.day>=L.length) GW.day=0;
   let body;
-  if(!W.data) body=W.err?`<div class="card empty" style="margin-top:0">${T('wxErr')}</div>`:`<div class="loading" style="padding:20px">…</div>`;
+  if(!W.data) body=W.err?`<div class="card empty" style="margin-top:0">${T('wxErr')} <button class="btn sm" onclick="WX.refresh()">↻ ${T('wxRefresh')}</button></div>`:`<div class="loading" style="padding:20px">…</div>`;
   else { const G2=L.filter(d=>d.g&&!d.g.past);
     body=`<div class="gw-wrap">${gwCard(L)}<div class="gd-list">${G2.length?G2.map(gdCard).join(''):`<div class="card empty gd-none">${T('gdNone')}</div>`}</div></div>`; }
   const hasGame=L.some(d=>d.g&&!d.g.past);

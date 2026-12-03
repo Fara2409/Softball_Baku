@@ -278,7 +278,9 @@ function chart(p){
     s+=`<g class="bar-go" role="button" tabindex="0" onclick="rbOpen('${game.id}','${p.id}')" onkeydown="if(event.key==='Enter')rbOpen('${game.id}','${p.id}')"><title>${T('rbOpen')}</title><rect x="${pad+step*i}" y="0" width="${step}" height="${H0}" fill="transparent"/><rect class="bar-r" x="${x}" y="${y(b.rating)}" width="${bw}" height="${y(3)-y(b.rating)}" rx="6" fill="${RFILL(rclass(b.rating))}"/>
     <text x="${x+bw/2}" y="${y(b.rating)-8}" fill="#10233F" font-size="15" font-weight="800" text-anchor="middle">${b.rating.toFixed(2)}</text>
     <text x="${x+bw/2}" y="${H0-16}" fill="#55657D" font-size="12" text-anchor="middle">${fmtDate(game.date,{day:'numeric',month:'short'})}</text></g>`;});
-  if(p.t.RAT!=null) s+=`<line x1="${pad}" x2="${W0-pad}" y1="${y(p.t.RAT)}" y2="${y(p.t.RAT)}" stroke="#1F5FBF" stroke-dasharray="6 6" stroke-width="2"/><text x="${W0-pad}" y="${y(p.t.RAT)-6}" fill="#1F5FBF" font-size="12" font-weight="700" text-anchor="end" stroke="var(--panel,#fff)" stroke-width="4" paint-order="stroke">${T('avgLbl')} ${p.t.RAT.toFixed(2)}</text>`;
+  const ay=y(p.t.RAT??0), near=r=>Math.abs((y(r)-8)-(ay-6))<20||(ay>y(r)-24&&ay<y(r)+6); let ax=W0-pad,an='end',aty=ay-6;
+  if(n&&near(L[n-1].b.rating)){ if(!near(L[0].b.rating)){ax=pad+4;an='start';} else aty=ay+16; }
+  if(p.t.RAT!=null) s+=`<line x1="${pad}" x2="${W0-pad}" y1="${y(p.t.RAT)}" y2="${y(p.t.RAT)}" stroke="#1F5FBF" stroke-dasharray="6 6" stroke-width="2"/><text x="${ax}" y="${aty}" fill="#1F5FBF" font-size="12" font-weight="700" text-anchor="${an}" stroke="var(--panel,#fff)" stroke-width="4" paint-order="stroke">${T('avgLbl')} ${p.t.RAT.toFixed(2)}</text>`;
   return s+'</svg>';
 }
 // ±очки (вклад) и разбивка рейтинга на нападение и защиту

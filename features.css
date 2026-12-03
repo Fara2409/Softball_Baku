@@ -281,3 +281,7 @@ html.hlp-open{overflow:hidden}
 @media (max-width:480px){.rv-list li,.rv-note{grid-template-columns:88px minmax(0,1fr);gap:11px}.rv-pic{width:88px}}
 .card.rule ul.rv-list{padding-left:0;margin-left:0}.card.rule ul.rv-list li::marker{content:none}
 .rv-plate{fill:#fff;stroke:var(--dim);stroke-width:.6}
+/* увеличенная зона нажатия для маленьких кнопок на телефоне (03.12.2026) */
+@media (pointer:coarse){.pb-row .pb-dl{position:relative}.pb-row .pb-dl::after,.cm-x::after{content:'';position:absolute;inset:-10px}}
+/* кнопки «Поделиться» и «Сравнить» в профиле — в один ряд */
+.btns.pextra{display:flex;flex-wrap:wrap;gap:8px}
