@@ -143,8 +143,8 @@
     const leader=Object.values(S.players).filter(q=>q.t&&q.t.qual&&q.t.RAT!=null&&q.id!==p.id).sort((a,b)=>b.t.RAT-a.t.RAT)[0];
     let h=`<div class="section-title"><h2>${TT('impTitle')}</h2><span class="hint">${TT('impHint')}</span></div><div class="card imp">`;
     if(inTop) h+=`<p class="muted small">${TT('impTop')}</p>`;
-    h+=weak.length?`<ol class="imp-l">${weak.map(g=>`<li><b>${TT(names[g.k])}</b> <span class="neg">${sg(-g.d)}</span><div class="muted small">${TT('impYou')} ${sg(g.me)} · ${TT('impBest')} ${sg(g.best)}</div><div>${tip(g.k)}</div></li>`).join('')}</ol>`:`<p>${TT('impNone')}</p>`;
-    if(strong) h+=`<p class="imp-s">💪 <b>${TT('impStrong')}:</b> ${TT(names[strong.k])} — ${TT('impYou')} ${sg(strong.me)}, ${TT('impBest')} ${sg(strong.best)}</p>`;
+    h+=weak.length?`<ol class="imp-l">${weak.map(g=>`<li><b>${TT(names[g.k])}</b> <span class="neg">${sg(-g.d)}</span><div class="muted small">${TT('impYou')} ${sg(g.me)} · ${TT('impBest')} ${sg(g.best)}</div><div>${tip(g.k)}</div></li>`).join('')}</ol>`:`<p class="imp-ok">${TT('impNone')}</p>`;
+    if(strong) h+=`<p class="imp-s"><span class="ic" aria-hidden="true">💪</span><span><b>${TT('impStrong')}:</b> ${TT(names[strong.k])} — ${TT('impYou')} ${sg(strong.me)}, ${TT('impBest')} ${sg(strong.best)}</span></p>`;
     if(leader) h+=`<div class="btns"><a class="btn" href="#compare-${p.id}~${leader.id}">⇄ ${TT('impCmp')}</a></div>`;
     return h+'</div>';
   }
@@ -173,6 +173,13 @@
   .cm-lead{margin:0 0 8px;font-size:15px;line-height:1.5}.cm-sum{list-style:none;margin:0;padding:0}.cm-sum li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.cm-sum li .cm-dot{margin-top:6px}
   .cm-gaps{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}.pos{color:var(--r-good)}.neg{color:var(--r-low)}
   @media(max-width:700px){.cm{--pad:12px}.cm-head h2{font-size:20px}.cm-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cm-tile{padding:8px 24px 8px 8px;gap:6px;min-height:58px}.cm-who{gap:0}.cm-who .av{display:none}.cm-who b{font-size:14px}.cm-tile .rt.lg{min-width:48px;height:32px;font-size:16px}.cm-add{padding:8px}.cm-plus{width:24px;font-size:20px}.cm-add select{font-size:13px}.cm-t{font-size:13px}.cm-t th,.cm-t td{padding:7px 6px}.cm-t .l{min-width:118px}.cm-nm{max-width:96px}.cm-add{grid-column:1/-1;min-height:46px}.cm-ax,.cm-lb{font-size:13px}}
-  .imp-l{margin:0 0 6px 20px;padding:0}.imp-l li{margin:0 0 12px}.imp-l .neg{font-weight:800;margin-left:6px}.imp-s{margin:6px 0 10px}`;
+  .card.imp{padding:var(--pad,18px 20px);display:flex;flex-direction:column;gap:12px}.card.imp>*{margin:0}
+  .card.imp>.muted.small{font-size:12px;letter-spacing:.01em}
+  .imp-l{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:12px}.imp-l li{margin:0;line-height:1.45}.imp-l li::marker{font-weight:800;color:var(--muted)}.imp-l .neg{font-weight:800;margin-left:6px}.imp-l .muted.small{margin:2px 0 4px}
+  .imp-ok{font-size:15px;line-height:1.5}
+  .imp-s{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--r-good,#1E7F4C) 9%,transparent);border:1px solid color-mix(in srgb,var(--r-good,#1E7F4C) 22%,transparent);line-height:1.45}
+  .imp-s .ic{font-size:18px;line-height:1.2}
+  .card.imp .btns{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:600px){.card.imp{padding:14px 14px}}`;
   document.head.appendChild(st);
 })();
