@@ -1,0 +1,5023 @@
+/* ==== install.js ==== */
+/* «Открой как приложение»: кнопка в footer, баннер на телефоне и гайд для iPhone и Android.
+   Не показывается, если сайт уже открыт как приложение (с экрана «Домой»). */
+(function(){
+const TX={
+ ru:{btn:'Открой как приложение',banner:'Добавь Softball Baku на экран телефона',bannerGo:'Как?',
+  title:'Softball Baku как приложение',sub:'Иконка на экране телефона, сайт открывается на весь экран, без адресной строки. Ничего скачивать из магазина не нужно.',
+  install:'Установить',installHint:'Телефон сам предложит добавить иконку.',
+  ios:[['Открой сайт в <b>Safari</b>','Если ссылка открылась внутри WhatsApp, нажми ⋯ или значок компаса и выбери «Открыть в Safari».'],
+       ['Нажми <b>«Поделиться»</b> {share}','Кнопка внизу экрана (на iPad — сверху).'],
+       ['Выбери <b>«На экран „Домой“»</b> {plus}','Если пункта не видно, пролистай список вниз.'],
+       ['Нажми <b>«Добавить»</b>','Иконка Softball Baku появится на экране телефона.']],
+  and:[['Открой сайт в <b>Chrome</b>','Если ссылка открылась внутри WhatsApp, нажми ⋮ и выбери «Открыть в Chrome».'],
+       ['Нажми <b>меню</b> {dots}','Три точки в правом верхнем углу.'],
+       ['Выбери <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>','Название пункта зависит от версии Chrome.'],
+       ['Нажми <b>«Установить»</b>','Иконка Softball Baku появится на экране телефона.']],
+  done:'Готово! Теперь открывай Softball Baku с иконки.',already:'Сайт уже открыт как приложение 👍',close:'Понятно'},
+ az:{btn:'Tətbiq kimi aç',banner:'Softball Baku-nu telefon ekranına əlavə et',bannerGo:'Necə?',
+  title:'Softball Baku tətbiq kimi',sub:'Telefon ekranında ikon, sayt tam ekranda açılır, ünvan sətri olmadan. Mağazadan heç nə yükləmək lazım deyil.',
+  install:'Quraşdır',installHint:'Telefon özü ikon əlavə etməyi təklif edəcək.',
+  ios:[['Saytı <b>Safari</b>-də aç','Link WhatsApp-ın içində açılıbsa, ⋯ və ya kompas işarəsinə bas və «Safari-də aç» seç.'],
+       ['<b>«Paylaş»</b> düyməsinə bas {share}','Düymə ekranın aşağısındadır (iPad-də — yuxarıda).'],
+       ['<b>«Əsas ekrana əlavə et»</b> seç {plus}','Görünmürsə, siyahını aşağı sürüşdür.'],
+       ['<b>«Əlavə et»</b> düyməsinə bas','Softball Baku ikonu telefon ekranında görünəcək.']],
+  and:[['Saytı <b>Chrome</b>-da aç','Link WhatsApp-ın içində açılıbsa, ⋮ bas və «Chrome-da aç» seç.'],
+       ['<b>Menyuya</b> bas {dots}','Sağ yuxarı küncdə üç nöqtə.'],
+       ['<b>«Əsas ekrana əlavə et»</b> və ya <b>«Tətbiqi quraşdır»</b> seç','Bəndin adı Chrome versiyasından asılıdır.'],
+       ['<b>«Quraşdır»</b> düyməsinə bas','Softball Baku ikonu telefon ekranında görünəcək.']],
+  done:'Hazırdır! İndi Softball Baku-nu ikondan aç.',already:'Sayt artıq tətbiq kimi açılıb 👍',close:'Aydındır'},
+ en:{btn:'Open as an app',banner:'Add Softball Baku to your home screen',bannerGo:'How?',
+  title:'Softball Baku as an app',sub:'An icon on your phone, full screen, no address bar. Nothing to download from a store.',
+  install:'Install',installHint:'Your phone will offer to add the icon.',
+  ios:[['Open the site in <b>Safari</b>','If the link opened inside WhatsApp, tap ⋯ or the compass icon and choose “Open in Safari”.'],
+       ['Tap <b>Share</b> {share}','The button at the bottom of the screen (at the top on iPad).'],
+       ['Choose <b>Add to Home Screen</b> {plus}','If you don’t see it, scroll the list down.'],
+       ['Tap <b>Add</b>','The Softball Baku icon appears on your home screen.']],
+  and:[['Open the site in <b>Chrome</b>','If the link opened inside WhatsApp, tap ⋮ and choose “Open in Chrome”.'],
+       ['Tap the <b>menu</b> {dots}','Three dots in the top right corner.'],
+       ['Choose <b>Add to Home screen</b> or <b>Install app</b>','The wording depends on your Chrome version.'],
+       ['Tap <b>Install</b>','The Softball Baku icon appears on your home screen.']],
+  done:'Done! Open Softball Baku from the icon.',already:'The site is already open as an app 👍',close:'Got it'}
+};
+const tx=()=>TX[(typeof LANG!=='undefined'&&TX[LANG])?LANG:'az'];
+const ICO={
+ share:'<svg viewBox="0 0 24 24" class="ia-ic"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" class="ia-ic"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" class="ia-ic"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ apple:'<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.6-1-2.6-4.3zM14 5.3c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.7-1.2 1.9-1.1 3.1 1.2.1 2.4-.6 3.1-1.4z"/></svg>',
+ android:'<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M17.6 9.5l1.6-2.8a.4.4 0 00-.7-.4l-1.6 2.8a9.6 9.6 0 00-9.8 0L5.5 6.3a.4.4 0 00-.7.4l1.6 2.8A8.9 8.9 0 002 16.6h20a8.9 8.9 0 00-4.4-7.1zM7.5 14a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>'
+};
+const ua=navigator.userAgent||'';
+const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/.test(ua);
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+window.addEventListener('appinstalled',()=>{deferred=null;hideBanner();});
+
+const css=`
+.ia-btn{display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;padding:10px 16px;border-radius:999px;border:1px solid rgba(239,159,39,.55);
+ background:linear-gradient(135deg,rgba(239,159,39,.22),rgba(216,90,48,.18));color:var(--text);font-weight:700;font-size:14px;line-height:1.1;font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.ia-btn:hover{transform:translateY(-1px);border-color:var(--amber)}
+.ia-btn svg{color:var(--amber)}
+.ia-modal{position:fixed;inset:0;z-index:95;background:rgba(3,8,15,.8);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:640px){.ia-modal{align-items:center}}
+.ia-sheet{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;position:relative;animation:iaUp .22s ease-out}
+@keyframes iaUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.ia-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+.ia-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.ia-head img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ia-head h3{margin:0;font-size:19px}
+.ia-sub{color:var(--muted);font-size:14px;line-height:1.45;margin:6px 0 14px}
+.ia-tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.ia-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:700;font-size:14px;line-height:1.1;font-family:inherit;cursor:pointer}
+.ia-tabs button.on{background:var(--panel2);color:var(--text)}
+.ia-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.ia-steps li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ia-steps li:first-child{border-top:0}
+.ia-steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#1a1205;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ia-steps b{color:var(--text)}
+.ia-steps .t{font-size:15px;line-height:1.35}
+.ia-steps .d{color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+.ia-ic{width:20px;height:20px;vertical-align:-4px;margin-left:4px;color:var(--amber)}
+.ia-native{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.ia-native span{color:var(--muted);font-size:13px;flex:1}
+.ia-go{padding:10px 18px;border-radius:10px;border:0;background:var(--amber);color:#1a1205;font-weight:800;font-size:14px;line-height:1.1;font-family:inherit;cursor:pointer}
+.ia-done{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(47,174,102,.12);color:#8fe0b0;font-size:13px}
+.ia-ok{width:100%;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:15px;line-height:1.1;font-family:inherit;cursor:pointer}
+.ia-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;
+ background:rgba(15,27,45,.97);border:1px solid rgba(239,159,39,.5);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:iaUp .25s ease-out;max-width:520px;margin:0 auto}
+.ia-banner img{width:34px;height:34px;border-radius:9px}
+.ia-banner span{flex:1;font-size:13.5px;font-weight:600;line-height:1.3}
+.ia-banner .ia-go{padding:8px 14px}
+.ia-banner .ia-bx{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+window.installBtnHTML=()=>standalone()?'':`<button class="ia-btn" type="button" onclick="openInstall()">${ICO.phone}${tx().btn}</button>`;
+
+function steps(list){return `<ol class="ia-steps">${list.map(([t,d])=>`<li><div><div class="t">${t.replace(/\{(\w+)\}/g,(m,k)=>ICO[k]||'')}</div><div class="d">${d}</div></div></li>`).join('')}</ol>`;}
+window.openInstall=function(os){
+  hideBanner();
+  const X=tx(); os=os||(isAndroid?'and':'ios');
+  document.querySelector('.ia-modal')?.remove();
+  const m=document.createElement('div'); m.className='ia-modal';
+  const body=standalone()?`<div class="ia-done">${X.already}</div>`:
+    `${deferred&&os==='and'?`<div class="ia-native"><span>${X.installHint}</span><button class="ia-go" data-act="native">${X.install}</button></div>`:''}
+     <div class="ia-tabs"><button data-os="ios" class="${os==='ios'?'on':''}">${ICO.apple}iPhone</button><button data-os="and" class="${os==='and'?'on':''}">${ICO.android}Android</button></div>
+     ${steps(os==='ios'?X.ios:X.and)}<div class="ia-done">${X.done}</div>`;
+  m.innerHTML=`<div class="ia-sheet" role="dialog" aria-modal="true" aria-label="${X.title}"><button class="ia-x" aria-label="×" data-act="close">×</button>
+    <div class="ia-head"><img src="icons/icon-192.png" alt=""><h3>${X.title}</h3></div><p class="ia-sub">${X.sub}</p>${body}
+    <button class="ia-ok" data-act="close">${X.close}</button></div>`;
+  m.addEventListener('click',async e=>{
+    const t=e.target.closest('[data-act],[data-os]');
+    if(e.target===m||(t&&t.dataset.act==='close')){m.remove();return;}
+    if(t&&t.dataset.os){openInstall(t.dataset.os);return;}
+    if(t&&t.dataset.act==='native'&&deferred){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;m.remove();}
+  });
+  document.body.appendChild(m);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.ia-modal')?.remove();});
+
+/* Баннер: только на телефоне, не в режиме приложения, не в демо; после «×» не показывается 30 дней. */
+const KEY='ia-banner-hidden';
+function hideBanner(){document.querySelector('.ia-banner')?.remove();}
+function showBanner(){
+  if(standalone()||!(isIOS||isAndroid)||/[?&]demo=1/.test(location.search)) return;
+  try{const v=+localStorage.getItem(KEY)||0; if(Date.now()-v<30*864e5) return;}catch(_){}
+  if(document.querySelector('.ia-banner,.ia-modal,.cl-modal,.modal')){setTimeout(showBanner,5000);return;}
+  if(location.hash==='#live') return;
+  const X=tx(), b=document.createElement('div'); b.className='ia-banner';
+  b.innerHTML=`<img src="icons/icon-192.png" alt=""><span>${X.banner}</span><button class="ia-go">${X.bannerGo}</button><button class="ia-bx" aria-label="×">×</button>`;
+  b.querySelector('.ia-go').onclick=()=>openInstall();
+  b.querySelector('.ia-bx').onclick=()=>{try{localStorage.setItem(KEY,Date.now())}catch(_){}hideBanner();};
+  document.body.appendChild(b);
+}
+setTimeout(showBanner,4000);
+})();
+;
+/* ==== app.js ==== */
+// Softball Baku — статистика игроков.
+// Данные: data/index.json (сезон и список игр), data/players.json (состав), data/games/*.json (протоколы игр).
+
+/* ---------- Языки ---------- */
+const I18N={
+  ru:{rating:'Рейтинг',games:'Игры',players:'Игроки',lastGame:'Последняя игра',potg:'Игрок матча',leaders:'Лидеры сезона',perSeason:y=>`Сезон ${y}`,perOff:y=>`Межсезонье ${y}`,leadersOff:y=>`Лидеры межсезонья ${y}`,offChip:'межсезонье',seasonNoGames:'Сезон ещё не начался — статистика тестовых игр во вкладке «Межсезонье».',avgPerGame:'средний рейтинг за игру',
+    table:'Рейтинг игроков',qualSep:n=>`Для попадания в рейтинг нужно минимум ${n} ${plural('ru',n)}`,fewG:(g,n)=>`мало игр: ${g} из ${n}`,podWait:n=>`Подиум появится, когда кто-то сыграет ${n} ${plural('ru',n)}.`,qualHint:n=>`в рейтинге — от ${n} ${plural('ru',n)} · нажмите на столбец для сортировки`,player:'Игрок',position:'Позиция',pos:'Поз.',
+    youtube:'Смотреть на YouTube',boxscore:'Протокол игры',season:'Сезон',avgRating:'Средний рейтинг',rOff:'Нападение',rDef:'Защита',rOffS:'Нап.',rDefS:'Защ.',rSplit:b=>`старт ${b} + очки за нападение и защиту в среднем за игру`,noRating:'Рейтинг появится после первой игры',
+    G:'Игры',W:'Победы',WL:'В-П',R:'Раны',PO:'Ауты в защите',pitching:'Подача',pitchHint:'очки питчера за подачу',pG:'Игр на подаче',pK:'Страйк-ауты',pBB:'BB отбивающим',pFO:'Флай-ауты после подачи',pGO:'Граунд-ауты после подачи',pTQ:'Быстрых иннингов (меньше 6 отбивающих)',pTE:'Очки за темп иннингов',pTH:'темп: +0.04 за отбивающего меньше 6, −0.03 за каждого больше (попавшие по ошибке защиты не считаются)',pPts:'Очки за подачу',byGame:'Рейтинг по играм',dashed:'пунктир — среднее за сезон',avgLbl:'среднее',allGames:'Все игры',
+    date:'Дата',team:'Команда',result:'Итог',win:'Победа',loss:'Поражение',tie:'Ничья',winL:'победа',lossL:'поражение',tieL:'ничья',runs:'ран',
+    seasonStarts:d=>`Сезон ${d.season} стартует ${d.start}`,daysLeft:n=>`До старта ${n} ${pluralDays('ru',n)}`,seasonGames:'Игры сезона',
+    noGames:'Игр пока нет. Первая игра сезона появится здесь.',noStats:'Статистика появится после первой игры сезона.',mainPos:'основная позиция',rookie:'Новичок',rookieHint:(n,k)=>`Новичок: станет игроком после ${k} игр · сыграно ${n} из ${k}`,
+    roster:'Состав',openProfile:'Открыть профиль',title:'софтбол и бейсбол в Баку | Baseball Baku',tagline:'Любительский софтбол в Баку. Рейтинг игроков, статистика и ролики каждой игры.',site:'Сайт',watch:'Смотреть',where:'Где играем',mapOpen:'Открыть в Google Maps',lastVideo:'Последняя игра на YouTube',channel:'Наш YouTube-канал',tiktok:'Мы в TikTok',place:'Амирджан, Баку, Азербайджан',seasonPill:d=>`Сезон ${d.season} · старт ${d.start}`,language:'Язык',firstGame:'Первая игра',videoSoon:'Видео скоро',final:'Итог',notFound:'Не найдено',loadErr:'Не удалось загрузить данные',footer:'рейтинг считается автоматически после каждой игры',mvp:'MVP',city:'Баку'},
+  az:{rating:'Reytinq',games:'Oyunlar',players:'Oyunçular',lastGame:'Son oyun',potg:'Oyunun ən yaxşısı',leaders:'Mövsümün liderləri',perSeason:y=>`${y} mövsümü`,perOff:y=>`Mövsümlərarası ${y}`,leadersOff:y=>`Mövsümlərarası liderlər ${y}`,offChip:'mövsümlərarası',seasonNoGames:'Mövsüm hələ başlamayıb — sınaq oyunlarının statistikası «Mövsümlərarası» bölməsindədir.',avgPerGame:'oyun başına orta reytinq',
+    table:'Oyunçuların reytinqi',qualSep:n=>`Reytinqə düşmək üçün ən azı ${n} oyun lazımdır`,fewG:(g,n)=>`az oyun: ${g} / ${n}`,podWait:n=>`Kimsə ${n} oyun oynayanda podium görünəcək.`,qualHint:n=>`reytinqdə — ən azı ${n} oyun · sıralamaq üçün sütuna toxunun`,player:'Oyunçu',position:'Mövqe',pos:'Mövqe',
+    youtube:'YouTube-da izlə',boxscore:'Oyun protokolu',season:'Mövsüm',avgRating:'Orta reytinq',rOff:'Hücum',rDef:'Müdafiə',rOffS:'Hüc.',rDefS:'Müd.',rSplit:b=>`başlanğıc ${b} + oyun başına orta hücum və müdafiə balları`,noRating:'Reytinq ilk oyundan sonra görünəcək',
+    G:'Oyunlar',W:'Qələbələr',WL:'Q-M',R:'Ranlar',PO:'Müdafiədə autlar',pitching:'Atış',pitchHint:'pitçerin atış xalları',pG:'Atışda oyunlar',pK:'Strayk-autlar',pBB:'Vuruşçuya BB',pFO:'Atışdan sonra flay-autlar',pGO:'Atışdan sonra qraund-autlar',pTQ:'Sürətli inninqlər (6-dan az vuruşçu)',pTE:'İnninq tempi xalları',pTH:'temp: 6-dan az hər vuruşçu +0.04, artıq hər biri −0.03 (müdafiə səhvi ilə çıxanlar sayılmır)',pPts:'Atış xalları',byGame:'Oyunlar üzrə reytinq',dashed:'qırıq xətt — mövsüm ortalaması',avgLbl:'orta',allGames:'Bütün oyunlar',
+    date:'Tarix',team:'Komanda',result:'Nəticə',win:'Qələbə',loss:'Məğlubiyyət',tie:'Heç-heçə',winL:'qələbə',lossL:'məğlubiyyət',tieL:'heç-heçə',runs:'ran',
+    seasonStarts:d=>`${d.season} mövsümü ${d.start} başlayır`,daysLeft:n=>`Başlanğıca ${n} gün qalıb`,seasonGames:'Mövsümün oyunları',
+    noGames:'Hələ oyun yoxdur. Mövsümün ilk oyunu burada görünəcək.',noStats:'Statistika mövsümün ilk oyunundan sonra görünəcək.',mainPos:'əsas mövqe',rookie:'Yeni oyunçu',rookieHint:(n,k)=>`Yeni oyunçu: ${k} oyundan sonra əsas heyətə keçəcək · oynanılıb ${n} / ${k}`,
+    roster:'Heyət',openProfile:'Profilə bax',title:'Bakıda softbol və beysbol | Baseball Baku',tagline:'Bakıda həvəskar softbol. Oyunçuların reytinqi, statistika və hər oyunun videosu.',site:'Sayt',watch:'İzlə',where:'Harada oynayırıq',mapOpen:'Google Maps-də aç',lastVideo:'Son oyun YouTube-da',channel:'YouTube kanalımız',tiktok:'TikTok-da biz',place:'Əmircan, Bakı, Azərbaycan',seasonPill:d=>`${d.season} mövsümü · ${d.start}`,language:'Dil',firstGame:'İlk oyun',videoSoon:'Video tezliklə',final:'Yekun',notFound:'Tapılmadı',loadErr:'Məlumatları yükləmək alınmadı',footer:'reytinq hər oyundan sonra avtomatik hesablanır',mvp:'MVP',city:'Bakı'},
+  en:{rating:'Ratings',games:'Games',players:'Players',lastGame:'Last game',potg:'Player of the game',leaders:'Season leaders',perSeason:y=>`Season ${y}`,perOff:y=>`Off-season ${y}`,leadersOff:y=>`Off-season leaders ${y}`,offChip:'off-season',seasonNoGames:'The season hasn’t started yet — test games are under “Off-season”.',avgPerGame:'average rating per game',
+    table:'Player ratings',qualSep:n=>`At least ${n} games are needed to enter the rating`,fewG:(g,n)=>`few games: ${g} of ${n}`,podWait:n=>`The podium appears once someone has played ${n} ${plural('en',n)}.`,qualHint:n=>`qualified — ${n}+ ${plural('en',n)} · click a column to sort`,player:'Player',position:'Position',pos:'Pos',
+    youtube:'Watch on YouTube',boxscore:'Box score',season:'Season',avgRating:'Average rating',rOff:'Offense',rDef:'Defense',rOffS:'Off.',rDefS:'Def.',rSplit:b=>`start ${b} + average offense and defense points per game`,noRating:'Rating appears after the first game',
+    G:'Games',W:'Wins',WL:'W-L',R:'Runs',PO:'Putouts',pitching:'Pitching',pitchHint:'pitcher points for pitching',pG:'Games pitched',pK:'Strikeouts',pBB:'Walks allowed',pFO:'Flyouts off his pitch',pGO:'Groundouts off his pitch',pTQ:'Quick innings (fewer than 6 batters)',pTE:'Inning tempo points',pTH:'tempo: +0.04 per batter under 6, −0.03 per batter over (reached on error not counted)',pPts:'Pitching points',byGame:'Rating by game',dashed:'dashed line — season average',avgLbl:'avg',allGames:'Game log',
+    date:'Date',team:'Team',result:'Result',win:'Win',loss:'Loss',tie:'Tie',winL:'win',lossL:'loss',tieL:'tie',runs:'runs',
+    seasonStarts:d=>`Season ${d.season} starts ${d.start}`,daysLeft:n=>`${n} ${n===1?'day':'days'} to go`,seasonGames:'Season games',
+    noGames:'No games yet. The first game of the season will appear here.',noStats:'Stats will appear after the first game of the season.',mainPos:'primary position',rookie:'Rookie',rookieHint:(n,k)=>`Rookie: becomes a full player after ${k} games · played ${n} of ${k}`,
+    roster:'Roster',openProfile:'View profile',title:'softball & baseball in Baku',tagline:'Amateur softball in Baku. Player ratings, stats and a video of every game.',site:'Site',watch:'Watch',where:'Where we play',mapOpen:'Open in Google Maps',lastVideo:'Latest game on YouTube',channel:'Our YouTube channel',tiktok:'Follow us on TikTok',place:'Amirajan, Baku, Azerbaijan',seasonPill:d=>`Season ${d.season} · from ${d.start}`,language:'Language',firstGame:'First game',videoSoon:'Video coming soon',final:'Final',notFound:'Not found',loadErr:'Could not load data',footer:'ratings are calculated automatically after every game',mvp:'MVP',city:'Baku'}
+};
+const POS_NAMES={
+  ru:{P:'Питчер',C:'Кэтчер','1B':'1-я база','2B':'2-я база','3B':'3-я база',SS:'Шортстоп',LF:'Левый аутфилд',LCF:'Левый центр',CF:'Центральный аутфилд',SF:'Шорт-филдер (между полем и квадратом)',RCF:'Правый центр',RF:'Правый аутфилд'},
+  az:{P:'Pitçer',C:'Ketçer','1B':'1-ci baza','2B':'2-ci baza','3B':'3-cü baza',SS:'Şortstop',LF:'Sol autfild',LCF:'Sol-mərkəz autfild',CF:'Mərkəzi autfild',SF:'Şort-filder (autfild ilə kvadrat arası)',RCF:'Sağ-mərkəz autfild',RF:'Sağ autfild'},
+  en:{P:'Pitcher',C:'Catcher','1B':'First base','2B':'Second base','3B':'Third base',SS:'Shortstop',LF:'Left field',LCF:'Left-center field',CF:'Center field',SF:'Short fielder',RCF:'Right-center field',RF:'Right field'}
+};
+const LOCALE={ru:'ru-RU',az:'az-Latn-AZ',en:'en-GB'};
+function plural(l,n){ if(l==='en') return n===1?'game':'games'; if(l==='az') return 'oyun';
+  const m10=n%10,m100=n%100; return m10===1&&m100!==11?'игра':m10>=2&&m10<=4&&(m100<12||m100>14)?'игры':'игр'; }
+function pluralDays(l,n){const m10=n%10,m100=n%100; return m10===1&&m100!==11?'день':m10>=2&&m10<=4&&(m100<12||m100>14)?'дня':'дней';}
+let LANG='az';
+try{ const s=localStorage.getItem('lang'); if(I18N[s]) LANG=s; }catch(e){}
+const T=k=>I18N[LANG][k];
+
+/* ---------- Логотип: бейсбольный мяч (крутится при наведении) ---------- */
+const BALL_SEAM='M19 16C39 34 39 66 19 84 M81 16C61 34 61 66 81 84', BALL_ST='M19.3 22.2L23.3 22.3M25.8 16.9L25.1 20.8M22.9 26.9L26.8 27.5M30.1 22.5L28.9 26.3M25.8 31.9L29.5 33.1M33.5 28.6L31.7 32.1M27.9 37.2L31.4 38.9M36.0 35.0L33.8 38.3M29.2 42.7L32.5 44.9M37.5 41.6L34.9 44.6M29.8 48.4L32.8 51.0M38.2 48.4L35.2 51.0M29.6 54.1L32.3 57.1M38.0 55.2L34.6 57.4M28.7 59.7L30.9 63.0M36.8 61.9L33.2 63.7M27.0 65.2L28.8 68.8M34.7 68.5L31.0 69.7M24.6 70.4L25.8 74.2M31.8 74.8L27.8 75.4M21.4 75.3L22.0 79.2M27.8 80.7L23.9 80.8M74.2 16.9L74.9 20.8M80.7 22.2L76.7 22.3M69.9 22.5L71.1 26.3M77.1 26.9L73.2 27.5M66.5 28.6L68.3 32.1M74.2 31.9L70.5 33.1M64.0 35.0L66.2 38.3M72.1 37.2L68.6 38.9M62.5 41.6L65.1 44.6M70.8 42.7L67.5 44.9M61.8 48.4L64.8 51.0M70.2 48.4L67.2 51.0M62.0 55.2L65.4 57.4M70.4 54.1L67.7 57.1M63.2 61.9L66.8 63.7M71.3 59.7L69.1 63.0M65.3 68.5L69.0 69.7M73.0 65.2L71.2 68.8M68.2 74.8L72.2 75.4M75.4 70.4L74.2 74.2M72.2 80.7L76.1 80.8M78.6 75.3L78.0 79.2';
+let _ballN=0;
+function ballSVG(){ const i='b'+(++_ballN);
+  return `<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${i}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#f1ede4"/><stop offset="1" stop-color="#c9c2b3"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#${i})"/><g fill="none" stroke-linecap="round"><path d="${BALL_SEAM}" stroke="#c9302c" stroke-width="2.4" opacity=".55"/><path d="${BALL_ST}" stroke="#d2312b" stroke-width="3.6"/></g></svg>`; }
+/* ---------- Performance score (0–10) ---------- */
+// Формула v3 (07.11.2026). Абсолютная шкала: BASE + бита + защита (без бонуса за победу), предел 3–10.
+// Ноябрь–декабрь 2026: тестовые игры, калибруем BASE и веса (цель: средний игрок ≈ 6.5).
+// С 1 января 2027 формула заморожена на весь сезон.
+// Защита: PO делится по типу розыгрыша:
+//   FPO: сам сделал аут (поймал флай или аут по земле без передачи, напр. 1B сам наступил на базу)
+//   PO кэтчера за страйк-аут (KPO) в рейтинг не идёт
+//   остальные PO: принял бросок в цепочке (6-3 → PO первому бейсмену)
+// PK: страйк-аут, пока этот игрок подавал (питчер), +0.25 (с 24.11.2026, было +0.2); PBB: уок, пока подавал, −0.1 (09.11.2026)
+// ROE: бьющий попал на базу по ошибке защиты, +0.15 (как уок), аутом не считается
+// Кражи баз в нашей игре нет, в рейтинг не идут.
+const BASE=6.0;
+const W={'1B':.2,'2B':.4,'3B':.6,HR:.8,BB:.15,ROE:.15,FC:-.1,SAC:.05,R:.07,RBI:.1,OUT:-.25,K:-.35,
+  FPO:.2,A:.1,RPO:.07,PK:.25,PBB:-.1,E:-.2,E2:-.25,E3:-.3,OFPO:.2,OFF2:.25,OFF3:.3,OFA:.2,OFPOS:.15,CPOS:.2,RA:.07,HA:.03,HPO:.2,BRE:-.2,PFO:0,PGO:0,TUP:.04,TDN:-.03,TNORM:6,TMIN:-.3}; // ТЕМП ИННИНГА питчеру (03.12.2026): отбивающих в полуиннинге без попавших по ошибке защиты (ROE) меньше 6 — +0.04 за каждого, больше 6 — −0.03 за каждого (03.12: +0.1/−0.05 → ±0.05 → ±0.02 → ±0.04 → +0.04/−0.03); не меньше −0.3 за иннинг; незаконченный иннинг — только минус; // PFO/PGO (флай-/граунд-аут после подачи) — 0 с 03.12.2026: убраны решением пользователя, питчера награждает темп иннинга (было +0.02 с 01.12 / 03.12); поля в box остаются как статистика; // 01.12.2026: R .1→.07, RBI .15→.1 (раны/RBI зависят от команды, в 20:19 перекос), бонус кэтчеру CPOS .15→.25 (03.12: .25→.2); // BRE: явная ошибка бегуна на базах −0.2, только виновнику (01.12.2026, решение пользователя); // 26.11.2026: передача на аут A +0.1 (во всех играх, было +0.13); если мяч получил от партнёра — RA +0.07, а помощнику (первым обработал и отдал, в т.ч. филдеру) — HA +0.03; // CPOS: бонус кэтчеру за позицию +0.15 за игру (16.11.2026); HPO: кэтчер поймал бросок и выбил бегуна на доме +0.2 вместо +0.07 (26.11.2026); // 16.11.2026 баланс аутфилда: филдер (LF/CF/RF/LCF/RCF) — флай-аут по самому дальнему бегуну: пусто или 1-я база +0.2, 2-я +0.25 (OFF2 в box), 3-я +0.3 (OFF3), передача на аут +0.2, бонус за позицию +0.15 за игру; // 13.11.2026: ошибка по числу баз, отданных самому дальнему бегуну: 1 база −0.2, 2 базы −0.25, 3+ базы −0.3 (E2/E3 в box; остальные E — по 1 базе) // 12.11.2026: R .1, RBI .15 (меньше зависимость от команды), FPO .2, A .13, принятый бросок .07 (защита весомее) // E −0.2 с 09.11.2026 (было −0.4) // бонуса за победу нет (убран 07.11.2026)
+const OF_POS=new Set(['LF','CF','RF','LCF','RCF','SF']);   // SF — между полем и квадратом, считается полевым (22.11.2026)
+// Цена ошибки по позициям (26.11.2026): ошибка = EK × средняя цена удачного розыгрыша своей позиции,
+// ×1.25 за 2 базы, ×1.5 за 3+. EK подбирается так, чтобы общий штраф по лиге был как при −0.2/−0.25/−0.3.
+// Считается сама по играм межсезонья (до S.start): после каждой такой игры цены уточняются, с 1 января — заморожены.
+// Позиции с малым числом розыгрышей (< 10, напр. C) — обычная цена −0.2.
+const EPOS={};
+const posGrp=pos=>{const p=String(pos||'').split(/[\/,\s]/)[0];return OF_POS.has(p)?'OF':p};
+function calibrateErr(games,start){
+  const G={};let cur=0;
+  for(const g of games){ if(start&&g.date>=start) continue;
+    for(const b of g.box||[]){ const k=posGrp(b.pos),of=k==='OF',x=G[k]=G[k]||{pl:0,pts:0,eu:0};
+      const fpo=b.FPO||0,rpo=Math.max(0,(b.PO||0)-fpo-(b.KPO||0)),A=b.A||0,o2=b.OFF2||0,o3=b.OFF3||0;
+      x.pl+=fpo+rpo+A; x.pts+=(of?W.OFPO*(fpo-o2-o3)+W.OFF2*o2+W.OFF3*o3+W.OFA*A:W.FPO*fpo+W.A*A)+W.RPO*rpo;
+      const e1=(b.E||0)-(b.E2||0)-(b.E3||0),e2=b.E2||0,e3=b.E3||0; x.eu+=e1+1.25*e2+1.5*e3; cur+=W.E*e1+W.E2*e2+W.E3*e3; } }
+  let units=0; for(const k in G){ const x=G[k]; x.avg=x.pl>=10?x.pts/x.pl:null; units+=x.eu*(x.avg??-W.E); }
+  const EK=units>0?-cur/units:0;
+  for(const k in EPOS) delete EPOS[k];
+  for(const k in G) if(G[k].avg!=null&&EK>0) EPOS[k]=Math.round(EK*G[k].avg*100)/100;
+  EPOS._k=Math.round(EK*100)/100; return EPOS;
+}
+const errUnit=pos=>EPOS[posGrp(pos)]??-W.E; // цена ошибки на 1 базу (положительное число)
+// Вклад в нападение и защиту (очки сверх BASE), без округления
+function ratingParts(b){
+  const roe=b.ROE||0, fc=b.FC||0, outs=Math.max(0,b.AB-b.H-b.K-roe-fc);  /* FC (выбор полевого): −0.1 (с 03.12.2026; было +0.1, затем +0.05) — бегун выбит, отбивающий на базе: хуже хита, мягче аута (−0.25); SAC (жертвенный) +0.05 + RBI, не аут (29.11.2026); в AVG/OBP — AB без хита, как в MLB */
+  const off=W['1B']*b['1B']+W['2B']*b['2B']+W['3B']*b['3B']+W.HR*b.HR+W.BB*b.BB+W.ROE*roe+W.FC*fc+W.SAC*(b.SAC||0)+W.R*b.R+W.RBI*b.RBI+W.OUT*outs+W.K*b.K+W.BRE*(b.BRE||0);
+  const fpo=b.FPO||0,kpo=b.KPO||0,rpo=Math.max(0,(b.PO||0)-fpo-kpo); // в старых протоколах без FPO/KPO все PO считаются принятыми бросками
+  const of=OF_POS.has(String(b.pos||'').split(/[\/,\s]/)[0]); // аутфилд: реже получает мяч → ловля и передача дороже + бонус за позицию (16.11.2026)
+  const def=(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)+((of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0))+(of?W.OFPOS:0)+(String(b.pos||'').split(/[\/,\s]/)[0]==='C'?W.CPOS:0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)); // ошибка — по цене своей позиции (26.11.2026)
+  return {off,def};
+}
+function rating(b,won){
+  const {off,def}=ratingParts(b);
+  return Math.round(Math.min(10,Math.max(3,BASE+off+def+(won&&W.WIN?W.WIN:0)))*100)/100; // 2 знака после запятой (16.11.2026)
+}
+function rclass(r){return r==null?'na':r>=9?'elite':r>=8?'great':r>=7?'good':r>=6?'mid':r>=5?'avg':'low'}
+const RCOL={low:'var(--r-low)',mid:'var(--r-mid)',avg:'var(--r-avg)',good:'var(--r-good)',great:'var(--r-great)',elite:'var(--r-elite)'}; // 9+ — бирюзово-фиолетовый градиент (12.11.2026)
+const RFILL=c=>c==='elite'?'url(#rElite)':RCOL[c]; // для SVG
+function rt(r,size=''){const c=rclass(r);return `<span class="rt ${size} ${c==='na'?'na':''}" style="${c!=='na'?`--rc:${RCOL[c]}`:''}">${r==null?'–':r.toFixed(2)}</span>`}
+const avg3=x=>isFinite(x)?x.toFixed(3).replace(/^0/,''):'–';
+const AZ_M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+const AZ_ABL=['yanvardan','fevraldan','martdan','apreldən','maydan','iyundan','iyuldan','avqustdan','sentyabrdan','oktyabrdan','noyabrdan','dekabrdan'];
+function fmtDate(d,opt={day:'numeric',month:'long',year:'numeric'}){
+  const dt=new Date(d+'T12:00:00');
+  if(LANG==='az'){ const m=AZ_M[dt.getMonth()]; return `${dt.getDate()} ${opt.month==='short'?m.slice(0,3):m}${opt.year?' '+dt.getFullYear():''}`; }
+  return dt.toLocaleDateString(LOCALE[LANG],opt);
+}
+const fromDate=d=>{const dt=new Date(d+'T12:00:00'); return LANG==='az'?`${dt.getDate()} ${AZ_ABL[dt.getMonth()]}`:fmtDate(d,{day:'numeric',month:'long'});};
+const first=p=>p['first_'+LANG]||p.first, last=p=>p['last_'+LANG]||p.last||'';
+const pname=p=>`${first(p)} ${last(p)}`.trim();
+const initials=p=>(first(p)[0]+(last(p)[0]||'')).toUpperCase();
+// маленькие аватарки — уменьшенные копии из players/sm/ (192 px, ~8 КБ вместо ~70 КБ); если копии нет — берём полное фото
+const avSrc=(ph,size)=>size==='xl'||!/^players\/[^/]+$/.test(ph.split('?')[0])?ph:ph.replace(/^players\//,'players/sm/');
+const av=(p,size='s')=>`<span class="av ${size} ${p.photo?'':'nophoto'}">${p.photo?`<img src="${avSrc(p.photo,size)}" alt="${pname(p)}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${p.photo}'}">`:p.number}</span>`;
+const S={players:{},games:[]};
+/* Новичок (players.json: "rookie": true) — до ROOKIE_GAMES сыгранных игр (за всё время). Статистика и рейтинг считаются как у всех. */
+const ROOKIE_GAMES=3;
+const QUAL_GAMES=3; // столько игр за период нужно, чтобы попасть в рейтинг (место, подиум, награды)
+const isRookie=p=>!!(p&&p.rookie&&(p.logAll||p.log||[]).length<ROOKIE_GAMES);
+const rkBadge=(p,full)=>isRookie(p)?`<span class="rk" title="${T('rookieHint')((p.logAll||[]).length,ROOKIE_GAMES)}">${T('rookie')}${full?'':` ${(p.logAll||[]).length}/${ROOKIE_GAMES}`}</span>`:'';
+
+/* ---------- Загрузка и расчёт ---------- */
+async function load(){
+  const get=u=>{ const p=window.PRE&&PRE[u]; if(p){ delete PRE[u]; return p.catch(()=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();})); } return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();}); }; // PRE — ранняя загрузка из index.html
+  const [idx,pl]=await Promise.all([get('data/index.json'),get('data/players.json')]);
+  Object.assign(S,{clips:idx.clips_base||null,analytics:idx.analytics||{},links:idx.links||{},league:idx.league,season:idx.season,start:idx.season_start,demo:!!(idx.demo||pl.demo),scorer:idx.scorer!==false}); // scorer:false в index.json — счётчик временно отключён, кнопки на сайте скрыты
+  pl.players.forEach(p=>S.players[p.id]={...p,log:[]});
+  if(window.DEMO_MODE&&window.makeDemoGames){ S.demo=true; S.games=makeDemoGames(Object.values(S.players)); }
+  else S.games=await Promise.all((idx.games||[]).map(id=>get(`data/games/${id}.json`)));
+  S.games.sort((a,b)=>a.date.localeCompare(b.date));
+  // PFO (флай-ауты после подачи) — если в протоколе их нет (файл пересобран без поля), считаем по эпизодам FO
+  for(const [F,R] of [['PFO','FO'],['PGO','GO']]) for(const g of S.games){ if(!g.plays||!g.plays.length||g.box.some(b=>b[F]!=null)) continue;
+    const TM={},PT={}; g.box.forEach(b=>{TM[b.player]=b.team; if(String(b.pos||'').split(/[\/,\s]/)[0]==='P') PT[b.team]=b; });
+    for(const x of g.plays) if(x.r===R&&TM[x.b]){ const pb=PT[TM[x.b]==='A'?'B':'A']; if(pb) pb[F]=(pb[F]||0)+1; } }
+  // темп иннинга питчера — считается по протоколу (plays) каждой игры
+  for(const g of S.games){ g.tempo={}; if(!g.plays||!g.plays.length) continue;
+    const TM={},PT={}; g.box.forEach(b=>{TM[b.player]=b.team; b.PTE=0; b.PTI=0; b.PTQ=0; if(String(b.pos||'').split(/[\/,\s]/)[0]==='P') PT[b.team]=b; });
+    // ошибка защиты не идёт против питчера: попавший по ошибке защиты не считается, остальные — как обычно;
+    // когда «заработанных» аутов набралось 3, следующие отбивающие этого иннинга питчеру тоже не считаются (как незаработанные раны в бейсболе)
+    for(const x of g.plays){ if(!TM[x.b]) continue; const k=x.i+x.h, pb=PT[TM[x.b]==='A'?'B':'A']; const t=g.tempo[k]||(g.tempo[k]={pit:pb?pb.player:null,n:0,o:0,last:0,eo:0,ue:0});
+      if(x.r==='ROE') t.ue++; else t.n++; // попавший по ошибке защиты питчеру просто не считается (пример: 2 отбивающих, третий — ROE → на счету питчера по-прежнему 2)
+      t.o=Math.max(t.o,x.o||0); t.last=x.n; }
+    for(const k in g.tempo){ const t=g.tempo[k]; let v=t.n<W.TNORM?(W.TNORM-t.n)*W.TUP:-(t.n-W.TNORM)*-W.TDN; if(t.o+t.eo<3) v=Math.min(0,v); v=Math.max(W.TMIN,v); t.pts=Math.round(v*100)/100;
+      const pb=g.box.find(b=>b.player===t.pit); if(pb){ pb.PTE+=t.pts; pb.PTI++; if(t.n<W.TNORM) pb.PTQ++; } } }
+  calibrateErr(S.games,S.start); // цены ошибок по позициям — по играм межсезонья
+  for(const g of S.games){
+    g.winner=g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null;
+    for(const b of g.box){ b.rating=rating(b,g.winner===b.team); const rp=ratingParts(b); b.rOff=rp.off; b.rDef=rp.def; S.players[b.player]?.log.push({game:g,b}); }
+    g.stats=g.box.length>0; g.mvp=g.stats?[...g.box].sort((x,y)=>y.rating-x.rating)[0]:null;
+  }
+  // Межсезонье: игры до старта сезона (S.start) считаются отдельно от сезона
+  for(const g of S.games) g.off=!!S.start&&g.date<S.start;
+  for(const p of Object.values(S.players)) p.logAll=p.log;
+  const hasSeason=S.games.some(g=>g.stats&&!g.off), hasOff=S.games.some(g=>g.stats&&g.off);
+  applyPeriod(hasSeason||!hasOff?'season':'off');
+}
+const inPer=g=>S.period==='off'?g.off:!g.off;
+const offYear=()=>S.start?String(+S.start.slice(0,4)-1):'';
+const periodName=()=>S.period==='off'?T('perOff')(offYear()):T('perSeason')(S.season);
+function periodTabs(){
+  if(!S.games.some(g=>g.off&&g.stats)) return '';
+  const b=(k,l)=>`<button class="per-b ${S.period===k?'on':''}" onclick="setPeriod('${k}')">${l}</button>`;
+  return `<div class="per-tabs">${b('season',T('perSeason')(S.season))}${b('off',T('perOff')(offYear()))}</div>`;
+}
+function setPeriod(k){ if(S.period===k) return; applyPeriod(k); route(); }
+function applyPeriod(per){
+  S.period=per;
+  S.qual=QUAL_GAMES; // в таблицу рейтинга — от 3 сыгранных игр за период (решение пользователя 23.11.2026; раньше 40% игр)
+  for(const p of Object.values(S.players)){
+    p.log=p.logAll.filter(x=>inPer(x.game));
+    const t={G:0,PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,BB:0,K:0,R:0,RBI:0,ROE:0,SAC:0,PO:0,A:0,E:0,W:0,L:0}, pos={};
+    for(const {game,b} of p.log){ t.G++; for(const k in t) if(k in b) t[k]+=b[k];
+      if(game.winner===b.team) t.W++; else if(game.winner) t.L++; pos[b.pos]=(pos[b.pos]||0)+1; }
+    const TB=t['1B']+2*t['2B']+3*t['3B']+4*t.HR;
+    t.AVG=t.H/t.AB; t.OBP=(t.H+t.BB+t.ROE)/(t.AB+t.BB+t.ROE+t.SAC); /* правило лиги (11.11.2026): как в бейсболе (H+BB+HBP)/(AB+BB+HBP+SF), вместо HBP — ROE (ошибка добавляется и в числитель, и в знаменатель сверх AB); SAC — сакрифайс, не входит в AB */ t.SLG=TB/t.AB; t.OPS=t.OBP+t.SLG;
+    t.OFF=t.G?p.log.reduce((s,x)=>s+x.b.rOff,0)/t.G:null; t.DEF=t.G?p.log.reduce((s,x)=>s+x.b.rDef,0)/t.G:null;
+    t.RAT=t.G?Math.round(p.log.reduce((s,x)=>s+x.b.rating,0)/t.G*100)/100:null;
+    t.qual=p.logAll.length>=S.qual; p.t=t; // место в рейтинге — от 3 игр за всё время (с первой игры 01.11.2026); показатели — по периоду
+    p.pos=Object.entries(pos).sort((a,b)=>b[1]-a[1]);
+    if(!p.pos.length) p.pos=(p.positions||[]).map(x=>[x,0]);
+  }
+}
+
+/* ---------- Общие куски ---------- */
+const app=()=>document.getElementById('app');
+const posChip=(x,i)=>`<span class="chip ${i?'':'main'}" title="${POS_NAMES[LANG][x[0]]||x[0]}">${x[0]}${x[1]?` · ${x[1]} ${plural(LANG,x[1])}`:''}</span>`;
+function linescore(g){
+  const n=Math.max(g.linescore.A.length,g.linescore.B.length);
+  let h=`<table class="ls"><tr><th></th>${Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('')}<th>R</th></tr>`;
+  for(const k of ['A','B']) h+=`<tr class="${g.winner===k?'win':''}"><td class="tn"><i style="background:${g.teams[k].color}"></i>${g.teams[k].name}</td>${g.linescore[k].map(x=>`<td class="${x?'':'z'}">${x}</td>`).join('')}<td class="R">${g.score[k]}</td></tr>`;
+  return h+'</table>';
+}
+function statLine(b){
+  const p=[`${b.H}/${b.AB}`]; if(b.HR) p.push(`${b.HR} HR`); if(b['2B']) p.push(`${b['2B']} 2B`); if(b['3B']) p.push(`${b['3B']} 3B`);
+  if(b.RBI) p.push(`${b.RBI} RBI`); if(b.R) p.push(`${b.R} R`); if(b.BB) p.push(`${b.BB} BB`); return p.join(' · ');
+}
+function seasonBanner(){
+  const days=Math.ceil((new Date(S.start+'T00:00:00')-new Date())/864e5);
+  return `<div class="card season"><div><span class="eyebrow">${S.league}</span>
+    <h1>${T('seasonStarts')({season:S.season,start:fromDate(S.start)})}</h1>
+    ${days>0?`<p class="muted">${T('daysLeft')(days)}</p>`:''}</div><div class="season-num">${S.season}</div></div>`;
+}
+function rosterGrid(){
+  const ps=Object.values(S.players).sort((a,b)=>a.number-b.number);
+  return `<div class="section-title"><h2>${T('roster')}</h2><span class="hint">${ps.length}</span></div><div class="roster">`+
+    ps.map(p=>`<a class="card pcard" href="#player-${p.id}" data-peek="${p.id}"><span class="pc-num">${p.number}</span>${av(p,'m')}
+      <div class="pc-txt"><div class="nm">${first(p)}${last(p)?`<br>${last(p)}`:''}</div><div class="sub">#${p.number} · ${p.pos[0]?.[0]||''}${rkBadge(p)}</div></div>
+      ${p.t.RAT==null?'':rt(Math.round(p.t.RAT*100)/100,'lg')}</a>`).join('')+'</div>';
+}
+function ytId(u){ const m=(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m?m[1]:null; }
+function ytThumbCheck(el){ if(el.naturalWidth<=120) ytThumbFail(el); }
+function ytThumbFail(el){
+  if(el.src.includes('maxresdefault')) el.src=`https://i.ytimg.com/vi/${el.dataset.yt}/hqdefault.jpg`;
+  else if(el.dataset.local && !el.src.endsWith(el.dataset.local)){ el.onerror=null; el.src=el.dataset.local; }
+}
+function featureGame(g){
+  const yt=ytId(g.video), alt=`${g.teams.A.name} vs ${g.teams.B.name}`;
+  // обложка с YouTube; если нет HD-обложки — обычная; если YouTube недоступен — своя картинка
+  const img=yt?`<img src="https://i.ytimg.com/vi/${yt}/maxresdefault.jpg" alt="${alt}" data-yt="${yt}" data-local="${g.image||''}" onload="ytThumbCheck(this)" onerror="ytThumbFail(this)">`
+    :g.image?`<img src="${g.image}" alt="${alt}">`:'';
+  const media=g.video?`<a class="gmedia" href="${g.video}" target="_blank" rel="noopener">${img}<span class="play">▶</span></a>`:`<div class="gmedia">${img}</div>`;
+  return `<div class="card feature">${media}<div class="fbody"><div class="meta"><span class="eyebrow">${S.games.length===1?T('firstGame'):T('lastGame')}</span><span>${fmtDate(g.date)} · ${g.venue}</span></div>
+    ${linescore(g)}<div class="btns">${g.video?`<a class="btn yt" href="${g.video}" target="_blank" rel="noopener">▶ ${T('youtube')}</a>`:`<span class="btn muted">${T('videoSoon')}</span>`}</div></div></div>`;
+}
+
+/* ---------- Страницы ---------- */
+let sortKey='RAT', sortDir=-1;
+function home(){
+  const last=S.games[S.games.length-1];
+  const ps=Object.values(S.players).filter(p=>p.t.G);
+  let h='';
+  if(!last||!last.stats){ app().innerHTML=(last?featureGame(last):'')+seasonBanner()+rosterGrid(); return; }
+  const mvp=S.players[last.mvp.player], m=last.mvp, I=window.SBI||(()=>'');
+  const res=k=>last.winner===k?T('winW')||T('win'):last.winner?T('lossW')||T('loss'):T('tieW')||T('tie');
+  const bsTeam=(k,r)=>`<div class="bs-t${r?' r':''}"><i style="background:${last.teams[k].color}"></i><div><b>${last.teams[k].name}</b><span class="${last.winner===k?'w':''}">${res(k)}</span></div></div>`;
+  h+=`<div class="sb-tag">${I('ball',16)}<b>${T('sbTag')||''}</b><span>${T('sbWhen')||''}</span></div>`;
+  h+=`<div class="hero">
+    <div class="card lastgame" style="cursor:pointer" onclick="location.hash='#game-${last.id}'"><div class="meta"><span class="eyebrow">${T('lastGame')}</span><span>${fmtDate(last.date)} · ${last.venue}</span></div>
+      <div class="bigscore">${bsTeam('A')}<div class="bs-n"><em class="${last.winner==='A'?'w':''}">${last.score.A}</em><span>:</span><em class="${last.winner==='B'?'w':''}">${last.score.B}</em></div>${bsTeam('B',1)}</div>
+      ${linescore(last)}<div class="btns">${last.video?`<a class="btn yt" href="${last.video}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ ${T('youtube')}</a>`:''}<span class="btn">${T('boxscore')} →</span></div></div>
+    <a class="card mvp mvp3" href="#player-${mvp.id}"><span class="mvp-ghost">${window.SB_BATS?SB_BATS('currentColor'):''}</span>
+      <div class="mvp-top"><span class="eyebrow">${T('potg')}</span>${rt(m.rating,'lg')}</div>
+      <div class="mvp-body">${mvp.photo?`<img class="mvp-ph" src="${mvp.photo}" alt="${pname(mvp)}">`:`<span class="mvp-ph nophoto">${mvp.number}</span>`}
+        <div class="mvp-txt"><div class="mvp-pos">#${mvp.number} · ${POS_NAMES[LANG][m.pos]||m.pos}</div><div class="mvp-name ${(()=>{const L=Math.max(...pname(mvp).split(/\s+/).map(w=>w.length));return L>9?'l':L>7?'m':''})()}">${first(mvp)}${(mvp['last_'+LANG]||mvp.last)?`<br>${mvp['last_'+LANG]||mvp.last}`:''}</div></div></div>
+      <div class="mvp-stats"><div><b>${m.H}/${m.AB}</b><span>${T('sbHits')||'H'}</span></div><div><b>${m.RBI}</b><span>RBI</span></div><div><b>${m.R}</b><span>${T('sbRuns')||'R'}</span></div><div><b>${m.HR}</b><span>HR</span></div></div></a></div>`;
+  const top=ps.filter(p=>p.t.qual).sort((a,b)=>b.t.RAT-a.t.RAT).slice(0,3);
+  h+=periodTabs();
+  if(!ps.length){ app().innerHTML=h+`<div class="card empty">${T('seasonNoGames')}</div>`+seasonBanner(); return; }
+  h+=`<div class="section-title"><h2>${S.period==='off'?T('leadersOff')(offYear()):`${T('leaders')} ${S.season}`}</h2><span class="hint">${T('avgPerGame')}</span></div><div class="podium">`;
+  if(!top.length) h+=`<div class="card empty pod-wait">${T('podWait')(S.qual)}</div>`;
+  top.forEach((p,i)=>h+=`<a class="card pod pod${i+1}" href="#player-${p.id}"><span class="pod-av">${av(p,'m')}<span class="medal md${i+1}" aria-label="${i+1}">${i+1}</span></span><div><div class="nm">${pname(p)}</div><div class="sub">#${p.number} · ${p.pos[0]?.[0]||''} · ${p.t.G} ${plural(LANG,p.t.G)}</div></div>${rt(p.t.RAT,'lg')}</a>`);
+  h+=`</div><div class="section-title"><h2>${T('table')}</h2><span class="hint">${T('qualHint')(S.qual)}</span></div><div class="card tablewrap"><table class="lb" id="lb"></table></div>`;
+  app().innerHTML=h; drawLB(ps);
+}
+function drawLB(ps){
+  const COLS=[['RAT',T('rating')],['OFF',T('rOffS')],['DEF',T('rDefS')],['G',T('G')],['W',T('WL')],['AVG','AVG'],['OBP','OBP'],['OPS','OPS'],['HR','HR'],['RBI','RBI'],['R','R'],['E','E']];
+  const val=(p,k)=>{const v=p.t[k];return v==null||!isFinite(v)?-1:v};
+  ps.sort((a,b)=>(b.t.qual-a.t.qual)||sortDir*(val(a,sortKey)-val(b,sortKey))||(b.t.G-a.t.G));
+  let h=`<thead><tr><th class="l">#</th><th class="l">${T('player')}</th><th class="l">${T('position')}</th>${COLS.map(([k,n])=>`<th data-k="${k}" class="${k===sortKey?'sorted':''}">${n}${k===sortKey?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`;
+  let rank=0;
+  let sep=false;
+  for(const p of ps){ const t=p.t; if(t.qual) rank++;
+    if(!t.qual&&!sep){ sep=true; h+=`<tr class="lb-sep"><td colspan="${COLS.length+3}"><span>ⓘ ${T('qualSep')(S.qual)}</span></td></tr>`; } // разделитель: ниже — те, у кого мало игр (25.11.2026)
+    h+=`<tr data-peek="${p.id}" onclick="location.hash='#player-${p.id}'" style="${t.qual?'':'opacity:.55'}"><td class="l rank">${t.qual?rank:'–'}</td>
+      <td class="l"><div class="pl">${av(p)}<div><div class="nm">${pname(p)}${rkBadge(p)}</div><div class="no">#${p.number}</div>${t.qual?'':`<div class="no few">${T('fewG')(p.logAll.length,S.qual)}</div>`}</div></div></td>
+      <td class="l">${p.pos.slice(0,2).map((x,i)=>`<span class="chip ${i?'':'main'}">${x[0]}</span>`).join(' ')}</td>
+      <td>${rt(t.RAT)}</td><td>${pts(t.OFF)}</td><td>${pts(t.DEF)}</td><td>${t.G}</td><td class="wl">${t.W}–${t.L}</td><td>${avg3(t.AVG)}</td><td>${avg3(t.OBP)}</td><td>${avg3(t.OPS)}</td><td>${t.HR}</td><td>${t.RBI}</td><td>${t.R}</td><td>${t.E}</td></tr>`; }
+  const el=document.getElementById('lb'); el.innerHTML=h+'</tbody>';
+  el.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(k===sortKey) sortDir*=-1; else {sortKey=k; sortDir=-1;} drawLB(ps);});
+}
+function chart(p){
+  const L=p.log, n=L.length; if(!n) return '';
+  const W0=innerWidth<700?Math.max(420,n*110+80):1000,H0=260,pad=36,bw=Math.min(64,(W0-pad*2)/n*0.62),step=(W0-pad*2)/n, y=v=>H0-40-((v-3)/7)*(H0-70);
+  let s=`<svg viewBox="0 0 ${W0} ${H0}" role="img" aria-label="${T('byGame')}"><defs><linearGradient id="rElite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4BE0"/><stop offset="1" stop-color="#6B4BE0"/></linearGradient></defs>`;
+  for(const g of [4,6,8,10]) s+=`<line x1="${pad}" x2="${W0-pad}" y1="${y(g)}" y2="${y(g)}" stroke="#D9E1EC"/><text x="${pad-10}" y="${y(g)+4}" fill="#66758C" font-size="12" text-anchor="end">${g}</text>`;
+  L.forEach(({game,b},i)=>{const x=pad+step*i+(step-bw)/2;
+    s+=`<g class="bar-go" role="button" tabindex="0" onclick="rbOpen('${game.id}','${p.id}')" onkeydown="if(event.key==='Enter')rbOpen('${game.id}','${p.id}')"><title>${T('rbOpen')}</title><rect x="${pad+step*i}" y="0" width="${step}" height="${H0}" fill="transparent"/><rect class="bar-r" x="${x}" y="${y(b.rating)}" width="${bw}" height="${y(3)-y(b.rating)}" rx="6" fill="${RFILL(rclass(b.rating))}"/>
+    <text x="${x+bw/2}" y="${y(b.rating)-8}" fill="#10233F" font-size="15" font-weight="800" text-anchor="middle">${b.rating.toFixed(2)}</text>
+    <text x="${x+bw/2}" y="${H0-16}" fill="#55657D" font-size="12" text-anchor="middle">${fmtDate(game.date,{day:'numeric',month:'short'})}</text></g>`;});
+  const ay=y(p.t.RAT??0), near=r=>Math.abs((y(r)-8)-(ay-6))<20||(ay>y(r)-24&&ay<y(r)+6); let ax=W0-pad,an='end',aty=ay-6;
+  if(n&&near(L[n-1].b.rating)){ if(!near(L[0].b.rating)){ax=pad+4;an='start';} else aty=ay+16; }
+  if(p.t.RAT!=null) s+=`<line x1="${pad}" x2="${W0-pad}" y1="${y(p.t.RAT)}" y2="${y(p.t.RAT)}" stroke="#1F5FBF" stroke-dasharray="6 6" stroke-width="2"/><text x="${ax}" y="${aty}" fill="#1F5FBF" font-size="12" font-weight="700" text-anchor="${an}" stroke="var(--panel,#fff)" stroke-width="4" paint-order="stroke">${T('avgLbl')} ${p.t.RAT.toFixed(2)}</text>`;
+  return s+'</svg>';
+}
+// ±очки (вклад) и разбивка рейтинга на нападение и защиту
+function pts(v){ if(v==null) return '–'; const r=Math.round(v*100)/100; return `<span class="pts ${r>0?'pos':r<0?'neg':''}">${r>0?'+':r<0?'−':'±'}${Math.abs(r).toFixed(2)}</span>`; }
+function rsplit(t){
+  const cell=(lbl,ic,v)=>`<div class="rs-i"><span class="rs-l">${ic}${lbl}</span>${rt(Math.round(Math.min(10,Math.max(3,BASE+v))*100)/100)}${pts(v)}</div>`;
+  return `<div class="rsplit">${cell(T('rOff'),'<svg viewBox="0 0 24 24"><path d="M4 20 18 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="19.5" cy="4.5" r="2.5" fill="currentColor"/></svg>',t.OFF)}${cell(T('rDef'),'<svg viewBox="0 0 24 24"><path d="M7 21c-2-1-3-3-3-6V9a1.5 1.5 0 013 0V5a1.5 1.5 0 013 0V4a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v5l1-1a1.6 1.6 0 012.3 2.2L15 17c-1 2-3 4-6 4z" fill="currentColor"/></svg>',t.DEF)}</div>
+    <div class="rs-hint">${T('rSplit')(BASE.toFixed(1))}</div>`;
+}
+function player(id){
+  const p=S.players[id]; if(!p){app().innerHTML=`<p class="muted">${T('notFound')}</p>`;return;}
+  const t=p.t, has=t.G>0, d=v=>has?v:'–';
+  let h=periodTabs()+`<div class="card phead"><span class="bignum">${p.number}</span>${av(p,'xl')}
+    <div><span class="eyebrow">#${p.number} · ${periodName()}</span><h1>${first(p)}<span>${last(p).toUpperCase()}</span></h1>
+    <div class="posname">${POS_NAMES[LANG][p.pos[0]?.[0]]||''}${!has&&p.pos.length?` · <span class="muted">${T('mainPos')}</span>`:''}</div>
+    <div class="chips">${p.pos.map(posChip).join('')}</div>${isRookie(p)?`<div class="rk-line">${rkBadge(p,1)}<span>${T('rookieHint')(p.logAll.length,ROOKIE_GAMES).split(': ')[1]||''}</span><i style="--k:${p.logAll.length/ROOKIE_GAMES}"></i></div>`:''}</div>
+    <div class="rbox">${rt(t.RAT==null?null:Math.round(t.RAT*100)/100,'xl')}<div class="lbl">${has?T('avgRating'):T('noRating')}</div>${has?rsplit(t):''}</div></div>
+    <div class="kpis">${[[T('G'),t.G],[T('W'),d(`${t.W}-${t.L}`)],['AVG',d(avg3(t.AVG))],['OBP',d(avg3(t.OBP))],['SLG',d(avg3(t.SLG))],['OPS',d(avg3(t.OPS))],['HR',d(t.HR)],['RBI',d(t.RBI)],[T('R'),d(t.R)],[T('PO'),d(t.PO)]]
+      .map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`;
+  const X=window.playerExtras||(()=>({top:'',bottom:''})), ex=X(p);
+  h+=ex.top;
+  if(!has){ app().innerHTML=h+`<div class="card empty">${T('noStats')}</div>`+ex.bottom; return; }
+  { // подача: страйк-ауты, BB отбивающим, флай-ауты после подачи и очки за них (02.12.2026)
+    const L=p.log.filter(({b})=>String(b.pos||'').split(/[\/,\s]/)[0]==='P'||b.PK||b.PBB||b.PFO||b.PGO);
+    if(L.length){ const sum=k=>L.reduce((s,{b})=>s+(b[k]||0),0), pts=L.reduce((s,{b})=>s+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0),0), tmp=L.reduce((s,{b})=>s+(b.PTE||0),0);
+      const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+      h+=`<div class="section-title"><h2>${T('pitching')}</h2><span class="hint">${T('pitchHint')}: K ${sg(W.PK)} · BB ${sg(W.PBB)} · ${T('pTH')}</span></div>
+      <div class="kpis">${[[T('pG'),L.length],[T('pK'),sum('PK')],[T('pBB'),sum('PBB')],[T('pFO'),sum('PFO')],[T('pGO'),sum('PGO')],[T('pTQ'),`${sum('PTQ')} / ${sum('PTI')}`],[T('pTE'),sg(tmp)],[T('pPts'),sg(pts)]].map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`; } }
+  h+=`<div class="section-title"><h2>${T('byGame')}</h2><span class="hint">${T('dashed')}</span></div><div class="card chart">${chart(p)}</div>
+    <div class="section-title"><h2>${T('allGames')}</h2><span class="hint">${window.rbOpen?`<span class="rb-tip">👆 ${T('rbTapHint')}</span>`:''}</span></div><div class="card tablewrap"><table class="lb"><thead><tr><th class="l">${T('date')}</th><th class="l">${T('team')}</th><th class="l">${T('pos')}</th><th>${T('rating')}</th><th title="${T('rOff')}">${T('rOffS')}</th><th title="${T('rDef')}">${T('rDefS')}</th><th>AB</th><th>R</th><th>H</th><th>1B</th><th>2B</th><th>3B</th><th>HR</th><th>RBI</th><th>BB</th><th>K</th><th>PO</th><th>A</th><th>E</th><th class="l">${T('result')}</th></tr></thead><tbody>`;
+  for(const {game:g,b} of [...p.log].reverse()){
+    const tm=g.teams[b.team], res=g.winner===b.team?`<b style="color:var(--r-good)">${T('win')}</b>`:g.winner?`<b style="color:var(--r-low)">${T('loss')}</b>`:T('tie');
+    h+=`<tr onclick="location.hash='#game-${g.id}'"><td class="l nw">${fmtDate(g.date,innerWidth<700?{day:'numeric',month:'short'}:undefined)}</td><td class="l"><span class="chip" style="background:${tm.color}22;color:${tm.color}">${tm.name}</span></td><td class="l">${b.pos}</td><td><button type="button" class="rt-btn" title="${T('rbOpen')}" onclick="event.stopPropagation();rbOpen('${g.id}','${p.id}')">${rt(b.rating)}<span class="rt-go">${T('rbGo')}</span></button></td><td>${pts(b.rOff)}</td><td>${pts(b.rDef)}</td><td>${b.AB}</td><td>${b.R}</td><td>${b.H}</td><td>${b['1B']??(b.H-b['2B']-b['3B']-b.HR)}</td><td>${b['2B']}</td><td>${b['3B']}</td><td>${b.HR}</td><td>${b.RBI}</td><td>${b.BB}</td><td>${b.K}</td><td>${b.PO}</td><td>${b.A}</td><td>${b.E}</td><td class="l">${res} ${g.score[b.team]}:${g.score[b.team==='A'?'B':'A']}</td></tr>`;
+  }
+  app().innerHTML=h+'</tbody></table></div>'+ex.bottom;
+}
+function games(){
+  let h=`<div class="section-title" style="margin-top:0"><h2>${T('games')}</h2><span class="hint">${S.games.length} ${plural(LANG,S.games.length)}</span></div>`;
+  if(!S.games.length){ app().innerHTML=h+`<div class="card empty">${T('noGames')}</div>`; return; }
+  h+=`<div class="${S.games.some(g=>g.stats)?'glist':'gstack'}">`;
+  for(const g of [...S.games].reverse()) h+=!g.stats?featureGame(g):`<a class="card gcard" href="#game-${g.id}"><div class="d">${fmtDate(g.date)} · ${g.venue}${g.off?` <span class="off-chip">${T('offChip')}</span>`:''}</div>
+      ${['A','B'].map(k=>`<div class="t ${g.winner===k?'win':''}"><span><i class="tbar" style="background:${g.teams[k].color}"></i>${g.teams[k].name}</span><b>${g.score[k]}</b></div>`).join('')}
+      <div class="d" style="margin:10px 0 0">${T('potg')}: <b style="color:var(--text)">${pname(S.players[g.mvp.player])}</b> ${rt(g.mvp.rating)}</div></a>`;
+  app().innerHTML=h+'</div>';
+}
+function game(id){
+  const g=S.games.find(x=>x.id===id); if(g&&!g.stats){ app().innerHTML=featureGame(g); return; } if(!g){app().innerHTML=`<p class="muted">${T('notFound')}</p>`;return;}
+  let h=`<span class="eyebrow">${fmtDate(g.date)} · ${g.venue}${g.off?` · ${T('offChip')}`:''}</span><div class="card lastgame" style="margin-top:12px">${linescore(g)}
+    <div class="btns">${g.video?`<a class="btn yt" href="${g.video}" target="_blank" rel="noopener">▶ ${T('youtube')}</a>`:''}${window.shareGame?`<button class="btn" onclick="shareGame('${g.id}')">🖼 ${T('shGame')}</button>`:''}</div></div>`;
+  if(window.gamePlays) h+=gamePlays(g);
+  for(const k of ['A','B']){
+    h+=`<div class="section-title"><h2 style="color:${g.teams[k].color}">${g.teams[k].name}</h2><span class="hint">${g.winner===k?T('winL'):g.winner?T('lossL'):T('tieL')} · ${g.score[k]} ${T('runs')}${k==='A'&&window.rbOpen&&g.plays?` · ${T('rbTapHint')}`:''}</span></div>
+    <div class="card tablewrap" id="gbox-${k}">${gameBox(g,k)}</div>`;
+  }
+  if(window.gameHighlights) h+=gameHighlights(g);
+  app().innerHTML=h; bindGameBox(g);
+}
+/* Таблицы команд на странице игры: сортировка по нажатию на столбец (как в рейтинге на главной). По умолчанию — рейтинг ↓. */
+let gSortKey='rating', gSortDir=-1;
+const GCOLS=[['rating',()=>T('rating')],['AB'],['R'],['H'],['1B'],['2B'],['3B'],['HR'],['RBI'],['BB'],['ROE'],['K'],['PO'],['A'],['E']];
+function gameBox(g,k){
+  const rows=g.box.filter(b=>b.team===k).map((b,i)=>({b,i}));
+  if(gSortKey) rows.sort((x,y)=>gSortDir*(((x.b[gSortKey]||0)-(y.b[gSortKey]||0)))||(y.b.rating-x.b.rating)||(x.i-y.i));
+  let h=`<table class="lb"><thead><tr><th class="l">${T('player')}</th><th class="l">${T('pos')}</th>${GCOLS.map(([c,n])=>`<th data-gk="${c}" class="${c===gSortKey?'sorted':''}" style="cursor:pointer">${n?n():c}${c===gSortKey?(gSortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`;
+  for(const {b} of rows){const p=S.players[b.player];
+    h+=`<tr onclick="location.hash='#player-${p.id}'"><td class="l"><div class="pl">${av(p)}<div><div class="nm">${pname(p)}${g.mvp===b?` <span class="chip main">${T('mvp')}</span>`:''}${rkBadge(p)}</div><div class="no">#${p.number}</div></div></div></td><td class="l">${b.pos}</td><td><button type="button" class="rt-btn" title="${T('rbOpen')}" onclick="event.stopPropagation();rbOpen('${g.id}','${p.id}')">${rt(b.rating)}<span class="rt-go">${T('rbGo')}</span></button></td>${GCOLS.slice(1).map(([c])=>`<td>${b[c]||0}</td>`).join('')}</tr>`;}
+  return h+'</tbody></table>';
+}
+function bindGameBox(g){
+  for(const k of ['A','B']){ const el=document.getElementById('gbox-'+k); if(!el) continue;
+    el.querySelectorAll('th[data-gk]').forEach(th=>th.onclick=e=>{ e.stopPropagation(); const c=th.dataset.gk;
+      if(c===gSortKey) gSortDir*=-1; else { gSortKey=c; gSortDir=-1; }
+      for(const kk of ['A','B']){ const x=document.getElementById('gbox-'+kk); if(x){ x.innerHTML=gameBox(g,kk); } }
+      bindGameBox(g); if(window.sbDecorate) try{sbDecorate()}catch(_){}
+      if(window.tipsBind) try{tipsBind()}catch(_){}
+    }); }
+}
+
+/* ---------- Мини-превью игрока при наведении ---------- */
+function peekHTML(p){
+  const t=p.t, has=t.G>0, main=p.pos[0]?.[0];
+  const big=p.photo?`<img src="${p.photo}" alt="">`:`<span>${p.number}</span>`;
+  return `<div class="pk-top"><div class="pk-photo ${p.photo?'':'nophoto'}">${big}</div>
+    <div class="pk-num">${p.number}</div></div>
+    <div class="pk-body"><div class="pk-name">${first(p)}${last(p)?` <b>${last(p)}</b>`:''}</div>
+    <div class="pk-pos">${main?`${POS_NAMES[LANG][main]||main}`:''}</div>
+    <div class="pk-chips">${p.pos.map(posChip).join('')}</div>
+    <div class="pk-rt">${rt(t.RAT==null?null:Math.round(t.RAT*100)/100,'lg')}<span>${has?T('avgRating'):T('noRating')}</span></div>
+    ${has?`<div class="pk-split"><span>${T('rOff')} ${pts(t.OFF)}</span><span>${T('rDef')} ${pts(t.DEF)}</span></div>`:''}
+    ${has?`<div class="pk-stats">${[[T('G'),t.G],['AVG',avg3(t.AVG)],['OPS',avg3(t.OPS)],['HR',t.HR],['RBI',t.RBI]].map(([k,v])=>`<div><b>${v}</b><i>${k}</i></div>`).join('')}</div>`:''}
+    <div class="pk-go">${T('openProfile')} →</div></div>`;
+}
+const PEEK={el:null,timer:null,cur:null};
+function initPeek(){
+  if(!window.matchMedia||!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  PEEK.el=document.createElement('div'); PEEK.el.className='peek'; document.body.appendChild(PEEK.el);
+  document.addEventListener('mouseover',e=>{
+    const a=e.target.closest('[data-peek]'); if(!a||a===PEEK.cur) return;
+    PEEK.cur=a; clearTimeout(PEEK.timer);
+    PEEK.timer=setTimeout(()=>showPeek(a),180);
+  });
+  document.addEventListener('mouseout',e=>{
+    const a=e.target.closest('[data-peek]'); if(!a||a.contains(e.relatedTarget)) return;
+    PEEK.cur=null; clearTimeout(PEEK.timer); PEEK.el.classList.remove('on');
+  });
+  window.addEventListener('scroll',()=>{PEEK.el.classList.remove('on');PEEK.cur=null;},{passive:true});
+  window.addEventListener('hashchange',()=>{PEEK.el.classList.remove('on');PEEK.cur=null;});
+}
+function showPeek(a){
+  const p=S.players[a.dataset.peek]; if(!p||PEEK.cur!==a) return;
+  const el=PEEK.el; el.innerHTML=peekHTML(p); el.classList.add('measure');
+  const r=a.getBoundingClientRect(), W=el.offsetWidth, H=el.offsetHeight, gap=14, vw=innerWidth, vh=innerHeight;
+  let x=r.right+gap; if(x+W>vw-8) x=r.left-gap-W; if(x<8) x=Math.min(vw-W-8,Math.max(8,r.left));
+  let y=r.top+r.height/2-H/2; y=Math.max(8,Math.min(vh-H-8,y));
+  el.style.left=(x+scrollX)+'px'; el.style.top=(y+scrollY)+'px';
+  el.classList.remove('measure'); requestAnimationFrame(()=>el.classList.add('on'));
+}
+
+/* ---------- Навигация и язык ---------- */
+function chrome(){
+  document.documentElement.lang=LANG;
+  document.title=`${S.league||'Softball Baku'} — ${T('title')}`; // ключевые слова для поиска (23.11.2026)
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T(el.dataset.t));
+  document.querySelectorAll('.top .lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+  document.getElementById('foot').innerHTML=footer();
+  mapLazy(); // карта Google тяжёлая — грузим, только когда футер на экране
+  document.querySelectorAll('.foot .lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+}
+const SOC_ICON={youtube:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#c4302b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#010101"/><g transform="translate(5.2 4.6) scale(.58)"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-.9 -.7)"/><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(.9 .7)"/><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"/></g></svg>',
+    whatsapp:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="M8.5 7.5c.3-.4.8-.4 1 0l.9 1.9c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.7 2.4 3 3l.6-.6c.2-.2.5-.3.8-.2l1.9.9c.4.2.4.7 0 1-1 1.1-2.4 1.3-3.7.6-2-1-3.6-2.6-4.6-4.6-.7-1.3-.5-2.7.9-3.4z" fill="#fff"/></svg>'};
+window.SOC_ICON=SOC_ICON;
+function mapLazy(){
+  const f=document.querySelector('#foot .foot-map iframe[data-src]'); if(!f) return;
+  const go=()=>{ if(f.dataset.src){ f.src=f.dataset.src; f.removeAttribute('data-src'); } };
+  if(!('IntersectionObserver' in window)) return go();
+  const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); go(); } },{rootMargin:'100px'}); io.observe(f);
+}
+function footer(){
+  const lg=S.league||'Softball Baku', vid=[...(S.games||[])].reverse().find(g=>g.video)?.video;
+  const startTxt=S.start?(LANG==='en'?fmtDate(S.start,{day:'numeric',month:'long'}):fromDate(S.start)):'';
+  const L=S.links||{};
+  const ICON=SOC_ICON;
+  const socials=Object.entries(ICON).filter(([k])=>L[k]).map(([k,svg])=>`<a class="soc" href="${L[k]}" target="_blank" rel="noopener" aria-label="${k}" title="${k==='youtube'?T('channel'):k==='tiktok'?T('tiktok'):'WhatsApp'}">${svg}</a>`).join('');
+  const langs=['az','ru','en'].map(l=>`<button data-lang="${l}" class="${l===LANG?'active':''}">${l.toUpperCase()}</button>`).join('');
+  return `<div class="foot-stripe"><i style="background:var(--bina)"></i><i style="background:var(--amber)"></i><i style="background:var(--flames)"></i></div>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="#rating"><span class="brand-mark">${ballSVG()}</span><span class="brand-text">SOFTBALL <b>BAKU</b></span></a>
+      <p>${T('tagline')}</p>
+      ${socials?`<div class="socials">${socials}</div>`:''}
+      ${window.installBtnHTML?installBtnHTML():''}
+      ${S.season?`<span class="foot-pill">${T('seasonPill')({season:S.season,start:startTxt})}</span>`:''}
+    </div>
+    <div class="foot-col"><h4>${T('watch')}</h4>${L.youtube?`<a href="${L.youtube}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.youtube}</span>${T('channel')}</a>`:''}${L.tiktok?`<a href="${L.tiktok}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.tiktok}</span>${T('tiktok')}</a>`:''}${vid?`<a href="${vid}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.youtube}</span>${T('lastVideo')}</a>`:(L.youtube?'':`<span class="muted">${T('videoSoon')}</span>`)}</div>
+    <div class="foot-col"><h4>${T('where')}</h4>${I18N[LANG].jnNav?`<a class="foot-join" href="#join">⚾ ${T('jnNav')}</a>`:''}<a class="foot-loc" href="https://maps.google.com/?q=40.4306275,49.9843899" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${T('place')}</span></a></div>
+    <div class="foot-map"><iframe data-src="https://maps.google.com/maps?q=40.4306275,49.9843899&t=k&z=17&hl=${LANG}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${T('where')}" tabindex="-1"></iframe>
+      <a class="foot-map-open" href="https://www.google.com/maps?q=40.4306275,49.9843899&z=17" target="_blank" rel="noopener">${T('mapOpen')} ↗</a></div>
+    <svg class="foot-diamond" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M100 185 L15 100 A120 120 0 0 1 185 100 Z" fill="none" stroke="#C5CFDD" stroke-width="2"/>
+      <path d="M100 170 L45 115 L100 60 L155 115 Z" fill="rgba(31,95,191,.06)" stroke="#B9C6DA" stroke-width="2"/>
+      <rect x="149" y="109" width="12" height="12" transform="rotate(45 155 115)" fill="#8A99B0"/>
+      <rect x="94" y="54" width="12" height="12" transform="rotate(45 100 60)" fill="#8fa0b8"/>
+      <rect x="39" y="109" width="12" height="12" transform="rotate(45 45 115)" fill="#8fa0b8"/>
+      <path d="M92 166 h16 v6 l-8 7 l-8 -7 z" fill="#1F5FBF"/>
+      <circle cx="100" cy="118" r="4" fill="#B9C6DA"/>
+    </svg>
+  </div>
+  <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${lg} · ${T('footer')}</span>
+    <span class="foot-set"><button type="button" class="thm-btn thm-foot up-btn" onclick="sbUp()" aria-label="Up"></button><button type="button" class="thm-btn thm-foot" onclick="sbTheme()" aria-label="Theme"></button><span class="lang" role="group" aria-label="${T('language')}">${langs}</span></span></div>`;
+}
+/* ---------- Счётчик посещений (GoatCounter, без cookies) ---------- */
+function countView(){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'/'+((location.hash||'').slice(1)||'rating')}); }catch(e){} }
+function initAnalytics(){
+  const code=S.analytics&&S.analytics.goatcounter; if(!code) return;
+  window.goatcounter={no_onload:true};
+  const sc=document.createElement('script'); sc.async=true; sc.src='https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter=`https://${code}.goatcounter.com/count`; sc.onload=countView; document.head.appendChild(sc);
+}
+function setLang(l){ LANG=l; try{localStorage.setItem('lang',LANG);}catch(e){} if(S.demo&&I18N[LANG].demoBanner) document.getElementById('demo-banner').innerHTML=T('demoBanner'); chrome(); route(); }
+function route(){
+  const h=(location.hash||'').slice(1), i=h.indexOf('-');
+  const page=i<0?h:h.slice(0,i), id=i<0?'':h.slice(i+1);
+  const navKey={games:'games',game:'games',teams:'teams',records:'records',rules:'rules',compare:'compare'}[page]||'home';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===navKey));
+  const FR=window.FEATURE_ROUTES||{};
+  if(page==='player') player(id); else if(page==='game') game(id); else if(page==='games') games(); else if(FR[page]) FR[page](id); else home();
+}
+document.querySelectorAll('.top .lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function start(){ load().then(()=>{const db=document.getElementById('demo-banner'); db.hidden=!S.demo; if(S.demo&&I18N[LANG].demoBanner) db.innerHTML=T('demoBanner'); chrome(); route(); initAnalytics(); initPeek(); window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);countView();});})
+  .catch(e=>{chrome(); app().innerHTML=`<p class="muted">${T('loadErr')}: ${e.message}</p>`;}); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+;
+/* ==== theme.js ==== */
+/* Оформление «Ночной матч · снаряжение» (вариант A3, 10.11.2026):
+   значки софтбола (бита, перчатка, мяч, база, кепка), полоса значков под шапкой,
+   подпись «Любительский софтбол в Баку». Значки — window.SBI(name, size). */
+(function(){
+  const P={
+    glove:'<path d="M7 21v-7.5a1.5 1.5 0 0 1 3 0V5a1.5 1.5 0 0 1 3 0V3.8a1.5 1.5 0 0 1 3 0V5.5a1.5 1.5 0 0 1 3 0v7.5c0 4.5-2.7 8-6.5 8z"/><path d="M7 15.5L4.2 12.6a1.6 1.6 0 0 1 2.3-2.2L7 11"/><path d="M10 14h6"/>',
+    plate:'<path d="M4 4h16v9l-8 7-8-7z"/>',
+    bat:'<path d="M4.5 19.5l2-2"/><path d="M6.5 17.5L18 6a2.5 2.5 0 0 1 3.5 3.5L10 21z"/>',
+    ball:'<circle cx="12" cy="12" r="9"/><path d="M6.5 5c2 2.5 2 11.5 0 14M17.5 5c-2 2.5-2 11.5 0 14"/>',
+    hr:'<circle cx="16" cy="9" r="5"/><path d="M13 5.5c1 1.5 1 5.5 0 7M19 5.5c-1 1.5-1 5.5 0 7"/><path d="M3 20l6-6M3 15l4-4M8 21l3-3"/>',
+    star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    cap:'<path d="M3 15c0-5 4-9 9-9s8 3.5 8.5 8H3z"/><path d="M12 6v8M20.5 14l2 1H3"/>',
+    fire:'<path d="M12 21c-4 0-6-2.5-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 1.5-2 1.5-3 2 2 2.5 4.5 2.5 7 0 3.5-2 6-6 6z"/>',
+    trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    diamond:'<path d="M12 3l9 9-9 9-9-9z"/><path d="M12 21v-2"/>',
+    news:'<rect x="3" y="4.5" width="14.5" height="15.5" rx="2"/><path d="M17.5 8.5H20a1 1 0 0 1 1 1V18a2 2 0 0 1-2 2H5.5"/><path d="M6.5 8.5h7.5M6.5 12h7.5M6.5 15.5h4.5"/>',
+    sun:'<circle cx="8.5" cy="8" r="3"/><path d="M8.5 2.5v1M3 8h1M4.6 4.1l.7.7M12.4 4.1l-.7.7"/><path d="M7.5 20.5h10a4 4 0 0 0 .4-8 5.2 5.2 0 0 0-9.9 1.4 3.3 3.3 0 0 0-.5 6.6z"/>',
+    medal:'<path d="M7.5 2.5h3l2 5M16.5 2.5h-3l-1.2 3"/><circle cx="12" cy="14.5" r="6.5"/><path d="M12 11l1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 16.5l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35z"/>',
+    pulse:'<path d="M2.5 12h4l2.5-6.5 4.5 13 3-8.5 1.5 2H21.5"/>',
+    chart:'<path d="M3 20.5h18"/><rect x="4.5" y="11" width="3.5" height="7.5" rx="1"/><rect x="10.25" y="4.5" width="3.5" height="14" rx="1"/><rect x="16" y="14" width="3.5" height="4.5" rx="1"/>',
+    field:'<path d="M12 21.5L2.8 12.3a13 13 0 0 1 18.4 0z"/><path d="M12 21.5l-4.2-4.2L12 13l4.2 4.3z"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/>',
+    users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.1 2 4.5 5"/>',
+    list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/>',
+    play:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+    chat:'<path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H10l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/>',
+    live:'<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+    shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    book:'<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/>'
+  };
+  window.SBI=(n,s=20,w=2)=>`<svg class="sbi" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.ball}</svg>`;
+  // бита: набалдашник, тонкая ручка, плавное расширение к бочке, скруглённый конец (ось x, длина ~92)
+  const BAT='<ellipse cx="7.5" cy="50" rx="3.2" ry="5.4"/><path d="M9.5 48.1L42 47.7C56 47.1 64 44.1 78 43.8L90 43.8Q96.5 43.8 96.5 50Q96.5 56.2 90 56.2L78 56.2C64 55.9 56 52.9 42 52.3L9.5 51.9Z"/>';
+  window.SB_BAT=BAT;
+  // скрещённые биты (бочками вверх) и мяч над перекрестьем
+  window.SB_BATS=(c,seam)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}"><g transform="rotate(-45 50 50)">${BAT}</g><g transform="rotate(-135 50 50)">${BAT}</g></g>`+
+    `<circle cx="50" cy="27" r="11" fill="${c}"/><path d="M43.5 18.5c3 4.5 3 12.5 0 17M56.5 18.5c-3 4.5-3 12.5 0 17" fill="none" stroke="${seam||'#FFFFFF'}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+  Object.assign(I18N.ru,{sbTag:'Любительский софтбол в Баку',sbWhen:'по воскресеньям · 08:00 · Əmircan',sbHits:'хиты',sbRuns:'пробежки',winW:'Победа',lossW:'Поражение',tieW:'Ничья'});
+  Object.assign(I18N.az,{sbTag:'Bakıda həvəskar softbol',sbWhen:'bazar günləri · 08:00 · Əmircan',sbHits:'hitlər',sbRuns:'qaçışlar',winW:'Qələbə',lossW:'Məğlubiyyət',tieW:'Heç-heçə'});
+  Object.assign(I18N.en,{sbTag:'Amateur softball in Baku',sbWhen:'Sundays · 08:00 · Əmircan',sbHits:'hits',sbRuns:'runs',winW:'Win',lossW:'Loss',tieW:'Tie'});
+
+  // полоса значков под шапкой
+  // полоса бейсбольных значков под шапкой (14.11.2026): двухцветные — контур тёмно-синий, детали красные
+  const STRIP={
+    // мяч: два шва со стежками
+    ball:'<circle cx="16" cy="16" r="12.5" class="o"/><path class="r" d="M9.6 6.6c3.4 3 3.4 15.8 0 18.8M22.4 6.6c-3.4 3-3.4 15.8 0 18.8"/><path class="r t" d="M10.4 9.6l2.2-.7M11.3 13l2.3-.3M11.3 19l2.3.3M10.4 22.4l2.2.7M21.6 9.6l-2.2-.7M20.7 13l-2.3-.3M20.7 19l-2.3.3M21.6 22.4l-2.2.7"/>',
+    // скрещённые биты
+    bats:'<path class="o" d="M6.2 26.6l2.6-2.6M8.8 24L21.9 9.4a2.6 2.6 0 0 1 3.7 3.7L11 26.2zM25.8 26.6l-2.6-2.6M23.2 24L10.1 9.4a2.6 2.6 0 0 0-3.7 3.7L21 26.2z"/><circle cx="5.6" cy="27.2" r="1.3" class="r f"/><circle cx="26.4" cy="27.2" r="1.3" class="r f"/>',
+    // ловушка (перчатка) с мячом
+    glove:'<path class="o" d="M9 28c-2.6-1.4-4-4-4-7.4V12a2 2 0 0 1 4 0V7.6a2 2 0 0 1 4 0V6.2a2 2 0 0 1 4 0v1.4a2 2 0 0 1 4 0v6.2l1.6-1.5a2.2 2.2 0 0 1 3 3.2L19.8 22c-1.8 3.9-4.8 6-8.6 6z"/><path class="r" d="M9 13v5.5M13 9v8M17 8v8"/><circle cx="23.6" cy="23.6" r="4.2" class="o w"/><path class="r" d="M21.2 20.7c1 1 1 4.8 0 5.8M26 20.7c-1 1-1 4.8 0 5.8"/>',
+    // «дом»
+    plate:'<path class="o" d="M7 6.5h18v11.2L16 26.5l-9-8.8z"/><path class="r" d="M10.5 10h11"/>',
+    // шлем отбивающего
+    helmet:'<path class="o" d="M5.5 20.5C5.5 13 10 7.5 16.5 7.5c5.3 0 9.5 3.7 10 9.5l-.3 3.5z"/><path class="o" d="M5.5 20.5h22l-1.5 3H9.5z"/><path class="r" d="M15 12.5c1.6-1.5 4.2-1.9 6.2-.9"/><circle cx="12.5" cy="17" r="1.6" class="r f"/>',
+    // поле-ромб с базами
+    diamond:'<path class="o" d="M16 4.5L27.5 16 16 27.5 4.5 16z"/><circle cx="16" cy="16" r="2.2" class="r"/><rect x="14.4" y="2.9" width="3.2" height="3.2" rx=".6" transform="rotate(45 16 4.5)" class="r f"/><rect x="25.9" y="14.4" width="3.2" height="3.2" rx=".6" transform="rotate(45 27.5 16)" class="r f"/><rect x="2.9" y="14.4" width="3.2" height="3.2" rx=".6" transform="rotate(45 4.5 16)" class="r f"/>',
+    // кепка
+    cap:'<path class="o" d="M5 19.5C5 12.6 9.8 8 16 8s10.5 4.2 11 10.5"/><path class="o" d="M5 19.5h23.5c1.2 0 1.7 1.5.7 2.2l-1.2.8H5z"/><path class="r" d="M16 8v11.5M10.5 10.5c1.2 2.7 1.6 5.8 1.3 9M21.5 10.5c-1.2 2.7-1.6 5.8-1.3 9"/><circle cx="16" cy="7.4" r="1.1" class="r f"/>'
+  };
+  const stripIc=n=>`<svg class="eq" viewBox="0 0 32 32" aria-hidden="true">${STRIP[n]}</svg>`;
+  function strip(){
+    const el=document.getElementById('eq-strip'); if(!el||el.childElementCount) return;
+    const set=['ball','bats','glove','plate','helmet','diamond','cap'];
+    let h=''; for(let i=0;i<42;i++) h+=stripIc(set[i%set.length]);
+    el.innerHTML=h;
+  }
+  // ---------- значки у всех заголовков разделов (одного размера) ----------
+  // ключ перевода заголовка → значок; заголовок узнаём по тексту на текущем языке
+  const TITLE_IC={roster:'users',leaders:'medal',leadersOff:'medal',table:'chart',byGame:'chart',allGames:'list',games:'cal',
+    cNext:'cal',cPlays:'list',cLiveBox:'chart',cComments:'chat',cRequests:'users',cSchedule:'cal',cLiveAdmin:'live',cUsers:'users',
+    pitching:'ball',scTitle:'shield',mvAdmin:'medal',bgTitle:'star',rcAwards:'trophy',rcGame:'star',rcSeason:'cal',rcBadges:'star',chTitle:'users',hlTitle:'play',hlGame:'play',pbT:'list',
+    fdTitle:'news',spTitle:'field',wxTitle2:'sun',wxTitle:'sun',nwTitle:'news',glTitle:'play'};
+  function titleIcon(txt){
+    const L=I18N[LANG]||{};
+    for(const [k,ic] of Object.entries(TITLE_IC)){
+      let v=L[k]; if(typeof v==='function'){ try{ v=v(new Date().getFullYear()); }catch(e){ v=null; } }
+      if(typeof v==='string'&&v&&(txt===v||txt.startsWith(v.split(' ')[0]+' ')&&k.startsWith('leaders'))) return ic;
+      if(typeof v==='string'&&v&&txt.startsWith(v)) return ic;
+    }
+    return null;
+  }
+  let decorate=function(){
+    document.querySelectorAll('#app .section-title h2').forEach(h=>{
+      const ic=h.dataset.ic||titleIcon(h.textContent.trim()); if(!ic) return;
+      const old=h.querySelector(':scope > svg.sbi');
+      if(old&&old.dataset.ic===ic) return;
+      if(old) old.remove();
+      h.insertAdjacentHTML('afterbegin',SBI(ic,28,2.1).replace('<svg ',`<svg data-ic="${ic}" `));
+    });
+  };
+  // маленькие значки у подзаголовков карточек («Последняя игра», «Игрок матча», «Следующая игра», «Сейчас отбивает»)
+  const EYE_IC={lastGame:'cal',firstGame:'cal',potg:'medal',cNextOne:'cal',cAtBat:'bat',cProfile:'users'};
+  function decorateEyebrows(){
+    const L=I18N[LANG]||{};
+    document.querySelectorAll('#app .card .eyebrow').forEach(el=>{
+      if(el.querySelector('svg.sbi')) return;
+      const t=el.textContent.trim();
+      for(const [k,ic] of Object.entries(EYE_IC)){ const v=L[k]; if(typeof v==='string'&&v&&t.startsWith(v)){ el.insertAdjacentHTML('afterbegin',SBI(ic,15,2.3)); el.classList.add('eb-ic'); break; } }
+    });
+  }
+  const _dec=decorate; decorate=function(){ _dec(); decorateEyebrows(); };
+  window.sbDecorate=decorate;
+  let decT=0; const decLater=()=>{ cancelAnimationFrame(decT); decT=requestAnimationFrame(decorate); };
+
+  // ---------- нижние вкладки в приложении на телефоне ----------
+  const TI={
+    home:'<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
+    games:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    teams:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.1 2 4.5 5"/>',
+    records:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+    rules:'<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/>',
+    me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.4 8-6.4s7 2.2 8 6.4"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    live:'<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+    admin:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    compare:'<path d="M7 4v16M17 4v16"/><path d="M3 8l4-4 4 4M13 16l4 4 4-4"/>',
+    close:'<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  const tico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[n]}</svg>`;
+  Object.assign(I18N.ru,{tbHome:'Главная',tbGames:'Игры',tbTeams:'Составы',tbRecords:'Рекорды',tbRules:'Правила',tbMe:'Профиль',tbIn:'Войти'});
+  Object.assign(I18N.az,{tbHome:'Əsas',tbGames:'Oyunlar',tbTeams:'Heyət',tbRecords:'Rekordlar',tbRules:'Qaydalar',tbMe:'Profil',tbIn:'Daxil ol'});
+  Object.assign(I18N.en,{tbHome:'Home',tbGames:'Games',tbTeams:'Teams',tbRecords:'Records',tbRules:'Rules',tbMe:'Profile',tbIn:'Log in'});
+  Object.assign(I18N.ru,{tbMenu:'Меню',mnTitle:'Все разделы',mnHome:'Рейтинг',mnHomeD:'таблица, лидеры, галерея',mnGames:'Игры',mnGamesD:'результаты и протоколы',mnTeams:'Составы',mnTeamsD:'деление на команды, голосование',mnRecords:'Рекорды',mnRecordsD:'лучшие показатели',mnRules:'Правила',mnRulesD:'как играем и считаем рейтинг',mnCompareD:'два игрока бок о бок',mnLive:'Прямой эфир',mnLiveD:'счёт идущей игры',mnMe:'Мой профиль',mnMeD:'аккаунт, дата рождения',mnIn:'Войти',mnInD:'или зарегистрироваться',mnAdmin:'Админ',mnAdminD:'управление сайтом',mnLang:'Язык',mnTheme:'Тема'});
+  Object.assign(I18N.az,{tbMenu:'Menyu',mnTitle:'Bütün bölmələr',mnHome:'Reytinq',mnHomeD:'cədvəl, liderlər, qalereya',mnGames:'Oyunlar',mnGamesD:'nəticələr və protokollar',mnTeams:'Komandalar',mnTeamsD:'heyətlərə bölgü, səsvermə',mnRecords:'Rekordlar',mnRecordsD:'ən yaxşı göstəricilər',mnRules:'Qaydalar',mnRulesD:'necə oynayırıq və reytinq',mnCompareD:'iki oyunçu yan-yana',mnLive:'Canlı',mnLiveD:'gedən oyunun hesabı',mnMe:'Profilim',mnMeD:'hesab, doğum tarixi',mnIn:'Daxil ol',mnInD:'və ya qeydiyyat',mnAdmin:'Admin',mnAdminD:'saytın idarəsi',mnLang:'Dil',mnTheme:'Mövzu'});
+  Object.assign(I18N.en,{tbMenu:'Menu',mnTitle:'All sections',mnHome:'Rating',mnHomeD:'table, leaders, gallery',mnGames:'Games',mnGamesD:'results and box scores',mnTeams:'Teams',mnTeamsD:'team split, voting',mnRecords:'Records',mnRecordsD:'best performances',mnRules:'Rules',mnRulesD:'how we play and rate',mnCompareD:'two players side by side',mnLive:'Live',mnLiveD:'score of the game in progress',mnMe:'My profile',mnMeD:'account, birthday',mnIn:'Log in',mnInD:'or sign up',mnAdmin:'Admin',mnAdminD:'site management',mnLang:'Language',mnTheme:'Theme'});
+  const appMode=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search);
+  function section(){
+    const h=location.hash||'#rating';
+    if(/^#(games|game-|live)/.test(h)) return 'games';
+    if(/^#teams/.test(h)) return 'teams';
+    if(/^#records/.test(h)) return 'records';
+    if(/^#rules/.test(h)) return 'rules';
+    if(/^#(me|admin)/.test(h)) return 'me';
+    return 'home';
+  }
+  // нижнее меню — в приложении и на любом телефоне (21.11.2026); последняя вкладка «Меню» открывает все разделы
+  const tabMode=()=>appMode()||matchMedia('(max-width:820px)').matches;
+  function drawTabs(){
+    const de=document.documentElement;
+    if(!tabMode()){ de.classList.remove('tab-mode'); return; }
+    if(appMode()) de.classList.add('app-mode');
+    de.classList.add('tab-mode');
+    let bar=document.getElementById('tabbar');
+    if(!bar){ bar=document.createElement('nav'); bar.id='tabbar'; bar.className='tabbar'; bar.setAttribute('aria-label','Menu'); document.body.appendChild(bar); }
+    const player=!!(window.CL&&CL.canDecide&&CL.canDecide());
+    const logged=!!document.querySelector('#acct .acct-me');
+    const failed=!!document.querySelector('#acct .acct-off');
+    const tabs=[['home','#rating','tbHome'],['games','#games','tbGames'],player?['teams','#teams','tbTeams']:['rules','#rules','tbRules'],['records','#records','tbRecords']];
+    const cur=section(), inMenu=!tabs.some(t=>t[0]===cur)&&cur!=='home';
+    bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))'; bar.classList.remove('t6');
+    bar.innerHTML=tabs.map(([k,href,t])=>`<a href="${href}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${tico(k)}<span>${T(t)}</span></a>`).join('')+
+      `<button type="button" class="tb-menu${inMenu||document.getElementById('sb-menu')?' on':''}" onclick="sbMenu()" aria-haspopup="dialog">${tico('menu')}<span>${T('tbMenu')}</span></button>`;
+    const m=document.getElementById('sb-menu'); if(m) fillMenu(m);
+  }
+  function fillMenu(m){
+    const player=!!(window.CL&&CL.canDecide&&CL.canDecide()), logged=!!document.querySelector('#acct .acct-me'), failed=!!document.querySelector('#acct .acct-off');
+    const adm=!!(window.CL&&CL.ctx&&(()=>{ try{ return CL.ctx().isAdmin(); }catch(e){ return false; } })());
+    const cur=section();
+    const it=(k,href,t,d,on)=>`<a class="mn-it${on?' on':''}" href="${href}" onclick="sbMenu(false)"><span class="mn-ic">${tico(k)}</span><span class="mn-tx"><b>${T(t)}</b><small>${T(d)}</small></span></a>`;
+    const rows=[it('home','#rating','mnHome','mnHomeD',cur==='home'),it('games','#games','mnGames','mnGamesD',cur==='games'),
+      player?it('teams','#teams','mnTeams','mnTeamsD',cur==='teams'):'',it('records','#records','mnRecords','mnRecordsD',cur==='records'),
+      it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
+      logged?it('me','#me','mnMe','mnMeD',/^#me/.test(location.hash)):`<button class="mn-it" type="button" onclick="sbMenu(false);${failed?'CL.oldBrowser()':"CL.auth('login')"}"><span class="mn-ic">${tico('me')}</span><span class="mn-tx"><b>${T('mnIn')}</b><small>${T('mnInD')}</small></span></button>`,
+      adm?it('admin','#admin','mnAdmin','mnAdminD',/^#admin/.test(location.hash)):''].join('');
+    const dk=document.documentElement.classList.contains('theme-dark');
+    m.innerHTML=`<div class="mn-back" onclick="sbMenu(false)"></div><div class="mn-sheet" role="dialog" aria-modal="true" aria-label="${T('mnTitle')}">
+      <div class="mn-grab"></div><div class="mn-head"><b>${T('mnTitle')}</b><button type="button" class="mn-x" onclick="sbMenu(false)" aria-label="✕">${tico('close')}</button></div>
+      <div class="mn-list">${rows}</div>
+      <div class="mn-foot"><div class="mn-lang"><span>${T('mnLang')}</span>${['az','ru','en'].map(l=>`<button type="button" class="${LANG===l?'on':''}" onclick="setLang('${l}');sbMenu(true)">${l.toUpperCase()}</button>`).join('')}</div>
+        <button type="button" class="mn-thm" onclick="sbTheme();sbMenu(true)">${dk?'☀️':'🌙'} ${T(dk?'thmToLight':'thmToDark')}</button></div></div>`;
+  }
+  window.sbMenu=function(open){
+    let m=document.getElementById('sb-menu');
+    if(open===undefined) open=!m;
+    if(!open){ if(m){ m.classList.remove('show'); setTimeout(()=>{ m.remove(); drawTabs(); },180); document.documentElement.classList.remove('mn-open'); } return; }
+    if(!m){ m=document.createElement('div'); m.id='sb-menu'; document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add('show')); }
+    document.documentElement.classList.add('mn-open'); fillMenu(m); drawTabs();
+  };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('sb-menu')) sbMenu(false); });
+  window.drawTabs=drawTabs;
+  function init(){
+    strip();
+    const appEl=document.getElementById('app'); if(appEl) new MutationObserver(decLater).observe(appEl,{childList:true,subtree:true}); decLater();
+    drawTabs();
+    window.addEventListener('hashchange',()=>{ const m=document.getElementById('sb-menu'); if(m) m.remove(), document.documentElement.classList.remove('mn-open'); drawTabs(); });
+    matchMedia('(max-width:820px)').addEventListener?.('change',drawTabs);
+    const acct=document.getElementById('acct');
+    if(acct) new MutationObserver(()=>drawTabs()).observe(acct,{childList:true});
+    if(typeof window.chrome==='function'){ const oc=window.chrome; window.chrome=function(){ const r=oc.apply(this,arguments); drawTabs(); return r; }; }
+  }
+  // ---------- переключатель темы: светлая (по умолчанию) / тёмная (14.11.2026) ----------
+  Object.assign(I18N.ru,{thmToDark:'Тёмная тема',thmToLight:'Светлая тема',toTop:'Наверх'});
+  Object.assign(I18N.az,{thmToDark:'Tünd mövzu',thmToLight:'İşıqlı mövzu',toTop:'Yuxarı'});
+  Object.assign(I18N.en,{thmToDark:'Dark theme',thmToLight:'Light theme',toTop:'Back to top'});
+  const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
+  window.sbUp=function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } };
+  const isDark=()=>document.documentElement.classList.contains('theme-dark');
+  function drawThm(){
+    const d=isDark(), t=T(d?'thmToLight':'thmToDark');
+    const up=T('toTop');
+    document.querySelectorAll('.up-btn').forEach(b=>{ b.innerHTML=UP+`<span>${up}</span>`; b.title=up; b.setAttribute('aria-label',up); });
+    document.querySelectorAll('.thm-btn:not(.up-btn)').forEach(b=>{ b.innerHTML=(d?SUN:MOON)+(b.classList.contains('thm-foot')?`<span>${t}</span>`:''); b.title=t; b.setAttribute('aria-label',t); });
+  }
+  window.sbTheme=function(){
+    const d=!isDark(), l=document.getElementById('light-css');
+    document.documentElement.classList.toggle('theme-dark',d);
+    const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=d?'#070D18':'#FFFFFF';
+    try{ localStorage.setItem('sb.theme',d?'dark':'light'); }catch(e){}
+    drawThm();
+  };
+  window.addEventListener('hashchange',()=>setTimeout(drawThm,0));
+  if(typeof window.chrome==='function'){ const oc2=window.chrome; window.chrome=function(){ const r=oc2.apply(this,arguments); drawThm(); return r; }; }
+  const _setL=window.setLang; if(typeof _setL==='function') window.setLang=function(){ const r=_setL.apply(this,arguments); drawThm(); return r; };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{drawThm();}); else drawThm();
+  setTimeout(drawThm,500);
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+/* Автообновление (21.11.2026): приложение с домашнего экрана iPhone держит старую страницу в кеше.
+   При запуске и при возврате в приложение (не чаще раза в 5 минут) сверяем версии файлов (?v=) с сайтом;
+   если на сайте новее — обновляем кеш страницы и перезагружаем один раз. */
+(function(){
+  const vers=html=>[...html.matchAll(/\b([\w-]+\.(?:js|css))\?v=(\d+)/g)].map(m=>m[1]+m[2]).sort().join(',');
+  let last=0;
+  async function check(){
+    if(Date.now()-last<5*60e3||!navigator.onLine) return; last=Date.now();
+    try{
+      const url=location.pathname.replace(/[^/]*$/,'')+'index.html';
+      const r=await fetch(url,{cache:'no-cache'}); if(!r.ok) return;
+      const fresh=vers(await r.text()), cur=vers(document.documentElement.outerHTML);
+      if(!fresh||fresh===cur) return;
+      const k='sb.upd.'+fresh.length+'.'+fresh.slice(-40); if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
+      await fetch(url,{cache:'reload'}).catch(()=>{}); await fetch(location.pathname,{cache:'reload'}).catch(()=>{});
+      if(document.querySelector('.modal.open,#cl-modal input:focus')) return;
+      location.reload();
+    }catch(e){}
+  }
+  addEventListener('load',()=>setTimeout(check,1500));
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) check(); });
+})();
+;
+/* ==== features.js ==== */
+// Softball Baku — дополнительные разделы сайта (работают без сервера, всё считается в браузере).
+// Составы (балансировщик), рекорды/достижения/награды, партнёры и соперники,
+// моменты из видео, картинка карточки для WhatsApp, демо-режим (?demo=1).
+'use strict';
+
+/* ---------- Переводы ---------- */
+Object.assign(I18N.ru,{
+  rtg:'Рейтинг',navTeams:'Составы',navRecords:'Рекорды',navRules:'Правила',
+  demoBanner:'ДЕМО: статистика вымышленная, игроки настоящие · <a href="./">выйти из демо</a>',
+  tmTitle:'Разделить на команды',tmSub:'Отметьте, кто пришёл, — сайт разделит всех на две равные команды по рейтингу и позициям.',
+  tmAll:'Выбрать всех',tmNone:'Очистить',tmPresent:n=>`Пришли: ${n}`,tmGo:'Разделить',tmAgain:'Другой вариант',tmCopy:'Скопировать для WhatsApp',tmCopied:'Скопировано',tmScorer:'Начать игру в счётчике',tmScorerLink:'Ссылка на счётчик с этими составами',tmLinkCopied:'Ссылка скопирована: откройте её на телефоне',
+  tmNeed:'Отметьте хотя бы 4 игроков',tmPC:'Питчер и кэтчер в каждой команде',tmLevels:'Уровень игроков',tmLevelsHint:'Для игроков без статистики сила — ваша оценка (по умолчанию 6.5). После игр берётся настоящий рейтинг.',
+  tmBalance:'Баланс',tmSubC:'сменный кэтчер — ловит любой свободный игрок',tmSubCs:'сменный',tmAvg:'средняя сила',tmEH:'EH',tmEst:'оценка',
+  rcTitle:'Рекорды и награды',rcAwards:'Награды сезона',rcLeader:'текущий лидер',rcGame:'Рекорды одной игры',rcSeason:'Рекорды сезона',rcBadges:'Достижения',rcEmpty:'Рекорды и награды появятся после первых игр сезона.',
+  rcEarned:n=>`получили: ${n}`,rcNobody:'пока никто',
+  bgTitle:'Достижения',bgOf:(a,b)=>`${a} из ${b}`,
+  chTitle:'С кем ты побеждаешь',chBest:'Лучшие партнёры',chHard:'Неудобные соперники',chHint:'от 2 игр вместе / против',chNone:'Нужно больше игр, чтобы посчитать.',chWith:'вместе',chVs:'против',
+  hlTitle:'Моменты на видео',hlGame:'Моменты игры',
+  shGame:'Итоги игры картинкой',shGameT:'Итоги игры',shFinal:'Итог игры',shBest:'Лучшие игроки',shBtn:'Поделиться карточкой',shTitle:'Карточка для WhatsApp',shShare:'Отправить',shDownload:'Скачать картинку',shClose:'Закрыть',shSeason:d=>`Сезон ${d.season} стартует ${d.start}`,
+  pbT:'Протокол игры',pbAll:'Развернуть всё',pbNone:'Свернуть',pbTop:'верх',pbBot:'низ',pbInn:'иннинг',pbRuns:n=>`${n} ${n===1?'ран':n>=2&&n<=4?'рана':'ранов'}`,pbHits:n=>`${n} ${n===1?'хит':n>=2&&n<=4?'хита':'хитов'}`,pbScored:'забили',pbOut:'аут',pbOuts:'аута',pbDP:'двойной аут',pbErr:'ошибка',pbBases:'базы',pbOutBases:'потом аут на базах',pbSelf:'сам',
+  pbR:{'1B':'сингл','2B':'дабл','3B':'трипл',HR:'хоум-ран',BB:'BB',K:'страйк-аут',GO:'аут по земле',FO:'аут в воздухе',SAC:'сакрифайс',FC:'выбор полевого',RUN:'аут бегуна',ADV:'продвижение бегуна',ROE:'на базе по ошибке',E:'на базе по ошибке'},
+  hlPrev:'Предыдущий',hlNext:'Следующий',hlOpen:'Открыть на YouTube',hlDl:'Скачать момент',
+  hlTypes:{HR:'Хоум-ран','3B':'Трипл','2B':'Дабл','1B':'Сингл',K:'Страйк-аут',catch:'Поймал флай',DP:'Дабл-плей',SB:'Кража базы',play:'Момент'},
+  awMVP:'MVP сезона',awMVPd:'лучший средний рейтинг',awBat:'Лучший отбивающий',awBatd:'самый высокий OPS',awHR:'Король хоум-ранов',awHRd:'больше всего HR',awRBI:'Король RBI',awRBId:'больше всего RBI',
+  awGlove:'Золотая перчатка',awGloved:'лучшая игра в защите',awIron:'Железный человек',awIrond:'больше всего игр',awWin:'Победитель',awWind:'лучший процент побед',awSpeed:'Самые быстрые ноги',awSpeedd:'больше всего краж баз',awProg:'Прогресс сезона',awProgd:'рост рейтинга',
+  recH:'Больше всего хитов',recHR:'Больше всего HR',recRBI:'Больше всего RBI',recR:'Больше всего ранов',recRat:'Лучший рейтинг',recSB:'Больше всего краж',recPO:'Больше всего аутов в защите',recStreak:'Самая длинная серия игр с хитом',recMulti:'Больше всего игр с 2+ хитами',
+  games_:n=>`${n} ${plural('ru',n)}`
+});
+Object.assign(I18N.az,{
+  rtg:'Reytinq',navTeams:'Komandalar',navRecords:'Rekordlar',navRules:'Qaydalar',
+  demoBanner:'DEMO: statistika uydurmadır, oyunçular realdır · <a href="./">demodan çıx</a>',
+  tmTitle:'Komandalara böl',tmSub:'Gələnləri qeyd edin — sayt hamını reytinq və mövqelərə görə iki bərabər komandaya bölər.',
+  tmAll:'Hamısını seç',tmNone:'Təmizlə',tmPresent:n=>`Gələnlər: ${n}`,tmGo:'Böl',tmAgain:'Başqa variant',tmCopy:'WhatsApp üçün kopyala',tmCopied:'Kopyalandı',tmScorer:'Oyunu hesablayıcıda başla',tmScorerLink:'Bu heyətlərlə hesablayıcı linki',tmLinkCopied:'Link kopyalandı: telefonda açın',
+  tmNeed:'Ən azı 4 oyunçu seçin',tmPC:'Hər komandada pitçer və ketçer',tmLevels:'Oyunçuların səviyyəsi',tmLevelsHint:'Statistikası olmayan oyunçular üçün güc — sizin qiymətiniz (standart 6.5). Oyunlardan sonra real reytinq götürülür.',
+  tmBalance:'Balans',tmSubC:'növbəli ketçer — boş olan istənilən oyunçu tutur',tmSubCs:'növbəli',tmAvg:'orta güc',tmEH:'EH',tmEst:'qiymət',
+  rcTitle:'Rekordlar və mükafatlar',rcAwards:'Mövsümün mükafatları',rcLeader:'hazırkı lider',rcGame:'Bir oyunun rekordları',rcSeason:'Mövsüm rekordları',rcBadges:'Nailiyyətlər',rcEmpty:'Rekordlar və mükafatlar mövsümün ilk oyunlarından sonra görünəcək.',
+  rcEarned:n=>`qazananlar: ${n}`,rcNobody:'hələ heç kim',
+  bgTitle:'Nailiyyətlər',bgOf:(a,b)=>`${b}-dən ${a}`,
+  chTitle:'Kiminlə qalib gəlirsən',chBest:'Ən yaxşı tərəfdaşlar',chHard:'Çətin rəqiblər',chHint:'birlikdə / qarşı ən azı 2 oyun',chNone:'Hesablamaq üçün daha çox oyun lazımdır.',chWith:'birlikdə',chVs:'qarşı',
+  hlTitle:'Videoda anlar',hlGame:'Oyunun anları',
+  shGame:'Oyunun yekunu şəkil kimi',shGameT:'Oyunun yekunu',shFinal:'Oyunun yekunu',shBest:'Ən yaxşı oyunçular',shBtn:'Kartı paylaş',shTitle:'WhatsApp üçün kart',shShare:'Göndər',shDownload:'Şəkli yüklə',shClose:'Bağla',shSeason:d=>`${d.season} mövsümü ${d.start} başlayır`,
+  pbT:'Oyunun protokolu',pbAll:'Hamısını aç',pbNone:'Bağla',pbTop:'yuxarı',pbBot:'aşağı',pbInn:'inninq',pbRuns:n=>`${n} ran`,pbHits:n=>`${n} hit`,pbScored:'evə gəldi',pbOut:'aut',pbOuts:'aut',pbDP:'ikiqat aut',pbErr:'səhv',pbBases:'baza',pbOutBases:'sonra bazalarda aut',pbSelf:'özü',
+  pbR:{'1B':'sinql','2B':'dabl','3B':'tripl',HR:'homeran',BB:'BB',K:'strayk-aut',GO:'yerdən aut',FO:'havadan aut',SAC:'sakrifays',FC:'müdafiəçinin seçimi',RUN:'qaçışçı aut',ADV:'qaçışçı irəlilədi',ROE:'səhvlə bazada',E:'səhvlə bazada'},
+  hlPrev:'Əvvəlki',hlNext:'Növbəti',hlOpen:'YouTube-da aç',hlDl:'Anı yüklə',
+  hlTypes:{HR:'Homeran','3B':'Tripl','2B':'Dabl','1B':'Sinql',K:'Strayk-aut',catch:'Flayı tutdu',DP:'Dabl-pley',SB:'Baza oğurluğu',play:'An'},
+  awMVP:'Mövsümün MVP-si',awMVPd:'ən yüksək orta reytinq',awBat:'Ən yaxşı vuran',awBatd:'ən yüksək OPS',awHR:'Homeran kralı',awHRd:'ən çox HR',awRBI:'RBI kralı',awRBId:'ən çox RBI',
+  awGlove:'Qızıl əlcək',awGloved:'ən yaxşı müdafiə',awIron:'Dəmir adam',awIrond:'ən çox oyun',awWin:'Qalib',awWind:'ən yüksək qələbə faizi',awSpeed:'Ən sürətli ayaqlar',awSpeedd:'ən çox baza oğurluğu',awProg:'Mövsümün irəliləyişi',awProgd:'reytinqin artımı',
+  recH:'Ən çox hit',recHR:'Ən çox HR',recRBI:'Ən çox RBI',recR:'Ən çox ran',recRat:'Ən yüksək reytinq',recSB:'Ən çox oğurluq',recPO:'Müdafiədə ən çox aut',recStreak:'Hitli oyunların ən uzun seriyası',recMulti:'2+ hitli ən çox oyun',
+  games_:n=>`${n} oyun`
+});
+Object.assign(I18N.en,{
+  rtg:'Rating',navTeams:'Teams',navRecords:'Records',navRules:'Rules',
+  demoBanner:'DEMO: made-up stats, real players · <a href="./">exit demo</a>',
+  tmTitle:'Split into teams',tmSub:'Tick who showed up — the site splits everyone into two even teams by rating and positions.',
+  tmAll:'Select all',tmNone:'Clear',tmPresent:n=>`Present: ${n}`,tmGo:'Split',tmAgain:'Another option',tmCopy:'Copy for WhatsApp',tmCopied:'Copied',tmScorer:'Start game in scorer',tmScorerLink:'Scorer link with these lineups',tmLinkCopied:'Link copied: open it on the phone',
+  tmNeed:'Select at least 4 players',tmPC:'Pitcher and catcher on each team',tmLevels:'Player levels',tmLevelsHint:'For players without stats, strength is your estimate (default 6.5). After games the real rating is used.',
+  tmBalance:'Balance',tmSubC:'rotating catcher — any free player catches',tmSubCs:'rotating',tmAvg:'avg strength',tmEH:'EH',tmEst:'estimate',
+  rcTitle:'Records and awards',rcAwards:'Season awards',rcLeader:'current leader',rcGame:'Single-game records',rcSeason:'Season records',rcBadges:'Achievements',rcEmpty:'Records and awards will appear after the first games of the season.',
+  rcEarned:n=>`earned by ${n}`,rcNobody:'nobody yet',
+  bgTitle:'Achievements',bgOf:(a,b)=>`${a} of ${b}`,
+  chTitle:'Who you win with',chBest:'Best teammates',chHard:'Toughest opponents',chHint:'2+ games together / against',chNone:'Not enough games yet.',chWith:'together',chVs:'against',
+  hlTitle:'Video moments',hlGame:'Game moments',
+  shGame:'Game recap image',shGameT:'Game recap',shFinal:'Final',shBest:'Top players',shBtn:'Share card',shTitle:'Card for WhatsApp',shShare:'Share',shDownload:'Download image',shClose:'Close',shSeason:d=>`Season ${d.season} starts ${d.start}`,
+  pbT:'Play-by-play',pbAll:'Expand all',pbNone:'Collapse',pbTop:'top',pbBot:'bottom',pbInn:'inning',pbRuns:n=>`${n} run${n===1?'':'s'}`,pbHits:n=>`${n} hit${n===1?'':'s'}`,pbScored:'scored',pbOut:'out',pbOuts:'outs',pbDP:'double play',pbErr:'error',pbBases:'bases',pbOutBases:'then out on the bases',pbSelf:'unassisted',
+  pbR:{'1B':'single','2B':'double','3B':'triple',HR:'home run',BB:'walk',K:'strikeout',GO:'groundout',FO:'flyout',SAC:'sacrifice',FC:'fielder\'s choice',RUN:'runner out',ADV:'runner advanced',ROE:'reached on error',E:'reached on error'},
+  hlPrev:'Previous',hlNext:'Next',hlOpen:'Open on YouTube',hlDl:'Download clip',
+  hlTypes:{HR:'Home run','3B':'Triple','2B':'Double','1B':'Single',K:'Strikeout',catch:'Fly catch',DP:'Double play',SB:'Stolen base',play:'Moment'},
+  awMVP:'Season MVP',awMVPd:'best average rating',awBat:'Best hitter',awBatd:'highest OPS',awHR:'Home run king',awHRd:'most HR',awRBI:'RBI king',awRBId:'most RBI',
+  awGlove:'Gold glove',awGloved:'best defense',awIron:'Iron man',awIrond:'most games',awWin:'Winner',awWind:'best win percentage',awSpeed:'Fastest legs',awSpeedd:'most stolen bases',awProg:'Most improved',awProgd:'rating growth',
+  recH:'Most hits',recHR:'Most HR',recRBI:'Most RBI',recR:'Most runs',recRat:'Best rating',recSB:'Most steals',recPO:'Most putouts',recStreak:'Longest hitting streak',recMulti:'Most multi-hit games',
+  games_:n=>`${n} ${plural('en',n)}`
+});
+const FIELD_POS=['P','C','1B','2B','3B','SS','LF','LCF','CF','RCF','RF','SF'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(w,n)=>n?Math.round(w/n*100):0;
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1600);setTimeout(()=>d.remove(),2100);}
+function shuffle(a,rng){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const playersArr=()=>Object.values(S.players).sort((a,b)=>a.number-b.number);
+const statGames=()=>S.games.filter(g=>g.stats&&inPer(g));
+const mainPos=p=>(p.pos&&p.pos[0]&&p.pos[0][0])||(p.positions||[])[0]||'';
+const canPlay=(p,pos)=>(p.pos||[]).some(x=>x[0]===pos)||(p.positions||[]).includes(pos);
+
+/* =====================================================================
+   1. БАЛАНСИРОВЩИК КОМАНД
+   ===================================================================== */
+// strength: настоящий средний рейтинг, если есть игры, иначе оценка организатора (localStorage) или 6.5
+const LV_KEY='sb.levels', PRESENT_KEY='sb.present';
+function strengthOf(p){ if(p.t&&p.t.G) return {v:p.t.RAT,est:false}; const lv=lsGet(LV_KEY,{}); return {v:lv[p.id]??p.level??6.5,est:true}; }
+function splitTeams(list,rng,needPC){
+  // list: [{p,s}] → лучший раздел из случайных стартов + обмены
+  const n=list.length, nA=Math.ceil(n/2);
+  // бита и защита отдельно (23.11.2026): средний вклад за игру t.OFF / t.DEF; у кого игр нет — середина пришедших ± половина отличия силы
+  const known=list.filter(x=>x.p.t&&x.p.t.G&&x.p.t.OFF!=null), mean=(a,f)=>a.length?a.reduce((t,x)=>t+f(x),0)/a.length:0;
+  const mO=mean(known,x=>x.p.t.OFF), mD=mean(known,x=>x.p.t.DEF), mS=known.length?mean(known,x=>x.s):6.5;
+  list.forEach(x=>{ const k=x.p.t&&x.p.t.G&&x.p.t.OFF!=null; x.o=k?x.p.t.OFF:mO+(x.s-mS)/2; x.d=k?x.p.t.DEF:mD+(x.s-mS)/2; });
+  // условия админа (teamrules.js): только те, чьи игроки пришли
+  const R=window.TR?TR.applicable(list.map(x=>x.p.id)):[];
+  const isP=x=>canPlay(x.p,'P'), isC=x=>canPlay(x.p,'C');
+  const cost=(A,B)=>{
+    const sa=A.reduce((t,x)=>t+x.s,0)/A.length, sb=B.reduce((t,x)=>t+x.s,0)/B.length;
+    let c=Math.abs(sa-sb)*10;
+    if(needPC){ const pa=A.filter(isP).length,pb=B.filter(isP).length,ca=A.filter(isC).length,cb=B.filter(isC).length;
+      if(pa+pb>=2&&(!pa||!pb)) c+=5; if(ca+cb>=2&&(!ca||!cb)) c+=5; c+=Math.abs(pa-pb)*.3+Math.abs(ca-cb)*.3; }
+    // основные позиции: игроки с одной основной позицией делятся поровну между командами
+    const cnt={}; for(const x of A){const m=mainPos(x.p); if(m) (cnt[m]=cnt[m]||[0,0])[0]++;} for(const x of B){const m=mainPos(x.p); if(m) (cnt[m]=cnt[m]||[0,0])[1]++;}
+    for(const k in cnt){ const [a,b]=cnt[k]; c+=Math.max(0,Math.abs(a-b)-((a+b)%2))*POS_W; }
+    const av=(T,f)=>T.reduce((t,x)=>t+f(x),0)/T.length;
+    c+=(Math.abs(av(A,x=>x.o)-av(B,x=>x.o))+Math.abs(av(A,x=>x.d)-av(B,x=>x.d)))*OD_W;
+    if(R.length) c+=TR.cost(A,B,R);
+    return c;
+  };
+  const sols=[];
+  for(let r=0;r<160;r++){
+    const sh=shuffle(list,rng); let A=sh.slice(0,nA), B=sh.slice(nA), c=cost(A,B);
+    for(let it=0;it<60;it++){ let improved=false;
+      for(let i=0;i<A.length&&!improved;i++) for(let j=0;j<B.length;j++){
+        const A2=[...A],B2=[...B]; [A2[i],B2[j]]=[B2[j],A2[i]]; const c2=cost(A2,B2);
+        if(c2<c-1e-9){A=A2;B=B2;c=c2;improved=true;break;} }
+      if(!improved) break; }
+    const key=A.map(x=>x.p.id).sort().join(',');
+    if(!sols.some(s=>s.key===key||s.keyB===key)) sols.push({A,B,c,key,keyB:B.map(x=>x.p.id).sort().join(',')});
+  }
+  sols.sort((a,b)=>a.c-b.c);
+  const best=sols[0].c, good=sols.filter(s=>s.c<=best+0.3).slice(0,12);
+  return good;
+}
+const POS_W=0.6; // штраф за неравный раздел игроков одной основной позиции
+const OD_W=6;    // штраф за перевес по бите или по защите (разница средних вкладов за игру)
+const POS_GROUP={P:'B',C:'B','1B':'I','2B':'I','3B':'I',SS:'I',LF:'O',LCF:'O',CF:'O',RCF:'O',RF:'O',SF:'O'};
+function fitScore(p,pos){ // насколько игроку подходит позиция
+  if(mainPos(p)===pos) return 10;
+  if(canPlay(p,pos)) return 6;
+  const m=mainPos(p); if(m&&POS_GROUP[m]&&POS_GROUP[m]===POS_GROUP[pos]&&POS_GROUP[pos]!=='B') return 2;
+  return 0;
+}
+function assignPositions(team){
+  // оптимальная расстановка (перебор по маске позиций): все позиции заняты, сумма «подходит ли позиция» максимальна;
+  // основная позиция игрока важнее всего, затем позиции, где он уже играл / указан, затем та же зона (инфилд / аутфилд)
+  // Настоящий кэтчер обычно один (Седияр). В команде без кэтчера C не занимаем полевым игроком:
+  // ловит любой свободный игрок (subC = true), а все стоят на своих позициях.
+  const hasC=team.some(x=>canPlay(x.p,'C'));
+  // хватает игроков на 4 аутфилдера (LF, LCF, RCF, RF) — ставим четверых, иначе троих (LF, CF, RF)
+  const OF=team.length>=(hasC?10:9)?['LF','LCF','RCF','RF']:['CF','LF','RF'];
+  const POS=['P','C','SS','1B','2B','3B',...OF].filter(p=>hasC||p!=='C').slice(0,Math.min(hasC?10:9,team.length));
+  const n=team.length, M=1<<POS.length, NEG=-1e9;
+  const fp=window.TR?TR.pitcherOf(team):null; // условие «эти игроки — питчеры»: в команде подаёт он
+  const bonus=(i,k)=>!fp||POS[k]!=='P'?0:team[i].p.id===fp?1000:-50;
+  let dp=new Array(M).fill(NEG); dp[0]=0; const choice=[];
+  for(let i=0;i<n;i++){
+    const nd=new Array(M).fill(NEG), ch=new Array(M).fill(-2);
+    for(let m=0;m<M;m++){ if(dp[m]===NEG) continue;
+      if(dp[m]>nd[m]){nd[m]=dp[m];ch[m]=-1;}                       // запасной (EH)
+      for(let k=0;k<POS.length;k++){ if(m&(1<<k)) continue; const m2=m|(1<<k), v=dp[m]+100+fitScore(team[i].p,POS[k])+bonus(i,k);
+        if(v>nd[m2]){nd[m2]=v;ch[m2]=k;} } }
+    choice.push(ch); dp=nd;
+  }
+  let m=0; for(let x=1;x<M;x++) if(dp[x]>dp[m]) m=x;
+  const pos=new Array(n);
+  for(let i=n-1;i>=0;i--){ const k=choice[i][m]; if(k>=0){pos[i]=POS[k]; m&=~(1<<k);} else pos[i]='EH'; }
+  const out=team.map((x,i)=>({...x,pos:pos[i]})), ord=[...POS,'EH'];
+  const res=out.sort((a,b)=>ord.indexOf(a.pos)-ord.indexOf(b.pos)); res.subC=!hasC; return res;
+}
+let TM={sols:[],idx:0,rng:mulberry32(Date.now()%1e9)};
+function teamsPage(){
+  const ps=playersArr(), present=new Set(lsGet(PRESENT_KEY,[]).filter(id=>S.players[id]));
+  const showLv=lsGet('sb.showLv',false), lv=lsGet(LV_KEY,{}), needPC=lsGet('sb.needPC',true);
+  let h=`<div class="pagehead"><span class="eyebrow">${S.league}</span><h1>${T('tmTitle')}</h1><p class="muted">${T('tmSub')}</p></div>
+  <div class="card tm-pick"><div class="tm-bar"><b id="tmCount">${T('tmPresent')(present.size)}</b>
+    <div class="tm-actions"><button class="btn sm" onclick="tmAll(1)">${T('tmAll')}</button><button class="btn sm" onclick="tmAll(0)">${T('tmNone')}</button>
+    <label class="tgl"><input type="checkbox" ${needPC?'checked':''} onchange="lsSet('sb.needPC',this.checked)"> ${T('tmPC')}</label>
+    <label class="tgl"><input type="checkbox" ${showLv?'checked':''} onchange="lsSet('sb.showLv',this.checked);teamsPage()"> ${T('tmLevels')}</label></div></div>
+    ${showLv?`<p class="muted small">${T('tmLevelsHint')}</p>`:''}
+    <div class="tm-grid">`;
+  for(const p of ps){ const st=strengthOf(p), on=present.has(p.id);
+    h+=`<div class="tm-p ${on?'on':''}" onclick="tmToggle('${p.id}',event)">${av(p)}<div class="tm-n"><b>${esc(first(p))}</b><span>#${p.number} · ${mainPos(p)}</span></div>
+      ${showLv&&st.est?`<div class="lv" onclick="event.stopPropagation()"><button onclick="tmLv('${p.id}',-0.5)">−</button><b>${(lv[p.id]??p.level??6.5).toFixed(1)}</b><button onclick="tmLv('${p.id}',0.5)">+</button></div>`
+        :`<span class="tm-s ${st.est?'est':''}" title="${st.est?T('tmEst'):T('avgRating')}">${st.est?'≈':''}${st.v.toFixed(2)}</span>`}
+      <span class="tm-check">✓</span></div>`; }
+  h+=`</div><button class="btn pri big" onclick="tmSplit(true)">${T('tmGo')}</button></div><div id="tmOut"></div>`;
+  app().innerHTML=h;
+  if(TM.sols.length) tmRender();
+}
+function tmToggle(id){ const s=new Set(lsGet(PRESENT_KEY,[])); s.has(id)?s.delete(id):s.add(id); lsSet(PRESENT_KEY,[...s]); TM.sols=[];
+  const el=[...document.querySelectorAll('.tm-p')].find(e=>e.getAttribute('onclick').includes(`'${id}'`)); if(el) el.classList.toggle('on');
+  document.getElementById('tmCount').textContent=T('tmPresent')(s.size); document.getElementById('tmOut').innerHTML=''; }
+function tmAll(on){ lsSet(PRESENT_KEY,on?playersArr().map(p=>p.id):[]); TM.sols=[]; teamsPage(); }
+function tmLv(id,d){ const lv=lsGet(LV_KEY,{}); lv[id]=Math.max(3,Math.min(10,(lv[id]??S.players[id].level??6.5)+d)); lsSet(LV_KEY,lv); TM.sols=[]; teamsPage(); }
+function tmSplit(fresh){
+  const ids=lsGet(PRESENT_KEY,[]).filter(id=>S.players[id]);
+  if(ids.length<4){ toast(T('tmNeed')); return; }
+  if(fresh||!TM.sols.length){ TM.sols=splitTeams(ids.map(id=>({p:S.players[id],s:strengthOf(S.players[id]).v})),TM.rng,lsGet('sb.needPC',true)); TM.idx=0; }
+  else TM.idx=(TM.idx+1)%TM.sols.length;
+  tmRender(); document.getElementById('tmOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const TEAM_DEF=[{name:'Bina Warriors',color:'#D85A30'},{name:'Gilavar Baku',color:'#1f6fc0'}];
+function tmTeams(){ const s=TM.sols[TM.idx]; return [assignPositions(s.A),assignPositions(s.B)]; }
+function tmRender(){
+  const teams=tmTeams(), avg=t=>t.reduce((a,x)=>a+x.s,0)/t.length;
+  const avgF=(t,f)=>t.reduce((a,x)=>a+(f(x)||0),0)/t.length, sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2), rkN=t=>t.filter(x=>isRookie(x.p)).length;
+  const a=avg(teams[0]), b=avg(teams[1]), bal=Math.max(0,Math.round(100-Math.abs(a-b)/Math.max(a,b)*100*4));
+  let h=`<div class="tm-res"><div class="tm-bal"><span>${T('tmBalance')}</span><div class="meter"><i style="width:${bal}%"></i></div><b>${bal}%</b>
+    <span class="muted small">${TM.sols.length>1?`${TM.idx+1}/${TM.sols.length}`:''}</span></div><div class="tm-teams">`;
+  teams.forEach((t,k)=>{ const d=TEAM_DEF[k];
+    h+=`<div class="card tm-team"><div class="tm-head" style="border-color:${d.color}"><i style="background:${d.color}"></i><b>${d.name}</b><span>${T('tmAvg')} ${avg(t).toFixed(2)} · ${t.length}</span></div>
+      <div class="tm-od"><span>${T('rOff')} <b>${sg(avgF(t,x=>x.o))}</b></span><span>${T('rDef')} <b>${sg(avgF(t,x=>x.d))}</b></span>${rkN(t)?`<span>${T('rookie')}: <b>${rkN(t)}</b></span>`:''}</div>`;
+    const ci=t[0]&&t[0].pos==='P'?1:0; t.forEach((x,i)=>{ if(t.subC&&i===ci) h+=`<div class="tm-row tm-subc"><span class="chip">C</span><span class="nm muted">${T('tmSubC')}</span></div>`;
+      h+=`<div class="tm-row" data-peek="${x.p.id}"><span class="chip ${x.pos==='EH'?'':'main'}">${x.pos}</span>${av(x.p)}<span class="nm">${esc(pname(x.p))}</span><span class="no">#${x.p.number}</span>${rt(Math.round(x.s*100)/100)}</div>`; });
+    h+=`</div>`; });
+  h+=`</div><div class="btns center"><button class="btn" onclick="tmSplit(false)">↻ ${T('tmAgain')}</button><button class="btn wa" onclick="tmCopy(this)">${T('tmCopy')}</button></div>
+    ${S.scorer===false?'':`<div class="btns center"><button class="btn pri" onclick="tmScorer()">▶ ${T('tmScorer')}</button><button class="btn" title="${T('tmScorerLink')}" aria-label="${T('tmScorerLink')}" onclick="tmScorerLink()">🔗</button></div>`}</div>`;
+  document.getElementById('tmOut').innerHTML=h;
+}
+// составы → счётчик: передаём в ссылке scorer/#lineup=… (работает и на другом телефоне, если переслать ссылку)
+function tmScorerUrl(){
+  const o={v:1}; tmTeams().forEach((t,k)=>{ o['AB'[k]]={n:TEAM_DEF[k].name,c:TEAM_DEF[k].color,l:t.map(x=>[x.p.id,x.pos])}; });
+  const b64=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return new URL('scorer/#lineup='+b64,location.href.split('#')[0]).href;
+}
+function tmScorer(){ location.href=tmScorerUrl(); }
+async function tmScorerLink(){
+  const u=tmScorerUrl();
+  try{ await navigator.clipboard.writeText(u); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=u; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(_){} ta.remove(); }
+  toast(T('tmLinkCopied'));
+}
+function tmText(){
+  const teams=tmTeams();
+  return teams.map((t,k)=>`⚾ *${TEAM_DEF[k].name}*\n`+(t.subC?[`C   — ${T('tmSubCs')}`]:[]).concat(t.map(x=>`${x.pos.padEnd(3)} #${x.p.number} ${pname(x.p)}`)).join('\n')).join('\n\n')+`\n\n${location.origin}${location.pathname}`;
+}
+async function tmCopy(btn){
+  const txt=tmText();
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(_){} ta.remove(); }
+  toast(T('tmCopied'));
+}
+
+/* =====================================================================
+   2. ДОСТИЖЕНИЯ, РЕКОРДЫ, НАГРАДЫ
+   ===================================================================== */
+const BADGES=[
+  {id:'debut',once:1,ic:'1',tier:1,t:{ru:'Дебют',az:'Debüt',en:'Debut'},d:{ru:'Первая игра',az:'İlk oyun',en:'First game'},game:b=>true},
+  {id:'hit',once:1,ic:'H',tier:1,t:{ru:'Первый хит',az:'İlk hit',en:'First hit'},d:{ru:'Хит в игре',az:'Oyunda hit',en:'A hit in a game'},game:b=>b.H>=1},
+  {id:'hr',once:1,ic:'HR',tier:2,t:{ru:'Первый хоум-ран',az:'İlk homeran',en:'First home run'},d:{ru:'Хоум-ран',az:'Homeran',en:'A home run'},game:b=>b.HR>=1},
+  {id:'multi',ic:'2H',tier:1,t:{ru:'Мульти-хит',az:'Multi-hit',en:'Multi-hit'},d:{ru:'2+ хита за игру',az:'Bir oyunda 2+ hit',en:'2+ hits in a game'},game:b=>b.H>=2},
+  {id:'three',ic:'3H',tier:2,t:{ru:'Три хита',az:'Üç hit',en:'Three hits'},d:{ru:'3+ хита за игру',az:'Bir oyunda 3+ hit',en:'3+ hits in a game'},game:b=>b.H>=3},
+  {id:'perfect',ic:'100',tier:3,t:{ru:'Идеальная бита',az:'Mükəmməl vuruş',en:'Perfect at the plate'},d:{ru:'Хит в каждом выходе (от 3)',az:'Hər çıxışda hit (3+)',en:'A hit every at-bat (3+)'},game:b=>b.AB>=3&&b.H===b.AB},
+  {id:'twohr',ic:'2HR',tier:3,t:{ru:'Два хоум-рана',az:'İki homeran',en:'Two homers'},d:{ru:'2+ HR за игру',az:'Bir oyunda 2+ HR',en:'2+ HR in a game'},game:b=>b.HR>=2},
+  {id:'cycle',ic:'↻',tier:4,t:{ru:'Сайкл',az:'Dövrə',en:'Hit for the cycle'},d:{ru:'Сингл, дабл, трипл и HR в одной игре',az:'Bir oyunda sinql, dabl, tripl və HR',en:'Single, double, triple and HR in one game'},game:b=>b['1B']&&b['2B']&&b['3B']&&b.HR},
+  {id:'rbi5',ic:'5',tier:3,t:{ru:'Пять RBI',az:'Beş RBI',en:'Five RBI'},d:{ru:'5+ RBI за игру',az:'Bir oyunda 5+ RBI',en:'5+ RBI in a game'},game:b=>b.RBI>=5},
+  {id:'star',ic:'★',tier:3,t:{ru:'Звёздная игра',az:'Ulduz oyun',en:'Star game'},d:{ru:'Рейтинг 9.0+',az:'Reytinq 9.0+',en:'Rating 9.0+'},game:b=>b.rating>=9},
+  {id:'mvp',ic:'MVP',tier:2,t:{ru:'Игрок матча',az:'Oyunun ən yaxşısı',en:'Player of the game'},d:{ru:'Лучший рейтинг в игре',az:'Oyunda ən yüksək reytinq',en:'Top rating in a game'},game:(b,g)=>g.mvp===b},
+  {id:'glove',ic:'✋',tier:2,t:{ru:'Надёжная перчатка',az:'Etibarlı əlcək',en:'Sure hands'},d:{ru:'5+ аутов в защите без ошибок',az:'Səhvsiz 5+ müdafiə autu',en:'5+ outs on defense, no errors'},game:b=>(b.PO||0)+(b.A||0)>=5&&!(b.E||0)},
+  {id:'kmaster',ic:'K',tier:2,t:{ru:'Мастер страйк-аутов',az:'Strayk-aut ustası',en:'Strikeout artist'},d:{ru:'3+ страйк-аута на подаче',az:'Pitçer kimi 3+ strayk-aut',en:'3+ strikeouts pitching'},game:b=>(b.PK||0)>=3},
+  {id:'streak3',ic:'3▸',tier:2,t:{ru:'Серия 3',az:'Seriya 3',en:'Streak 3'},d:{ru:'Хит в 3 играх подряд',az:'Ardıcıl 3 oyunda hit',en:'A hit in 3 straight games'},career:p=>maxStreak(p)>=3},
+  {id:'streak5',ic:'5▸',tier:3,t:{ru:'Серия 5',az:'Seriya 5',en:'Streak 5'},d:{ru:'Хит в 5 играх подряд',az:'Ardıcıl 5 oyunda hit',en:'A hit in 5 straight games'},career:p=>maxStreak(p)>=5},
+  {id:'g5',ic:'5G',tier:1,t:{ru:'5 игр',az:'5 oyun',en:'5 games'},d:{ru:'Сыграл 5 игр',az:'5 oyun oynadı',en:'Played 5 games'},career:p=>p.t.G>=5},
+  {id:'g10',ic:'10G',tier:2,t:{ru:'10 игр',az:'10 oyun',en:'10 games'},d:{ru:'Сыграл 10 игр',az:'10 oyun oynadı',en:'Played 10 games'},career:p=>p.t.G>=10},
+  {id:'g20',ic:'20G',tier:3,t:{ru:'20 игр',az:'20 oyun',en:'20 games'},d:{ru:'Сыграл 20 игр',az:'20 oyun oynadı',en:'Played 20 games'},career:p=>p.t.G>=20},
+];
+const BL=x=>x[LANG]||x.en;
+function maxStreak(p){ let m=0,c=0; for(const {b} of p.log){ if(b.H>=1){c++;m=Math.max(m,c)} else c=0 } return m; }
+function badgesOf(p){
+  const got={};
+  for(const bd of BADGES){
+    if(bd.game){ const hit=p.log.find(({game,b})=>bd.game(b,game)); if(hit){ got[bd.id]={date:hit.game.date,count:bd.once?1:p.log.filter(({game,b})=>bd.game(b,game)).length}; } }
+    else if(bd.career&&p.t.G&&bd.career(p)) got[bd.id]={date:p.log[p.log.length-1].game.date,count:1};
+  }
+  return got;
+}
+const badgeIcon=(bd,on)=>`<span class="bdg t${bd.tier} ${on?'':'off'}">${bd.ic}</span>`;
+function badgesBlock(p){
+  if(!p.t.G) return '';
+  const got=badgesOf(p), n=Object.keys(got).length;
+  let h=`<div class="section-title"><h2>${T('bgTitle')}</h2><span class="hint">${T('bgOf')(n,BADGES.length)}</span></div><div class="card bgrid">`;
+  for(const bd of [...BADGES].sort((a,b)=>!!got[b.id]-!!got[a.id])){ const g=got[bd.id];
+    h+=`<div class="bitem ${g?'':'off'}" title="${esc(BL(bd.d))}">${badgeIcon(bd,!!g)}<div><b>${esc(BL(bd.t))}${g&&g.count>1?` ×${g.count}`:''}</b><span>${esc(BL(bd.d))}${g?` · ${fmtDate(g.date,{day:'numeric',month:'short'})}`:''}</span></div></div>`; }
+  return h+'</div>';
+}
+function awardsList(){
+  const ps=playersArr().filter(p=>p.t.G), q=ps.filter(p=>p.t.qual);
+  const top=(arr,f,min)=>{ const s=arr.filter(p=>isFinite(f(p))&&(min==null||f(p)>min)).sort((a,b)=>f(b)-f(a)); return s[0]?{p:s[0],v:f(s[0])}:null; };
+  const def=p=>p.log.reduce((t,{b})=>t+(b.FPO??b.PO??0)*1+(b.A||0)*.8+(b.PK||0)*.5-(b.E||0)*1.5,0)/p.t.G;
+  const prog=p=>{ const r=p.log.map(x=>x.b.rating); if(r.length<6) return NaN; const k=Math.floor(r.length/2), a=r.slice(0,k), b=r.slice(-k); return b.reduce((x,y)=>x+y,0)/k-a.reduce((x,y)=>x+y,0)/k; };
+  return [
+    ['awMVP','awMVPd',top(q,p=>p.t.RAT),v=>v.toFixed(2),'★'],
+    ['awBat','awBatd',top(q,p=>p.t.OPS),avg3,'OPS'],
+    ['awHR','awHRd',top(ps,p=>p.t.HR,0),v=>v,'HR'],
+    ['awRBI','awRBId',top(ps,p=>p.t.RBI,0),v=>v,'RBI'],
+    ['awGlove','awGloved',top(q,def,0),v=>v.toFixed(1),'✋'],
+    ['awIron','awIrond',top(ps,p=>p.t.G),v=>T('games_')(v),'G'],
+    ['awWin','awWind',top(q,p=>p.t.W/(p.t.W+p.t.L||1)),v=>Math.round(v*100)+'%','W'],
+    ['awProg','awProgd',top(ps,prog,0),v=>'+'+v.toFixed(2),'↑'],
+  ];
+}
+function recordsData(){
+  const recs=[], ps=playersArr().filter(p=>p.t.G);
+  const single=(key,label,fmt=v=>v)=>{ let best=null;
+    for(const g of statGames()) for(const b of g.box){ const v=b[key]; if(v>0&&(!best||v>best.v)) best={v,b,g}; }
+    if(best) recs.push({label:T(label),v:fmt(best.v),p:S.players[best.b.player],g:best.g}); };
+  single('H','recH'); single('HR','recHR'); single('RBI','recRBI'); single('R','recR'); single('rating','recRat',v=>v.toFixed(2)); single('PO','recPO');
+  const season=[];
+  const st=ps.map(p=>({p,v:maxStreak(p)})).sort((a,b)=>b.v-a.v)[0]; if(st&&st.v>=2) season.push({label:T('recStreak'),v:T('games_')(st.v),p:st.p});
+  const mh=ps.map(p=>({p,v:p.log.filter(x=>x.b.H>=2).length})).sort((a,b)=>b.v-a.v)[0]; if(mh&&mh.v) season.push({label:T('recMulti'),v:mh.v,p:mh.p});
+  return {recs,season};
+}
+function recordsPage(){
+  let h=periodTabs()+`<div class="pagehead"><span class="eyebrow">${periodName()}</span><h1>${T('rcTitle')}</h1></div>`;
+  if(!statGames().length){ app().innerHTML=h+`<div class="card empty">${T('rcEmpty')}</div>`+badgeGallery(); return; }
+  h+=`<div class="section-title"><h2>${T('rcAwards')}</h2><span class="hint">${T('rcLeader')}</span></div><div class="awards">`;
+  for(const [t,d,w,fmt,ic] of awardsList()){
+    h+=`<div class="card award">${'<span class="aw-ic">'+ic+'</span>'}<div class="aw-t"><b>${T(t)}</b><span>${T(d)}</span></div>
+      ${w?`<a class="aw-p" href="#player-${w.p.id}" data-peek="${w.p.id}">${av(w.p,'m')}<div><b>${esc(pname(w.p))}</b><span>${fmt(w.v)}</span></div></a>`:`<div class="aw-p muted">${T('rcNobody')}</div>`}</div>`; }
+  const {recs,season}=recordsData();
+  h+=`</div><div class="rec-cols"><div><div class="section-title"><h2>${T('rcGame')}</h2></div><div class="card reclist">`;
+  for(const r of recs) h+=`<a class="rec" href="#game-${r.g.id}"><span class="rl">${r.label}</span><b class="rv">${r.v}</b>${av(r.p)}<span class="rp">${esc(pname(r.p))}<i>${fmtDate(r.g.date,{day:'numeric',month:'short'})}</i></span></a>`;
+  h+=`</div></div><div><div class="section-title"><h2>${T('rcSeason')}</h2></div><div class="card reclist">`;
+  for(const r of season) h+=`<a class="rec" href="#player-${r.p.id}"><span class="rl">${r.label}</span><b class="rv">${r.v}</b>${av(r.p)}<span class="rp">${esc(pname(r.p))}</span></a>`;
+  h+=`</div></div></div>`+badgeGallery();
+  app().innerHTML=h;
+}
+function badgeGallery(){
+  const ps=playersArr().filter(p=>p.t.G), owners={};
+  for(const p of ps){ const g=badgesOf(p); for(const id in g) (owners[id]=owners[id]||[]).push(p); }
+  let h=`<div class="section-title"><h2>${T('rcBadges')}</h2><span class="hint">${BADGES.length}</span></div><div class="card bgal">`;
+  for(const bd of BADGES){ const o=owners[bd.id]||[];
+    h+=`<div class="bg-row">${badgeIcon(bd,o.length>0)}<div class="bg-t"><b>${esc(BL(bd.t))}</b><span>${esc(BL(bd.d))}</span></div>
+      <div class="bg-own">${o.length?o.slice(0,8).map(p=>`<a href="#player-${p.id}" data-peek="${p.id}">${av(p)}</a>`).join('')+(o.length>8?`<span class="more">+${o.length-8}</span>`:''):`<span class="muted small">${T('rcNobody')}</span>`}</div></div>`; }
+  return h+'</div>';
+}
+
+/* =====================================================================
+   3. С КЕМ ПОБЕЖДАЕШЬ, МОМЕНТЫ
+   ===================================================================== */
+function chemistry(p){
+  const with_={}, vs={};
+  for(const {game:g,b} of p.log){ if(!g.winner) continue; const won=g.winner===b.team;
+    for(const o of g.box){ if(o.player===p.id) continue; const m=o.team===b.team?with_:vs; const r=m[o.player]=m[o.player]||{g:0,w:0}; r.g++; if(won) r.w++; } }
+  const arr=m=>Object.entries(m).filter(([id,r])=>r.g>=2&&S.players[id]).map(([id,r])=>({p:S.players[id],...r,pc:r.w/r.g}));
+  return {best:arr(with_).sort((a,b)=>b.pc-a.pc||b.g-a.g).slice(0,3),hard:arr(vs).sort((a,b)=>a.pc-b.pc||b.g-a.g).slice(0,3)};
+}
+function chemBlock(p){
+  if(!p.t.G) return '';
+  const {best,hard}=chemistry(p);
+  const row=(x,lbl)=>`<a class="ch-row" href="#player-${x.p.id}" data-peek="${x.p.id}">${av(x.p)}<span class="nm">${esc(pname(x.p))}</span><span class="rec2">${x.w}-${x.g-x.w}</span><span class="pc ${x.pc>=.5?'good':'bad'}">${Math.round(x.pc*100)}%</span></a>`;
+  if(!best.length&&!hard.length) return `<div class="section-title"><h2>${T('chTitle')}</h2></div><div class="card empty">${T('chNone')}</div>`;
+  return `<div class="section-title"><h2>${T('chTitle')}</h2><span class="hint">${T('chHint')}</span></div><div class="ch-cols">
+    <div class="card ch"><h3>${T('chBest')}</h3>${best.map(x=>row(x)).join('')||`<p class="muted small">${T('chNone')}</p>`}</div>
+    <div class="card ch"><h3>${T('chHard')}</h3>${hard.map(x=>row(x)).join('')||`<p class="muted small">${T('chNone')}</p>`}</div></div>`;
+}
+// моменты: g.highlights = [{player, t: секунды в ролике YouTube, type: 'HR'|'3B'|'catch'|..., note?}]
+const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function ytAt(url,t){ const id=ytId(url); return id?`https://youtu.be/${id}?t=${Math.floor(t)}`:url; }
+/* Клипы «скачать момент» (23.11.2026): каждый эпизод — отдельный mp4 в Cloudflare R2 (index.json: clips_base; у игры g.clips=true).
+   Файл: <clips_base>/<id>/<id>_NNN.mp4, NNN — номер розыгрыша n. Нарезка — tools/make_clips.py → .bat на компьютере. */
+window.clipUrl=(g,n)=>S.clips&&g&&g.clips&&n?`${S.clips}/${g.id}/${g.id}_${String(n).padStart(3,'0')}${g.clips>1?'_v'+g.clips:''}.mp4`:'';   // g.clips=2 — клипы с начала эпизода (23.11.2026)
+const clipOfT=(g,t,pid)=>{ const x=(g.plays||[]).find(x=>x.t===t&&(!pid||x.b===pid||x.fpo===pid))||(g.plays||[]).find(x=>x.t===t); return x?clipUrl(g,x.n):''; };
+window.clipA=(url)=>url?`<a class="pb-dl" href="${url}" download title="${T('hlDl')}" aria-label="${T('hlDl')}" onclick="event.stopPropagation()">⬇</a>`:'';
+function hlRow(h,g,showPlayer){
+  const p=S.players[h.player], type=(T('hlTypes')[h.type]||T('hlTypes').play);
+  return `<a class="hl" href="${ytAt(g.video,h.t)}" target="_blank" rel="noopener" data-yt="${ytId(g.video)||''}" data-t="${Math.floor(h.t)}" data-clip="${clipOfT(g,h.t,h.player)}" data-lbl="${esc(type)}${p?' · '+esc(pname(p)):''}"><span class="hl-t">▶ ${fmtT(h.t)}</span><span class="hl-ty">${esc(type)}</span>
+    ${showPlayer&&p?`${av(p)}<span class="nm">${esc(pname(p))}</span>`:`<span class="nm">${fmtDate(g.date,{day:'numeric',month:'short'})}</span>`}${h.note?`<span class="muted small">${esc(h.note)}</span>`:''}</a>`;
+}
+function hlBlock(p){
+  const items=[]; for(const g of S.games) for(const x of (g.highlights||[])) if(x.player===p.id&&g.video) items.push({x,g});
+  if(!items.length) return '';
+  return `<div class="section-title"><h2>${T('hlTitle')}</h2><span class="hint">${items.length}</span></div><div class="card hls">${items.reverse().map(({x,g})=>hlRow(x,g,false)).join('')}</div>`;
+}
+window.gameHighlights=function(g){
+  const hs=(g.highlights||[]).filter(x=>g.video); if(!hs.length) return '';
+  return `<div class="section-title"><h2>${T('hlGame')}</h2><span class="hint">${hs.length}</span></div><div class="card hls">${hs.map(x=>hlRow(x,g,true)).join('')}</div>`;
+};
+window.playerExtras=function(p){
+  const top=`<div class="btns pextra"><button class="btn" onclick="shareCard('${p.id}')">⇪ ${T('shBtn')}</button></div>`;
+  return {top, bottom:badgesBlock(p)+hlBlock(p)+chemBlock(p)};
+};
+/* =====================================================================
+   4. КАРТИНКА КАРТОЧКИ ДЛЯ WHATSAPP / INSTAGRAM (1080×1350)
+   ===================================================================== */
+async function shareCard(id){
+  const p=S.players[id]; if(!p) return;
+  const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="sheet"><div class="sh-h"><b>${T('shTitle')}</b><button class="x" onclick="this.closest('.modal').remove()">×</button></div><div class="sh-img">…</div><div class="btns center" id="shBtns"></div></div>`;
+  m.onclick=e=>{ if(e.target===m) m.remove(); }; document.body.appendChild(m);
+  const blob=await drawCard(p), url=URL.createObjectURL(blob), file=new File([blob],`softball-baku-${p.id}.png`,{type:'image/png'});
+  m.querySelector('.sh-img').innerHTML=`<img src="${url}" alt="">`;
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  const bt=m.querySelector('#shBtns');
+  if(canShare){ const b=document.createElement('button'); b.className='btn wa'; b.textContent=T('shShare'); b.onclick=()=>navigator.share({files:[file],title:pname(p)}).catch(()=>{}); bt.appendChild(b); }
+  const a=document.createElement('a'); a.className='btn'; a.href=url; a.download=file.name; a.textContent=T('shDownload'); bt.appendChild(a);
+}
+// Итоги игры одной картинкой (1080×1350) — для WhatsApp и Instagram
+async function shareGame(id){
+  const g=S.games.find(x=>x.id===id); if(!g) return;
+  const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="sheet"><div class="sh-h"><b>${T('shGameT')}</b><button class="x" onclick="this.closest('.modal').remove()">×</button></div><div class="sh-img">…</div><div class="btns center" id="shBtns"></div></div>`;
+  m.onclick=e=>{ if(e.target===m) m.remove(); }; document.body.appendChild(m);
+  const blob=await drawGameCard(g), url=URL.createObjectURL(blob), file=new File([blob],`softball-baku-${g.id}.png`,{type:'image/png'});
+  m.querySelector('.sh-img').innerHTML=`<img src="${url}" alt="">`;
+  const bt=m.querySelector('#shBtns');
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ const b=document.createElement('button'); b.className='btn wa'; b.textContent=T('shShare'); b.onclick=()=>navigator.share({files:[file],title:`${g.teams.A.name} ${g.score.A}:${g.score.B} ${g.teams.B.name}`}).catch(()=>{}); bt.appendChild(b); }
+  const a=document.createElement('a'); a.className='btn'; a.href=url; a.download=file.name; a.textContent=T('shDownload'); bt.appendChild(a);
+}
+window.shareGame=shareGame;
+async function drawGameCard(g){
+  const W=1080,H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  try{ await Promise.all(['900 italic 80px Inter','800 40px Inter','700 30px Inter'].map(f=>document.fonts.load(f))); }catch(e){}
+  const F=(w,s,it)=>`${it?'italic ':''}${w} ${s}px Inter, "Inter Display", system-ui, sans-serif`;
+  const fit=(txt,max,w,size,it)=>{ let z=size; do{ x.font=F(w,z,it); z-=2; }while(x.measureText(txt).width>max&&z>14); };
+  const M=70;
+  const bg=x.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#16263f'); bg.addColorStop(.6,'#0b1626'); bg.addColorStop(1,'#060d18'); x.fillStyle=bg; x.fillRect(0,0,W,H);
+  x.save(); x.globalAlpha=.035; x.strokeStyle='#fff'; x.lineWidth=3; for(let i=-H;i<W+H;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i-H*.47,H);x.stroke();} x.restore();
+  ['#D85A30','#EF9F27','#1f6fc0'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(i*W/3,0,W/3,14);});
+  // бренд и дата
+  x.textAlign='left'; drawBall(x,M+22,95,24); x.fillStyle='#eef2f8'; x.font=F(800,40); x.fillText('SOFTBALL',M+60,108); x.fillStyle='#EF9F27'; x.fillText('BAKU',x.measureText('SOFTBALL ').width+M+60,108);
+  x.textAlign='right'; x.fillStyle='#8fa0b8'; x.font=F(700,30); x.fillText(fmtDate(g.date),W-M,104);
+  x.textAlign='left'; x.fillStyle='#EF9F27'; x.font=F(800,28); x.letterSpacing='6px'; x.fillText(T('shFinal').toUpperCase(),M,200); x.letterSpacing='0px';
+  // счёт
+  const win=g.winner||(g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null);
+  ['A','B'].forEach((k,i)=>{ const y=235+i*150, t=g.teams[k], w=win===k;
+    x.fillStyle=t.color||'#8fa0b8'; roundRect(x,M,y+14,14,104,7); x.fill();
+    x.textAlign='right'; x.fillStyle=w?'#EF9F27':'#c9d3e1'; x.font=F(900,130,1); const sc=String(g.score[k]); x.fillText(sc,W-M,y+114); const sw=x.measureText(sc).width;
+    x.textAlign='left'; x.fillStyle=w?'#ffffff':'#aeb9c9'; fit(t.name,W-2*M-sw-80,900,70,1); x.fillText(t.name,M+44,y+92); });
+  // счёт по иннингам
+  const LA=(g.linescore&&g.linescore.A)||[], LB=(g.linescore&&g.linescore.B)||[], n=Math.max(LA.length,LB.length);
+  let y0=545;
+  if(n){ roundRect(x,M,y0,W-2*M,176,20); x.fillStyle='rgba(255,255,255,.04)'; x.fill();
+    const nameW=250, rW=90, cw=(W-2*M-nameW-rW-30)/n, fs=n>9?26:32;
+    x.textAlign='center'; x.fillStyle='#5f6f88'; x.font=F(700,22);
+    for(let i=0;i<n;i++) x.fillText(String(i+1),M+nameW+cw*i+cw/2,y0+40);
+    x.fillText('R',W-M-rW/2-10,y0+40);
+    ['A','B'].forEach((k,r)=>{ const yy=y0+92+r*56, L=k==='A'?LA:LB;
+      x.textAlign='left'; x.fillStyle=g.teams[k].color||'#8fa0b8'; roundRect(x,M+22,yy-24,8,30,4); x.fill();
+      x.fillStyle='#eef2f8'; fit(g.teams[k].name,nameW-60,800,28); x.fillText(g.teams[k].name,M+42,yy);
+      x.textAlign='center'; x.font=F(800,fs);
+      for(let i=0;i<n;i++){ const v=L[i]; x.fillStyle=v?'#ffffff':'#5f6f88'; x.fillText(v==null?'–':String(v),M+nameW+cw*i+cw/2,yy); }
+      x.fillStyle=win===k?'#EF9F27':'#ffffff'; x.font=F(900,36); x.fillText(String(g.score[k]),W-M-rW/2-10,yy+2); }); }
+  // игрок матча и лучшие
+  const box=(g.box||[]).filter(b=>b.rating!=null&&S.players[b.player]).sort((a,b)=>b.rating-a.rating||b.RBI-a.RBI);
+  const line=b=>{ const a=[`${b.H}/${b.AB}`]; if(b.HR) a.push(`${b.HR} HR`); if(b.RBI) a.push(`${b.RBI} RBI`); if(b.R) a.push(`${b.R} R`); if(b.BB) a.push(`${b.BB} BB`); return a.join(' · '); };
+  const badge=(v,X,Y,w,h,fs)=>{ x.fillStyle=rFillCanvas(x,v,X,Y,w,h); roundRect(x,X,Y,w,h,h*.22); x.fill(); x.fillStyle='#fff'; x.textAlign='center'; x.font=F(900,fs*.8,1); x.fillText(v.toFixed(2),X+w/2,Y+h/2+fs*.28); };
+  const face=async(p,cx,cy,r,ring)=>{ const img=await loadImg(p.photo);
+    x.save(); x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.closePath(); x.fillStyle='#14233a'; x.fill(); x.clip();
+    if(img) x.drawImage(img,cx-r,cy-r,r*2,r*2); else { x.fillStyle='#EF9F27'; x.font=F(900,r*.9,1); x.textAlign='center'; x.fillText(String(p.number),cx,cy+r*.32); }
+    x.restore(); x.lineWidth=ring; x.strokeStyle='#EF9F27'; x.beginPath(); x.arc(cx,cy,r+ring/2,0,Math.PI*2); x.stroke(); };
+  const mvp=g.mvp&&box.includes(g.mvp)?g.mvp:box[0];
+  if(mvp){ const p=S.players[mvp.player], Y=752;
+    roundRect(x,M,Y,W-2*M,250,24); const mg=x.createLinearGradient(M,Y,W-M,Y+250); mg.addColorStop(0,'rgba(239,159,39,.16)'); mg.addColorStop(1,'rgba(239,159,39,.03)'); x.fillStyle=mg; x.fill();
+    x.lineWidth=2; x.strokeStyle='rgba(239,159,39,.45)'; roundRect(x,M,Y,W-2*M,250,24); x.stroke();
+    await face(p,M+135,Y+125,92,7);
+    x.textAlign='left'; x.fillStyle='#EF9F27'; x.font=F(800,26); x.letterSpacing='5px'; x.fillText(('★ '+T('mvp')).toUpperCase(),M+260,Y+66); x.letterSpacing='0px';
+    x.fillStyle='#ffffff'; fit(pname(p),W-2*M-260-200,900,58,1); x.fillText(pname(p),M+260,Y+135);
+    x.fillStyle=g.teams[mvp.team].color||'#8fa0b8'; x.beginPath(); x.arc(M+270,Y+183,9,0,Math.PI*2); x.fill();
+    x.fillStyle='#c9d3e1'; x.font=F(700,30); x.fillText(`#${p.number} · ${mvp.pos||''} · ${line(mvp)}`,M+292,Y+194);
+    badge(mvp.rating,W-M-180,Y+75,150,100,64);
+    const rest=box.filter(b=>b!==mvp).slice(0,3);
+    if(rest.length){ x.textAlign='left'; x.fillStyle='#8fa0b8'; x.font=F(800,22); x.letterSpacing='4px'; x.fillText(T('shBest').toUpperCase(),M,Y+294); x.letterSpacing='0px'; }
+    for(let i=0;i<rest.length;i++){ const b=rest[i], q=S.players[b.player], yy=Y+346+i*72;
+      x.textAlign='left'; x.fillStyle='#5f6f88'; x.font=F(900,30,1); x.fillText(String(i+2),M+6,yy+10);
+      await face(q,M+82,yy,28,3);
+      x.fillStyle=g.teams[b.team].color||'#8fa0b8'; roundRect(x,M+126,yy-22,6,44,3); x.fill();
+      x.textAlign='left'; x.fillStyle='#eef2f8'; fit(pname(q),360,800,32); x.fillText(pname(q),M+146,yy+11);
+      x.textAlign='right'; x.fillStyle='#8fa0b8'; x.font=F(700,26); x.fillText(line(b),W-M-130,yy+10);
+      badge(b.rating,W-M-104,yy-27,104,54,34); }
+  } else if(g.video){ x.textAlign='center'; x.fillStyle='#8fa0b8'; x.font=F(700,34); x.fillText('▶ YouTube · @softball_baku',W/2,900); }
+  x.textAlign='center'; x.fillStyle='#5f6f88'; x.font=F(700,24); x.fillText((location.host+location.pathname).replace(/\/$/,''),W/2,1322);
+  return await new Promise(r=>c.toBlob(r,'image/png'));
+}
+function loadImg(src){ return new Promise(r=>{ if(!src) return r(null); const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; }); }
+async function drawCard(p){
+  const W=1080,H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  try{ await Promise.all(['900 italic 80px Inter','800 40px Inter','700 30px Inter'].map(f=>document.fonts.load(f))); }catch(e){}
+  const F=(w,s,it)=>`${it?'italic ':''}${w} ${s}px Inter, "Inter Display", system-ui, sans-serif`;
+  // фон
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#16263f'); g.addColorStop(.6,'#0b1626'); g.addColorStop(1,'#060d18'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.save(); x.globalAlpha=.035; x.strokeStyle='#fff'; x.lineWidth=3; for(let i=-H;i<W+H;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i-H*.47,H);x.stroke();} x.restore();
+  ['#D85A30','#EF9F27','#1f6fc0'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(i*W/3,0,W/3,14);});
+  // номер-водяной знак
+  x.font=F(900,560,1); x.fillStyle='rgba(239,159,39,.08)'; x.textAlign='right'; x.fillText(String(p.number),W+20,560);
+  // бренд
+  x.textAlign='left'; drawBall(x,92,95,24); x.fillStyle='#eef2f8'; x.font=F(800,40); x.fillText('SOFTBALL',130,108); x.fillStyle='#EF9F27'; x.fillText('BAKU',x.measureText('SOFTBALL ').width+130,108);
+  // фото
+  const cx=W/2, cy=470, r=230, img=await loadImg(p.photo);
+  x.save(); x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.closePath(); x.fillStyle='#14233a'; x.fill(); x.clip();
+  if(img) x.drawImage(img,cx-r,cy-r,r*2,r*2); else { x.fillStyle='#EF9F27'; x.font=F(900,200,1); x.textAlign='center'; x.fillText(String(p.number),cx,cy+70); }
+  x.restore(); x.lineWidth=10; x.strokeStyle='#EF9F27'; x.beginPath(); x.arc(cx,cy,r+5,0,Math.PI*2); x.stroke();
+  // имя
+  x.textAlign='center'; x.fillStyle='#ffffff'; x.font=F(900,96,1); x.fillText(first(p),cx,850);
+  if(last(p)){ x.fillStyle='#8fa0b8'; x.font=F(800,44); x.letterSpacing='8px'; x.fillText(last(p).toUpperCase(),cx,915); x.letterSpacing='0px'; }
+  x.fillStyle='#EF9F27'; x.font=F(800,36); x.fillText(`#${p.number} · ${POS_NAMES[LANG][mainPos(p)]||mainPos(p)}`,cx,985);
+  // рейтинг и статистика
+  const t=p.t;
+  if(t.G){
+    const rv=Math.round(t.RAT*100)/100, rc=getComputedStyle(document.documentElement).getPropertyValue('--r-'+rclass(rv)).trim()||'#2fae66';
+    x.fillStyle=rFillCanvas(x,rv,cx-120,1030,240,110); roundRect(x,cx-120,1030,240,110,22); x.fill(); x.fillStyle='#fff'; x.font=F(900,74,1); x.fillText(rv.toFixed(2),cx,1112);
+    const st=[[T('G'),t.G],['AVG',avg3(t.AVG)],['OPS',avg3(t.OPS)],['HR',t.HR],['RBI',t.RBI]], w=W/st.length;
+    st.forEach(([k,v],i)=>{ x.fillStyle='#ffffff'; x.font=F(900,48); x.fillText(String(v),w*i+w/2,1225); x.fillStyle='#8fa0b8'; x.font=F(700,24); x.fillText(String(k).toUpperCase(),w*i+w/2,1262); });
+  } else {
+    x.fillStyle='#8fa0b8'; x.font=F(700,34); x.fillText(T('shSeason')({season:S.season,start:fromDate(S.start)}),cx,1100);
+  }
+  x.fillStyle='#5f6f88'; x.font=F(700,24); x.fillText((location.host+location.pathname).replace(/\/$/,''),cx,1318);
+  return await new Promise(r=>c.toBlob(r,'image/png'));
+}
+function roundRect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+
+/* =====================================================================
+   5. ДЕМО-РЕЖИМ: ?demo=1 — синтетические игры из настоящего состава
+   ===================================================================== */
+window.DEMO_MODE=/[?&]demo=1\b/.test(location.search);
+window.makeDemoGames=function(players){
+  const rnd=mulberry32(2027), skill={}; players.forEach(p=>skill[p.id]=.26+rnd()*.3);
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const dates=['2027-01-03','2027-01-10','2027-01-17','2027-01-24','2027-01-31','2027-02-07','2027-02-14','2027-02-21'];
+  const vid='https://youtu.be/GVoWwZC3y9Y';
+  return dates.map((d,gi)=>{
+    const pres=shuffle(players,rnd).slice(0,15+Math.floor(rnd()*5));
+    const sol=splitTeams(pres.map(p=>({p,s:5+skill[p.id]*6})),rnd,true)[0];
+    const teams={A:assignPositions(sol.A),B:assignPositions(sol.B)}, box=[], hl=[];
+    const kBy={A:0,B:0};
+    for(const k of ['A','B']) for(const x of teams[k]){
+      const b={player:x.p.id,team:k,pos:x.pos,PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,BB:0,K:0,R:0,RBI:0,SB:0,PO:0,A:0,E:0,FPO:0,KPO:0,PK:0};
+      b.PA=3+Math.floor(rnd()*2.4);
+      for(let i=0;i<b.PA;i++){ const r=rnd();
+        if(r<skill[x.p.id]){ const h=rnd(), t=h<.58?'1B':h<.8?'2B':h<.87?'3B':'HR'; b[t]++; b.H++; b.AB++;
+          if(t==='HR'||t==='3B'||(t==='2B'&&rnd()<.3)) hl.push({player:x.p.id,t:Math.floor(60+rnd()*3500),type:t}); }
+        else if(r<skill[x.p.id]+.08) b.BB++;
+        else { b.AB++; if(rnd()<.22){ b.K++; kBy[k]++; } } }
+      b.R=Math.min(b.H+b.BB,Math.floor(rnd()*(b.H+b.BB+1))); b.RBI=b.HR+Math.floor(rnd()*(b.H+1)); if(rnd()<.12) b.SB=1;
+      const inf=['1B','2B','3B','SS','P'].includes(x.pos), of=['LF','LCF','CF','RCF','RF','SF'].includes(x.pos);
+      if(x.pos==='1B'){ b.PO=3+Math.floor(rnd()*4); b.FPO=Math.floor(rnd()*2); }
+      else if(of){ b.FPO=Math.floor(rnd()*3.2); b.PO=b.FPO; if(b.FPO>=1&&rnd()<.4) hl.push({player:x.p.id,t:Math.floor(60+rnd()*3500),type:'catch'}); }
+      else if(inf){ b.A=Math.floor(rnd()*4); b.FPO=Math.floor(rnd()*2); b.PO=b.FPO; }
+      if(rnd()<.1) b.E=1;
+      box.push(b); }
+    for(const k of ['A','B']){ const o=k==='A'?'B':'A', c=box.find(b=>b.team===k&&b.pos==='C'), pi=box.find(b=>b.team===k&&b.pos==='P');
+      if(c){ c.KPO=kBy[o]; c.PO+=kBy[o]; } if(pi) pi.PK=kBy[o]; }
+    const sc={A:box.filter(b=>b.team==='A').reduce((t,b)=>t+b.R,0),B:box.filter(b=>b.team==='B').reduce((t,b)=>t+b.R,0)};
+    if(sc.A===sc.B){ const b=pick(box.filter(b=>b.team==='A')); b.R++; sc.A++; }
+    const ls={A:Array(7).fill(0),B:Array(7).fill(0)}; for(const k of ['A','B']) for(let i=0;i<sc[k];i++) ls[k][Math.floor(rnd()*7)]++;
+    hl.sort((a,b)=>a.t-b.t);
+    return {id:d,date:d,venue:'Amirajan, Baku',video:vid,image:'games/2026-11-01.jpg',teams:{A:{name:'Bina Warriors',color:'#D85A30'},B:{name:'Gilavar Baku',color:'#1f6fc0'}},linescore:ls,score:sc,box,highlights:hl.slice(0,8)};
+  });
+};
+
+/* ---------- страницы правил подключаются из rules.js ---------- */
+window.FEATURE_ROUTES={teams:teamsPage,records:recordsPage,rules:id=>window.rulesPage?rulesPage(id):home()};
+
+/* мяч-логотип для картинок (canvas) */
+function drawBall(x,cx,cy,r){
+  x.save(); x.translate(cx,cy); x.rotate(-25*Math.PI/180); const k=r/46; x.scale(k,k); x.translate(-50,-50);
+  const g=x.createRadialGradient(38,32,0,38,32,75); g.addColorStop(0,'#fff'); g.addColorStop(.62,'#f1ede4'); g.addColorStop(1,'#c9c2b3');
+  x.beginPath(); x.arc(50,50,46,0,Math.PI*2); x.fillStyle=g; x.fill(); x.clip();
+  x.lineCap='round'; x.globalAlpha=.55; x.strokeStyle='#c9302c'; x.lineWidth=2.4; x.stroke(new Path2D(BALL_SEAM));
+  x.globalAlpha=1; x.strokeStyle='#d2312b'; x.lineWidth=3.6; x.stroke(new Path2D(BALL_ST)); x.restore();
+}
+/* Плеер моментов прямо на сайте (встроенный YouTube).
+   Ссылка youtu.be?t= в приложении YouTube часто перескакивает на место, где человек остановился в прошлый раз,
+   а встроенный плеер всегда начинает с нужной секунды. Кнопки «Предыдущий / Следующий» — по списку моментов. */
+const HL_LEN=30; // сколько секунд показывать один момент
+let HLP=null;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.hl[data-yt]'); if(!a||!a.dataset.yt||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault();
+  const list=[...a.closest('.hls').querySelectorAll('a.hl[data-yt]')];
+  HLP={list,i:list.indexOf(a)}; hlShow();
+});
+function hlShow(){
+  const a=HLP.list[HLP.i], id=a.dataset.yt, t=+a.dataset.t, n=HLP.list.length;
+  const src=`https://www.youtube-nocookie.com/embed/${id}?start=${t}&end=${t+HL_LEN}&autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+  let m=document.querySelector('.hlp'); if(!m){ m=document.createElement('div'); m.className='hlp full';
+    m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-x]')) hlClose(); }); document.body.appendChild(m);
+    document.documentElement.classList.add('hlp-open'); hlFull(m,true); }
+  m.innerHTML=`<div class="hlp-box"><div class="hlp-top"><span class="hl-t">▶ ${fmtT(t)}</span><b>${a.dataset.lbl}</b><span class="hlp-n">${HLP.i+1}/${n}</span><button class="hlp-fs" onclick="hlFull(document.querySelector('.hlp'))" aria-label="⛶" title="⛶">${m.classList.contains('full')?'⤡':'⛶'}</button><button class="hlp-x" data-x aria-label="×">×</button></div>
+    <div class="hlp-v"><iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${a.dataset.lbl}"></iframe></div>
+    <div class="hlp-nav"><button class="btn" ${HLP.i?'':'disabled'} onclick="hlGo(-1)">‹ ${T('hlPrev')}</button>
+      <a class="btn" href="${a.href}" target="_blank" rel="noopener">${T('hlOpen')}</a>${a.dataset.clip?`<a class="btn pri" href="${a.dataset.clip}" download>⬇ ${T('hlDl')}</a>`:''}
+      <button class="btn" ${HLP.i<n-1?'':'disabled'} onclick="hlGo(1)">${T('hlNext')} ›</button></div></div>`;
+}
+function hlGo(d){ if(!HLP) return; HLP.i=Math.max(0,Math.min(HLP.list.length-1,HLP.i+d)); hlShow(); }
+/* Плеер на весь экран (23.11.2026): при открытии — настоящий полноэкранный режим (Android, компьютер) + попытка повернуть в альбомную;
+   на iPhone полноэкранный режим для страницы недоступен — плеер просто занимает весь экран (класс .full), видео можно развернуть кнопкой YouTube. */
+function hlFull(m,on){
+  if(!m) return; if(on===undefined) on=!m.classList.contains('full');
+  m.classList.toggle('full',on);
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(on&&!fsEl){ const rq=m.requestFullscreen||m.webkitRequestFullscreen; if(rq){ try{ const p=rq.call(m); p&&p.then&&p.then(()=>{ try{ screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{}); }catch(e){} }).catch(()=>{}); }catch(e){} } }
+  if(!on&&fsEl){ m.dataset.fsWas=''; try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} }
+  const b=m.querySelector('.hlp-fs'); if(b) b.textContent=on?'⤡':'⛶';
+}
+function hlClose(){ const m=document.querySelector('.hlp'); if(m) hlFull(m,false);
+  try{ screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock(); }catch(e){}
+  m?.remove(); document.documentElement.classList.remove('hlp-open'); HLP=null; }
+document.addEventListener('fullscreenchange',()=>{ const m=document.querySelector('.hlp'); if(m&&!document.fullscreenElement&&m.dataset.fsWas) hlClose(); if(m) m.dataset.fsWas=document.fullscreenElement?'1':''; });
+document.addEventListener('keydown',e=>{ if(!HLP) return; if(e.key==='Escape') hlClose(); if(e.key==='ArrowRight') hlGo(1); if(e.key==='ArrowLeft') hlGo(-1); });
+
+/* Подробный протокол: g.plays = [{n,i,h:'T'|'B',b,r,o,s:[A,B],t?,f?:[ids],e?:[ids],sc?:[ids],dp?,note?}]
+   По половинам иннингов, свёрнуто; у розыгрыша кнопка ▶ (встроенный плеер с нужной секунды, если у игры есть видео). */
+window.gamePlays=function(g){
+  const P=g.plays; if(!P||!P.length) return '';
+  const nm=id=>{const p=S.players[id]; return p?esc(pname(p)):esc(id||'?');}, R=T('pbR'), yt=g.video?ytId(g.video):null;
+  const halves=[]; for(const x of P){ const k=x.i+x.h; let hf=halves[halves.length-1]; if(!hf||hf.k!==k){hf={k,i:x.i,h:x.h,list:[]};halves.push(hf);} hf.list.push(x); }
+  let prev=[0,0], h=`<div class="section-title"><h2>${T('pbT')}</h2><span class="hint"><a href="javascript:void 0" onclick="pbToggle(this)" data-open="0">${T('pbAll')}</a></span></div><div class="card pbp hls">`;
+  for(const hf of halves){
+    const team=hf.h==='T'?'A':'B', col=g.teams[team].color;
+    const runs=hf.list.reduce((s,x)=>s+(x.sc?x.sc.length:0),0), hits=hf.list.filter(x=>['1B','2B','3B','HR'].includes(x.r)).length;
+    h+=`<details class="pb-half"><summary><i style="background:${col}"></i><b>${hf.i} ${T('pbInn')} · ${hf.h==='T'?T('pbTop'):T('pbBot')}</b><span class="pb-tm">${esc(g.teams[team].name)}</span><span class="pb-sum">${T('pbRuns')(runs)} · ${T('pbHits')(hits)}</span></summary>`;
+    for(const x of hf.list){
+      const hit=['1B','2B','3B','HR'].includes(x.r), bad=['GO','FO','K','FC','RUN','SAC'].includes(x.r);
+      let d=`<b>${nm(x.b)}</b> — <span class="pb-r ${hit?'hit':bad?'out':'on'}">${R[x.r]||x.r}</span>`;
+      if(x.f&&x.f.length) d+=` <span class="muted">(${x.f.length===1&&x.r!=='1B'?`${nm(x.f[0])}, ${T('pbSelf')}`:x.f.map(nm).join(' → ')})</span>`;
+      if(x.note==='out') d+=` · ${T('pbOutBases')}`;
+      if(x.e&&x.e.length) d+=` · <span class="pb-e">${T('pbErr')}: ${x.e.map((id,k)=>nm(id)+(x.eb&&x.eb[k]>1?` (${x.eb[k]>=3?'3+':x.eb[k]} ${T('pbBases')})`:'')).join(', ')}</span>`;
+      if(x.dp) d+=` · <b>${T('pbDP')}</b>`;
+      if(x.sc&&x.sc.length) d+=`<div class="pb-sc">${T('pbScored')}: ${x.sc.map(nm).join(', ')}</div>`;
+      const scored=x.s[0]!==prev[0]||x.s[1]!==prev[1]; prev=x.s;
+      const play=yt&&x.t!=null?`<a class="hl pb-play" href="${ytAt(g.video,x.t)}" target="_blank" rel="noopener" data-yt="${yt}" data-t="${x.t}" data-clip="${clipUrl(g,x.n)}" data-lbl="${hf.i}${hf.h==='T'?'▲':'▼'} · ${nm(x.b)} — ${R[x.r]||x.r}">▶ ${fmtT(x.t)}</a>${clipA(clipUrl(g,x.n))}`:'';
+      h+=`<div class="pb-row">${play}<div class="pb-d">${d}</div><div class="pb-st"><span class="pb-o">${'●'.repeat(Math.min(3,x.o))}${'○'.repeat(Math.max(0,3-x.o))}</span><span class="pb-s ${scored?'on':''}">${x.s[0]}:${x.s[1]}</span></div></div>`;
+    }
+    h+=`</details>`;
+  }
+  return h+`</div>`;
+};
+window.pbToggle=function(a){ const open=a.dataset.open!=='1'; document.querySelectorAll('.pb-half').forEach(d=>d.open=open); a.dataset.open=open?'1':'0'; a.textContent=open?T('pbNone'):T('pbAll'); };
+
+/* цвет плашки рейтинга для canvas: 9+ — градиент */
+function rFillCanvas(x,v,X,Y,w,h){
+  const c=rclass(v), cs=getComputedStyle(document.documentElement);
+  if(c==='elite'){ const g=x.createLinearGradient(X,Y,X+w,Y+h); g.addColorStop(0,cs.getPropertyValue('--r-elite-a').trim()||'#22d3ee'); g.addColorStop(1,cs.getPropertyValue('--r-elite-b').trim()||'#8b5cf6'); return g; }
+  return cs.getPropertyValue('--r-'+c).trim()||'#2fae66';
+}
+;
+/* ==== rules.js ==== */
+// Softball Baku — страница «Правила»: основы софтбола, позиции, термины статистики, как считается рейтинг.
+'use strict';
+const RULES={
+ ru:{title:'Правила софтбола',sub:'Коротко и понятно: для новичков и для тех, кто хочет разобраться в статистике.',
+  sec:[
+   ['Коротко об игре',`<p>Две команды по очереди нападают и защищаются. Нападающая команда бьёт по мячу и бежит по базам против часовой стрелки: <b>1-я → 2-я → 3-я → дом</b>. Каждый игрок, добежавший до дома, приносит команде <b>ран</b> (очко).</p>
+    <p>Защита старается сделать <b>три аута</b>, после этого команды меняются. Когда обе команды отбили, заканчивается <b>иннинг</b>. Побеждает тот, кто набрал больше ранов.</p>`],
+   ['Отбивание',`<ul><li><b>Страйк</b>: питчер подаёт мяч по дуге, и мяч упал на пластину (если бэттер не отбил) или бэттер промахнулся. 3 страйка — <b>страйк-аут</b>.</li>
+    <li><b>Бол</b>: мяч упал мимо пластины, и бэттер не бил. 4 бола — бэттер идёт на 1-ю базу (<b>BB</b>).</li>
+    <li><b>Фол</b>: мяч улетел за линии поля. Считается страйком, но третьим страйком быть не может.</li>
+    <li><b>Хит</b>: удар, после которого бэттер сам добежал до базы. Сингл, дабл, трипл, а <b>хоум-ран</b> — когда он обежал все базы.</li></ul>`],
+   ['Как делают аут',`<ul><li><b>Страйк-аут</b>: три страйка.</li><li><b>Флай-аут</b>: защитник поймал мяч с лёту.</li>
+    <li><b>Форс-аут</b>: бегун обязан бежать на следующую базу, а мяч оказался там раньше.</li><li><b>Тэг-аут</b>: бегуна коснулись мячом, когда он не на базе.</li></ul>
+    <p>Если флай поймали, бегун должен сначала вернуться на свою базу и только потом бежать дальше.</p>`],
+   ['Наши правила',`<p class="muted">Количество иннингов, счёт на подаче, правило досрочного окончания при большом разрыве — этот раздел заполним вместе с организаторами.</p>`]
+  ]},
+ az:{title:'Softbol qaydaları',sub:'Qısa və aydın: yeni başlayanlar və statistikanı anlamaq istəyənlər üçün.',
+  sec:[
+   ['Oyun haqqında qısaca',`<p>İki komanda növbə ilə hücum və müdafiə edir. Hücum edən komanda topu vurur və bazalar üzrə saat əqrəbinin əksinə qaçır: <b>1-ci → 2-ci → 3-cü → ev</b>. Evə çatan hər oyunçu komandaya <b>ran</b> (xal) qazandırır.</p>
+    <p>Müdafiə <b>üç aut</b> etməyə çalışır, bundan sonra komandalar yerlərini dəyişir. Hər iki komanda vurduqdan sonra <b>inninq</b> bitir. Daha çox ran toplayan qalib gəlir.</p>`],
+   ['Vuruş',`<ul><li><b>Strayk</b>: pitçer topu qövslə atır və top lövhənin üstünə düşdü (vuruşçu vurmadısa) və ya vuran yayındı. 3 strayk — <b>strayk-aut</b>.</li>
+    <li><b>Bol</b>: top lövhədən kənara düşdü və vuruşçu vurmadı. 4 bol — vuran 1-ci bazaya gedir (<b>BB</b>).</li>
+    <li><b>Faul</b>: top meydanın xətlərindən kənara uçdu. Strayk sayılır, amma üçüncü strayk ola bilməz.</li>
+    <li><b>Hit</b>: vurandan sonra oyunçu özü bazaya çatır. Sinql, dabl, tripl, <b>homeran</b> isə bütün bazaları dolananda.</li></ul>`],
+   ['Aut necə edilir',`<ul><li><b>Strayk-aut</b>: üç strayk.</li><li><b>Flay-aut</b>: müdafiəçi topu havada tutdu.</li>
+    <li><b>Fors-aut</b>: qaçan növbəti bazaya qaçmalıdır, top isə ora daha tez çatdı.</li><li><b>Teq-aut</b>: qaçana baza üzərində olmayanda topla toxundular.</li></ul>
+    <p>Flay tutulubsa, qaçan əvvəlcə öz bazasına qayıtmalı, sonra irəli qaça bilər.</p>`],
+   ['Bizim qaydalar',`<p class="muted">İnninqlərin sayı, atışda hesab, böyük fərqdə oyunun vaxtından əvvəl bitməsi — bu bölməni təşkilatçılarla birlikdə dolduracağıq.</p>`]
+  ]},
+ en:{title:'Softball rules',sub:'Short and clear: for newcomers and for anyone who wants to understand the stats.',
+  sec:[
+   ['The game in brief',`<p>Two teams take turns batting and fielding. The batting team hits the ball and runs the bases counter-clockwise: <b>1st → 2nd → 3rd → home</b>. Every player who reaches home scores a <b>run</b>.</p>
+    <p>The fielding team tries to make <b>three outs</b>, then the teams switch. When both teams have batted, the <b>inning</b> is over. The team with more runs wins.</p>`],
+   ['Batting',`<ul><li><b>Strike</b>: the pitch is thrown in an arc and lands on the plate (if the batter doesn't hit it), or the batter swings and misses. 3 strikes — <b>strikeout</b>.</li>
+    <li><b>Ball</b>: the pitch lands off the plate and the batter doesn't swing. 4 balls — the batter walks to first base (<b>walk</b>).</li>
+    <li><b>Foul</b>: the ball goes outside the foul lines. It counts as a strike, but can't be the third one.</li>
+    <li><b>Hit</b>: the batter reaches base on his own. Single, double, triple — and a <b>home run</b> when he rounds all the bases.</li></ul>`],
+   ['How outs are made',`<ul><li><b>Strikeout</b>: three strikes.</li><li><b>Fly out</b>: a fielder catches the ball in the air.</li>
+    <li><b>Force out</b>: the runner has to advance, and the ball gets to the base first.</li><li><b>Tag out</b>: the runner is touched with the ball while off a base.</li></ul>
+    <p>After a caught fly ball, runners must go back to their base before advancing.</p>`],
+   ['Our house rules',`<p class="muted">Number of innings, pitch count, mercy rule for big leads — we'll fill this in together with the organizers.</p>`]
+  ]}
+};
+const GLOSS={
+ ru:{t:'Термины статистики',items:[['AB','выходы на биту без BB'],['H','хиты'],['1B / 2B / 3B','сингл / дабл / трипл'],['HR','хоум-раны'],['BB','4 бола — бэттер проходит на 1-ю базу'],['K','страйк-ауты'],['R','раны — сколько раз игрок дошёл до дома'],['RBI','раны, принесённые ударом этого игрока'],['ROE','попал на базу по ошибке защиты'],['AVG','H ÷ AB — доля хитов'],['OBP','(H + BB + ROE) ÷ (AB + BB + ROE + SAC) — как часто попадает на базу; ROE — попал на базу из-за ошибки защиты'],['SAC','сакрифайс (жертвенный удар): бьющий выбыл, но продвинул бегуна; в AB не входит, RBI засчитывается'],['SLG','базы за удары ÷ AB — сила ударов'],['OPS','OBP + SLG — общий показатель бэттера'],['PO','ауты, сделанные в защите'],['A','передачи, после которых сделан аут'],['E','ошибки в защите']]},
+ az:{t:'Statistika terminləri',items:[['AB','BB olmadan vuruşa çıxışlar'],['H','hitlər'],['1B / 2B / 3B','sinql / dabl / tripl'],['HR','homeranlar'],['BB','4 bol — vuran 1-ci bazaya keçir'],['K','strayk-autlar'],['R','ranlar — oyunçu neçə dəfə evə çatıb'],['RBI','bu oyunçunun vuruşu ilə gələn ranlar'],['ROE','müdafiə səhvi ilə bazaya çıxdı'],['AVG','H ÷ AB — hit payı'],['OBP','(H + BB + ROE) ÷ (AB + BB + ROE + SAC) — bazaya nə qədər tez-tez çıxır; ROE — müdafiənin səhvi ilə bazaya çıxış'],['SAC','sakrifays: vuran aut olur, amma qaçışçını irəlilədir; AB-yə daxil deyil, RBI sayılır'],['SLG','vuruşlarla qazanılan bazalar ÷ AB — vuruş gücü'],['OPS','OBP + SLG — vuranın ümumi göstəricisi'],['PO','müdafiədə edilən autlar'],['A','autla nəticələnən ötürmələr'],['E','müdafiədə səhvlər']]},
+ en:{t:'Stat glossary',items:[['AB','at-bats, not counting walks'],['H','hits'],['1B / 2B / 3B','single / double / triple'],['HR','home runs'],['BB','walks'],['K','strikeouts'],['R','runs — times the player crossed home'],['RBI','runs driven in by this player\'s hit'],['ROE','reached base on a fielding error'],['AVG','H ÷ AB — share of hits'],['OBP','(H + BB + ROE) ÷ (AB + BB + ROE + SAC) — how often he gets on base; ROE — reached on a fielding error'],['SAC','sacrifice: the batter is out but advances a runner; not an at-bat, RBI counts'],['SLG','total bases ÷ AB — hitting power'],['OPS','OBP + SLG — overall hitting'],['PO','putouts on defense'],['A','assists — throws that led to an out'],['E','fielding errors']]}
+};
+const RT_TXT={
+ ru:{t:'Как считается рейтинг',intro:b=>`Каждый игрок начинает игру с <b>${b.toFixed(1)}</b>. Дальше за каждое действие добавляются или снимаются баллы. Итог за игру — от 3 до 10, рейтинг сезона — среднее по играм.`,
+   bat:'Бита',def:'Защита',win:'Победа команды',
+   n:{'1B':'Сингл','2B':'Дабл','3B':'Трипл',HR:'Хоум-ран',BB:'BB',ROE:'Попал на базу по ошибке защиты',FC:'Выбор полевого (FC)',SAC:'Жертвенный удар (SAC), RBI — отдельно',R:'Ран',RBI:'RBI',OUT:'Аут при выходе на биту (по земле, флай…)',K:'Страйк-аут',BRE:'Явная ошибка бегуна на базах (побежал на занятую базу и т. п.)',FPO:'Сам сделал аут (флай или сам на базе)',A:'Передача на аут',A2:'Передача на аут',RA:'Передача на аут, мяч получил от партнёра',HA:'Помог: первым обработал мяч и отдал партнёру (в т.ч. филдер)',RPO:'Принял бросок на аут',KPO:'Кэтчер принял третий страйк',PBB:'BB отбивающему, пока подавал (питчер)',PK:'Страйк-аут на подаче (питчер)',E:'Ошибка (отдала 1 базу)',EP:'Ошибка',EX:'ошибка на 2 базы — ×1.25, на 3+ — ×1.5; цена зависит от позиции: ≈1.4 средних розыгрыша этой позиции',E2:'Ошибка (2 базы)',E3:'Ошибка (3+ базы)',OFPO:'Филдер (LF/CF/RF): флай-аут, базы пусты или бегун на 1-й',OFF2:'Филдер: флай-аут, бегун на 2-й базе',OFF3:'Филдер: флай-аут, бегун на 3-й базе',OFA:'Филдер: передача на аут',OFPOS:'Филдер: бонус за позицию (за игру)',CPOS:'Кэтчер: бонус за позицию (за игру)',PFO:'Питчер: флай-аут после его подачи',PGO:'Питчер: граунд-аут после его подачи',TUP:'Питчер: каждый отбивающий меньше 6 в иннинге (темп)',TDN:'Питчер: каждый отбивающий больше 6 в иннинге (до −0.3 за иннинг)',HPO:'Кэтчер: поймал бросок и выбил бегуна на доме',WIN:'Бонус за победу'}},
+ az:{t:'Reytinq necə hesablanır',intro:b=>`Hər oyunçu oyuna <b>${b.toFixed(1)}</b> ilə başlayır. Sonra hər hərəkət üçün bal əlavə olunur və ya çıxılır. Oyunun nəticəsi 3-dən 10-a qədər, mövsüm reytinqi — oyunlar üzrə ortalama.`,
+   bat:'Vuruş',def:'Müdafiə',win:'Komandanın qələbəsi',
+   n:{'1B':'Sinql','2B':'Dabl','3B':'Tripl',HR:'Homeran',BB:'BB',ROE:'Müdafiə səhvi ilə bazaya çıxdı',FC:'Müdafiəçinin seçimi (FC)',SAC:'Qurban vuruşu (SAC), RBI ayrıca',R:'Ran',RBI:'RBI',OUT:'Vuruşda aut',K:'Strayk-aut',BRE:'Bazalarda aşkar qaçış səhvi (dolu bazaya qaçdı və s.)',FPO:'Özü aut etdi (flay və ya özü bazada)',A:'Auta ötürmə',A2:'Auta ötürmə',RA:'Auta ötürmə, topu yoldaşdan aldı',HA:'Kömək etdi: topu ilk işlədi və yoldaşa verdi (autfilder də)',RPO:'Auta atışı qəbul etdi',KPO:'Ketçer üçüncü straykı tutdu',PBB:'Atıcı olarkən vuruşçuya BB',PK:'Atışda strayk-aut (pitçer)',E:'Səhv (1 baza)',EP:'Səhv',EX:'2 baza verən səhv — ×1.25, 3+ — ×1.5; qiymət mövqedən asılıdır: bu mövqenin ≈1.4 orta oyunu',E2:'Səhv (2 baza)',E3:'Səhv (3+ baza)',OFPO:'Autfilder (LF/CF/RF): flay-aut, bazalar boş və ya qaçış 1-ci bazada',OFF2:'Autfilder: flay-aut, qaçış 2-ci bazada',OFF3:'Autfilder: flay-aut, qaçış 3-cü bazada',OFA:'Autfilder: auta ötürmə',OFPOS:'Autfilder: mövqe bonusu (oyun başına)',CPOS:'Ketçer: mövqe bonusu (oyun başına)',PFO:'Pitçer: atışından sonra flay-aut',PGO:'Pitçer: atışından sonra qraund-aut',TUP:'Pitçer: inninqdə 6-dan az hər vuruşçu (temp)',TDN:'Pitçer: inninqdə 6-dan artıq hər vuruşçu (inninqə −0.3-ə qədər)',HPO:'Ketçer: atışı tutdu və qaçışı evdə aut etdi',WIN:'Qələbə bonusu'}},
+ en:{t:'How the rating works',intro:b=>`Every player starts a game at <b>${b.toFixed(1)}</b>. Points are then added or taken away for each action. A game score is 3 to 10; the season rating is the average across games.`,
+   bat:'Batting',def:'Defense',win:'Team win',
+   n:{'1B':'Single','2B':'Double','3B':'Triple',HR:'Home run',BB:'Walk',ROE:'Reached on error',FC:'Fielder\'s choice (FC)',SAC:'Sacrifice (SAC), RBI counted separately',R:'Run',RBI:'RBI',OUT:'Out while batting (groundout, flyout…)',K:'Strikeout',BRE:'Obvious baserunning blunder (ran to an occupied base, etc.)',FPO:'Made the out himself (fly or unassisted)',A:'Assist',A2:'Assist',RA:'Assist, got the ball from a teammate',HA:'Helped: fielded first and passed to a teammate (outfielders too)',RPO:'Took a throw for an out',KPO:'Catcher caught strike three',PBB:'Walk allowed while pitching',PK:'Strikeout while pitching',E:'Error (1 base given)',EP:'Error',EX:'error giving 2 bases — ×1.25, 3+ — ×1.5; price depends on the position: ≈1.4 average plays at that position',E2:'Error (2 bases)',E3:'Error (3+ bases)',OFPO:'Outfielder (LF/CF/RF): flyout, bases empty or runner on 1st',OFF2:'Outfielder: flyout, runner on 2nd',OFF3:'Outfielder: flyout, runner on 3rd',OFA:'Outfielder: assist',OFPOS:'Outfielder: position bonus (per game)',CPOS:'Catcher: position bonus (per game)',PFO:'Pitcher: flyout off his pitch',PGO:'Pitcher: groundout off his pitch',TUP:'Pitcher: each batter under 6 in an inning (tempo)',TDN:'Pitcher: each batter over 6 in an inning (down to −0.3 per inning)',HPO:'Catcher: caught the throw and got the runner out at home',WIN:'Win bonus'}}
+};
+function fieldSVG(){
+  // схема для 10 игроков в защите: четыре аутфилдера
+  const FXY={LF:[14,27],LCF:[35,13],RCF:[65,13],RF:[86,27],SS:[34,44],'2B':[66,44],P:[50,62],'3B':[20,63],'1B':[80,63],C:[50,90]};
+  let s=`<svg viewBox="0 0 100 100" class="field"><path d="M50 96 L4 50 A64 64 0 0 1 96 50 Z" fill="#CFE8D6" stroke="#7FB894" stroke-width=".6"/>
+    <path d="M50 92 L24 66 L50 40 L76 66 Z" fill="#E6D3BC"/><path d="M50 86 L30 66 L50 46 L70 66 Z" fill="#DCEFE2"/>`;
+  for(const [x,y] of [[76,66],[50,40],[24,66]]) s+=`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="3.2" transform="rotate(45 ${x} ${y})" fill="#FFFFFF" stroke="#8A99B0" stroke-width=".3"/>`;
+  s+=`<path d="M48.2 91 h3.6 v1.6 l-1.8 1.6 l-1.8 -1.6 z" fill="#1F5FBF"/>`;
+  // дорожка бега (рисуется во время анимации) — дом → 1B → 2B → 3B → дом
+  s+=`<path class="fa-trail" d="M50 92 L76 66 L50 40 L24 66 Z" fill="none" stroke="#F5A524" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="147.1" stroke-dashoffset="147.1"/>`;
+  s+=`<g class="fa-bases">${[[76,66],[50,40],[24,66]].map(([x,y],i)=>`<rect data-b="${i}" x="${x-1.6}" y="${y-1.6}" width="3.2" height="3.2" transform="rotate(45 ${x} ${y})" fill="#FFFFFF" stroke="#8A99B0" stroke-width=".3"/>`).join('')}</g>`;
+  for(const [p,[x,y]] of Object.entries(FXY)) s+=`<g><circle cx="${x}" cy="${y}" r="4.6" fill="#FFFFFF" stroke="#1F5FBF" stroke-width=".7"/><text x="${x}" y="${y+1.3}" font-size="3.6" font-weight="800" fill="#10233F" text-anchor="middle">${p}</text></g>`;
+  // бэттер-бегун, мяч с тенью, вспышка удара, «+1»
+  s+=`<ellipse class="fa-shadow" cx="50" cy="62" rx="1.3" ry=".6" fill="rgba(0,0,0,.25)" opacity="0"/>
+    <g class="fa-hit" opacity="0"><circle cx="50" cy="88" r="4" fill="none" stroke="#F5A524" stroke-width=".8"/></g>
+    <g class="fa-run"><circle r="3.4" fill="#F5A524" stroke="#FFFFFF" stroke-width=".9"/><text y="1.2" font-size="3.2" font-weight="900" fill="#10233F" text-anchor="middle">B</text></g>
+    <circle class="fa-ball" cx="50" cy="62" r="1.3" fill="#FFFFFF" stroke="#C0392B" stroke-width=".35"/>
+    <text class="fa-plus" x="50" y="84" font-size="7" font-weight="900" fill="#1E9E5A" text-anchor="middle" opacity="0">+1</text>`;
+  return s+'</svg>';
+}
+// анимация розыгрыша для новичков: подача → удар → бег по базам → ран (25.11.2026)
+const FA_TXT={
+  ru:{s:['Подача','Удар','Бег','Ран'],c:['Питчер подаёт мяч бэттеру','Удар! Мяч летит далеко, бэттер бросает биту и бежит','Бег по базам против часовой стрелки','Ран! Бегун коснулся дома — команде +1 очко'],b:['1-я база','2-я база','3-я база','Дом'],r:'Бегун (B) должен коснуться каждой базы по порядку'},
+  az:{s:['Atış','Vuruş','Qaçış','Ran'],c:['Pitçer topu vuruşçuya atır','Vuruş! Top uzağa uçur, vuruşçu bitanı atıb qaçır','Bazalar üzrə saat əqrəbinin əksinə qaçış','Ran! Qaçışçı evə toxundu — komandaya +1 xal'],b:['1-ci baza','2-ci baza','3-cü baza','Ev'],r:'Qaçışçı (B) hər bazaya ardıcıllıqla toxunmalıdır'},
+  en:{s:['Pitch','Hit','Run','Score'],c:['The pitcher throws the ball to the batter','Hit! The ball flies far, the batter drops the bat and runs','Running the bases counter-clockwise','Run scored! The runner touched home — +1 for the team'],b:['1st base','2nd base','3rd base','Home'],r:'The runner (B) must touch every base in order'}
+};
+function faBlock(){
+  const L=FA_TXT[LANG]||FA_TXT.en;
+  return `<div class="fa-box"><div class="fa-steps">${L.s.map((x,i)=>`<span data-s="${i}"><i>${i+1}</i>${x}</span>`).join('')}</div><div class="fa-cap">${L.c[0]}</div><div class="fa-note">${L.r}</div></div>`;
+}
+function fieldAnim(){
+  const svg=document.querySelector('.field-card svg.field'), box=document.querySelector('.field-card .fa-box'); if(!svg||!box) return;
+  if(window._faRaf) cancelAnimationFrame(window._faRaf);
+  const L=FA_TXT[LANG]||FA_TXT.en, q=c=>svg.querySelector(c);
+  const ball=q('.fa-ball'), sh=q('.fa-shadow'), run=q('.fa-run'), trail=q('.fa-trail'), hit=q('.fa-hit'), plus=q('.fa-plus'), bases=[...svg.querySelectorAll('.fa-bases rect')];
+  const cap=box.querySelector('.fa-cap'), steps=[...box.querySelectorAll('.fa-steps span')];
+  const P=[54.5,60.5], H=[50,92], BOX=[43.5,93], B=[[76,66],[50,40],[24,66],[50,92]], FAR=[31,0];
+  const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k], cl=k=>Math.max(0,Math.min(1,k)), ez=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const D=11.5, LEG=1.5, RUN0=2.0, LEN=147.1;
+  let lastCap=-1, lastTxt='';
+  const at=(el,[x,y])=>el.setAttribute('transform',`translate(${x} ${y})`);
+  function frame(t){
+    // мяч: пауза у питчера → подача → удар и полёт за поле
+    let bp=P, br=1.3, bo=1, shp=null;
+    if(t<0.7){ bp=P; }
+    else if(t<1.5){ bp=lerp(P,[50,88],ez(cl((t-0.7)/0.8))); }
+    else if(t<3.2){ const k=cl((t-1.5)/1.7); shp=lerp([50,88],FAR,k); bp=[shp[0],shp[1]-Math.sin(Math.PI*k)*9]; br=1.3+Math.sin(Math.PI*k)*1.4; bo=k>.85?(1-k)/.15:1; }
+    else bo=0;
+    ball.setAttribute('cx',bp[0]); ball.setAttribute('cy',bp[1]); ball.setAttribute('r',br); ball.setAttribute('opacity',bo);
+    sh.setAttribute('opacity',shp?0.8*bo:0); if(shp){ sh.setAttribute('cx',shp[0]); sh.setAttribute('cy',shp[1]); }
+    // вспышка удара
+    const hk=cl((t-1.5)/0.5); hit.setAttribute('opacity',t>=1.5&&t<2?1-hk:0); hit.firstElementChild.setAttribute('r',3+hk*6);
+    // бегун по квадрату
+    let rp=BOX, dist=0, reached=-1;
+    if(t>=RUN0){
+      const u=(t-RUN0)/LEG, leg=Math.min(3,Math.floor(u)), k=u>=4?1:ez(u-leg), from=leg===0?BOX:B[leg-1];
+      if(u>=4){ rp=H; dist=LEN; reached=3; } else { rp=lerp(from,B[leg],k); dist=36.77*(leg+k); reached=leg-1; }
+    }
+    at(run,rp); trail.setAttribute('stroke-dashoffset',LEN-dist);
+    bases.forEach((r,i)=>{ const on=reached>=i; r.setAttribute('fill',on?'#F5A524':'#FFFFFF'); r.setAttribute('stroke',on?'#C77F0A':'#8A99B0'); });
+    // «+1» над домом
+    const pk=cl((t-(RUN0+4*LEG))/1.6); plus.setAttribute('opacity',t>=RUN0+4*LEG?(pk<.75?1:(1-pk)/.25):0); plus.setAttribute('y',84-pk*8);
+    // подписи
+    const sIdx=t<1.5?0:t<RUN0+0.6?1:t<RUN0+4*LEG?2:3;
+    let txt=L.c[sIdx]; if(sIdx===2){ const leg=Math.min(3,Math.floor((t-RUN0)/LEG)); txt+=`: <b>${L.b.map((x,i)=>i===leg?`<u>${x}</u>`:x).join(' → ')}</b>`; }
+    if(sIdx!==lastCap){ steps.forEach((e,i)=>e.classList.toggle('on',i===sIdx)); steps.forEach((e,i)=>e.classList.toggle('done',i<sIdx)); lastCap=sIdx; }
+    if(txt!==lastTxt){ cap.innerHTML=txt; lastTxt=txt; }
+  }
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ frame(RUN0+4*LEG+0.3); return; }
+  let t0=null, vis=true;
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ vis=es[0].isIntersecting; }); io.observe(svg); }
+  const tick=now=>{
+    if(!svg.isConnected){ window._faRaf=null; return; }
+    if(t0===null) t0=now;
+    if(vis) frame(((now-t0)/1000)%D);
+    window._faRaf=requestAnimationFrame(tick);
+  };
+  window._faRaf=requestAnimationFrame(tick);
+}
+// пример (без имени и фото): цифры лучшего игрока периода — общий рейтинг и разбивка «нападение / защита»
+function rateExample(){
+  if(typeof rsplit!=='function'||!S.players) return '';
+  const P=Object.values(S.players).filter(p=>p.t&&p.t.G&&p.t.RAT!=null&&p.t.OFF!=null).sort((a,b)=>b.t.RAT-a.t.RAT)[0];
+  if(!P) return '';
+  const t=P.t, B=typeof BASE!=='undefined'?BASE:6, sum=Math.round((B+t.OFF+t.DEF)*10)/10;
+  const L={ru:{h:'Пример',tot:'Общий рейтинг',sub:'так он выглядит в профиле игрока',eq:'старт',o:'нападение',d:'защита'},
+           az:{h:'Nümunə',tot:'Ümumi reytinq',sub:'oyunçu profilində belə görünür',eq:'başlanğıc',o:'hücum',d:'müdafiə'},
+           en:{h:'Example',tot:'Overall rating',sub:'this is how it looks in a player profile',eq:'start',o:'offense',d:'defense'}}[LANG]||{};
+  const n=v=>`${v>=0?'+':'−'}${Math.abs(Math.round(v*100)/100).toFixed(2)}`;
+  const eq=Math.abs(sum-t.RAT)<0.06?`<div class="rx-eq"><b>${B.toFixed(1)}</b> ${L.eq} <span class="${t.OFF>=0?'pos':'neg'}">${n(t.OFF)}</span> ${L.o} <span class="${t.DEF>=0?'pos':'neg'}">${n(t.DEF)}</span> ${L.d} = ${rt(t.RAT)}</div>`:'';
+  return `<div class="rx"><h4>${L.h}</h4><div class="rx-p"><span><b>${L.tot}</b><small>${L.sub}</small></span>${rt(t.RAT,'lg')}</div>${rsplit(t)}${eq}</div>`;
+}
+window.rulesPage=function(){
+  const R=RULES[LANG]||RULES.en, G=GLOSS[LANG]||GLOSS.en, X=RT_TXT[LANG]||RT_TXT.en;
+  const NUM={P:1,C:2,'1B':3,'2B':4,'3B':5,SS:6,LF:7,LCF:8,RCF:9,RF:10};
+  let h=`<div class="pagehead"><span class="eyebrow">${S.league}</span><h1>${R.title}</h1><p class="muted">${R.sub}</p></div>`;
+  h+=`<div class="rules-top"><div class="card rule">${'<h3>'+R.sec[0][0]+'</h3>'+R.sec[0][1]}</div>
+     <div class="card rule field-card"><div class="fa-wrap">${fieldSVG()}${faBlock()}</div><div class="poslist">${Object.entries(NUM).map(([p,n])=>`<div><b>${p}</b><span>${POS_NAMES[LANG][p]}</span><i>${n}</i></div>`).join('')}</div></div></div>`;
+  h+=`<div class="rules-grid">${R.sec.slice(1,3).map(([t,b])=>`<div class="card rule"><h3>${t}</h3>${b}</div>`).join('')}</div>`;
+  // рейтинг — веса берутся прямо из формулы в app.js
+  const fmt=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(2).replace(/0$/,'');
+  const bat=['1B','2B','3B','HR','BB','ROE','FC','SAC','R','RBI','OUT','K','BRE'], def=['FPO','A','RA','HA','OFPO','OFF2','OFF3','OFA','OFPOS','CPOS','HPO','RPO','PK','TUP','TDN','PBB'];
+  const errRows=()=>{ const ps=['SS','3B','2B','1B','P','OF','C'];
+    return ps.map(p=>{const v=-(typeof errUnit==='function'?errUnit(p==='OF'?'LF':p):0.2);return `<div class="w-row"><span>${X.n.EP} · ${p}</span><b class="neg">${fmt(v)}</b></div>`}).join('')+`<div class="w-row muted small"><span>${X.n.EX}</span></div>`; };
+  const row=k=>(k in W)?`<div class="w-row"><span>${X.n[k]}</span><b class="${W[k]>0?'pos':W[k]<0?'neg':''}">${fmt(W[k])}</b></div>`:'';
+  h+=`<div class="section-title"><h2 data-ic="chart">${X.t}</h2></div><div class="card rule"><p>${X.intro(typeof BASE!=='undefined'?BASE:6)}</p>
+     <div class="w-cols"><div><h4>${X.bat}</h4>${bat.map(row).join('')}</div><div><h4>${X.def}</h4>${def.map(row).join('')}${errRows()}</div><div>${'WIN' in W?`<h4>${X.win}</h4>${row('WIN')}`:''}
+     <div class="r-scale">${[['low','< 5'],['avg','5–5.9'],['mid','6–6.9'],['good','7–7.9'],['great','8–8.9'],['elite','9–10']].map(([c,l])=>`<span style="background:${RCOL[c]}">${l}</span>`).join('')}</div>${rateExample()}</div></div></div>`;
+  h+=`<div class="section-title"><h2 data-ic="book">${G.t}</h2></div><div class="card gloss">${G.items.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>`;
+  h+=`<div class="section-title"><h2 data-ic="shield">${R.sec[3][0]}</h2></div><div class="card rule">${R.sec[3][1]}</div>`;
+  app().innerHTML=h;
+  fieldAnim(); if(window.rulesViz) rulesViz();
+};
+;
+/* ==== rulesviz.js ==== */
+/* Мини-анимации к правилам (25.11.2026): страйк, бол, фол, хит, страйк-аут, флай-аут, форс-аут, тэг-аут, возврат на базу после флая.
+   Одна петля requestAnimationFrame на все сценки; невидимые сценки не обновляются. */
+(function(){
+const lerp=(a,b,k)=>a+(b-a)*k, cl=k=>Math.max(0,Math.min(1,k)), ez=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const BALL=(c='rv-b')=>`<g class="${c}"><circle r="3" fill="#fff" stroke="#C0392B" stroke-width=".8"/></g>`;
+const RING=c=>`<circle class="${c}" r="3" fill="none" stroke-width="1.4" opacity="0"/>`;
+const STAMP=(c,txt,x,y,col)=>`<g class="${c}" opacity="0" transform="translate(${x} ${y})"><rect x="${-txt.length*3.4-4}" y="-7" width="${txt.length*6.8+8}" height="13" rx="3" fill="${col}"/><text y="3.3" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing=".5">${txt}</text></g>`;
+const DOTS=(lbl,n,x0,y)=>`<text x="${x0-9}" y="${y+3}" font-size="8" font-weight="800" class="rv-tx">${lbl}</text>`+Array.from({length:n},(_,i)=>`<circle class="rv-d" cx="${x0+i*9}" cy="${y}" r="3"/>`).join('');
+const RUN=c=>`<g class="${c}"><circle r="3.6" fill="#F5A524" stroke="#fff" stroke-width=".9"/></g>`;
+const FLD=c=>`<g class="${c}"><circle r="3.8" fill="#1F5FBF" stroke="#fff" stroke-width=".9"/></g>`;
+const SH=`<ellipse class="rv-sh" rx="2.6" ry="1" fill="rgba(0,0,0,.25)" opacity="0"/>`;
+const FLDS=`<g transform="translate(84 41)"><circle r="3.8" fill="#1F5FBF" stroke="#fff" stroke-width=".9"/><text y="1.3" font-size="3.6" font-weight="900" fill="#fff" text-anchor="middle">P</text></g>`;
+const BASE=(x,y)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" transform="rotate(45 ${x} ${y})" fill="#fff" stroke="#8A99B0" stroke-width=".6"/>`;
+const DIAM=`<path d="M46 60 L4 18 M46 60 L88 18" class="rv-ln"/><path d="M46 60 L4 18 A60 60 0 0 1 88 18 Z" class="rv-fair"/>
+  <path d="M46 58 L62 42 L46 26 L30 42 Z" fill="none" class="rv-ln"/>${BASE(62,42)}${BASE(46,26)}${BASE(30,42)}`;
+// слоупитч, вид сбоку: питчер справа, мяч по высокой дуге, пластина на земле (упал на пластину — страйк, мимо — бол)
+const ZONE=`<path d="M4 46 H88" class="rv-ln"/><rect class="rv-zf" x="33" y="42" width="22" height="7" rx="2" opacity="0"/><rect x="36" y="44.6" width="16" height="2.8" rx="1" class="rv-plate"/>${FLDS}<g transform="translate(29 41)" opacity=".9"><circle r="3.8" fill="#F5A524" stroke="#fff" stroke-width=".9"/><text y="1.3" font-size="3.6" font-weight="900" fill="#10233F" text-anchor="middle">B</text></g>${SH}`;
+const pos=(el,x,y,s=1)=>el&&el.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(3)})`);
+const op=(el,o)=>el&&el.setAttribute('opacity',Math.max(0,Math.min(1,o)).toFixed(3));
+function ring(el,t,t0,x,y,col){ if(!el) return; const k=(t-t0)/.6; if(k<0||k>1){op(el,0);return;} el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',3+k*8);el.setAttribute('stroke',col);op(el,1-k); }
+function stamp(el,t,t0,t1){ if(!el) return; const on=t>=t0&&t<t1; op(el,on?1:0); if(on){ const k=cl((t-t0)/.25), s=k<1?.4+.8*k-(k>.7?(k-.7)*1.2:0):1; const m=/translate\(([^)]*)\)/.exec(el.getAttribute('transform')); el.setAttribute('transform',`translate(${m?m[1]:'0 0'}) scale(${s.toFixed(3)})`); } }
+function dots(q,n,ts,t){ q('.rv-d',true).forEach((d,i)=>d.classList.toggle('on',t>=ts[i])); }
+// pitch: мяч летит от питчера (справа) к зоне; end — точка прихода
+const PD=.8;
+function pitch(b,t,t0,ex,ey,q){ const k=(t-t0)/PD, sh=q&&q('.rv-sh'); if(k<0||k>1.35){op(b,0);op(sh,0);return;} const kk=cl(k);
+  pos(b,lerp(81,ex,kk),lerp(39,43,kk)-Math.sin(Math.PI*kk)*34,.9); op(b,k>1.15?(1.35-k)/.2:1);
+  if(sh){ sh.setAttribute('cx',lerp(81,ex,kk)); sh.setAttribute('cy',46.5); op(sh,k>1.15?0:.6); } }
+function arc(b,sh,t,t0,t1,x0,y0,x1,y1,h){ const k=(t-t0)/(t1-t0); if(k<0||k>1){op(b,0);op(sh,0);return false;} const x=lerp(x0,x1,k), y=lerp(y0,y1,k); pos(b,x,y-Math.sin(Math.PI*k)*h,1+Math.sin(Math.PI*k)*.5); op(b,1); if(sh){ sh.setAttribute('cx',x);sh.setAttribute('cy',y);op(sh,.5);} return true; }
+
+const SC={
+ strike:{D:5.4,svg:ZONE+DOTS('S',3,18,58)+BALL()+RING('rv-r')+STAMP('rv-st','K',20,16,'#D64541'),
+  f(t,q){ const T=[.3,1.6,2.9], X=[44,42,46]; let hit=-1; T.forEach((t0,i)=>{ if(t>=t0&&t<t0+1.3) hit=i; }); if(hit<0){op(q('.rv-b'),0);op(q('.rv-sh'),0);} else pitch(q('.rv-b'),t,T[hit],X[hit],43,q);
+    op(q('.rv-zf'),T.some(t0=>t>t0+PD&&t<t0+PD+.45)?.45:0); dots(q,3,T.map(x=>x+PD),t); const i=T.findIndex(t0=>t>=t0+PD&&t<t0+PD+.6); ring(q('.rv-r'),t,i<0?-9:T[i]+PD,i<0?0:X[i],45,'#1E9E5A'); stamp(q('.rv-st'),t,4,5.3); }},
+ ball:{D:7,svg:ZONE+DOTS('B',4,18,58)+BALL()+RING('rv-r')+STAMP('rv-st','BB → 1B',30,16,'#1E9E5A'),
+  f(t,q){ const T=[.3,1.5,2.7,3.9], X=[62,22,65,25]; let hit=-1; T.forEach((t0,i)=>{ if(t>=t0&&t<t0+1.2) hit=i; }); if(hit<0){op(q('.rv-b'),0);op(q('.rv-sh'),0);} else pitch(q('.rv-b'),t,T[hit],X[hit],43,q);
+    op(q('.rv-zf'),0); dots(q,4,T.map(x=>x+PD),t); const i=T.findIndex(t0=>t>=t0+PD&&t<t0+PD+.6); ring(q('.rv-r'),t,i<0?-9:T[i]+PD,i<0?0:X[i],45,'#D64541'); stamp(q('.rv-st'),t,5,6.8); }},
+ foul:{D:3.6,svg:DIAM+SH+BALL()+RING('rv-r')+STAMP('rv-st','FOUL',70,54,'#D64541'),
+  f(t,q){ const on=arc(q('.rv-b'),q('.rv-sh'),t,.4,1.6,46,58,80,50,16); if(!on&&t>1.6) op(q('.rv-b'),0); ring(q('.rv-r'),t,1.6,80,50,'#D64541'); op(q('.rv-fair'),.9); stamp(q('.rv-st'),t,1.7,3.3); }},
+ hit:{D:4.2,svg:DIAM+SH+BALL()+RING('rv-r')+RUN('rv-run')+STAMP('rv-st','HIT',78,56,'#1E9E5A'),
+  f(t,q){ arc(q('.rv-b'),q('.rv-sh'),t,.4,1.5,46,58,64,10,14); if(t>1.5) op(q('.rv-b'),0); ring(q('.rv-r'),t,1.5,64,10,'#1E9E5A');
+    const k=ez(cl((t-.6)/1.3)); pos(q('.rv-run'),lerp(42,62,k),lerp(58,42,k)); stamp(q('.rv-st'),t,2,4); }},
+ k:{D:4.4,svg:ZONE+DOTS('S',3,18,58)+BALL()+STAMP('rv-st','OUT',22,16,'#D64541'),
+  f(t,q){ const T=[.2,1.1,2.0]; let hit=-1; T.forEach((t0,i)=>{ if(t>=t0&&t<t0+.9) hit=i; }); if(hit<0){op(q('.rv-b'),0);op(q('.rv-sh'),0);} else pitch(q('.rv-b'),t,T[hit],44,43,q);
+    op(q('.rv-zf'),T.some(t0=>t>t0+PD&&t<t0+PD+.3)?.45:0); dots(q,3,T.map(x=>x+PD),t); stamp(q('.rv-st'),t,2.9,4.3); }},
+ fly:{D:4,svg:`<path d="M4 54 H88" class="rv-ln"/>`+SH+FLD('rv-f')+BALL()+STAMP('rv-st','OUT',26,20,'#D64541'),
+  f(t,q){ const fx=lerp(58,68,ez(cl((t-.3)/1.2))); pos(q('.rv-f'),fx,50); const on=arc(q('.rv-b'),q('.rv-sh'),t,.2,1.6,8,52,68,48,40);
+    if(!on){ if(t>=1.6&&t<3.6){ pos(q('.rv-b'),fx+1,47,.9); op(q('.rv-b'),1);} else op(q('.rv-b'),0); op(q('.rv-sh'),0);} stamp(q('.rv-st'),t,1.7,3.6); }},
+ force:{D:4.6,svg:`<path d="M6 46 H86" class="rv-ln" stroke-dasharray="2 2"/>`+BASE(74,46)+FLD('rv-f')+RUN('rv-run')+BALL()+RING('rv-r')+STAMP('rv-st','OUT',40,16,'#D64541'),
+  f(t,q){ pos(q('.rv-f'),74,38); const rk=ez(cl((t-.2)/2.4)); pos(q('.rv-run'),lerp(10,58,rk),46);
+    const bk=(t-.5)/1.2; if(bk>=0&&bk<=1){ const k=ez(bk); pos(q('.rv-b'),lerp(30,74,k),lerp(8,38,k)-Math.sin(Math.PI*bk)*6); op(q('.rv-b'),1);} else if(bk>1&&t<4.3){ pos(q('.rv-b'),74,38,.9); op(q('.rv-b'),1);} else op(q('.rv-b'),0);
+    ring(q('.rv-r'),t,1.7,74,42,'#D64541'); stamp(q('.rv-st'),t,1.8,4.3); }},
+ tag:{D:4.6,svg:`<path d="M6 46 H86" class="rv-ln" stroke-dasharray="2 2"/>`+BASE(10,46)+BASE(82,46)+RUN('rv-run')+FLD('rv-f')+BALL()+RING('rv-r')+STAMP('rv-st','OUT',46,14,'#D64541'),
+  f(t,q){ const X=tt=>lerp(10,82,cl((tt-.2)/2.2)), xc=X(1.7), rx=t<1.7?X(t):xc; pos(q('.rv-run'),rx,46);
+    const fk=ez(cl((t-.3)/1.4)), fx=lerp(70,xc+5,fk), fy=lerp(18,44,fk); pos(q('.rv-f'),fx,fy); pos(q('.rv-b'),fx-3,fy-3,.8); op(q('.rv-b'),t<4.3?1:0);
+    ring(q('.rv-r'),t,1.7,xc+2,44,'#D64541'); stamp(q('.rv-st'),t,1.8,4.3); }},
+ tagup:{D:6.2,svg:`<path d="M6 50 H86" class="rv-ln" stroke-dasharray="2 2"/>`+BASE(12,50)+BASE(82,50)+FLD('rv-f')+SH+BALL()+RUN('rv-run')+RING('rv-r')+`<path class="rv-arr" d="M30 40 H16 m4 -3 l-4 3 l4 3" fill="none" stroke="#F5A524" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`+STAMP('rv-st','OUT',62,30,'#D64541')+STAMP('rv-st2','SAFE',58,30,'#1E9E5A'),
+  f(t,q){ pos(q('.rv-f'),70,16); const on=arc(q('.rv-b'),q('.rv-sh'),t,.3,1.6,20,46,70,14,22); if(!on){ op(q('.rv-sh'),0); if(t>=1.6&&t<2.6){pos(q('.rv-b'),70,13,.8);op(q('.rv-b'),1);} else op(q('.rv-b'),0);}
+    let x=12; if(t<1.6) x=lerp(12,32,ez(cl((t-.3)/.9))); else if(t<2.5) x=lerp(32,12,ez(cl((t-1.7)/.7))); else x=lerp(12,82,ez(cl((t-2.9)/1.8)));
+    pos(q('.rv-run'),x,50); op(q('.rv-arr'),t>1.6&&t<2.5?1:0); ring(q('.rv-r'),t,2.4,12,50,'#F5A524');
+    stamp(q('.rv-st'),t,1.65,2.6); stamp(q('.rv-st2'),t,4.7,6); }}
+};
+const items=[];
+window.rulesViz=function(){
+  const cards=document.querySelectorAll('.rules-grid > .card.rule'); if(cards.length<2) return;
+  const MAP=[['strike','ball','foul','hit'],['k','fly','force','tag']];
+  items.length=0;
+  [0,1].forEach(ci=>{ const ul=cards[ci].querySelector('ul'); if(!ul) return; ul.classList.add('rv-list');
+    [...ul.children].forEach((li,i)=>{ const k=MAP[ci][i]; if(!k||!SC[k]) return; li.innerHTML=`<div class="rv-pic">${mk(k)}</div><div class="rv-txt">${li.innerHTML}</div>`; });
+    if(ci===1){ const p=cards[1].querySelector('ul ~ p'); if(p){ p.outerHTML=`<div class="rv-note"><div class="rv-pic">${mk('tagup')}</div><p>${p.innerHTML}</p></div>`; } }
+  });
+  document.querySelectorAll('.rv-svg').forEach(svg=>{ const k=svg.dataset.k, cache={}; items.push({svg,sc:SC[k],vis:true,q:(c,all)=>all?[...svg.querySelectorAll(c)]:(cache[c]!==undefined?cache[c]:(cache[c]=svg.querySelector(c)))}); });
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ const it=items.find(x=>x.svg===e.target); if(it) it.vis=e.isIntersecting; })); items.forEach(it=>{ it.vis=false; io.observe(it.svg); }); }
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){ items.forEach(it=>it.sc.f(it.sc.D*.8,it.q)); return; }
+  if(window._rvRaf) cancelAnimationFrame(window._rvRaf);
+  const t0=performance.now();
+  const tick=now=>{ if(!items.length||!items[0].svg.isConnected){ window._rvRaf=null; return; }
+    const s=(now-t0)/1000; items.forEach(it=>{ if(it.vis) it.sc.f(s%it.sc.D,it.q); }); window._rvRaf=requestAnimationFrame(tick); };
+  window._rvRaf=requestAnimationFrame(tick);
+};
+function mk(k){ return `<svg viewBox="0 0 92 64" class="rv-svg" data-k="${k}" aria-hidden="true"><rect width="92" height="64" rx="9" class="rv-bg"/>${SC[k].svg}</svg>`; }
+})();
+;
+/* ==== captcha.js ==== */
+/* Защита от ботов: Cloudflare Turnstile (24.11.2026).
+   Обычно невидима (appearance: interaction-only): проверка проходит сама, окно появляется только если Cloudflare сомневается.
+   Используется во входе и регистрации (club.js) и во входе счётчика (scorer/live.js): токен уходит в Supabase Auth
+   как captchaToken. Секретный ключ хранится только в Supabase (Authentication → Attack Protection), здесь — публичный site key.
+   Пока KEY пустой, капча выключена и формы работают как раньше. */
+(function(){
+  const KEY='0x4AAAAAAGQQbB9KjAsFHl2k';   // Turnstile site key (публичный, начинается с 0x4…)
+  let loading=null;
+  const load=()=>loading||(loading=new Promise((res,rej)=>{
+    if(window.turnstile) return res();
+    const s=document.createElement('script');
+    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async=true;
+    s.onload=()=>res(); s.onerror=()=>{ loading=null; rej(new Error('captcha load')); };
+    document.head.appendChild(s);
+  }));
+  const lang=()=>{ const l=(window.LANG||document.documentElement.lang||'ru').slice(0,2); return l==='az'?'az':l==='en'?'en':'ru'; };
+  // el — пустой <div> в форме. Рисует виджет; повторный вызов для того же el ничего не делает.
+  function mount(el){
+    if(!KEY||!el||el.dataset.cw) return;
+    el.dataset.cw='1';
+    load().then(()=>{
+      if(!el.isConnected) return;
+      el._tok=null; el._wait=el._wait||[];
+      el._id=window.turnstile.render(el,{sitekey:KEY,appearance:'interaction-only',language:lang(),theme:document.documentElement.classList.contains('theme-dark')?'dark':'light',
+        callback:t=>{ el._tok=t; (el._wait||[]).splice(0).forEach(f=>f(t)); },
+        'expired-callback':()=>{ el._tok=null; },
+        'error-callback':()=>{ el._tok=null; return false; }});
+    }).catch(e=>console.warn('[captcha]',e));
+  }
+  // токен для запроса: ждёт до 15 с, пока Turnstile закончит проверку. Без ключа — undefined (капча выключена).
+  function token(el){
+    if(!KEY) return Promise.resolve(undefined);
+    if(!el) return Promise.resolve(undefined);
+    if(!el.dataset.cw) mount(el);
+    if(el._tok) return Promise.resolve(el._tok);
+    return new Promise(res=>{ const t=setTimeout(()=>res(null),15000); (el._wait=el._wait||[]).push(v=>{ clearTimeout(t); res(v); }); });
+  }
+  // токен одноразовый: после каждой попытки входа берём новый
+  function reset(el){ if(KEY&&el&&el._id!=null&&window.turnstile){ el._tok=null; try{ window.turnstile.reset(el._id); }catch(e){} } }
+  window.CAPTCHA={on:!!KEY,mount,token,reset};
+})();
+;
+/* ==== club.js ==== */
+// Softball Baku — аккаунты и онлайн-функции (Supabase).
+// Вход и регистрация (или «продолжить как гость»), роли гость / игрок / админ,
+// расписание и «буду / не буду», онлайн-счёт из приложения для записи игры,
+// комментарии, профиль, страница админа.
+// Сайт работает и без этого файла: если Supabase недоступен, статистика открывается как обычно.
+'use strict';
+(function(){
+
+const SB_URL='https://walqgchpwehlaqgizwxj.supabase.co';
+const SB_KEY='sb_publishable_p4odhSPoZi-rvOKZ9-9Ngg_P6lA9ehM'; // публичный ключ (publishable), его можно держать на сайте
+const SITE='https://softball.az/';
+
+/* ---------- Переводы ---------- */
+const PL_RU={'1B':'Сингл','2B':'Дабл','3B':'Трипл',HR:'Хоум-ран',BB:'BB',K:'Страйк-аут',GO:'Аут по земле',FO:'Аут в воздухе',FC:'Выбор полевого',E:'Ошибка защиты',SB:'Кража базы',ADV:'Продвижение',RO:'Аут бегуна',EH:'Конец половины иннинга',END:'Конец игры'};
+const PL_AZ={'1B':'Sinql','2B':'Dabl','3B':'Tripl',HR:'Homeran',BB:'BB',K:'Strayk-aut',GO:'Yerdən aut',FO:'Havada aut',FC:'Müdafiəçinin seçimi',E:'Müdafiə səhvi',SB:'Baza oğurluğu',ADV:'İrəliləmə',RO:'Qaçışçı autu',EH:'Yarım innin bitdi',END:'Oyun bitdi'};
+const PL_EN={'1B':'Single','2B':'Double','3B':'Triple',HR:'Home run',BB:'Walk',K:'Strikeout',GO:'Groundout',FO:'Flyout',FC:"Fielder's choice",E:'Error',SB:'Stolen base',ADV:'Advance',RO:'Runner out',EH:'Half-inning ended',END:'Game over'};
+Object.assign(I18N.ru,{
+  cGoogle:'Войти через Google',cOr:'или по почте',cGoogleErr:'Не получилось войти через Google. Попробуйте ещё раз.',cGooglePick:'Добро пожаловать! Выберите себя из состава, чтобы отмечаться на игры.',cLogin:'Войти',cSignup:'Регистрация',cGuest:'Продолжить как гость',cWelcome:'Добро пожаловать!',
+  cWelcomeTxt:'Смотреть сайт можно без регистрации. С аккаунтом можно писать комментарии, а игроки отмечают, придут ли на игру.',
+  cName:'Ваше имя',cEmail:'Эл. почта',cPass:'Пароль',cPass2:'Повторите пароль',cErrMismatch:'Пароли не совпадают',cPassHint:'минимум 6 символов',cIAm:'Вы играете в команде?',cFan:'— Нет, я болельщик —',
+  cIAmHint:'Когда админ подтвердит, сможете отмечать «буду / не буду».',cForgot:'Забыли пароль?',cRstTxt:'Введите почту, с которой регистрировались, — пришлём ссылку для нового пароля.',cRstBtn:'Прислать ссылку',cRstSentP:e=>`Если аккаунт с почтой <b>${e}</b> есть, мы отправили на неё ссылку. Откройте письмо и нажмите ссылку — сайт попросит придумать новый пароль. Письма нет пару минут — загляните в «Спам».`,cRstAlt:'Вошли через Google? Пароль не нужен — просто нажмите «Войти через Google».',cRstNoMail:'Не приходит письмо? Напишите админу:',cNewPassT:'Новый пароль',cNewPassTxt:'Придумайте новый пароль для входа.',cNewPassBtn:'Сохранить пароль',
+  cForgotTxt:'Напишите админу — он задаст вам временный пароль. После входа поменяйте его в профиле.',cBack:'Назад',cTakenSfx:'уже зарегистрирован',
+  cErrCreds:'Неверная почта или пароль',cErrExists:'Эта почта уже зарегистрирована — войдите',cErrShort:'Пароль должен быть не короче 6 символов',
+  cErrEmail:'Проверьте адрес почты',cErrName:'Укажите имя',cErrNet:'Нет связи. Попробуйте чуть позже.',cErrRate:'Слишком много попыток — подождите несколько минут',
+  cErrTaken:'Этот игрок уже привязан к другому аккаунту',cErrPerm:'Нет прав на это действие',cErrGeneric:'Ошибка',
+  cConfirmNeeded:'Аккаунт создан, но сайт требует подтверждение почты. Напишите админу.',cSentT:'Проверьте почту',cSentP:e=>`Мы отправили письмо на <b>${e}</b>. Откройте его и нажмите ссылку — после этого почта будет подтверждена. Если письма нет пару минут, загляните в папку «Спам».`,cConfirmedOk:'Почта подтверждена — добро пожаловать!',cConfirmedLogin:'Почта подтверждена. Теперь войдите с вашей почтой и паролем.',cLinkBad:'Ссылка устарела или уже использована. Попробуйте войти с почтой и паролем.',cHello:n=>`Здравствуйте, ${n}!`,cReqSent:'Заявка игрока отправлена админу',
+  cRole_guest:'Гость',cRole_player:'Игрок',cRole_admin:'Админ',cProfile:'Профиль',cLogout:'Выйти',cAdmin:'Админка',
+  cPhoto:'Фото профиля',cPhotoPick:'Загрузить фото',cPhotoChange:'Сменить фото',cPhotoDel:'Удалить фото',cPhotoHint:'JPG или PNG с телефона или компьютера. Сайт сам обрежет его по кругу и уменьшит.',cPhotoBusy:'Загружаю…',cPhotoErr:'Не удалось загрузить фото. Попробуйте другое (JPG или PNG).',cPhotoOff:'Загрузка фото пока не включена — напишите админу.',cPhotoDelQ:'Удалить фото профиля?',cSave:'Сохранить',cSaved:'Сохранено',cBday:'Дата рождения',cBdayHint:'День и месяц, год не нужен. В этот день на сайте появится поздравление.',cBdayAsk:'Когда у вас день рождения?',cBdayAskTxt:'Укажите день и месяц — в этот день команда поздравит вас на сайте 🎉',cLater:'Позже',cErrBday:'Укажите день и месяц рождения',cDay:'День',cMonth:'Месяц',cMonths:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],cLinked:'Вы подтверждены как игрок',cPending:p=>`Заявка отправлена: ${p}. Ждёт подтверждения админа.`,
+  cRequest:'Я игрок команды',cSendReq:'Отправить заявку',cCancelReq:'Отменить заявку',cChangePass:'Сменить пароль',cNewPass:'Новый пароль',cPassChanged:'Пароль изменён',
+  cNotLogged:'Вы не вошли',cNotLoggedTxt:'Войдите или зарегистрируйтесь, чтобы писать комментарии и отмечаться на игры.',
+  cNext:'Ближайшие игры',cNextOne:'Следующая игра',cYes:'Буду',cNo:'Не буду',cMaybe:'Может быть',cComing:'будут',
+  cCountNo:n=>`не будут: ${n}`,cYesL:'Будут',cMaybeL:'Может быть',cNoL:'Не будут',cOnlyPlayers:'Отмечаться могут только игроки',cPlayerLogin:'Вы игрок? Войдите',cWaitApproval:'Ваша заявка игрока ждёт подтверждения админа',
+  cLineups:'Составы на игру',cNoLineups:'Составы ещё не опубликованы. Как только админ разделит команды, они появятся здесь и на главной.',
+  cCancelled:'Отменена',cNoEvents:'⏳ Ждём подтверждения следующей игры',cAwait:'Ждём подтверждения игры',cAwaitAdm:'Назначить игру',cToTeams:'Разделить пришедших на команды',
+  cAdminTitle:'Панель админа',cRequests:'Заявки игроков',cNoRequests:'Новых заявок нет',cApprove:'Подтвердить',cReject:'Отклонить',cWants:'хочет быть',
+  cMailNo:d=>`Почты на домене «${d}» не существует — проверьте адрес.`,cMailMean:s=>`Может быть, вы имели в виду ${s}?`,cMailFix:'Исправить',cMailKeep:'Нет, адрес верный',cMailBtn:'Почта',cMailQ:n=>`Новая почта для ${n}:`,cMailDone:'Почта изменена. Теперь вход по новому адресу (пароль прежний).',cMailNeedSQL:'Сначала обновите базу: запустите supabase/schema.sql в Supabase → SQL Editor.',
+  cUsers:'Пользователи',cDel:'Удалить',cDelUQ:(n,e)=>`Удалить аккаунт ${n} (${e})?\n\nВместе с ним удалятся его отметки «буду», комментарии и голоса. Игрок из состава и статистика останутся. Отменить нельзя.`,cDelDone:'Аккаунт удалён',cDelNeedSQL:'Сначала выполните в Supabase SQL для удаления аккаунтов (раздел 6e)',cDelNoAdm:'Админа удалить нельзя — сначала смените роль',cPlayerL:'Игрок',cReset:'Сбросить пароль',cResetQ:n=>`Задать ${n} новый временный пароль?`,cTempPass:'Временный пароль',
+  cTempHint:'Отправьте этот пароль человеку. После входа пусть поменяет его в профиле.',cCopy:'Скопировать',cSendWA:'Отправить в WhatsApp',
+  cWAtext:(e,p)=>`Softball Baku: ваш временный пароль для входа на сайт\n${SITE}\nПочта: ${e}\nПароль: ${p}\nПосле входа поменяйте его в профиле.`,
+  cSchedule:'Расписание игр',cAddEvent:'Добавить игру',cDate:'Дата',cTime:'Время',cPlace:'Место',cNote:'Примечание',cNotePh:'например: берём свои перчатки',
+  cCancelEv:'Отменить',cRestoreEv:'Вернуть',cDelete:'Удалить',cDelQ:'Удалить?',cPast:'прошла',cLiveAdmin:'Онлайн-счёт',
+  cScorerOff:'Счётчик игры временно отключён. Вернуть: в data/index.json поставить "scorer": true.',
+  cLiveHow:'Откройте на телефоне приложение для записи игры, войдя под аккаунтом админа, — счёт будет транслироваться на сайт автоматически.',
+  cOpenBoard:'Табло',cBoardHow:'Табло — крупный счёт и иннинг. Работает без интернета, счёт хранится только на этом телефоне.',cOpenScorer:'Открыть запись игры',cEndLive:'Завершить трансляцию',cDelLive:'Удалить',cDelLiveQ:'Удалить этот онлайн-счёт вместе с комментариями? Отменить будет нельзя.',cNoLiveRow:'Трансляций пока не было',cYou:'вы',cLastSeen:'вход',cNever:'не входил',cSeen:'на сайте',cVisits:n=>`визитов: ${n}`,cSeenSum:(d,w,a)=>`Сегодня заходили: ${d} · за 7 дней: ${w} · всего аккаунтов: ${a}`,
+  cLive:'Онлайн',cLivePill:'ОНЛАЙН',cNoLive:'Сейчас игра не идёт',cNoLiveTxt:'Когда начнётся игра, счёт появится здесь в реальном времени.',
+  cFinal:'Игра окончена',cFinalShort:'Итог',cPaused:'Нет обновлений',cAtBat:'Отбивает',cOnDeck:'Следующий',cFirstPA:'первый выход сегодня',cTodayL:'сегодня',
+  cPlays:'Последние розыгрыши',cLiveBox:'Статистика по ходу игры',cLiveRt:'рейтинг по ходу игры',cUpdated:'обновлено',cWatchLive:'Смотреть онлайн',cRuns:'ран',
+  cErrCaptcha:'Не прошла проверка на робота. Обновите страницу и попробуйте ещё раз',cmSlow:'Слишком много комментариев подряд — подождите несколько минут',cmNoLinks:'Гостям нельзя оставлять ссылки в комментариях',cPl:PL_RU,cComments:'Комментарии',cWrite:'Напишите комментарий…',cSend:'Отправить',cLoginToComment:'Войдите, чтобы комментировать',cNoComments:'Комментариев пока нет',
+  cOffline:'Онлайн-функции сейчас недоступны',cOldBrowser:'На этом устройстве вход не работает: браузер слишком старый для онлайн-функций (вход, «буду / не буду», онлайн-счёт). Статистику, игры и рейтинг можно смотреть как обычно. Войти можно с телефона или компьютера с более новой системой.',cTeamsOnly:'Деление на команды — только для игроков',cTeamsOnlyTxt:'Войдите под аккаунтом игрока. Если вы в команде, но ещё не подтверждены, отправьте заявку в профиле.',cPendingN:n=>`Новых заявок: ${n}`,cNow:'сейчас'
+});
+Object.assign(I18N.az,{
+  cGoogle:'Google ilə daxil ol',cOr:'və ya e-poçtla',cGoogleErr:'Google ilə daxil olmaq alınmadı. Yenidən cəhd edin.',cGooglePick:'Xoş gəlmisiniz! Oyunlara qeyd olunmaq üçün heyətdən özünüzü seçin.',cLogin:'Daxil ol',cSignup:'Qeydiyyat',cGuest:'Qonaq kimi davam et',cWelcome:'Xoş gəlmisiniz!',
+  cWelcomeTxt:'Saytı izləmək üçün qeydiyyat lazım deyil. Hesabla şərh yaza bilərsiniz, oyunçular isə oyuna gəlib-gəlməyəcəklərini qeyd edir.',
+  cName:'Adınız',cEmail:'E-poçt',cPass:'Şifrə',cPass2:'Şifrəni təkrarlayın',cErrMismatch:'Şifrələr eyni deyil',cPassHint:'ən azı 6 simvol',cIAm:'Komandada oynayırsınız?',cFan:'— Xeyr, mən azarkeşəm —',
+  cIAmHint:'Admin təsdiq edəndən sonra «gələcəyəm / gəlməyəcəyəm» qeyd edə biləcəksiniz.',cForgot:'Şifrəni unutmusunuz?',cRstTxt:'Qeydiyyatdan keçdiyiniz e-poçtu yazın — yeni şifrə üçün link göndərəcəyik.',cRstBtn:'Link göndər',cRstSentP:e=>`<b>${e}</b> ilə hesab varsa, ora link göndərdik. Məktubu açıb linkə klikləyin — sayt yeni şifrə istəyəcək. Bir neçə dəqiqəyə gəlməsə, «Spam» qovluğuna baxın.`,cRstAlt:'Google ilə daxil olmusunuz? Şifrə lazım deyil — sadəcə «Google ilə daxil ol» düyməsini basın.',cRstNoMail:'Məktub gəlmir? Adminə yazın:',cNewPassT:'Yeni şifrə',cNewPassTxt:'Daxil olmaq üçün yeni şifrə yaradın.',cNewPassBtn:'Şifrəni saxla',
+  cForgotTxt:'Adminə yazın — o sizə müvəqqəti şifrə verəcək. Daxil olandan sonra onu profilinizdə dəyişin.',cBack:'Geri',cTakenSfx:'artıq qeydiyyatdadır',
+  cErrCreds:'E-poçt və ya şifrə səhvdir',cErrExists:'Bu e-poçt artıq qeydiyyatdadır — daxil olun',cErrShort:'Şifrə ən azı 6 simvol olmalıdır',
+  cErrEmail:'E-poçtu yoxlayın',cErrName:'Adınızı yazın',cErrNet:'Bağlantı yoxdur. Bir az sonra yenidən cəhd edin.',cErrRate:'Çox cəhd — bir neçə dəqiqə gözləyin',
+  cErrTaken:'Bu oyunçu artıq başqa hesaba bağlıdır',cErrPerm:'Bunun üçün icazəniz yoxdur',cErrGeneric:'Xəta',
+  cConfirmNeeded:'Hesab yaradıldı, amma sayt e-poçt təsdiqi tələb edir. Adminə yazın.',cSentT:'E-poçtunuzu yoxlayın',cSentP:e=>`<b>${e}</b> ünvanına məktub göndərdik. Onu açıb linkə klikləyin — bundan sonra e-poçt təsdiqlənəcək. Bir neçə dəqiqəyə məktub gəlməsə, «Spam» qovluğuna baxın.`,cConfirmedOk:'E-poçt təsdiqləndi — xoş gəlmisiniz!',cConfirmedLogin:'E-poçt təsdiqləndi. İndi e-poçt və şifrənizlə daxil olun.',cLinkBad:'Link köhnəlib və ya artıq istifadə olunub. E-poçt və şifrə ilə daxil olmağa çalışın.',cHello:n=>`Salam, ${n}!`,cReqSent:'Oyunçu sorğusu adminə göndərildi',
+  cRole_guest:'Qonaq',cRole_player:'Oyunçu',cRole_admin:'Admin',cProfile:'Profil',cLogout:'Çıxış',cAdmin:'Admin paneli',
+  cPhoto:'Profil şəkli',cPhotoPick:'Şəkil yüklə',cPhotoChange:'Şəkli dəyiş',cPhotoDel:'Şəkli sil',cPhotoHint:'Telefondan və ya kompüterdən JPG və ya PNG. Sayt onu dairəvi kəsib kiçildəcək.',cPhotoBusy:'Yüklənir…',cPhotoErr:'Şəkli yükləmək alınmadı. Başqasını yoxlayın (JPG və ya PNG).',cPhotoOff:'Şəkil yükləmə hələ aktiv deyil — adminə yazın.',cPhotoDelQ:'Profil şəkli silinsin?',cSave:'Yadda saxla',cSaved:'Yadda saxlanıldı',cBday:'Doğum tarixi',cBdayHint:'Gün və ay, il lazım deyil. Həmin gün saytda təbrik görünəcək.',cBdayAsk:'Ad gününüz nə vaxtdır?',cBdayAskTxt:'Gün və ayı qeyd edin — həmin gün komanda sizi saytda təbrik edəcək 🎉',cLater:'Sonra',cErrBday:'Doğum günü və ayını qeyd edin',cDay:'Gün',cMonth:'Ay',cMonths:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],cLinked:'Siz oyunçu kimi təsdiqlənmisiniz',cPending:p=>`Sorğu göndərilib: ${p}. Admin təsdiqini gözləyir.`,
+  cRequest:'Mən komandanın oyunçusuyam',cSendReq:'Sorğu göndər',cCancelReq:'Sorğunu ləğv et',cChangePass:'Şifrəni dəyiş',cNewPass:'Yeni şifrə',cPassChanged:'Şifrə dəyişdirildi',
+  cNotLogged:'Daxil olmamısınız',cNotLoggedTxt:'Şərh yazmaq və oyunlara qeyd olunmaq üçün daxil olun və ya qeydiyyatdan keçin.',
+  cNext:'Növbəti oyunlar',cNextOne:'Növbəti oyun',cYes:'Gələcəyəm',cNo:'Gəlməyəcəyəm',cMaybe:'Bəlkə',cComing:'gəlir',
+  cCountNo:n=>`gəlmir: ${n}`,cYesL:'Gələcəklər',cMaybeL:'Bəlkə',cNoL:'Gəlməyəcəklər',cOnlyPlayers:'Qeyd olunmaq yalnız oyunçular üçündür',cPlayerLogin:'Oyunçusunuz? Daxil olun',cWaitApproval:'Oyunçu sorğunuz admin təsdiqini gözləyir',
+  cLineups:'Oyun üçün heyətlər',cNoLineups:'Heyətlər hələ dərc olunmayıb. Admin komandaları böləndə burada və ana səhifədə görünəcək.',
+  cCancelled:'Ləğv edildi',cNoEvents:'⏳ Növbəti oyunun təsdiqi gözlənilir',cAwait:'Oyunun təsdiqi gözlənilir',cAwaitAdm:'Oyun təyin et',cToTeams:'Gələnləri komandalara böl',
+  cAdminTitle:'Admin paneli',cRequests:'Oyunçu sorğuları',cNoRequests:'Yeni sorğu yoxdur',cApprove:'Təsdiq et',cReject:'Rədd et',cWants:'olmaq istəyir',
+  cMailNo:d=>`«${d}» domenində e-poçt yoxdur — ünvanı yoxlayın.`,cMailMean:s=>`Bəlkə ${s} nəzərdə tutursunuz?`,cMailFix:'Düzəlt',cMailKeep:'Xeyr, ünvan düzgündür',cMailBtn:'E-poçt',cMailQ:n=>`${n} üçün yeni e-poçt:`,cMailDone:'E-poçt dəyişdirildi. İndi giriş yeni ünvanla (şifrə əvvəlki).',cMailNeedSQL:'Əvvəlcə bazanı yeniləyin: supabase/schema.sql faylını Supabase → SQL Editor-da işə salın.',
+  cUsers:'İstifadəçilər',cDel:'Sil',cDelUQ:(n,e)=>`${n} (${e}) hesabı silinsin?\n\nOnunla birlikdə «gələcəyəm» qeydləri, şərhləri və səsləri silinəcək. Heyətdəki oyunçu və statistika qalacaq. Geri qaytarmaq olmaz.`,cDelDone:'Hesab silindi',cDelNeedSQL:'Əvvəlcə Supabase-də hesabların silinməsi üçün SQL-i icra edin (bölmə 6e)',cDelNoAdm:'Admini silmək olmaz — əvvəlcə rolu dəyişin',cPlayerL:'Oyunçu',cReset:'Şifrəni sıfırla',cResetQ:n=>`${n} üçün yeni müvəqqəti şifrə yaradılsın?`,cTempPass:'Müvəqqəti şifrə',
+  cTempHint:'Bu şifrəni həmin şəxsə göndərin. Daxil olandan sonra onu profilində dəyişsin.',cCopy:'Kopyala',cSendWA:'WhatsApp-da göndər',
+  cWAtext:(e,p)=>`Softball Baku: sayta giriş üçün müvəqqəti şifrəniz\n${SITE}\nE-poçt: ${e}\nŞifrə: ${p}\nDaxil olandan sonra şifrəni profilinizdə dəyişin.`,
+  cSchedule:'Oyun cədvəli',cAddEvent:'Oyun əlavə et',cDate:'Tarix',cTime:'Saat',cPlace:'Yer',cNote:'Qeyd',cNotePh:'məsələn: əlcəklərinizi götürün',
+  cCancelEv:'Ləğv et',cRestoreEv:'Bərpa et',cDelete:'Sil',cDelQ:'Silinsin?',cPast:'keçib',cLiveAdmin:'Canlı hesab',
+  cScorerOff:'Oyun hesablayıcısı müvəqqəti söndürülüb. Qaytarmaq üçün: data/index.json faylında "scorer": true.',
+  cLiveHow:'Telefonda oyun qeydi tətbiqini admin hesabı ilə açın — hesab sayta avtomatik canlı ötürüləcək.',
+  cOpenBoard:'Tablo (meydançada hesab)',cBoardHow:'Tablo — böyük hesab və inninq. İnternetsiz işləyir, hesab yalnız bu telefonda saxlanılır.',cOpenScorer:'Oyun qeydini aç',cEndLive:'Yayımı bitir',cDelLive:'Sil',cDelLiveQ:'Bu canlı hesab şərhləri ilə birlikdə silinsin? Geri qaytarmaq olmayacaq.',cNoLiveRow:'Hələ canlı yayım olmayıb',cYou:'siz',cLastSeen:'giriş',cNever:'daxil olmayıb',cSeen:'saytda',cVisits:n=>`ziyarət: ${n}`,cSeenSum:(d,w,a)=>`Bu gün girənlər: ${d} · 7 gündə: ${w} · cəmi hesab: ${a}`,
+  cLive:'Canlı',cLivePill:'CANLI',cNoLive:'Hazırda oyun getmir',cNoLiveTxt:'Oyun başlayanda hesab burada canlı göstəriləcək.',
+  cFinal:'Oyun bitdi',cFinalShort:'Yekun',cPaused:'Yenilənmə yoxdur',cAtBat:'Vuruşda',cOnDeck:'Növbəti',cFirstPA:'bu gün ilk çıxışı',cTodayL:'bu gün',
+  cPlays:'Son anlar',cLiveBox:'Oyun boyu statistika',cLiveRt:'oyun boyu reytinq',cUpdated:'yeniləndi',cWatchLive:'Canlı izlə',cRuns:'ran',
+  cErrCaptcha:'Robot yoxlaması keçmədi. Səhifəni yeniləyib yenidən cəhd edin',cmSlow:'Ardıcıl çox şərh — bir neçə dəqiqə gözləyin',cmNoLinks:'Qonaqlar şərhlərdə link paylaşa bilməz',cPl:PL_AZ,cComments:'Şərhlər',cWrite:'Şərh yazın…',cSend:'Göndər',cLoginToComment:'Şərh yazmaq üçün daxil olun',cNoComments:'Hələ şərh yoxdur',
+  cOffline:'Onlayn funksiyalar hazırda əlçatan deyil',cOldBrowser:'Bu cihazda giriş işləmir: brauzer onlayn funksiyalar (giriş, «gələcəyəm / gəlməyəcəyəm», canlı hesab) üçün çox köhnədir. Statistikaya, oyunlara və reytinqə adi qaydada baxmaq olar. Daha yeni sistemli telefondan və ya kompüterdən daxil ola bilərsiniz.',cTeamsOnly:'Komandalara bölmə yalnız oyunçular üçündür',cTeamsOnlyTxt:'Oyunçu hesabı ilə daxil olun. Komandadasınızsa, amma hələ təsdiqlənməmisinizsə, profildə sorğu göndərin.',cPendingN:n=>`Yeni sorğular: ${n}`,cNow:'indi'
+});
+Object.assign(I18N.en,{
+  cGoogle:'Continue with Google',cOr:'or with email',cGoogleErr:'Could not sign in with Google. Please try again.',cGooglePick:'Welcome! Pick yourself from the roster to reply to games.',cLogin:'Log in',cSignup:'Sign up',cGuest:'Continue as guest',cWelcome:'Welcome!',
+  cWelcomeTxt:'You can browse without an account. With one you can comment, and players mark whether they are coming to games.',
+  cName:'Your name',cEmail:'Email',cPass:'Password',cPass2:'Repeat password',cErrMismatch:"Passwords don't match",cPassHint:'at least 6 characters',cIAm:'Do you play on the team?',cFan:"— No, I'm a fan —",
+  cIAmHint:"Once the admin confirms, you can mark whether you're coming.",cForgot:'Forgot password?',cRstTxt:'Enter the email you signed up with — we will send a link to set a new password.',cRstBtn:'Send link',cRstSentP:e=>`If there is an account for <b>${e}</b>, we sent a link to it. Open the email and click the link — the site will ask for a new password. Nothing after a couple of minutes? Check Spam.`,cRstAlt:'Signed in with Google? No password needed — just tap “Sign in with Google”.',cRstNoMail:'No email? Message the admin:',cNewPassT:'New password',cNewPassTxt:'Choose a new password for signing in.',cNewPassBtn:'Save password',
+  cForgotTxt:'Message the admin — they will set a temporary password for you. Change it in your profile after logging in.',cBack:'Back',cTakenSfx:'already registered',
+  cErrCreds:'Wrong email or password',cErrExists:'This email is already registered — log in',cErrShort:'Password must be at least 6 characters',
+  cErrEmail:'Check the email address',cErrName:'Enter your name',cErrNet:'No connection. Try again a bit later.',cErrRate:'Too many attempts — wait a few minutes',
+  cErrTaken:'This player is already linked to another account',cErrPerm:"You don't have permission for this",cErrGeneric:'Error',
+  cConfirmNeeded:'Account created, but the site requires email confirmation. Message the admin.',cSentT:'Check your email',cSentP:e=>`We sent an email to <b>${e}</b>. Open it and click the link to confirm your address. If it doesn't arrive in a couple of minutes, check your Spam folder.`,cConfirmedOk:'Email confirmed — welcome!',cConfirmedLogin:'Email confirmed. Now sign in with your email and password.',cLinkBad:'The link has expired or was already used. Try signing in with your email and password.',cHello:n=>`Hi, ${n}!`,cReqSent:'Player request sent to the admin',
+  cRole_guest:'Guest',cRole_player:'Player',cRole_admin:'Admin',cProfile:'Profile',cLogout:'Log out',cAdmin:'Admin',
+  cPhoto:'Profile photo',cPhotoPick:'Upload photo',cPhotoChange:'Change photo',cPhotoDel:'Remove photo',cPhotoHint:'JPG or PNG from your phone or computer. The site crops it to a circle and resizes it.',cPhotoBusy:'Uploading…',cPhotoErr:'Could not upload the photo. Try another one (JPG or PNG).',cPhotoOff:'Photo upload is not enabled yet — please message the admin.',cPhotoDelQ:'Remove your profile photo?',cSave:'Save',cSaved:'Saved',cBday:'Birthday',cBdayHint:'Day and month, no year needed. On that day the site will congratulate you.',cBdayAsk:'When is your birthday?',cBdayAskTxt:'Add the day and month — the team will congratulate you on the site 🎉',cLater:'Later',cErrBday:'Choose the day and month of your birthday',cDay:'Day',cMonth:'Month',cMonths:['January','February','March','April','May','June','July','August','September','October','November','December'],cLinked:'You are confirmed as a player',cPending:p=>`Request sent: ${p}. Waiting for admin approval.`,
+  cRequest:"I'm on the team",cSendReq:'Send request',cCancelReq:'Cancel request',cChangePass:'Change password',cNewPass:'New password',cPassChanged:'Password changed',
+  cNotLogged:'You are not logged in',cNotLoggedTxt:'Log in or sign up to comment and respond to games.',
+  cNext:'Upcoming games',cNextOne:'Next game',cYes:"I'm in",cNo:"Can't make it",cMaybe:'Maybe',cComing:'coming',
+  cCountNo:n=>`out: ${n}`,cYesL:'Coming',cMaybeL:'Maybe',cNoL:'Not coming',cOnlyPlayers:'Only players can respond',cPlayerLogin:'Are you a player? Log in',cWaitApproval:'Your player request is waiting for admin approval',
+  cLineups:'Game lineups',cNoLineups:'Lineups are not published yet. Once the admin splits the teams, they will appear here and on the home page.',
+  cCancelled:'Cancelled',cNoEvents:'⏳ Awaiting confirmation of the next game',cAwait:'Awaiting game confirmation',cAwaitAdm:'Schedule a game',cToTeams:'Split those coming into teams',
+  cAdminTitle:'Admin panel',cRequests:'Player requests',cNoRequests:'No new requests',cApprove:'Approve',cReject:'Reject',cWants:'wants to be',
+  cMailNo:d=>`There is no email on the domain “${d}” — check the address.`,cMailMean:s=>`Did you mean ${s}?`,cMailFix:'Fix it',cMailKeep:'No, it is correct',cMailBtn:'Email',cMailQ:n=>`New email for ${n}:`,cMailDone:'Email changed. Log in with the new address (same password).',cMailNeedSQL:'Update the database first: run supabase/schema.sql in Supabase → SQL Editor.',
+  cUsers:'Users',cDel:'Delete',cDelUQ:(n,e)=>`Delete the account ${n} (${e})?\n\nTheir RSVPs, comments and votes will be deleted too. The roster player and stats stay. This cannot be undone.`,cDelDone:'Account deleted',cDelNeedSQL:'First run the account-deletion SQL in Supabase (section 6e)',cDelNoAdm:'Admins can’t be deleted — change the role first',cPlayerL:'Player',cReset:'Reset password',cResetQ:n=>`Set a new temporary password for ${n}?`,cTempPass:'Temporary password',
+  cTempHint:'Send this password to the person. After logging in they should change it in their profile.',cCopy:'Copy',cSendWA:'Send via WhatsApp',
+  cWAtext:(e,p)=>`Softball Baku: your temporary password for the site\n${SITE}\nEmail: ${e}\nPassword: ${p}\nPlease change it in your profile after logging in.`,
+  cSchedule:'Game schedule',cAddEvent:'Add game',cDate:'Date',cTime:'Time',cPlace:'Place',cNote:'Note',cNotePh:'e.g. bring your own gloves',
+  cCancelEv:'Cancel',cRestoreEv:'Restore',cDelete:'Delete',cDelQ:'Delete?',cPast:'past',cLiveAdmin:'Live score',
+  cScorerOff:'The game scorer is temporarily turned off. To bring it back, set "scorer": true in data/index.json.',
+  cLiveHow:'Open the game scorer on your phone while logged in as admin — the score will stream to the site automatically.',
+  cOpenBoard:'Scoreboard (on the field)',cBoardHow:'The scoreboard shows the score and inning in large type. It works offline and keeps the score only on this phone.',cOpenScorer:'Open the scorer',cEndLive:'End broadcast',cDelLive:'Delete',cDelLiveQ:'Delete this live score together with its comments? This cannot be undone.',cNoLiveRow:'No broadcasts yet',cYou:'you',cLastSeen:'login',cNever:'never',cSeen:'on site',cVisits:n=>`visits: ${n}`,cSeenSum:(d,w,a)=>`Visited today: ${d} · last 7 days: ${w} · accounts: ${a}`,
+  cLive:'Live',cLivePill:'LIVE',cNoLive:'No game in progress',cNoLiveTxt:'When a game starts, the score will appear here in real time.',
+  cFinal:'Final',cFinalShort:'Final',cPaused:'No updates',cAtBat:'At bat',cOnDeck:'On deck',cFirstPA:'first time up today',cTodayL:'today',
+  cPlays:'Latest plays',cLiveBox:'Live box score',cLiveRt:'live rating',cUpdated:'updated',cWatchLive:'Watch live',cRuns:'runs',
+  cErrCaptcha:'The robot check failed. Reload the page and try again',cmSlow:'Too many comments in a row — please wait a few minutes',cmNoLinks:'Guests can’t post links in comments',cPl:PL_EN,cComments:'Comments',cWrite:'Write a comment…',cSend:'Send',cLoginToComment:'Log in to comment',cNoComments:'No comments yet',
+  cOffline:'Online features are unavailable right now',cOldBrowser:'Logging in does not work on this device: the browser is too old for the online features (login, responses, live score). Stats, games and ratings work as usual. You can log in from a phone or computer with a newer system.',cTeamsOnly:'Team split is for players only',cTeamsOnlyTxt:"Log in with a player account. If you're on the team but not confirmed yet, send a request in your profile.",cPendingN:n=>`New requests: ${n}`,cNow:'now'
+});
+
+/* ---------- Состояние ---------- */
+const C={sb:null,ok:false,ready:false,user:null,profile:null,profiles:{},profAt:0,
+  events:null,rsvps:[],live:null,rt:'',page:'',welcomed:false,cm:{}};
+const WD_AZ=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'];
+const $id=id=>document.getElementById(id);
+const role=()=>C.profile?C.profile.role:null;
+const isAdmin=()=>role()==='admin';
+const canRsvp=()=>role()==='player'||role()==='admin';
+const okColor=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8fa0b8';
+const hm=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function evWhen(iso){
+  const d=new Date(iso);
+  if(LANG==='az') return `${WD_AZ[d.getDay()]}, ${d.getDate()} ${AZ_M[d.getMonth()]} · ${hm(d)}`;
+  const s=d.toLocaleDateString(LOCALE[LANG],{weekday:'long',day:'numeric',month:'long'});
+  return `${s[0].toUpperCase()+s.slice(1)} · ${hm(d)}`;
+}
+function whenShort(iso){
+  const d=new Date(iso), now=new Date();
+  if(d.toDateString()===now.toDateString()) return hm(d);
+  const ymd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return `${fmtDate(ymd,{day:'numeric',month:'short',year:d.getFullYear()!==now.getFullYear()?'numeric':undefined})} ${hm(d)}`;
+}
+const plOf=pr=>pr&&pr.player_id&&S.players?S.players[pr.player_id]:null;
+function personAv(pr,size){
+  const p=plOf(pr); if(p) return av(p,size||'s');
+  if(pr&&pr.avatar_url) return `<span class="av ${size||'s'} cl-photo"><img src="${esc(pr.avatar_url)}" alt="" loading="lazy" decoding="async"></span>`;
+  const n=((pr&&pr.display_name)||'?').trim(), ini=n.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()||'?';
+  return `<span class="av ${size||'s'} nophoto cl-ini">${esc(ini)}</span>`;
+}
+const personName=pr=>{const p=plOf(pr); return p?pname(p):((pr&&pr.display_name)||'—');};
+const shortName=pr=>{const p=plOf(pr); return p?first(p):((pr&&pr.display_name)||'—').split(/\s+/)[0];};
+const roleBadge=r=>r?`<span class="cl-role r-${esc(r)}">${T('cRole_'+r)||esc(r)}</span>`:'';
+const plName=id=>{const p=S.players&&S.players[id]; return p?pname(p):String(id||'—');};
+const plShort=id=>{const p=S.players&&S.players[id]; return p?`${first(p)} ${last(p)?last(p)[0]+'.':''}`.trim():String(id||'—');};
+const sortedPlayers=()=>Object.values(S.players||{}).sort((a,b)=>a.number-b.number);
+
+function errText(e){
+  const m=`${(e&&e.code)||''} ${(e&&e.message)||e||''}`.toLowerCase();
+  if(/invalid_credentials|invalid login/.test(m)) return T('cErrCreds');
+  if(/user_already_exists|already registered|already been registered|already exists/.test(m)) return T('cErrExists');
+  if(/weak_password|at least 6|password should/.test(m)) return T('cErrShort');
+  if(/email_address_invalid|invalid format|unable to validate email|invalid email/.test(m)) return T('cErrEmail');
+  if(/captcha/.test(m)) return T('cErrCaptcha');
+  if(/rate limit|too many|429|over_request/.test(m)||(e&&e.status===429)) return T('cErrRate');
+  if(/failed to fetch|networkerror|load failed|network request/.test(m)) return T('cErrNet');
+  if(/23505|duplicate key/.test(m)) return T('cErrTaken');
+  if(/row-level security|42501|permission denied|только для админа/.test(m)) return T('cErrPerm');
+  return `${T('cErrGeneric')}: ${(e&&e.message)||e}`;
+}
+const fail=e=>{console.warn('[club]',e); toast(errText(e));};
+
+/* ---------- Данные ---------- */
+// отметка «был на сайте» (для админа): не чаще раза в 5 минут
+function touchSeen(){
+  if(!C.ok||!C.user) return;
+  const k='sb.seen.'+C.user.id; let t=0; try{ t=+localStorage.getItem(k)||0; }catch(e){}
+  if(Date.now()-t<5*60e3) return;
+  try{ localStorage.setItem(k,String(Date.now())); }catch(e){}
+  C.sb.rpc('touch_seen').then(({error})=>{ if(error) console.warn('[club] touch_seen',error.message); });
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') touchSeen(); });
+async function loadProfile(){
+  if(!C.user){ C.profile=null; return; }
+  const {data,error}=await C.sb.from('profiles').select('*').eq('id',C.user.id).maybeSingle();
+  if(error) console.warn('[club] profile',error);
+  C.profile=data||{id:C.user.id,role:'guest',display_name:(C.user.user_metadata||{}).display_name||''};
+  C.profiles[C.profile.id]=C.profile;
+  touchSeen();
+}
+async function loadProfiles(force){
+  if(!force&&Date.now()-C.profAt<60e3) return;
+  let {data,error}=await C.sb.from('profiles').select('id,display_name,role,player_id,requested_player_id,avatar_url');
+  if(error){ C.noAvatar=true; ({data,error}=await C.sb.from('profiles').select('id,display_name,role,player_id,requested_player_id')); }
+  if(error){ console.warn('[club] profiles',error); return; }
+  C.profiles={}; (data||[]).forEach(p=>C.profiles[p.id]=p); C.profAt=Date.now();
+  if(C.user&&C.profiles[C.user.id]) C.profile={...C.profile,...C.profiles[C.user.id]};
+}
+let evBusy=null;
+function loadEvents(){
+  if(evBusy) return evBusy;
+  evBusy=(async()=>{
+    const since=new Date(Date.now()-4*3600e3).toISOString();
+    const {data,error}=await C.sb.from('events').select('*').gte('starts_at',since).order('starts_at',{ascending:true}).limit(8);
+    if(error) throw error;
+    C.events=data||[];
+    const ids=C.events.map(e=>e.id);
+    if(ids.length){ const r=await C.sb.from('rsvps').select('event_id,user_id,status').in('event_id',ids); if(r.error) throw r.error; C.rsvps=r.data||[]; }
+    else C.rsvps=[];
+    await loadProfiles();
+  })().catch(e=>{console.warn('[club] events',e); if(!C.events) C.events=[];}).finally(()=>{evBusy=null;});
+  return evBusy;
+}
+const isLiveNow=r=>!!r&&r.status==='live'&&Date.now()-new Date(r.updated_at).getTime()<5*3600e3;
+const isRecentFinal=r=>!!r&&r.status==='final'&&Date.now()-new Date(r.updated_at).getTime()<8*3600e3;
+async function loadLive(){
+  const {data,error}=await C.sb.from('live_games').select('*').order('updated_at',{ascending:false}).limit(1);
+  if(error){ console.warn('[club] live',error); return; }
+  setLive((data&&data[0])||null);
+}
+function setLive(row){
+  C.live=row; renderPill();
+  if(C.page==='live') drawLive();
+  const lc=$id('cl-livecard'); if(lc) lc.innerHTML=liveCard();
+  if(C.page==='admin') drawAdminLive();
+}
+function subscribe(){
+  try{
+    C.sb.channel('club-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'live_games'},p=>{
+        if(p.eventType==='DELETE'){ loadLive(); return; }
+        const row=p.new; if(!row) return;
+        if(!C.live||row.id===C.live.id||new Date(row.updated_at)>=new Date(C.live.updated_at)) setLive(row);
+      })
+      .subscribe(st=>{C.rt=st;});
+  }catch(e){ console.warn('[club] realtime',e); }
+}
+
+/* ---------- Шапка: кнопка входа / меню, значок «онлайн» ---------- */
+function pendingCount(){ return Object.values(C.profiles).filter(p=>p.requested_player_id&&!p.player_id).length; }
+// «Составы» (деление на команды) видят только игроки и админ
+function applyGates(){ const ok=C.ready&&canRsvp(); document.querySelectorAll('a[href="#teams"]').forEach(a=>{ a.hidden=!ok; }); }
+function teamsGate(id){
+  C.page='teams';
+  if(isAdmin()) return TEAMS_PAGE(id);   // деление на команды и условия — только админ (23.11.2026)
+  if(canRsvp()){ // игроки видят только опубликованные составы и голосования (lineupvote.js кладёт карточки после .pagehead)
+    app().innerHTML=`<div class="pagehead"><span class="eyebrow">${S.league}</span><h1>${T('cLineups')}</h1></div><div class="card empty tm-nores">${T('cNoLineups')}</div>`; return; }
+  if(!C.ready&&!C.failed){ app().innerHTML=`<div class="loading">…</div>`; return; }
+  app().innerHTML=`<div class="card empty cl-out"><div class="lv-none-ic">⚖</div><h2>${T('cTeamsOnly')}</h2><p>${T('cTeamsOnlyTxt')}</p>
+    <div class="cl-btns">${C.user?`<a class="btn pri" href="#me">${T('cRequest')}</a>`:`<button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button><button class="btn" onclick="CL.auth('signup')">${T('cSignup')}</button>`}</div></div>`;
+}
+function renderAcct(){
+  applyGates();
+  const box=$id('acct'); if(!box) return;
+  if(C.failed){ box.innerHTML=`<button class="btn sm acct-in acct-off" onclick="CL.oldBrowser()">${T('cLogin')}</button>`; return; }
+  if(!C.ok||!C.ready){ box.innerHTML=''; return; }
+  if(!C.user){ box.innerHTML=`<button class="btn sm acct-in" onclick="CL.auth('login')">${T('cLogin')}</button>`; return; }
+  const pr=C.profile||{}, n=isAdmin()?pendingCount():0;
+  box.innerHTML=`<button class="acct-me" onclick="CL.menu(event)" aria-label="${T('cProfile')}">${personAv(pr,'s')}<span class="acct-nm">${esc(shortName(pr))}</span>${n?`<i class="acct-dot">${n}</i>`:''}</button>`;
+}
+function renderPill(){
+  const el=$id('live-pill'); if(!el) return;
+  const on=isLiveNow(C.live); el.hidden=!on;
+  if(on){ const d=C.live.data||{}, s=d.score||{}; el.innerHTML=`<i></i>${T('cLivePill')} <b>${s.A??0}:${s.B??0}</b>`; }
+}
+function menu(ev){
+  ev&&ev.stopPropagation();
+  const old=document.querySelector('.acct-menu'); if(old){ old.remove(); return; }
+  const pr=C.profile||{}, n=isAdmin()?pendingCount():0;
+  const m=document.createElement('div'); m.className='acct-menu';
+  m.innerHTML=`<div class="am-who">${personAv(pr,'m')}<div><b>${esc(personName(pr))}</b><span>${esc(C.user.email||'')}</span>${roleBadge(pr.role)}</div></div>
+    ${plOf(pr)?`<a href="#player-${esc(pr.player_id)}" onclick="CL.closeMenu()">${T('rating')}</a>`:''}
+    <a href="#me" onclick="CL.closeMenu()">${T('cProfile')}</a>
+    ${isAdmin()?`<a href="#admin" onclick="CL.closeMenu()">${T('cAdmin')}${n?` <i class="acct-dot">${n}</i>`:''}</a>`:''}
+    ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
+    ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
+    <button onclick="CL.logout()">${T('cLogout')}</button>`;
+  $id('acct').appendChild(m);
+  setTimeout(()=>document.addEventListener('click',closeMenuOut),0);
+}
+function closeMenuOut(e){ const m=document.querySelector('.acct-menu'); if(m&&!m.contains(e.target)){ m.remove(); document.removeEventListener('click',closeMenuOut); } }
+function closeMenu(){ const m=document.querySelector('.acct-menu'); if(m) m.remove(); document.removeEventListener('click',closeMenuOut); }
+
+/* ---------- Окно входа / регистрации ---------- */
+function openModal(html,cls){
+  closeModal();
+  const m=document.createElement('div'); m.className='modal cl-modal '+(cls||''); m.id='cl-modal';
+  m.innerHTML=`<div class="sheet">${html}</div>`;
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(); });
+  document.body.appendChild(m);
+  /* Автофокус только на компьютере. На iPad/iPhone (в т.ч. iPad в «настольном» режиме, где hover: hover) программный focus()
+     ставит курсор без клавиатуры, и потом нажатие на это поле клавиатуру уже не открывает (баг iOS, особенно в режиме приложения). */
+  const touch=(navigator.maxTouchPoints||0)>0||'ontouchstart' in window;
+  const f=m.querySelector('input:not([type=hidden])'); if(f&&!touch&&matchMedia('(hover: hover) and (pointer: fine)').matches) f.focus();
+}
+function closeModal(){ const m=$id('cl-modal'); if(m) m.remove(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+const sheetHead=t=>`<div class="sh-h"><b>${t}</b><button class="x" onclick="CL.close()" aria-label="×">×</button></div>`;
+function playerOptions(sel){
+  const taken=new Set(Object.values(C.profiles).filter(p=>p.player_id&&(!C.user||p.id!==C.user.id)).map(p=>p.player_id));
+  return `<option value="">${T('cFan')}</option>`+sortedPlayers().map(p=>`<option value="${esc(p.id)}" ${taken.has(p.id)?'disabled':''} ${sel===p.id?'selected':''}>#${p.number} ${esc(pname(p))}${taken.has(p.id)?` — ${T('cTakenSfx')}`:''}</option>`).join('');
+}
+function auth(mode){
+  closeMenu();
+  if(!C.ok){ toast(C.failed?T('cOffline'):'…'); return; }
+  const tabs=`<div class="cl-tabs"><button class="${mode==='login'?'on':''}" onclick="CL.auth('login')">${T('cLogin')}</button><button class="${mode==='signup'?'on':''}" onclick="CL.auth('signup')">${T('cSignup')}</button></div>`;
+  const guest=`<button class="cl-guest" onclick="CL.close()">${T('cGuest')} →</button>`;
+  const gBtn=`<button type="button" class="btn g-btn" onclick="CL.google()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${T('cGoogle')}</button>`;
+  const gOr=`${gBtn}<div class="cl-or"><span>${T('cOr')}</span></div>`;
+  let h;
+  if(mode==='welcome'){
+    h=`<div class="cl-hello"><div class="cl-logo"><span class="brand-mark">${ballSVG()}</span><span class="brand-text">SOFTBALL <b>BAKU</b></span></div>
+      <h2>${T('cWelcome')}</h2><p>${T('cWelcomeTxt')}</p></div>
+      ${gBtn}<div class="cl-btns"><button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button><button class="btn" onclick="CL.auth('signup')">${T('cSignup')}</button></div>${guest}`;
+  } else if(mode==='forgot'){
+    h=sheetHead(T('cForgot'))+`<form class="cl-form" onsubmit="return CL.doReset(event)" novalidate><p class="cl-p">${T('cRstTxt')}</p>
+      <label>${T('cEmail')}<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <div class="cl-cap"></div><div class="cl-err" id="cl-err"></div><button class="btn pri big" type="submit">${T('cRstBtn')}</button>
+      <span class="cl-hint">${T('cRstAlt')}</span>
+      ${S.links&&S.links.whatsapp?`<span class="cl-hint">${T('cRstNoMail')} <a href="${esc(S.links.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></span>`:''}</form>
+      <button class="cl-guest" onclick="CL.auth('login')">← ${T('cBack')}</button>`;
+  } else if(mode==='newpass'){
+    h=sheetHead(T('cNewPassT'))+`<form class="cl-form" onsubmit="return CL.doNewPass(event)" novalidate><p class="cl-p">${T('cNewPassTxt')}</p>
+      <label>${T('cPass')} <span class="muted">· ${T('cPassHint')}</span><input name="pass" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>${T('cPass2')}<input name="pass2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <div class="cl-err" id="cl-err"></div><button class="btn pri big" type="submit">${T('cNewPassBtn')}</button></form>`;
+  } else if(mode==='signup'){
+    h=sheetHead(T('cSignup'))+tabs+gOr+`<form class="cl-form" onsubmit="return CL.doSignup(event)" novalidate>
+      <label>${T('cName')}<input name="name" autocomplete="name" maxlength="40" required></label>
+      <label>${T('cEmail')}<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label><span>${T('cPass')} <span class="muted">· ${T('cPassHint')}</span></span><input name="pass" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>${T('cPass2')}<input name="pass2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>${T('cBday')}${bdaySel('')}<span class="cl-hint">${T('cBdayHint')}</span></label>
+      <label>${T('cIAm')}<select name="player">${playerOptions('')}</select><span class="cl-hint">${T('cIAmHint')}</span>${I18N[LANG].jnNotListed?`<a class="cl-hint cl-join" href="#join" onclick="CL.close()">${T('jnNotListed')}</a>`:''}</label>
+      <div class="cl-cap"></div><div class="cl-err" id="cl-err"></div><button class="btn pri big" type="submit">${T('cSignup')}</button></form>${guest}`;
+  } else {
+    h=sheetHead(T('cLogin'))+tabs+gOr+`<form class="cl-form" onsubmit="return CL.doLogin(event)" novalidate>
+      <label>${T('cEmail')}<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>${T('cPass')}<input name="pass" type="password" autocomplete="current-password" required></label>
+      <div class="cl-cap"></div><div class="cl-err" id="cl-err"></div><button class="btn pri big" type="submit">${T('cLogin')}</button>
+      <button type="button" class="cl-link" onclick="CL.auth('forgot')">${T('cForgot')}</button></form>${guest}`;
+  }
+  openModal(h,mode==='welcome'?'welcome':'');
+  if(window.CAPTCHA) document.querySelectorAll('#cl-modal .cl-cap').forEach(CAPTCHA.mount);
+  if(mode==='signup'&&!C.profAt) loadProfiles().then(()=>{const s=document.querySelector('#cl-modal select[name=player]'); if(s){const v=s.value; s.innerHTML=playerOptions(v);}});
+}
+function formBusy(f,on){ const b=f.querySelector('button[type=submit]'); if(b){ b.disabled=on; b.classList.toggle('busy',on); } }
+function formErr(msg){ const el=$id('cl-err'); if(el) el.textContent=msg||''; }
+// сброс пароля по почте (27.11.2026): ссылка возвращает на сайт с ?reset=1, там задаётся новый пароль
+async function doReset(ev){
+  ev.preventDefault(); const f=ev.target, email=f.email.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){ formErr(T('cErrEmail')); return false; }
+  formBusy(f,true); formErr('');
+  try{
+    const cap=f.querySelector('.cl-cap'), captchaToken=window.CAPTCHA?await CAPTCHA.token(cap):undefined;
+    if(captchaToken===null) throw new Error('captcha');
+    const {error}=await C.sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?reset=1',...(captchaToken?{captchaToken}:{})});
+    if(window.CAPTCHA) CAPTCHA.reset(cap);
+    if(error) throw error;
+    f.innerHTML=`<div class="cl-sent"><div class="cl-sent-ic">📩</div><h3>${T('cSentT')}</h3><p>${T('cRstSentP')(esc(email))}</p><button type="button" class="btn pri" onclick="CL.close()">OK</button></div>`;
+    return false;
+  }catch(e){ formErr(errText(e)); }
+  formBusy(f,false); return false;
+}
+async function doNewPass(ev){
+  ev.preventDefault(); const f=ev.target, v=f.pass.value;
+  if(v.length<6){ formErr(T('cErrShort')); return false; }
+  if(v!==f.pass2.value){ formErr(T('cErrMismatch')); return false; }
+  formBusy(f,true); formErr('');
+  const {error}=await C.sb.auth.updateUser({password:v});
+  if(error){ formErr(errText(error)); formBusy(f,false); return false; }
+  closeModal(); toast(T('cPassChanged')); return false;
+}
+async function doLogin(ev){
+  ev.preventDefault(); const f=ev.target, email=f.email.value.trim(), pass=f.pass.value;
+  if(!/^\S+@\S+\.\S+$/.test(email)){ formErr(T('cErrEmail')); return false; }
+  formBusy(f,true); formErr('');
+  try{
+    const cap=f.querySelector('.cl-cap'), captchaToken=window.CAPTCHA?await CAPTCHA.token(cap):undefined;
+    if(captchaToken===null) throw new Error('captcha');
+    const {data,error}=await C.sb.auth.signInWithPassword({email,password:pass,options:captchaToken?{captchaToken}:undefined});
+    if(window.CAPTCHA) CAPTCHA.reset(cap);
+    if(error) throw error;
+    closeModal(); await onSession(data.session,true);
+    toast(T('cHello')(shortName(C.profile)));
+  }catch(e){ formErr(errText(e)); }
+  formBusy(f,false); return false;
+}
+// вход через Google (OAuth, PKCE): уходим на Google, возвращаемся на SITE?code=… — код меняем на сессию в init()
+async function google(){
+  if(!C.ok){ toast(C.failed?T('cOffline'):'…'); return; }
+  lsSet('sb.ret',location.hash||'#rating');
+  try{
+    const {error}=await C.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+    if(error) throw error;
+  }catch(e){ console.warn('[club]',e); toast(T('cGoogleErr')); }
+}
+async function finishOAuth(){
+  const q=new URLSearchParams(location.search), code=q.get('code'), err=q.get('error'), conf=q.get('confirmed')||q.get('reset'), rst=q.get('reset');
+  // ссылки из писем вида ?token_hash=…&type=recovery|signup|email работают в любом браузере и на любом устройстве (27.11.2026)
+  const th=q.get('token_hash'), typ=q.get('type');
+  if(th&&typ){
+    C.welcomed=true; closeModal();
+    try{ history.replaceState(null,'',location.pathname+(location.hash||'#rating')); }catch(e){}
+    try{
+      const {data,error}=await C.sb.auth.verifyOtp({token_hash:th,type:typ});
+      if(error) throw error;
+      if(data&&data.session) await onSession(data.session,true);
+      // сброс пароля: тип recovery, либо (если в шаблоне письма указан другой тип) недавний запрос сброса у этого пользователя
+      const u=(data&&data.user)||C.user||{}, rec=u.recovery_sent_at&&Date.now()-new Date(u.recovery_sent_at).getTime()<2*3600e3;
+      if(typ==='recovery'||rec) auth('newpass');
+      else if(typ==='email_change') toast(T('cSaved'));
+      else toast(T('cConfirmedOk'));
+    }catch(e){ console.warn('[club] verifyOtp',e); toast(T('cLinkBad')); rerender(); }
+    return true;
+  }
+  if(!code&&!err) return false;
+  C.welcomed=true; closeModal();
+  const ret=lsGet('sb.ret','')||location.hash||'#rating'; lsSet('sb.ret','');
+  try{ history.replaceState(null,'',location.pathname+ret); }catch(e){}
+  if(err){ toast(conf?T('cLinkBad'):T('cGoogleErr')); rerender(); return true; }
+  try{
+    const {data,error}=await C.sb.auth.exchangeCodeForSession(code);
+    if(error) throw error;
+    await onSession(data.session,true);
+    const pr=C.profile||{}, fresh=C.user&&C.user.created_at&&Date.now()-new Date(C.user.created_at).getTime()<10*60e3;
+    if(rst){ auth('newpass'); return true; }
+    if(conf) toast(T('cConfirmedOk'));
+    else if(fresh&&!pr.player_id&&!pr.requested_player_id){ toast(T('cGooglePick')); location.hash='#me'; }
+    else toast(T('cHello')(shortName(pr)));
+  }catch(e){ console.warn('[club]',e); toast(conf?T('cConfirmedLogin'):T('cGoogleErr')); rerender(); }
+  return true;
+}
+// ---- проверка почты при регистрации (12.11.2026: игрок написал …@olimpes.sz вместо .az) ----
+const MAIL_DOMAINS=['gmail.com','mail.ru','yandex.ru','yandex.com','bk.ru','list.ru','inbox.ru','rambler.ru','outlook.com','hotmail.com','live.com','icloud.com','yahoo.com','box.az','mail.az','proton.me','protonmail.com'];
+const MAIL_TLDS=['com','ru','az','net','org','ua','tr','de','uk','io','info','me','co','us','edu','gov','kz','ge','by','eu','biz','pro','app','dev','fr','it','es','pl','nl','ch','at','ca','au','in','cn','jp','kr','il','ae','sa','qa','uz','am','lt','lv','ee','fi','se','no','dk','cz','sk','hu','ro','bg','gr','pt','be','ie','tv','xyz','online','site','me'];
+function lev(a,b){ const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]); for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+function mailSuggest(email){
+  const [u,dom]=email.toLowerCase().split('@'); if(!dom) return null;
+  if(MAIL_DOMAINS.includes(dom)) return null;
+  let best=null,bd=3; for(const d of MAIL_DOMAINS){ const x=lev(dom,d); if(x<bd){bd=x;best=d;} }
+  if(best&&bd<=2) return u+'@'+best;
+  const parts=dom.split('.'), tld=parts.pop();
+  if(!MAIL_TLDS.includes(tld)&&lev(tld,'az')===1) return u+'@'+parts.join('.')+'.az';
+  if(!MAIL_TLDS.includes(tld)&&lev(tld,'com')===1) return u+'@'+parts.join('.')+'.com';
+  if(!MAIL_TLDS.includes(tld)&&lev(tld,'ru')===1) return u+'@'+parts.join('.')+'.ru';
+  return null;
+}
+// существует ли домен почты: публичный DNS Google (DoH, без ключа). Нет связи / долго — не мешаем регистрации.
+async function mailDomainExists(dom){
+  try{
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),3500);
+    const q=t=>fetch(`https://dns.google/resolve?name=${encodeURIComponent(dom)}&type=${t}`,{signal:ctl.signal}).then(r=>r.json());
+    const mx=await q('MX'); if(mx.Status===3){ clearTimeout(tm); return false; }
+    if(mx.Status===0&&(mx.Answer||[]).length){ clearTimeout(tm); return true; }
+    const a=await q('A'); clearTimeout(tm); return !(a.Status===3||!(a.Answer||[]).length);
+  }catch(e){ return null; }
+}
+async function checkMail(f,email){
+  if(f.dataset.mailOk===email) return true;
+  const sug=mailSuggest(email), dom=email.split('@')[1];
+  const exists=await mailDomainExists(dom);
+  if(exists===false||sug){
+    const el=$id('cl-err'); if(!el) return false;
+    el.innerHTML=(exists===false?esc(T('cMailNo')(dom))+' ':'')+(sug?esc(T('cMailMean')(sug)):'')+
+      `<span class="cl-mailfix">${sug?`<button type="button" class="btn sm pri" data-v="${esc(sug)}">${T('cMailFix')}</button>`:''}${exists===false?'':`<button type="button" class="btn sm" data-keep="1">${T('cMailKeep')}</button>`}</span>`;
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.v){ f.email.value=b.dataset.v; f.dataset.mailOk=b.dataset.v; } else f.dataset.mailOk=email; el.textContent=''; f.requestSubmit?f.requestSubmit():f.querySelector('[type=submit]').click(); });
+    return false;
+  }
+  f.dataset.mailOk=email; return true;
+}
+async function doSignup(ev){
+  ev.preventDefault(); const f=ev.target, name=f.name.value.trim(), email=f.email.value.trim(), pass=f.pass.value, pid=f.player.value;
+  if(!name){ formErr(T('cErrName')); return false; }
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){ formErr(T('cErrEmail')); return false; }
+  if(pass.length<6){ formErr(T('cErrShort')); return false; }
+  if(pass!==f.pass2.value){ formErr(T('cErrMismatch')); return false; }
+  const bday=bdayVal(f); if(!bday){ formErr(T('cErrBday')); return false; }
+  formBusy(f,true); formErr('');
+  if(!(await checkMail(f,email))){ formBusy(f,false); return false; }
+  try{
+    const cap=f.querySelector('.cl-cap'), captchaToken=window.CAPTCHA?await CAPTCHA.token(cap):undefined;
+    if(captchaToken===null) throw new Error('captcha');
+    const {data,error}=await C.sb.auth.signUp({email,password:pass,options:{emailRedirectTo:location.origin+'/?confirmed=1',data:{display_name:name,requested_player_id:pid||null,birthday:bday},...(captchaToken?{captchaToken}:{})}});
+    if(window.CAPTCHA) CAPTCHA.reset(cap);
+    if(error) throw error;
+    if(!data.session){ f.innerHTML=`<div class="cl-sent"><div class="cl-sent-ic">📩</div><h3>${T('cSentT')}</h3><p>${T('cSentP')(esc(email))}</p><button type="button" class="btn pri" onclick="CL.close()">OK</button></div>`; return false; }
+    closeModal(); await onSession(data.session,true);
+    toast(pid?T('cReqSent'):T('cHello')(name.split(/\s+/)[0]));
+  }catch(e){ formErr(errText(e)); }
+  formBusy(f,false); return false;
+}
+async function logout(){
+  closeMenu();
+  try{ await C.sb.auth.signOut(); }catch(e){ console.warn(e); }
+  await onSession(null,true);
+  if(['me','admin'].includes(C.page)) location.hash='#rating';
+}
+async function onSession(session,force){
+  const uid=session&&session.user?session.user.id:null, changed=uid!==(C.user?C.user.id:null);
+  C.user=session?session.user:null;
+  if(changed||force){ if(C.user){ await loadProfile(); await loadBday(); loadProfiles(true).then(renderAcct); } else { C.profile=null; C.bday=undefined; } }
+  const wasFirst=!C.ready; C.ready=true; renderAcct();
+  if(force||(changed&&(C.user||!wasFirst))||(wasFirst&&['me','admin','teams'].includes(C.page))) rerender();
+  maybeWelcome(); setTimeout(maybeAskBday,1200);
+}
+function maybeWelcome(){
+  if(C.welcomed||!C.ready||C.user||!siteLoaded()||S.demo||C.page==='live'||$id('cl-modal')) return;
+  if(lsGet('sb.welcomed',false)){ C.welcomed=true; return; }
+  C.welcomed=true; lsSet('sb.welcomed',true); auth('welcome');
+}
+/* ---------- День рождения (19.11.2026): таблица birthdays (ММ-ДД, без года), см. schema.sql 6f ---------- */
+function bdaySel(md){
+  const [m,d]=(md||'').split('-');
+  return `<span class="bd-sel"><select name="bd_d" aria-label="${T('cDay')}"><option value="">${T('cDay')}</option>${[...Array(31)].map((_,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${v===d?'selected':''}>${i+1}</option>`;}).join('')}</select>
+    <select name="bd_m" aria-label="${T('cMonth')}"><option value="">${T('cMonth')}</option>${T('cMonths').map((n,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${v===m?'selected':''}>${n}</option>`;}).join('')}</select></span>`;
+}
+function bdayVal(f){ const d=f.bd_d&&f.bd_d.value, m=f.bd_m&&f.bd_m.value; if(!d||!m) return null;
+  const max=[31,29,31,30,31,30,31,31,30,31,30,31][+m-1]; return +d<=max?`${m}-${d}`:null; }
+async function loadBday(){
+  C.bday=undefined; if(!C.user) return;
+  const {data,error}=await C.sb.from('birthdays').select('md').eq('user_id',C.user.id).maybeSingle();
+  C.bday=error?'?':(data?data.md:null);   // '?' — таблицы ещё нет (SQL не выполнен): не спрашиваем
+}
+async function saveBday(ev){
+  ev.preventDefault(); const f=ev.target, md=bdayVal(f);
+  if(!md){ toast(T('cErrBday')); return false; }
+  const {error}=await C.sb.from('birthdays').upsert({user_id:C.user.id,md,updated_at:new Date().toISOString()});
+  if(error){ fail(error); return false; }
+  C.bday=md; toast(T('cSaved')); if($id('cl-modal')&&f.closest('#cl-modal')) closeModal(); if(C.page==='me') mePage();
+  if(window.glBdayRefresh) glBdayRefresh();
+  return false;
+}
+function maybeAskBday(){
+  if(!C.user||C.bday!==null||$id('cl-modal')||S.demo||C.page==='live') return;
+  try{ if(sessionStorage.getItem('sb.bdAsked')) return; sessionStorage.setItem('sb.bdAsked','1'); }catch(e){}
+  openModal(sheetHead(T('cBdayAsk'))+`<p class="cl-p">${T('cBdayAskTxt')}</p><form class="cl-form" onsubmit="return CL.saveBday(event)">${bdaySel('')}<span class="cl-hint">${T('cBdayHint')}</span>
+    <div class="cl-btns"><button class="btn pri" type="submit">${T('cSave')}</button><button class="btn" type="button" onclick="CL.close()">${T('cLater')}</button></div></form>`);
+}
+const siteLoaded=()=>!!S.league&&Object.values(S.players||{}).length>0&&Object.values(S.players).every(p=>p.t);
+function rerender(){ if(typeof route==='function'&&siteLoaded()){ const y=scrollY; route(); scrollTo(0,y); } }
+
+/* ---------- Расписание и «буду / не буду» ---------- */
+function whoChip(r,cls){ const pr=C.profiles[r.user_id]||{}; return `<span class="who-chip ${cls}" title="${esc(personName(pr))}">${personAv(pr,'s')}<span>${esc(shortName(pr))}</span></span>`; }
+// списки «будут / может быть / не будут»; имена отказавшихся видят игроки и админ, гости — только число
+function whoGroups(yes,maybe,no){
+  const g=(L,c,ic,lbl)=>L.length?`<div class="who-row ${c}"><span class="who-lbl">${ic} ${lbl} · ${L.length}</span><div class="who">${L.map(r=>whoChip(r,c)).join('')}</div></div>`:'';
+  const noPart=canRsvp()?g(no,'n','✕',T('cNoL')):(no.length?`<span class="who-no">${T('cCountNo')(no.length)}</span>`:'');
+  const h=g(yes,'y','✓',T('cYesL'))+g(maybe,'m','?',T('cMaybeL'))+noPart;
+  return h?`<div class="who-groups">${h}</div>`:'';
+}
+// эмблема на карточке игры в особый день (дата по Баку → картинка)
+const EV_BADGES={'2026-11-15':{src:'img/az-baseball-40.webp',alt:'Azərbaycanda beysbolun 40 ili · 1986–2026'}};
+function evCard(e,compact){
+  const R=C.rsvps.filter(r=>r.event_id===e.id), by=s=>R.filter(r=>r.status===s);
+  const yes=by('yes'), maybe=by('maybe'), no=by('no'), mine=C.user?(R.find(r=>r.user_id===C.user.id)||{}).status:null;
+  const cx=e.status==='cancelled', can=!cx&&canRsvp(), pr=C.profile||{};
+  const b=(s,l,c)=>`<button class="rsvp-b ${c} ${mine===s?'on':''}" ${can?'':'disabled'} onclick="CL.rsvp(${+e.id},'${s}')">${l}</button>`;
+  // гости не решают, играть или нет: без кнопок, только кто придёт
+  let hint='';
+  if(!cx&&!can) hint=!C.user?`<button class="cl-link" onclick="CL.auth('login')">${T('cPlayerLogin')}</button>`
+    :pr.requested_player_id&&!pr.player_id?T('cWaitApproval'):'';
+  const badge=e.status==='cancelled'?null:EV_BADGES[new Date(e.starts_at).toLocaleDateString('sv-SE',{timeZone:'Asia/Baku'})];
+  return `<div class="card ev ${cx?'cancelled':''} ${compact?'compact':''} ${badge?'ev-special':''}" data-ev="${+e.id}">${badge?`<div class="ev-in"><img class="ev-badge" src="${badge.src}" alt="${esc(badge.alt)}">`:''}<div class="ev-main">
+    <div class="ev-head"><div class="ev-when">${compact?`<span class="eyebrow">${T('cNextOne')}</span>`:''}<b>${evWhen(e.starts_at)}</b>
+      <span class="muted">${esc(e.place||'')}${e.note?` · ${esc(e.note)}`:''}</span>${!cx&&window.WX?WX.chip(e.starts_at):''}</div>
+      ${cx?`<span class="ev-x">${T('cCancelled')}</span>`:`<div class="ev-count"><b>${yes.length}</b><span>${T('cComing')}</span></div>`}</div>
+    ${cx?'':`${can?`<div class="rsvp">${b('yes','✓ '+T('cYes'),'y')}${b('maybe','? '+T('cMaybe'),'m')}${b('no','✕ '+T('cNo'),'n')}</div>`:''}
+    ${hint?`<div class="ev-hint">${hint}</div>`:''}
+    ${whoGroups(yes,maybe,no)}
+    ${yes.length>=4&&isAdmin()?`<button class="btn sm ev-teams" onclick="CL.toTeams(${+e.id})">⚖ ${T('cToTeams')}</button>`:''}`}
+  </div>${badge?'</div>':''}</div>`;
+}
+async function rsvp(eid,status){
+  if(!canRsvp()) return;
+  const uid=C.user.id, prev=C.rsvps.find(r=>r.event_id===eid&&r.user_id===uid);
+  if(prev&&prev.status===status) return;
+  const backup=C.rsvps.slice();
+  C.rsvps=C.rsvps.filter(r=>!(r.event_id===eid&&r.user_id===uid)).concat([{event_id:eid,user_id:uid,status}]);
+  drawWidgets();
+  const {error}=await C.sb.from('rsvps').upsert({event_id:eid,user_id:uid,status,updated_at:new Date().toISOString()});
+  if(error){ C.rsvps=backup; drawWidgets(); fail(error); }
+}
+function toTeams(eid){
+  const ids=C.rsvps.filter(r=>r.event_id===eid&&r.status==='yes').map(r=>(C.profiles[r.user_id]||{}).player_id).filter(id=>id&&S.players[id]);
+  lsSet(PRESENT_KEY,ids); try{ TM.sols=[]; }catch(e){} location.hash='#teams';
+}
+
+/* ---------- Блоки на главной и на странице «Игры» ---------- */
+function teamSpan(d,k){ const t=(d.teams||{})[k]||{}; return `<span class="lv-tn"><i style="background:${okColor(t.color)}"></i>${esc(t.name||k)}</span>`; }
+const outsDots=n=>`<span class="lv-outs">${[0,1,2].map(i=>`<i class="${i<(n||0)?'on':''}"></i>`).join('')}</span>`;
+function liveCard(){
+  const r=C.live; if(!r) return ''; const live=isLiveNow(r); if(!live&&!isRecentFinal(r)) return '';
+  const d=r.data||{}, s=d.score||{};
+  return `<a class="card lv-mini ${live?'on':''}" href="#live"><span class="lv-tag ${live?'on':''}">${live?`<i></i>${T('cLivePill')}`:T('cFinal')}</span>
+    <span class="lv-t">${teamSpan(d,'A')}<b>${s.A??0}</b><em>:</em><b>${s.B??0}</b>${teamSpan(d,'B')}</span>
+    ${live?`<span class="lv-inn">${d.top?'▲':'▼'} ${d.inning||1} ${outsDots(d.outs)}</span>`:''}<span class="lv-go">${T('cWatchLive')} →</span></a>`;
+}
+function drawWidgets(){
+  const top=$id('cl-next'); if(top){ const e=(C.events||[]).find(x=>x.status!=='cancelled')||(C.events||[])[0];
+    // игры пока нет — так и пишем: ждём подтверждения
+    top.innerHTML=e?evCard(e,true):C.events==null?'':`<div class="card ev compact ev-wait"><div class="ev-when"><span class="eyebrow">${T('cNextOne')}</span><b>⏳ ${T('cAwait')}</b></div>${isAdmin()?`<a class="btn sm" href="#admin">+ ${T('cAwaitAdm')}</a>`:''}</div>`; }
+  const sc=$id('cl-sched'); if(sc){
+    sc.innerHTML=C.events==null?'':`<div class="section-title" style="margin-top:0"><h2>${T('cNext')}</h2></div>`+
+      (C.events.length?`<div class="ev-list">${C.events.map(e=>evCard(e,false)).join('')}</div>`:`<div class="card empty" style="margin-top:0">${T('cNoEvents')}</div>`);
+  }
+  if(C.page==='admin'&&$id('adm-ev')) drawAdminEvents();
+  if(window.WX&&WX.drawSec) WX.drawSec();
+}
+function afterRoute(){
+  const h=(location.hash||'').slice(1), i=h.indexOf('-'), page=i<0?h:h.slice(0,i), id=i<0?'':decodeURIComponent(h.slice(i+1));
+  const FR=window.FEATURE_ROUTES||{}, isHome=!['player','game','games'].includes(page)&&!FR[page];
+  C.page=isHome?'home':page;
+  document.querySelectorAll('nav a').forEach(a=>{ if(['me','admin','live'].includes(page)) a.classList.remove('active'); });
+  if(!C.ok||!siteLoaded()) return;
+  const A=app();
+  if(isHome){ A.insertAdjacentHTML('afterbegin',`<div id="cl-livecard">${liveCard()}</div><div id="cl-next"></div>`); }
+  if(page==='games'){ A.insertAdjacentHTML('afterbegin',`<div id="cl-sched" class="cl-sched"></div>`); }
+  if(isHome||page==='games'){ drawWidgets(); loadEvents().then(drawWidgets); }
+  // кнопка «Назад» на страницах игрока и игры
+  if(['player','game'].includes(page)) A.insertAdjacentHTML('afterbegin',`<button class="back-btn" onclick="CL.back('${page==='game'?'#games':'#rating'}')">← ${T('cBack')}</button>`);
+  if(page==='game'&&id&&S.games.some(g=>g.id===id)) A.insertAdjacentHTML('beforeend',commentsBlock('game:'+id));
+  if(page==='player'&&id&&S.players[id]) A.insertAdjacentHTML('beforeend',commentsBlock('player:'+id));
+  A.querySelectorAll('[data-cm]').forEach(el=>loadComments(el.dataset.cm));
+  maybeWelcome();
+}
+
+/* ---------- Онлайн-счёт ---------- */
+function diamondSVG(bases){
+  const pts=[[150,78],[100,28],[50,78]], lbl=[[150,108],[100,14],[50,108]];
+  let s=`<svg class="lv-dia" viewBox="0 0 200 140" aria-hidden="true"><path d="M100 128 L150 78 L100 28 L50 78 Z" fill="rgba(31,95,191,.05)" stroke="#B9C6DA" stroke-width="2"/>
+    <path d="M92 124 h16 v6 l-8 7 l-8 -7 z" fill="#10233F"/>`;
+  pts.forEach(([x,y],i)=>{ const on=bases&&bases[i];
+    s+=`<rect x="${x-10}" y="${y-10}" width="20" height="20" transform="rotate(45 ${x} ${y})" fill="${on?'#1F5FBF':'#FFFFFF'}" stroke="${on?'#1F5FBF':'#8A99B0'}" stroke-width="2"/>`;
+    if(on) s+=`<text x="${lbl[i][0]}" y="${lbl[i][1]}" text-anchor="middle" fill="#10233F" font-size="12" font-weight="700">${esc(plShort(on))}</text>`; });
+  return s+'</svg>';
+}
+function playLabel(p){
+  const L=T('cPl');
+  return p.type==='pa'?(L[p.result]||p.result):p.type==='sb'?L.SB:p.type==='adv'?L.ADV:p.type==='runout'?L.RO:p.type==='endhalf'?L.EH:p.type==='end'?L.END:'';
+}
+function lineToday(b){
+  if(!b||!b.PA) return T('cFirstPA');
+  const x=[`${b.H}/${b.AB}`]; if(b.HR) x.push(`${b.HR} HR`); if(b.RBI) x.push(`${b.RBI} RBI`); if(b.BB) x.push(`${b.BB} BB`); if(b.K) x.push(`${b.K} K`);
+  return `${T('cTodayL')}: ${x.join(', ')}`;
+}
+function liveMain(){
+  const r=C.live, d=r.data||{}, live=isLiveNow(r), fin=r.status==='final'||!!d.over;
+  const s=d.score||{A:0,B:0}, tm=d.teams||{}, k=d.batting||'A';
+  const win=fin?(s.A>s.B?'A':s.B>s.A?'B':null):null;
+  const tmBox=x=>{const t=tm[x]||{}; return `<div class="lv-tm ${live&&k===x?'bat':''} ${win===x?'win':''}"><i style="background:${okColor(t.color)}"></i><span>${esc(t.name||x)}</span><b>${s[x]??0}</b></div>`;};
+  let h=`<div class="card lv-board"><div class="lv-status"><span class="lv-tag ${live?'on':''}">${live?`<i></i>${T('cLivePill')}`:fin?T('cFinal'):T('cPaused')}</span>
+      <span class="muted">${/^\d{4}-\d\d-\d\d$/.test(r.id)?fmtDate(r.id):esc(r.id)}${d.venue?` · ${esc(d.venue)}`:''}</span></div>
+    <div class="lv-score">${tmBox('A')}<div class="lv-mid">${live?`<b>${d.top?'▲':'▼'} ${d.inning||1}</b>${outsDots(d.outs)}`:`<b>${T('cFinalShort')}</b>`}</div>${tmBox('B')}</div></div>`;
+  const box=d.box||[], bx=(id,t)=>box.find(b=>b.player===id&&b.team===t);
+  if(live&&d.batter){
+    const b=bx(d.batter,k), p=S.players[d.batter];
+    h+=`<div class="lv-sit"><div class="card lv-field">${diamondSVG(d.bases)}</div>
+      <div class="card lv-bat"><span class="eyebrow">${T('cAtBat')} · ${esc((tm[k]||{}).name||'')}</span>
+        <div class="lv-who">${p?av(p,'m'):''}<div><b>${esc(plName(d.batter))}</b><span>${p?`#${p.number} · `:''}${esc(lineToday(b))}</span></div>${b&&b.PA?rt(rating(b,false)):''}</div>
+        ${d.next?`<div class="lv-deck">${T('cOnDeck')}: <b>${esc(plName(d.next))}</b></div>`:''}</div></div>`;
+  }
+  else if(live&&d.bases&&d.bases.some(Boolean)) h+=`<div class="lv-sit"><div class="card lv-field">${diamondSVG(d.bases)}</div></div>`; // табло (board/): без отбивающего — только базы
+  const n=Math.max((d.line&&d.line.A||[]).length,(d.line&&d.line.B||[]).length,1), pad=a=>Array.from({length:n},(_,i)=>(a||[])[i]??(i<(a||[]).length?0:''));
+  const pg={teams:{A:{name:esc((tm.A||{}).name||'A'),color:okColor((tm.A||{}).color)},B:{name:esc((tm.B||{}).name||'B'),color:okColor((tm.B||{}).color)}},
+    linescore:{A:pad(d.line&&d.line.A),B:pad(d.line&&d.line.B)},score:{A:s.A??0,B:s.B??0},winner:win};
+  h+=`<div class="card lv-ls tablewrap">${linescore(pg)}</div>`;
+  const plays=(d.plays||[]).filter(p=>p.type!=='mark').slice(-12).reverse();
+  if(plays.length){
+    h+=`<div class="section-title"><h2>${T('cPlays')}</h2><span class="hint">${T('cUpdated')} ${hm(new Date(r.updated_at))}</span></div><div class="card lv-plays">`+
+      plays.map(p=>`<div class="lv-play ${p.runs?'run':''}"><span class="lp-inn">${p.top?'▲':'▼'}${p.inning}</span><span class="lp-what"><b>${esc(playLabel(p))}</b>${p.player?` · ${esc(plName(p.player))}`:''}${p.runs?` <em>+${p.runs} ${T('cRuns')}</em>`:''}</span><span class="lp-sc">${p.score?`${p.score.A}:${p.score.B}`:''}</span></div>`).join('')+'</div>';
+  }
+  if(box.some(b=>b.PA||b.PO||b.A)){
+    h+=`<div class="section-title"><h2>${T('cLiveBox')}</h2><span class="hint">⚡ ${T('cLiveRt')}</span></div><div class="lv-boxes">`;
+    for(const t of ['A','B']){
+      const order=(d.lineup&&d.lineup[t])||[], rows=box.filter(b=>b.team===t).sort((a,b)=>order.indexOf(a.player)-order.indexOf(b.player));
+      h+=`<div class="card tablewrap"><table class="lb lv-bx"><thead><tr><th class="l"><span class="tbar" style="background:${okColor((tm[t]||{}).color)}"></span>${esc((tm[t]||{}).name||t)}</th><th>AB</th><th>H</th><th>HR</th><th>RBI</th><th>R</th><th>BB</th><th>K</th><th>⚡</th></tr></thead><tbody>`+
+        rows.map(b=>`<tr class="${live&&d.batter===b.player&&k===t?'atbat':''}"><td class="l">${esc(plShort(b.player))} <span class="muted">${esc(b.pos||'')}</span></td><td>${b.AB}</td><td>${b.H}</td><td>${b.HR}</td><td>${b.RBI}</td><td>${b.R}</td><td>${b.BB}</td><td>${b.K}</td><td>${b.PA||b.PO||b.A||b.E?rt(rating(b,fin&&win===t)):'–'}</td></tr>`).join('')+'</tbody></table></div>';
+    }
+    h+='</div>';
+  }
+  return h;
+}
+function drawLive(){
+  const m=$id('lv-main'); if(!m) return;
+  if(!C.live){ m.innerHTML=noLiveHTML(); return; }
+  m.innerHTML=liveMain();
+  const cm=$id('lv-cm'), t='live:'+C.live.id;
+  if(cm&&cm.dataset.t!==t){ cm.dataset.t=t; cm.innerHTML=commentsBlock(t); loadComments(t); }
+}
+function noLiveHTML(){
+  const e=(C.events||[]).find(x=>x.status!=='cancelled');
+  return `<div class="card empty lv-none"><div class="lv-none-ic">⚾</div><h2>${T('cNoLive')}</h2><p>${T('cNoLiveTxt')}</p></div>${e?evCard(e,true):''}`;
+}
+function livePage(){
+  C.page='live';
+  if(!C.ok){ app().innerHTML=notReady(); return; }
+  app().innerHTML=`<div class="pagehead"><span class="eyebrow">${S.league||''}</span><h1>${T('cLive')}</h1></div><div id="lv-main"><div class="loading">…</div></div><div id="lv-cm"></div>`;
+  drawLive(); loadLive(); if(C.events==null) loadEvents().then(()=>{ if(!C.live) drawLive(); });
+}
+
+const notReady=()=>C.failed?`<div class="card empty">${T('cOffline')}</div>`:`<div class="loading">…</div>`;
+
+/* ---------- Комментарии ---------- */
+function commentsBlock(t){
+  return `<div class="section-title"><h2>${T('cComments')}</h2></div><div class="card cm" data-cm="${esc(t)}"><div class="cm-list"><div class="muted cm-empty">…</div></div>${commentForm(t)}</div>`;
+}
+function commentForm(t){
+  if(!C.user) return `<div class="cm-login"><button class="btn sm" onclick="CL.auth('login')">${T('cLoginToComment')}</button></div>`;
+  return `<form class="cm-form" onsubmit="return CL.sendComment(event,'${esc(t)}')">${personAv(C.profile,'s')}<textarea name="body" maxlength="1000" rows="1" placeholder="${T('cWrite')}" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey))this.form.requestSubmit()"></textarea><button class="btn pri sm" type="submit">${T('cSend')}</button></form>`;
+}
+async function loadComments(t){
+  const {data,error}=await C.sb.from('comments').select('id,target,user_id,body,created_at').eq('target',t).order('created_at',{ascending:true}).limit(300);
+  if(error){ console.warn('[club] comments',error); return; }
+  C.cm[t]=data||[];
+  const need=(data||[]).some(c=>!C.profiles[c.user_id]); if(need) await loadProfiles(true);
+  drawComments(t);
+}
+function drawComments(t){
+  document.querySelectorAll('[data-cm]').forEach(el=>{
+    if(el.dataset.cm!==t) return; const L=C.cm[t]||[], list=el.querySelector('.cm-list');
+    list.innerHTML=L.length?L.map(c=>{ const pr=C.profiles[c.user_id]||{}, mine=C.user&&c.user_id===C.user.id;
+      return `<div class="cm-item">${personAv(pr,'s')}<div class="cm-b"><div class="cm-h"><b>${esc(personName(pr))}</b>${pr.role&&pr.role!=='guest'?roleBadge(pr.role):''}<span class="muted">${whenShort(c.created_at)}</span>
+        ${mine||isAdmin()?`<button class="cm-del" onclick="CL.delComment(${+c.id},'${esc(t)}')" title="${T('cDelete')}">×</button>`:''}</div><div class="cm-t">${esc(c.body).replace(/\n/g,'<br>')}</div></div></div>`; }).join('')
+      :`<div class="muted cm-empty">${T('cNoComments')}</div>`;
+  });
+}
+async function sendComment(ev,t){
+  ev.preventDefault(); const f=ev.target, body=f.body.value.trim(); if(!body||!C.user) return false;
+  const btn=f.querySelector('button'); btn.disabled=true;
+  const {error}=await C.sb.from('comments').insert({target:t,user_id:C.user.id,body});
+  btn.disabled=false;
+  if(error){ const m=String(error.message||''); if(/cm_slow/.test(m)) toast(T('cmSlow')); else if(/cm_links/.test(m)) toast(T('cmNoLinks')); else fail(error); return false; }
+  f.body.value=''; f.body.style.height=''; loadComments(t); return false;
+}
+async function delComment(id,t){
+  if(!confirm(T('cDelQ'))) return;
+  const {error}=await C.sb.from('comments').delete().eq('id',id);
+  if(error){ fail(error); return; } loadComments(t);
+}
+
+/* ---------- Профиль ---------- */
+function mePage(){
+  C.page='me';
+  if(!C.ok){ app().innerHTML=notReady(); return; }
+  if(!C.ready){ app().innerHTML=`<div class="loading">…</div>`; return; }
+  if(!C.user){ app().innerHTML=`<div class="card empty cl-out"><h2>${T('cNotLogged')}</h2><p>${T('cNotLoggedTxt')}</p><div class="cl-btns"><button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button><button class="btn" onclick="CL.auth('signup')">${T('cSignup')}</button></div></div>`; return; }
+  const pr=C.profile||{}, p=plOf(pr), req=pr.requested_player_id&&S.players[pr.requested_player_id];
+  let h=`<div class="card me-head">${personAv(pr,'xl')}<div><span class="eyebrow">${T('cProfile')}</span><h1>${esc(personName(pr))}</h1><div class="me-sub">${roleBadge(pr.role)}<span class="muted">${esc(C.user.email||'')}</span></div></div></div>
+    <div class="me-grid">
+    <div class="card me-card"><h3>${T('cName')}</h3><form class="cl-row" onsubmit="return CL.saveName(event)"><input name="name" maxlength="40" value="${esc(pr.display_name||'')}" required><button class="btn sm" type="submit">${T('cSave')}</button></form></div>
+    ${C.bday!=='?'?`<div class="card me-card"><h3>${T('cBday')}</h3><form class="cl-row" onsubmit="return CL.saveBday(event)">${bdaySel(C.bday||'')}<button class="btn sm" type="submit">${T('cSave')}</button></form><span class="cl-hint">${T('cBdayHint')}</span></div>`:''}
+    ${!p?`<div class="card me-card me-photo"><h3>${T('cPhoto')}</h3><div class="me-ph-row">${personAv(pr,'xl')}<div class="me-ph-btns"><label class="btn sm pri me-ph-up"><input type="file" accept="image/*" hidden onchange="CL.photo(this)"><span>${T(pr.avatar_url?'cPhotoChange':'cPhotoPick')}</span></label>${pr.avatar_url?`<button type="button" class="btn sm" onclick="CL.photoDel()">${T('cPhotoDel')}</button>`:''}</div></div><span class="cl-hint">${T('cPhotoHint')}</span></div>`:''}
+    <div class="card me-card"><h3>${T('cPlayerL')}</h3>`;
+  if(p) h+=`<a class="me-pl" href="#player-${esc(p.id)}">${av(p,'m')}<div><b>${esc(pname(p))}</b><span>#${p.number} · ${T('cLinked')}</span></div></a>`;
+  else if(req) h+=`<p class="cl-p">${T('cPending')(`#${req.number} ${esc(pname(req))}`)}</p><button class="btn sm" onclick="CL.request(null)">${T('cCancelReq')}</button>`;
+  else h+=`<form class="cl-row" onsubmit="return CL.request(this.player.value)"><select name="player">${playerOptions('')}</select><button class="btn sm" type="submit">${T('cSendReq')}</button></form><span class="cl-hint">${T('cIAmHint')}</span>${I18N[LANG].jnNotListed?`<a class="cl-hint cl-join" href="#join">${T('jnNotListed')}</a>`:''}`;
+  h+=`</div><div class="card me-card"><h3>${T('cChangePass')}</h3><form class="cl-row cl-col" onsubmit="return CL.changePass(event)"><input name="pass" type="password" autocomplete="new-password" minlength="6" placeholder="${T('cNewPass')} · ${T('cPassHint')}" required><input name="pass2" type="password" autocomplete="new-password" minlength="6" placeholder="${T('cPass2')}" required><button class="btn sm" type="submit">${T('cSave')}</button></form></div>
+    </div><button class="btn me-out" onclick="CL.logout()">${T('cLogout')}</button>`;
+  app().innerHTML=h;
+  if(!C.profAt) loadProfiles().then(()=>{ if(C.page==='me'&&!p&&!req) { const s=app().querySelector('select[name=player]'); if(s) s.innerHTML=playerOptions(''); } });
+}
+// фото профиля гостя: квадрат 256×256 JPEG по центру, в хранилище avatars/<uid>/<время>.jpg (25.11.2026)
+const AV_BUCKET='avatars';
+function avPath(url){ const m=/\/object\/public\/avatars\/(.+)$/.exec(url||''); return m?decodeURIComponent(m[1]):null; }
+async function shrink(file){
+  let img; try{ img=await createImageBitmap(file,{imageOrientation:'from-image'}); }
+  catch(e){ img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=URL.createObjectURL(file); }); }
+  const w=img.width||img.naturalWidth, h=img.height||img.naturalHeight, m=Math.min(w,h), S=256;
+  const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
+  x.imageSmoothingQuality='high'; x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);
+  return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));
+}
+async function photo(inp){
+  const f=inp.files&&inp.files[0]; inp.value=''; if(!f||!C.user) return;
+  const lbl=document.querySelector('.me-ph-up span'), old=lbl&&lbl.textContent; if(lbl) lbl.textContent=T('cPhotoBusy');
+  try{
+    const blob=await shrink(f); if(!blob) throw new Error('canvas');
+    const path=`${C.user.id}/${Date.now()}.jpg`;
+    const up=await C.sb.storage.from(AV_BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});
+    if(up.error){ console.warn('[club] avatar',up.error); toast(/bucket|not found/i.test(up.error.message||'')?T('cPhotoOff'):T('cPhotoErr')); if(lbl) lbl.textContent=old; return; }
+    const url=C.sb.storage.from(AV_BUCKET).getPublicUrl(path).data.publicUrl, prev=avPath(C.profile.avatar_url);
+    const {error}=await C.sb.from('profiles').update({avatar_url:url}).eq('id',C.user.id);
+    if(error){ await C.sb.storage.from(AV_BUCKET).remove([path]); console.warn('[club] avatar_url',error); toast(/avatar_url|column/i.test(error.message||'')?T('cPhotoOff'):T('cPhotoErr')); if(lbl) lbl.textContent=old; return; }
+    if(prev) C.sb.storage.from(AV_BUCKET).remove([prev]).catch(()=>{});
+    C.profile.avatar_url=url; C.profiles[C.user.id]=C.profile; renderAcct(); mePage(); toast(T('cSaved'));
+  }catch(e){ console.warn('[club] avatar',e); toast(T('cPhotoErr')); if(lbl) lbl.textContent=old; }
+}
+async function admPhotoDel(uid){
+  const pr=C.profiles[uid]; if(!isAdmin()||!pr||!pr.avatar_url||!confirm(T('cPhotoDelQ'))) return;
+  const prev=avPath(pr.avatar_url);
+  const {error}=await C.sb.from('profiles').update({avatar_url:null}).eq('id',uid);
+  if(error){ fail(error); return; }
+  if(prev) C.sb.storage.from(AV_BUCKET).remove([prev]).catch(()=>{});
+  pr.avatar_url=null; drawAdminUsers(); toast(T('cSaved'));
+}
+async function photoDel(){
+  if(!C.user||!C.profile.avatar_url||!confirm(T('cPhotoDelQ'))) return;
+  const prev=avPath(C.profile.avatar_url);
+  const {error}=await C.sb.from('profiles').update({avatar_url:null}).eq('id',C.user.id);
+  if(error){ fail(error); return; }
+  if(prev) C.sb.storage.from(AV_BUCKET).remove([prev]).catch(()=>{});
+  C.profile.avatar_url=null; C.profiles[C.user.id]=C.profile; renderAcct(); mePage(); toast(T('cSaved'));
+}
+async function saveName(ev){
+  ev.preventDefault(); const v=ev.target.name.value.trim(); if(!v) return false;
+  const {error}=await C.sb.from('profiles').update({display_name:v}).eq('id',C.user.id);
+  if(error){ fail(error); return false; }
+  C.profile.display_name=v; C.profiles[C.user.id]=C.profile; renderAcct(); mePage(); toast(T('cSaved')); return false;
+}
+async function request(pid){
+  const {error}=await C.sb.from('profiles').update({requested_player_id:pid||null}).eq('id',C.user.id);
+  if(error){ fail(error); return false; }
+  C.profile.requested_player_id=pid||null; C.profiles[C.user.id]=C.profile; mePage(); if(pid) toast(T('cReqSent')); return false;
+}
+async function changePass(ev){
+  ev.preventDefault(); const f=ev.target, v=f.pass.value; if(v.length<6){ toast(T('cErrShort')); return false; }
+  if(v!==f.pass2.value){ toast(T('cErrMismatch')); f.pass2.focus(); return false; }
+  const {error}=await C.sb.auth.updateUser({password:v});
+  if(error){ fail(error); return false; }
+  f.pass.value=''; f.pass2.value=''; toast(T('cPassChanged')); return false;
+}
+
+/* ---------- Админка ---------- */
+const ADM={users:null,events:null,rsvps:[]};
+async function adminPage(){
+  C.page='admin';
+  if(!C.ok){ app().innerHTML=notReady(); return; }
+  if(!C.ready){ app().innerHTML=`<div class="loading">…</div>`; return; }
+  if(!isAdmin()){ app().innerHTML=`<div class="card empty">${T('cErrPerm')}</div>`; return; }
+  const d=new Date(Date.now()+864e5), pre=lsGet('sb.prefillDate',null), ymd=pre||`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if(pre) lsSet('sb.prefillDate',null);
+  app().innerHTML=`<div class="pagehead"><span class="eyebrow">${S.league||''}</span><h1>${T('cAdminTitle')}</h1></div>
+    <div class="section-title" style="margin-top:0"><h2>${T('cRequests')}</h2></div><div id="adm-req"><div class="loading">…</div></div>
+    <div class="section-title"><h2>${T('cSchedule')}</h2></div>
+    <form class="card adm-add" onsubmit="return CL.addEvent(event)">
+      <label>${T('cDate')}<input type="date" name="date" value="${ymd}" required></label>
+      <label>${T('cTime')}<input type="time" name="time" value="08:00" required></label>
+      <label>${T('cPlace')}<input name="place" value="Əmircan" maxlength="80" required></label>
+      <label class="wide">${T('cNote')}<input name="note" maxlength="200" placeholder="${T('cNotePh')}"></label>
+      <button class="btn pri" type="submit">+ ${T('cAddEvent')}</button></form>
+    <div id="adm-ev"></div>
+    <div class="section-title"><h2>${T('cLiveAdmin')}</h2></div><div id="adm-live"></div>
+    <div class="section-title"><h2>${T('cUsers')}</h2></div><div id="adm-users"><div class="loading">…</div></div>`;
+  if(pre){ const f=document.querySelector('.adm-add'); if(f){ f.scrollIntoView({block:'center'}); f.classList.add('flash'); } }
+  drawAdminLive(); await Promise.all([admLoadUsers(),admLoadEvents()]);
+}
+async function admLoadUsers(){
+  const {data,error}=await C.sb.rpc('admin_users');
+  if(error){ fail(error); return; }
+  ADM.users=data||[]; ADM.users.forEach(u=>{ C.profiles[u.id]={...(C.profiles[u.id]||{}),id:u.id,display_name:u.display_name,role:u.role,player_id:u.player_id,requested_player_id:u.requested_player_id}; });
+  renderAcct(); drawAdminUsers();
+}
+async function admLoadEvents(){
+  const since=new Date(Date.now()-21*864e5).toISOString();
+  const {data,error}=await C.sb.from('events').select('*').gte('starts_at',since).order('starts_at',{ascending:false}).limit(40);
+  if(error){ fail(error); return; }
+  ADM.events=data||[];
+  const ids=ADM.events.map(e=>e.id);
+  ADM.rsvps=ids.length?((await C.sb.from('rsvps').select('event_id,user_id,status').in('event_id',ids)).data||[]):[];
+  drawAdminEvents();
+}
+function drawAdminEvents(){
+  const el=$id('adm-ev'); if(!el||!ADM.events) return;
+  if(!ADM.events.length){ el.innerHTML=`<div class="card empty" style="margin-top:12px">${T('cNoEvents')}</div>`; return; }
+  el.innerHTML=`<div class="card adm-list">`+ADM.events.map(e=>{
+    const R=ADM.rsvps.filter(r=>r.event_id===e.id), c=s=>R.filter(r=>r.status===s).length, past=new Date(e.starts_at)<Date.now()-3*3600e3;
+    const nm=st=>R.filter(r=>r.status===st).map(r=>esc(shortName(C.profiles[r.user_id]||{}))).join(', ');
+    return `<div class="adm-ev ${e.status==='cancelled'?'cancelled':''} ${past?'past':''}"><div class="adm-ev-t"><b>${evWhen(e.starts_at)}</b><span class="muted">${esc(e.place||'')}${e.note?` · ${esc(e.note)}`:''}</span>${R.length?`<span class="adm-ev-who">${c('yes')?`<i class="y">✓ ${nm('yes')}</i>`:''}${c('maybe')?`<i class="m">? ${nm('maybe')}</i>`:''}${c('no')?`<i class="n">✕ ${nm('no')}</i>`:''}</span>`:''}</div>
+      <div class="adm-ev-c"><span class="y">✓ ${c('yes')}</span><span class="m">? ${c('maybe')}</span><span class="n">✕ ${c('no')}</span>${e.status==='cancelled'?`<span class="ev-x">${T('cCancelled')}</span>`:past?`<span class="muted">${T('cPast')}</span>`:''}</div>
+      <div class="adm-ev-a">${e.status==='cancelled'?`<button class="btn sm" onclick="CL.evStatus(${+e.id},'planned')">${T('cRestoreEv')}</button>`:past?'':`<button class="btn sm" onclick="CL.evStatus(${+e.id},'cancelled')">${T('cCancelEv')}</button>`}
+        <button class="btn sm danger" onclick="CL.delEvent(${+e.id})">${T('cDelete')}</button></div></div>`; }).join('')+'</div>';
+}
+function drawAdminLive(){
+  const el=$id('adm-live'); if(!el) return; const r=C.live, d=(r&&r.data)||{}, s=d.score||{};
+  const off=S.scorer===false;
+  el.innerHTML=`<div class="card adm-live"><p class="cl-p">${T(off?'cBoardHow':'cLiveHow')}</p><div class="cl-btns"><a class="btn pri" href="board/">📟 ${T('cOpenBoard')}</a>${off?'':`<a class="btn" href="scorer/" target="_blank" rel="noopener">📱 ${T('cOpenScorer')}</a>`}
+    ${r?`<a class="btn" href="#live">${T('cWatchLive')}</a>`:''}</div>
+    ${r?`<div class="adm-live-row"><span class="lv-tag ${isLiveNow(r)?'on':''}">${isLiveNow(r)?`<i></i>${T('cLivePill')}`:r.status==='final'?T('cFinal'):T('cPaused')}</span>
+      <b>${esc(r.id)}</b><span>${esc(((d.teams||{}).A||{}).name||'A')} ${s.A??0} : ${s.B??0} ${esc(((d.teams||{}).B||{}).name||'B')}</span>
+      <span class="muted">${T('cUpdated')} ${whenShort(r.updated_at)}</span>
+      ${r.status==='live'?`<button class="btn sm" onclick="CL.endLive()">${T('cEndLive')}</button>`:''}<button class="btn sm danger" onclick="CL.delLive()">🗑 ${T('cDelLive')}</button></div>`:`<p class="muted">${T('cNoLiveRow')}</p>`}</div>`;
+}
+function drawAdminUsers(){
+  const el=$id('adm-users'), rq=$id('adm-req'); if(!el||!ADM.users) return;
+  const reqs=ADM.users.filter(u=>u.requested_player_id&&!u.player_id);
+  if(rq) rq.innerHTML=reqs.length?`<div class="card adm-list">`+reqs.map(u=>{ const p=S.players[u.requested_player_id];
+      return `<div class="adm-req">${p?av(p,'s'):''}<div class="adm-u-t"><b>${esc(u.display_name||'—')}</b><span class="muted">${esc(u.email||'')} · ${T('cWants')} <b>${p?`#${p.number} ${esc(pname(p))}`:esc(u.requested_player_id)}</b></span></div>
+        <div class="adm-ev-a"><button class="btn sm pri" onclick="CL.approve('${esc(u.id)}')">✓ ${T('cApprove')}</button><button class="btn sm" onclick="CL.reject('${esc(u.id)}')">${T('cReject')}</button></div></div>`; }).join('')+'</div>'
+    :`<div class="card empty" style="margin-top:0">${T('cNoRequests')}</div>`;
+  const now=Date.now(), seenT=u=>u.last_seen_at?new Date(u.last_seen_at).getTime():0;
+  const hasSeen=ADM.users.some(u=>'last_seen_at' in u);
+  const dayStart=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baku'})+'T00:00:00+04:00').getTime();
+  const sum=hasSeen?`<p class="muted adm-seen-sum">${T('cSeenSum')(ADM.users.filter(u=>seenT(u)>=dayStart).length,ADM.users.filter(u=>now-seenT(u)<7*864e5).length,ADM.users.length)}</p>`:'';
+  const list=hasSeen?[...ADM.users].sort((a,b)=>seenT(b)-seenT(a)):ADM.users;
+  el.innerHTML=sum+`<div class="card adm-list">`+list.map(u=>{ const self=C.user&&u.id===C.user.id, pr=C.profiles[u.id]||u;
+    return `<div class="adm-user">${personAv(pr,'s')}<div class="adm-u-t"><b>${esc(u.display_name||'—')}${self?` <span class="muted">(${T('cYou')})</span>`:''}</b><span class="muted">${esc(u.email||'')} · ${T('cLastSeen')}: ${u.last_sign_in_at?whenShort(u.last_sign_in_at):T('cNever')}${u.last_seen_at?` · <b class="adm-seen ${now-seenT(u)<864e5?'fresh':''}">${T('cSeen')}: ${whenShort(u.last_seen_at)}</b>${u.visits?` · ${T('cVisits')(u.visits)}`:''}`:''}</span></div>
+      <div class="adm-u-c"><select onchange="CL.setRole('${esc(u.id)}',this.value)" ${self?'disabled':''}>${['guest','player','admin'].map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${T('cRole_'+r)}</option>`).join('')}</select>
+        <select onchange="CL.setPlayer('${esc(u.id)}',this.value)"><option value="">${T('cPlayerL')}: —</option>${sortedPlayers().map(p=>`<option value="${esc(p.id)}" ${u.player_id===p.id?'selected':''}>#${p.number} ${esc(pname(p))}</option>`).join('')}</select>
+        <button class="btn sm" onclick="CL.resetPass('${esc(u.id)}')">🔑 ${T('cReset')}</button><button class="btn sm" onclick="CL.setEmail('${esc(u.id)}')">✉️ ${T('cMailBtn')}</button>${pr&&pr.avatar_url?`<button class="btn sm" onclick="CL.admPhotoDel('${esc(u.id)}')">🖼 ${T('cPhotoDel')}</button>`:''}${self||u.role==='admin'?'':`<button class="btn sm danger" onclick="CL.delUser('${esc(u.id)}')">🗑 ${T('cDel')}</button>`}</div></div>`; }).join('')+'</div>';
+}
+async function admUpdate(uid,patch){
+  const {error}=await C.sb.from('profiles').update(patch).eq('id',uid);
+  if(error){ fail(error); await admLoadUsers(); return false; }
+  await admLoadUsers(); C.profAt=0; return true;
+}
+function approve(uid){ const u=ADM.users.find(x=>x.id===uid); if(!u) return;
+  admUpdate(uid,{role:u.role==='admin'?'admin':'player',player_id:u.requested_player_id,requested_player_id:null}).then(ok=>ok&&toast('✓')); }
+function reject(uid){ admUpdate(uid,{requested_player_id:null}); }
+function setRole(uid,r){ admUpdate(uid,{role:r}); }
+function setPlayer(uid,pid){ admUpdate(uid,{player_id:pid||null,...(pid?{requested_player_id:null}:{})}); }
+function tempPass(){ const a='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; const r=new Uint32Array(6); crypto.getRandomValues(r); r.forEach(x=>s+=a[x%a.length]); return 'softball-'+s; }
+async function resetPass(uid){
+  const u=ADM.users.find(x=>x.id===uid); if(!u||!confirm(T('cResetQ')(u.display_name||u.email))) return;
+  const pw=tempPass();
+  const {error}=await C.sb.rpc('admin_reset_password',{target:uid,new_password:pw});
+  if(error){ fail(error); return; }
+  const msg=T('cWAtext')(u.email,pw);
+  openModal(sheetHead(T('cTempPass'))+`<p class="cl-p"><b>${esc(u.display_name||'')}</b> · ${esc(u.email||'')}</p><div class="cl-temp">${esc(pw)}</div><p class="cl-p muted">${T('cTempHint')}</p>
+    <div class="cl-btns"><button class="btn" onclick="CL.copy(${esc(JSON.stringify(msg))})">${T('cCopy')}</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${T('cSendWA')}</a></div>`);
+}
+async function setEmail(uid){
+  const u=ADM.users.find(x=>x.id===uid); if(!u) return;
+  let e=prompt(T('cMailQ')(u.display_name||u.email),u.email||''); if(e==null) return; e=e.trim().toLowerCase();
+  if(!e||e===(u.email||'').toLowerCase()) return;
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)){ toast(T('cErrEmail')); return; }
+  const {error}=await C.sb.rpc('admin_set_email',{target:uid,new_email:e});
+  if(error){ if(/admin_set_email|function|schema cache/i.test(error.message||'')) toast(T('cMailNeedSQL')); else fail(error); return; }
+  u.email=e; toast(T("cMailDone")); drawAdminUsers();
+}
+async function delUser(uid){
+  const u=ADM.users.find(x=>x.id===uid); if(!u) return;
+  if(u.role==='admin'){ toast(T('cDelNoAdm')); return; }
+  if(!confirm(T('cDelUQ')(u.display_name||'—',u.email||''))) return;
+  const {error}=await C.sb.rpc('admin_delete_user',{target:uid});
+  if(error){ if(/admin_delete_user|function|schema cache/i.test(error.message||'')) toast(T('cDelNeedSQL')); else fail(error); return; }
+  toast(T('cDelDone')); delete C.profiles[uid]; C.profAt=0; await admLoadUsers();
+}
+function copy(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('tmCopied'))).catch(()=>prompt('',t)); }
+async function addEvent(ev){
+  ev.preventDefault(); const f=ev.target, dt=new Date(`${f.date.value}T${f.time.value}`);
+  if(isNaN(dt)) return false;
+  const btn=f.querySelector('button'); btn.disabled=true;
+  const {error}=await C.sb.from('events').insert({starts_at:dt.toISOString(),place:f.place.value.trim()||'Əmircan',note:f.note.value.trim(),created_by:C.user.id});
+  btn.disabled=false;
+  if(error){ fail(error); return false; }
+  f.note.value=''; toast('✓'); await admLoadEvents(); C.events=null; loadEvents(); return false;
+}
+async function evStatus(id,st){
+  const {error}=await C.sb.from('events').update({status:st}).eq('id',id);
+  if(error){ fail(error); return; } await admLoadEvents(); loadEvents();
+}
+async function delEvent(id){
+  if(!confirm(T('cDelQ'))) return;
+  const {error}=await C.sb.from('events').delete().eq('id',id);
+  if(error){ fail(error); return; } await admLoadEvents(); loadEvents();
+}
+async function endLive(){
+  if(!C.live) return;
+  const {error}=await C.sb.from('live_games').update({status:'final',updated_at:new Date().toISOString()}).eq('id',C.live.id);
+  if(error){ fail(error); return; } await loadLive(); drawAdminLive();
+}
+
+// удалить онлайн-счёт (например, тестовый) вместе с комментариями к нему
+async function delLive(){
+  if(!C.live||!confirm(T('cDelLiveQ'))) return;
+  const id=C.live.id;
+  const {error}=await C.sb.from('live_games').delete().eq('id',id);
+  if(error){ fail(error); return; }
+  await C.sb.from('comments').delete().eq('target','live:'+id);
+  toast('✓'); await loadLive(); drawAdminLive();
+}
+
+// сколько переходов было внутри сайта — чтобы «Назад» не уводил с сайта
+const NAV={n:-1}; window.addEventListener('hashchange',()=>{ NAV.n++; }); NAV.n=0;
+
+/* ---------- Подключение к сайту ---------- */
+window.CL={back:fb=>{ if(NAV.n>0) history.back(); else location.hash=fb; },oldBrowser:()=>openModal(sheetHead(T('cLogin'))+`<p class="cl-p">${T('cOldBrowser')}</p>`),redraw:()=>drawWidgets(),events:()=>C.events||[],isAdmin,canDecide:()=>C.ready&&canRsvp(),auth,google,close:closeModal,menu,closeMenu,logout,doLogin,doSignup,doReset,doNewPass,rsvp,toTeams,sendComment,delComment,saveName,photo,photoDel,admPhotoDel,request,changePass,
+  saveBday,approve,reject,setRole,setPlayer,resetPass,setEmail,delUser,copy,addEvent,evStatus,delEvent,endLive,delLive,
+  ctx:()=>({C,role,isAdmin,canRsvp,fail,openModal,closeModal,sheetHead})};  // для mvpvote.js и rbreak.js (16.11.2026)
+const TEAMS_PAGE=(window.FEATURE_ROUTES||{}).teams||(()=>home());
+Object.assign(window.FEATURE_ROUTES=window.FEATURE_ROUTES||{},{live:livePage,me:mePage,admin:adminPage,teams:teamsGate});
+applyGates();
+const _route=route; route=function(){ C.page=''; _route(); afterRoute(); };
+const _chrome=chrome; chrome=function(){ _chrome(); renderAcct(); renderPill(); };
+
+// supabase-js грузится асинхронно и не задерживает показ сайта.
+// Свежие версии не запускаются в старом Safari (например, iPad mini 4 — максимум iPadOS 15),
+// поэтому, если свежая не завелась, берём проверенную старую версию 2.45.4.
+const SDK_NEW='@supabase/supabase-js@2', SDK_OLD='@supabase/supabase-js@2.45.4';
+const SDK_SRC=[`https://cdn.jsdelivr.net/npm/${SDK_NEW}`,`https://cdn.jsdelivr.net/npm/${SDK_OLD}`,`https://unpkg.com/${SDK_NEW}`,`https://unpkg.com/${SDK_OLD}`];
+function makeClient(){
+  try{
+    if(!(window.supabase&&typeof window.supabase.createClient==='function')) return false;
+    const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'pkce'}});
+    if(!sb||typeof sb.from!=='function'||!sb.auth) return false;
+    C.sb=sb; return true;
+  }catch(e){ console.warn('[club]',e); return false; }
+}
+function loadSdk(){
+  if(makeClient()){ init(); return; }
+  const next=i=>{
+    if(i>=SDK_SRC.length){ C.failed=true; console.warn('[club] supabase-js не загрузился'); renderAcct(); if(['live','me','admin','teams'].includes(C.page)) rerender(); return; }
+    try{ window.supabase=undefined; }catch(e){}
+    const sc=document.createElement('script'); sc.src=SDK_SRC[i]; sc.async=true;
+    sc.onload=()=>{ if(makeClient()) init(); else next(i+1); }; sc.onerror=()=>next(i+1);
+    document.head.appendChild(sc);
+  };
+  next(0);
+}
+function init(){
+  C.ok=true;
+  rerender();
+  finishOAuth();
+  C.sb.auth.onAuthStateChange((ev,session)=>{ setTimeout(()=>onSession(session,false),0); });
+  loadLive(); subscribe();
+  setInterval(()=>{ if(document.visibilityState!=='visible') return;
+    if(C.page==='live'&&C.rt!=='SUBSCRIBED') loadLive();
+    if(C.page==='live'&&C.live) loadComments('live:'+C.live.id); },15e3);
+  setInterval(()=>{ if(document.visibilityState==='visible'){ loadLive(); if(['home','games'].includes(C.page)) loadEvents().then(drawWidgets); } },120e3);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ loadLive(); if(['home','games'].includes(C.page)) loadEvents().then(drawWidgets); } });
+}
+loadSdk();
+})();
+
+/* iOS: если поле уже в фокусе, а клавиатуры нет (так бывает в режиме приложения на старых iPad/iPhone),
+   нажатие на него клавиатуру не открывает. Тогда переставляем фокус внутри самого нажатия — так iOS клавиатуру показывает. */
+(function(){
+  const iOS=/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+  if(!iOS) return;
+  document.addEventListener('touchend',e=>{
+    const t=e.target; if(!t||!t.matches||!t.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea')) return;
+    if(document.activeElement!==t) return;
+    const vv=window.visualViewport; if(vv&&vv.height<window.innerHeight*0.8) return; // клавиатура уже открыта
+    t.blur(); t.focus();
+  },{passive:true});
+})();
+;
+/* ==== weather.js ==== */
+// Softball Baku — погода в игровые дни (Əmircan).
+// Игровые дни: все воскресенья + праздничные нерабочие дни из data/calendar.json.
+// Блок с вердиктами видят только игроки и админ; гостям — только прогноз у назначенной игры.
+// Прогноз: Open-Meteo (бесплатно, без ключа). Обновляется сам: каждые 15 минут, пока сайт открыт,
+// и сразу, когда сайт / приложение снова открывают (кэш в браузере 15 минут).
+// На сегодня и завтра пороги строже, а если дождь идёт прямо сейчас — это тоже учитывается.
+// Оценка по часам игры: дождь, вероятность дождя, гроза, ветер, холод и дождь за 12 часов до игры (мокрое поле).
+'use strict';
+(function(){
+
+const SITE='https://softball.az/';
+const CACHE='sb.wx.v4', TTL=15*60e3;
+Object.assign(I18N.ru,{
+  wxTitle:'Погода в игровые дни',wxSub:'Амирджан · воскресенья и праздничные дни · прогноз обновляется автоматически каждые 15 минут',
+  wxGood:'Игровая погода',wxRisk:'Под вопросом',wxBad:'Неигровая погода',wxWait:'Ждём подтверждения игры',wxBest:'Лучший день',wxFar:'прогноз на 8+ дней, может измениться',
+  wxRain:mm=>`дождь ${mm} мм`,wxNoRain:'без дождя',wxProb:p=>`вероятность дождя ${p}%`,wxStorm:'гроза',wxWet:mm=>`до игры дождь ${mm} мм — поле может быть мокрым`,
+  wxWind:v=>`порывы ветра до ${v} км/ч`,wxCold:t=>`холодно: ${t}°`,wxKmh:'км/ч',wxCopy:'Скопировать для WhatsApp',wxSet:'Назначить игру',wxGame:t=>`Игра назначена · ${t}`,
+  wxErr:'Не удалось загрузить прогноз погоды',wxUpd:t=>`обновлено в ${t}`,wxNow:'сейчас идёт дождь',wxRefresh:'Обновить',wxSrc:'Прогноз: Open-Meteo.com',wxHead:t=>`погода (Амирджан), ${t}`,wxNone:'В ближайшие 16 дней игровых дней нет'
+});
+Object.assign(I18N.ru,{wxTitle2:'Погода в Амирджане',wxSub2:'игровые дни выделены · прогноз обновляется сам каждые 15 минут',wxGameDay:'Игровой день',wxNowT:'Сейчас',wxFeels:t=>`ощущается ${t}°`,wxToday:'Сегодня',wxTomorrow:'Завтра',wxWindNow:v=>`ветер ${v} км/ч`});
+Object.assign(I18N.az,{
+  wxTitle:'Oyun günlərində hava',wxSub:'Əmircan · bazar günləri və bayram günləri · proqnoz hər 15 dəqiqədən bir avtomatik yenilənir',
+  wxGood:'Hava uyğundur',wxRisk:'Sual altındadır',wxBad:'Hava uyğun deyil',wxWait:'Oyunun təsdiqi gözlənilir',wxBest:'Ən yaxşı gün',wxFar:'8+ günlük proqnoz, dəyişə bilər',
+  wxRain:mm=>`yağış ${mm} mm`,wxNoRain:'yağışsız',wxProb:p=>`yağış ehtimalı ${p}%`,wxStorm:'ildırım',wxWet:mm=>`oyundan əvvəl yağış ${mm} mm — meydança yaş ola bilər`,
+  wxWind:v=>`külək ${v} km/saata qədər`,wxCold:t=>`soyuq: ${t}°`,wxKmh:'km/saat',wxCopy:'WhatsApp üçün kopyala',wxSet:'Oyun təyin et',wxGame:t=>`Oyun təyin olunub · ${t}`,
+  wxErr:'Hava proqnozunu yükləmək alınmadı',wxUpd:t=>`${t}-da yeniləndi`,wxNow:'hazırda yağış yağır',wxRefresh:'Yenilə',wxSrc:'Proqnoz: Open-Meteo.com',wxHead:t=>`hava (Əmircan), ${t}`,wxNone:'Yaxın 16 gündə oyun günü yoxdur'
+});
+Object.assign(I18N.az,{wxTitle2:'Əmircanda hava',wxSub2:'oyun günləri seçilib · proqnoz hər 15 dəqiqədən bir yenilənir',wxGameDay:'Oyun günü',wxNowT:'İndi',wxFeels:t=>`hiss olunur ${t}°`,wxToday:'Bu gün',wxTomorrow:'Sabah',wxWindNow:v=>`külək ${v} km/saat`});
+Object.assign(I18N.en,{
+  wxTitle:'Weather on game days',wxSub:'Amirajan · Sundays and holidays · forecast refreshes automatically every 15 minutes',
+  wxGood:'Playable weather',wxRisk:'Doubtful',wxBad:'Unplayable weather',wxWait:'Awaiting game confirmation',wxBest:'Best day',wxFar:'8+ days out, may change',
+  wxRain:mm=>`rain ${mm} mm`,wxNoRain:'dry',wxProb:p=>`${p}% chance of rain`,wxStorm:'thunderstorm',wxWet:mm=>`${mm} mm of rain before the game — field may be wet`,
+  wxWind:v=>`gusts up to ${v} km/h`,wxCold:t=>`cold: ${t}°`,wxKmh:'km/h',wxCopy:'Copy for WhatsApp',wxSet:'Schedule a game',wxGame:t=>`Game set · ${t}`,
+  wxErr:'Could not load the weather forecast',wxUpd:t=>`updated at ${t}`,wxNow:'raining right now',wxRefresh:'Refresh',wxSrc:'Forecast: Open-Meteo.com',wxHead:t=>`weather (Amirajan), ${t}`,wxNone:'No game days in the next 16 days'
+});
+
+Object.assign(I18N.en,{wxTitle2:'Weather in Amirajan',wxSub2:'game days highlighted · forecast refreshes every 15 minutes',wxGameDay:'Game day',wxNowT:'Now',wxFeels:t=>`feels like ${t}°`,wxToday:'Today',wxTomorrow:'Tomorrow',wxWindNow:v=>`wind ${v} km/h`});
+const W={cal:null,data:null,err:false,busy:null};
+const WD_AZ=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'];
+const pad=n=>String(n).padStart(2,'0');
+const bakuToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baku',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const bakuHour=()=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',hour12:false}).format(new Date())%24;
+const addDays=(ymd,n)=>{ const d=new Date(ymd+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const wday=ymd=>new Date(ymd+'T12:00:00Z').getUTCDay();
+const evYmd=iso=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baku',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
+const evHM=iso=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit'}).format(new Date(iso));
+function dayName(ymd){
+  const d=new Date(ymd+'T12:00:00Z');
+  if(LANG==='az') return `${WD_AZ[d.getUTCDay()]}, ${d.getUTCDate()} ${AZ_M[d.getUTCMonth()]}`;
+  const s=d.toLocaleDateString(LOCALE[LANG],{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}); return s[0].toUpperCase()+s.slice(1);
+}
+const icon=c=>c>=95?'⛈️':c>=85?'🌨️':c>=80?'🌧️':c>=71?'🌨️':c>=61?'🌧️':c>=51?'🌦️':c>=45?'🌫️':c>=3?'☁️':c>=1?'🌤️':'☀️';
+const r1=x=>Math.round(x*10)/10;
+
+/* ---------- данные ---------- */
+function load(force){
+  if(W.busy) return W.busy;
+  W.busy=(async()=>{
+    if(!W.cal) W.cal=await fetch('data/calendar.json?v=202611070315',{cache:'no-cache'}).then(r=>r.json());
+    let c=null; try{ c=JSON.parse(localStorage.getItem(CACHE)); }catch(e){}
+    if(!force&&c&&Date.now()-c.at<TTL&&c.data&&c.data.hourly&&c.data.hourly.relative_humidity_2m&&c.data.daily&&c.data.daily.precipitation_sum){ W.data=c.data; W.at=c.at; return; }
+    const p=W.cal.place||{lat:40.4306275,lon:49.9843899};
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}`+
+      `&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_gusts_10m,relative_humidity_2m,wind_speed_10m`+
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max`+
+      `&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,relative_humidity_2m`+
+      `&timezone=Asia%2FBaku&forecast_days=16`;
+    const r=await fetch(url); if(!r.ok) throw new Error('HTTP '+r.status);
+    W.data=await r.json(); W.err=false; W.at=Date.now();
+    try{ localStorage.setItem(CACHE,JSON.stringify({at:W.at,data:W.data})); }catch(e){}
+  })().catch(e=>{ console.warn('[weather]',e); W.err=true; if(c0()) W.data=c0(); }).finally(()=>{ W.busy=null; });
+  return W.busy;
+}
+function c0(){ try{ const c=JSON.parse(localStorage.getItem(CACHE)); if(c&&c.at) W.at=c.at; return c&&c.data; }catch(e){ return null; } }
+const periodOf=ymd=>((W.cal&&W.cal.periods)||[]).find(p=>ymd>=p.from&&ymd<=p.to)||null;
+const eventsOn=ymd=>((window.CL&&CL.events&&CL.events())||[]).filter(e=>e.status!=='cancelled'&&evYmd(e.starts_at)===ymd);
+
+/* ---------- оценка дня ---------- */
+function evalDay(ymd,startHM){
+  const H=W.data&&W.data.hourly; if(!H) return null;
+  const g=(W.cal&&W.cal.game)||{start:'10:00',hours:3};
+  const ev=eventsOn(ymd)[0], start=startHM||(ev?evHM(ev.starts_at):g.start), hours=g.hours||3;
+  const sh=+start.slice(0,2), s=H.time.indexOf(`${ymd}T${pad(sh)}:00`); if(s<0) return null;
+  const end=Math.min(H.time.length-1,s+hours), win=[], inst=[], pre=[];
+  for(let i=s+1;i<=end;i++) win.push(i);          // осадки и вероятность — «за предыдущий час»
+  for(let i=s;i<=end;i++) inst.push(i);
+  for(let i=Math.max(0,s-11);i<=s;i++) pre.push(i); // 12 часов до начала игры
+  const num=a=>a.filter(v=>v!=null&&isFinite(v));
+  const rain=r1(num(win.map(i=>H.precipitation[i])).reduce((a,b)=>a+b,0));
+  const probs=num(win.map(i=>(H.precipitation_probability||[])[i])), prob=probs.length?Math.max(...probs):null;
+  const codes=num(inst.map(i=>H.weather_code[i])), code=codes.length?Math.max(...codes):0;
+  const gusts=num(inst.map(i=>H.wind_gusts_10m[i])), gust=gusts.length?Math.round(Math.max(...gusts)):0;
+  const temps=num(inst.map(i=>H.temperature_2m[i])), tmin=temps.length?Math.round(Math.min(...temps)):null, tmax=temps.length?Math.round(Math.max(...temps)):null;
+  const before=r1(num(pre.map(i=>H.precipitation[i])).reduce((a,b)=>a+b,0));
+  const storm=code>=95;
+  // сегодня и завтра прогноз точнее, поэтому и строже: даже небольшой дождь или вероятность 30%+ — уже «под вопросом»
+  const days=(new Date(ymd)-new Date(bakuToday()))/864e5, near=days<=1;
+  const C=W.data.current||{}, nowRain=days===0&&bakuHour()<sh+hours&&((C.precipitation||0)>0||((C.weather_code||0)>=51&&(C.weather_code||0)<=99));
+  const pRisk=near?30:40, pBad=near?60:80, rRisk=near?0.1:0.2, rBad=near?0.5:1;
+  const bad=storm||rain>=rBad||(prob!=null&&prob>=pBad)||before>=6||gust>=75||(nowRain&&bakuHour()>=sh-2);
+  const risk=!bad&&(rain>=rRisk||(prob!=null&&prob>=pRisk)||before>=(near?1:2)||gust>=55||(tmin!=null&&tmin<3)||nowRain);
+  const why=[], note=[];
+  if(nowRain){ why.push(T('wxNow')); note.push(T('wxNow')); }
+  if(storm){ why.push(T('wxStorm')); note.push(T('wxStorm')); }
+  if(rain>=rRisk) why.push(T('wxRain')(rain));
+  if(prob!=null&&prob>=pRisk) why.push(T('wxProb')(prob));
+  if(before>=(near?1:2)){ why.push(T('wxWet')(before)); note.push(T('wxWet')(before)); }
+  if(gust>=55) why.push(T('wxWind')(gust));
+  if(tmin!=null&&tmin<3){ why.push(T('wxCold')(tmin)); note.push(T('wxCold')(tmin)); }
+  // при равной погоде предпочитаем воскресенье — обычный игровой день
+  const score=rain*3+(prob||0)/20+(storm?10:0)+Math.max(0,gust-40)/10+before*0.5+(tmin!=null&&tmin<3?2:0)+(wday(ymd)===0?0:0.3);
+  const di=(W.data.daily&&W.data.daily.time||[]).indexOf(ymd), D=W.data.daily||{};
+  return {ymd,start,end:`${pad(Math.min(24,sh+hours))}:00`,rain,prob,gust,tmin,tmax,before,storm,code,why,note,score,
+    v:bad?'bad':risk?'risk':'good',ev:!!ev,
+    dmax:di>=0?Math.round(D.temperature_2m_max[di]):tmax,dmin:di>=0?Math.round(D.temperature_2m_min[di]):tmin,
+    far:(new Date(ymd)-new Date(bakuToday()))/864e5>=8};
+}
+function candidates(){
+  if(!W.data) return [];
+  const today=bakuToday(), out=[];
+  for(let i=0;i<16;i++){
+    const d=addDays(today,i), per=periodOf(d);
+    if(wday(d)!==0&&!per) continue;
+    const e=evalDay(d); if(!e) continue;
+    if(i===0&&bakuHour()>=+e.end.slice(0,2)) continue; // сегодняшняя игра уже прошла
+    e.period=per; out.push(e);
+  }
+  // лучший день внутри каждого праздничного периода
+  const groups={}; out.forEach(e=>{ if(e.period){ (groups[e.period.from]=groups[e.period.from]||[]).push(e); } });
+  Object.values(groups).forEach(g=>{ if(g.length<2) return; const b=[...g].sort((a,b)=>a.score-b.score)[0]; if(b.v!=='bad') b.best=true; });
+  return out;
+}
+
+/* ---------- вывод ---------- */
+const VL={good:'wxGood',risk:'wxRisk',bad:'wxBad'}, VI={good:'✅',risk:'⚠️',bad:'❌'};
+function card(e){
+  const admin=window.CL&&CL.isAdmin&&CL.isAdmin();
+  const det=[`${e.start}–${e.end}`, e.rain>=0.1?`${e.rain} mm`:T('wxNoRain')];
+  if(e.prob!=null) det.push(`☔ ${e.prob}%`);
+  det.push(`💨 ${e.gust} ${T('wxKmh')}`);
+  return `<div class="card wx-card ${e.v} ${e.best?'best':''}">
+    <div class="wx-h"><b>${dayName(e.ymd)}</b>${e.period?`<span class="wx-hol">${esc(e.period.name[LANG]||e.period.name.az)}</span>`:''}${e.best?`<span class="wx-best">★ ${T('wxBest')}</span>`:''}</div>
+    <div class="wx-m"><span class="wx-ic">${icon(e.code)}</span><span class="wx-t">${e.dmax}°<i>/${e.dmin}°</i></span></div>
+    <div class="wx-v"><i></i>${T(VL[e.v])}</div>
+    <div class="wx-d">${det.join(' · ')}</div>
+    ${e.note.length?`<div class="wx-why">${e.note.join(' · ')}</div>`:''}
+    ${e.far?`<div class="wx-far">${T('wxFar')}</div>`:''}
+    ${e.ev?`<div class="wx-ev">📅 ${T('wxGame')(e.start)}</div>`:`<div class="wx-wait">⏳ ${T('wxWait')}</div>${admin&&e.v!=='bad'?`<button class="btn sm wx-set" onclick="WX.setGame('${e.ymd}')">+ ${T('wxSet')}</button>`:''}`}
+  </div>`;
+}
+// обычный прогноз на каждый день, игровые дни (воскресенья, праздники, назначенные игры) — крупной карточкой с вердиктом
+const WD_AZ_S=['B.','B.e.','Ç.a.','Ç.','C.a.','C.','Ş.'];
+function shortDay(ymd,i){
+  if(i===0) return T('wxToday'); if(i===1) return T('wxTomorrow');
+  const d=new Date(ymd+'T12:00:00Z');
+  if(LANG==='az') return WD_AZ_S[d.getUTCDay()];
+  const w=d.toLocaleDateString(LOCALE[LANG],{timeZone:'UTC',weekday:'short'}); return w[0].toUpperCase()+w.slice(1).replace('.','');
+}
+const shortDate=ymd=>{ const d=new Date(ymd+'T12:00:00Z'); return LANG==='az'?`${d.getUTCDate()} ${AZ_M[d.getUTCMonth()].slice(0,3)}`:d.toLocaleDateString(LOCALE[LANG],{timeZone:'UTC',day:'numeric',month:'short'}).replace('.',''); };
+function days(n){
+  const D=(W.data&&W.data.daily)||{}, today=bakuToday(), out=[];
+  for(let i=0;i<n;i++){
+    const ymd=addDays(today,i), k=(D.time||[]).indexOf(ymd); if(k<0) continue;
+    const per=periodOf(ymd), isGame=wday(ymd)===0||!!per||eventsOn(ymd).length>0;
+    let g=null; if(isGame){ g=evalDay(ymd); if(g){ g.period=per; if(i===0&&bakuHour()>=+g.end.slice(0,2)) g.past=true; } }
+    out.push({ymd,i,code:D.weather_code[k],max:Math.round(D.temperature_2m_max[k]),min:Math.round(D.temperature_2m_min[k]),
+      prob:(D.precipitation_probability_max||[])[k],sum:r1((D.precipitation_sum||[])[k]||0),g});
+  }
+  const best=new Set(candidates().filter(e=>e.best).map(e=>e.ymd)); out.forEach(d=>{ if(d.g&&best.has(d.ymd)) d.g.best=true; });
+  return out;
+}
+function dayTile(d){
+  const rain=d.prob!=null?`<em class="${d.prob>=50?'hi':''}">☔ ${d.prob}%</em>`:'';
+  if(!d.g||d.g.past) return `<div class="wd ${d.i===0?'today':''}"><b>${shortDay(d.ymd,d.i)}</b><span class="wd-dt">${shortDate(d.ymd)}</span>
+    <span class="wd-ic">${icon(d.code)}</span><span class="wd-t">${d.max}°<i>${d.min}°</i></span>${rain}</div>`;
+  const e=d.g, admin=window.CL&&CL.isAdmin&&CL.isAdmin();
+  const det=[`${e.start}–${e.end}`, e.rain>=0.1?`${e.rain} mm`:T('wxNoRain')];
+  if(e.prob!=null) det.push(`☔ ${e.prob}%`);
+  det.push(`💨 ${e.gust} ${T('wxKmh')}`);
+  return `<div class="wd wd-game ${e.v} ${e.best?'best':''} ${d.i===0?'today':''}">
+    <div class="wd-tag">⚾ ${e.period?esc(e.period.name[LANG]||e.period.name.az):T('wxGameDay')}${e.best?` · ★ ${T('wxBest')}`:''}</div>
+    <div class="wd-gh"><div><b>${shortDay(d.ymd,d.i)}</b><span class="wd-dt">${shortDate(d.ymd)}</span></div>
+      <span class="wd-ic">${icon(d.code)}</span><span class="wd-t">${d.max}°<i>${d.min}°</i></span></div>
+    <div class="wx-v"><i></i>${T(VL[e.v])}</div>
+    <div class="wx-d">${det.join(' · ')}</div>
+    ${e.note.length?`<div class="wx-why">${e.note.join(' · ')}</div>`:''}
+    ${e.far?`<div class="wx-far">${T('wxFar')}</div>`:''}
+    ${e.ev?`<div class="wx-ev">📅 ${T('wxGame')(e.start)}</div>`:`<div class="wx-wait">⏳ ${T('wxWait')}</div>${admin&&e.v!=='bad'?`<button class="btn sm wx-set" onclick="WX.setGame('${e.ymd}')">+ ${T('wxSet')}</button>`:''}`}
+  </div>`;
+}
+function nowBox(){
+  const c=W.data&&W.data.current; if(!c||c.temperature_2m==null) return '';
+  return `<div class="wx-now"><span class="wx-now-l">${T('wxNowT')}</span><span class="wx-now-ic">${icon(c.weather_code||0)}</span><b>${Math.round(c.temperature_2m)}°</b>
+    <span class="muted">${c.apparent_temperature!=null?T('wxFeels')(Math.round(c.apparent_temperature))+' · ':''}${c.wind_speed_10m!=null?T('wxWindNow')(Math.round(c.wind_speed_10m)):''}</span></div>`;
+}
+/* ---------- новый вид (25.11.2026): как погода в Google + карточки игровых дней ---------- */
+Object.assign(I18N.ru,{gwLoc:'Амирджан',gwHava:'Погода',gwProb:'Вероятность осадков',gwHum:'Влажность',gwWind:'Ветер',gwT:'Температура',gwP:'Осадки',gwW:'Ветер',
+  gdTitle:'Игровой день',gdWait:'Ждём подтверждения',gdOk:'Игра подтверждена',gdNone:'В ближайшие дни игровых дней нет',
+  gwC:{0:'Ясно',1:'Преимущественно ясно',2:'Переменная облачность',3:'Облачно',45:'Туман',51:'Морось',61:'Дождь',66:'Ледяной дождь',71:'Снег',80:'Ливень',85:'Снегопад',95:'Гроза'}});
+Object.assign(I18N.az,{gwLoc:'Əmircan',gwHava:'Hava',gwProb:'Yağış ehtimalı',gwHum:'Rütubət',gwWind:'Külək',gwT:'Temperatur',gwP:'Yağış ehtimalı',gwW:'Külək',
+  gdTitle:'Oyun günü',gdWait:'Təsdiq gözlənilir',gdOk:'Oyun təsdiqlənib',gdNone:'Yaxın günlərdə oyun günü yoxdur',
+  gwC:{0:'Açıq',1:'Əsasən açıq',2:'Dəyişkən buludlu',3:'Buludlu',45:'Duman',51:'Çiskin',61:'Yağış',66:'Buzlu yağış',71:'Qar',80:'Leysan',85:'Qar yağır',95:'İldırım'}});
+Object.assign(I18N.en,{gwLoc:'Amirjan',gwHava:'Weather',gwProb:'Chance of rain',gwHum:'Humidity',gwWind:'Wind',gwT:'Temperature',gwP:'Precipitation',gwW:'Wind',
+  gdTitle:'Game day',gdWait:'Awaiting confirmation',gdOk:'Game confirmed',gdNone:'No game days coming up',
+  gwC:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',51:'Drizzle',61:'Rain',66:'Freezing rain',71:'Snow',80:'Showers',85:'Snow showers',95:'Thunderstorm'}});
+const GW={day:0,tab:'t'};
+const condTxt=c=>{ const M=T('gwC'), ks=Object.keys(M).map(Number).sort((a,b)=>b-a); for(const k of ks) if(c>=k) return M[k]; return M[0]; };
+const wdLong=ymd=>{ const d=new Date(ymd+'T12:00:00Z'); if(LANG==='az') return WD_AZ[d.getUTCDay()].toLowerCase(); return d.toLocaleDateString(LOCALE[LANG],{timeZone:'UTC',weekday:'long'}); };
+const wdShort=ymd=>{ const d=new Date(ymd+'T12:00:00Z'); if(LANG==='az') return WD_AZ_S[d.getUTCDay()]; const w=d.toLocaleDateString(LOCALE[LANG],{timeZone:'UTC',weekday:'short'}).replace('.',''); return w[0].toUpperCase()+w.slice(1); };
+function hourIdx(ymd,h){ const H=W.data.hourly; return H.time.indexOf(`${ymd}T${pad(h)}:00`); }
+function gwState(L){
+  const d=L[Math.min(GW.day,L.length-1)], H=W.data.hourly, C=W.data.current||{}, now=d.i===0;
+  const h=now?bakuHour():12, k=hourIdx(d.ymd,h);
+  const v=(a,f)=>k>=0&&a?a[k]:f;
+  return {d,h,
+    temp:Math.round(now&&C.temperature_2m!=null?C.temperature_2m:v(H.temperature_2m,d.max)),
+    code:now&&C.weather_code!=null?C.weather_code:v(H.weather_code,d.code),
+    prob:v(H.precipitation_probability,d.prob??0)??0,
+    hum:Math.round(now&&C.relative_humidity_2m!=null?C.relative_humidity_2m:v(H.relative_humidity_2m,null)??0),
+    wind:Math.round(now&&C.wind_speed_10m!=null?C.wind_speed_10m:v(H.wind_speed_10m,0)??0)};
+}
+function gwChart(s){
+  const H=W.data.hourly, start=s.d.i===0?bakuHour():2, pts=[];
+  for(let j=0;j<8;j++){ const hh=start+j*3, base=hourIdx(s.d.ymd,0); if(base<0) break; const k=base+hh; if(k>=H.time.length) break;
+    const val=GW.tab==='t'?H.temperature_2m[k]:GW.tab==='p'?(H.precipitation_probability||[])[k]:(H.wind_speed_10m||[])[k];
+    pts.push({lab:H.time[k].slice(11,16),v:Math.round(val??0)}); }
+  if(!pts.length) return '';
+  const Wd=640,Hh=120,px=20,top=26,bot=30, vs=pts.map(p=>p.v);
+  let mn=Math.min(...vs), mx=Math.max(...vs); if(GW.tab!=='t'){ mn=0; mx=Math.max(mx,GW.tab==='p'?100:20); } if(mx===mn) mx=mn+1;
+  const X=i=>px+i*(Wd-2*px)/(pts.length-1||1), Y=v=>top+(Hh-top-bot)*(1-(v-mn)/(mx-mn));
+  const col=GW.tab==='t'?'#F4B400':GW.tab==='p'?'#4285F4':'#7E8C9E', fill=GW.tab==='t'?'rgba(244,180,0,.18)':GW.tab==='p'?'rgba(66,133,244,.16)':'rgba(126,140,158,.14)';
+  const line=pts.map((p,i)=>`${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+  const unit=GW.tab==='p'?'%':'';
+  return `<svg class="gw-svg" viewBox="0 0 ${Wd} ${Hh}" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="${X(0)},${Hh-bot} ${line} ${X(pts.length-1)},${Hh-bot}" fill="${fill}"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="gw-lbl">${pts.map((p,i)=>`<span style="left:${(X(i)/Wd*100).toFixed(2)}%;top:${(Y(p.v)/Hh*100-18).toFixed(1)}%" class="${i===0?'b':''}">${p.v}${unit}</span>`).join('')}</div>
+    <div class="gw-hrs">${pts.map((p,i)=>`<span style="left:${(X(i)/Wd*100).toFixed(2)}%">${p.lab}</span>`).join('')}</div>`;
+}
+function gwCard(L){
+  if(!L.length) return '';
+  const s=gwState(L), now=s.d.i===0;
+  const gd=d=>d.g&&!d.g.past;
+  return `<div class="card gw">
+    <div class="gw-top"><span class="gw-loc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T('gwLoc')}</span>
+      ${W.at?`<button class="gw-upd" onclick="WX.refresh()" title="${T('wxRefresh')}">↻ ${new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit'}).format(new Date(W.at))}</button>`:''}</div>
+    <div class="gw-main"><div class="gw-now"><span class="gw-ic">${icon(s.code)}</span><b class="gw-t">${s.temp}</b><span class="gw-u">°C</span>
+      <div class="gw-meta"><span>${T('gwProb')}: <b>${s.prob}%</b></span><span>${T('gwHum')}: <b>${s.hum}%</b></span><span>${T('gwWind')}: <b>${s.wind} ${T('wxKmh')}</b></span></div></div>
+      <div class="gw-when"><b>${T('gwHava')}</b><span>${wdLong(s.d.ymd)} ${pad(s.h)}:00</span><span>${condTxt(s.code)}</span></div></div>
+    <div class="gw-tabs">${[['t','gwT'],['p','gwP'],['w','gwW']].map(([k,l])=>`<button class="${GW.tab===k?'on':''}" onclick="WX.tab('${k}')">${T(l)}</button>`).join('')}</div>
+    <div class="gw-chart">${gwChart(s)}</div>
+    <div class="gw-days">${L.map((d,j)=>`<button class="gw-day ${j===GW.day?'on':''} ${gd(d)?(d.g.ev?'gd-ok':'gd-wait'):''}" onclick="WX.day(${j})">
+      <span class="gw-dn">${j===0?T('wxToday'):wdShort(d.ymd)}</span>${gd(d)?'<i class="gw-ball">⚾</i>':''}<span class="gw-di">${icon(d.code)}</span><span class="gw-dt"><b>${d.max}°</b> ${d.min}°</span></button>`).join('')}</div>
+  </div>`;
+}
+// анимированные песочные часы для «ждём подтверждения» (25.11.2026): своё SVG + CSS, без внешних библиотек
+const SAND=`<span class="sand" aria-hidden="true"><svg viewBox="0 0 40 56">
+  <defs><clipPath id="sandTop"><path d="M10 9h20c0 8-6 12-9 16h-2c-3-4-9-8-9-16z"/></clipPath><clipPath id="sandBot"><path d="M19 31h2c3 4 9 8 9 16H10c0-8 6-12 9-16z"/></clipPath></defs>
+  <rect x="6" y="3" width="28" height="5" rx="2.5" class="sd-cap"/><rect x="6" y="48" width="28" height="5" rx="2.5" class="sd-cap"/>
+  <path d="M9 8h22c0 10-7 14-9.5 20C24 34 31 38 31 48H9c0-10 7-14 9.5-20C16 22 9 18 9 8z" class="sd-glass"/>
+  <g clip-path="url(#sandTop)"><rect x="8" y="9" width="24" height="17" class="sd-sand sd-top"/></g>
+  <g clip-path="url(#sandBot)"><rect x="8" y="31" width="24" height="17" class="sd-sand sd-bot"/></g>
+  <rect x="19.2" y="25" width="1.6" height="22" rx=".8" class="sd-sand sd-flow"/>
+</svg></span>`;
+function gdCard(d){
+  const e=d.g, admin=window.CL&&CL.isAdmin&&CL.isAdmin(), ok=e.ev;
+  const det=[]; if(e.prob!=null) det.push(`☔ ${e.prob}%`); det.push(`💨 ${e.gust} ${T('wxKmh')}`); if(e.rain>=0.1) det.push(`${e.rain} mm`);
+  return `<div class="gd ${ok?'ok':'wait'} ${e.v}" onclick="WX.day(${GW._map&&GW._map[d.ymd]!=null?GW._map[d.ymd]:0})">
+    <div class="gd-h"><span class="gd-ball">⚾</span>${e.period?esc(e.period.name[LANG]||e.period.name.az):T('gdTitle')}${e.best?` <em>★ ${T('wxBest')}</em>`:''}</div>
+    <div class="gd-r"><div class="gd-dt"><b>${wdShort(d.ymd)} ${shortDate(d.ymd)}</b><span>🕗 ${e.start}–${e.end}</span></div><div class="gd-w"><span>${icon(e.code)}</span>${e.tmax??d.max}°</div></div>
+    <div class="gd-v"><i></i>${T(VL[e.v])}</div>
+    <div class="gd-d">${det.join(' · ')}${e.note.length?` · ${e.note.join(' · ')}`:''}${e.far?` · ${T('wxFar')}`:''}</div>
+    <div class="gd-st">${ok?`✅ ${T('gdOk')}`:`${SAND}<span>${T('gdWait')}</span>`}</div>
+    ${!ok&&admin&&e.v!=='bad'?`<button class="btn sm wx-set" onclick="event.stopPropagation();WX.setGame('${e.ymd}')">+ ${T('wxSet')}</button>`:''}
+  </div>`;
+}
+function section(compact){
+  if(compact&&W.err&&!W.data) return ''; // на главной не показываем пустую карточку с ошибкой
+  const L=W.data?days(compact?8:16):[];
+  GW._map={}; L.forEach((d,j)=>GW._map[d.ymd]=j);
+  if(GW.day>=L.length) GW.day=0;
+  let body;
+  if(!W.data) body=W.err?`<div class="card empty" style="margin-top:0">${T('wxErr')} <button class="btn sm" onclick="WX.refresh()">↻ ${T('wxRefresh')}</button></div>`:`<div class="loading" style="padding:20px">…</div>`;
+  else { const G2=L.filter(d=>d.g&&!d.g.past);
+    body=`<div class="gw-wrap">${gwCard(L)}<div class="gd-list">${G2.length?G2.map(gdCard).join(''):`<div class="card empty gd-none">${T('gdNone')}</div>`}</div></div>`; }
+  const hasGame=L.some(d=>d.g&&!d.g.past);
+  return `<div class="section-title wx-title"><h2>${T('wxTitle2')}</h2>${hasGame?`<button class="btn sm" onclick="WX.copy()">${T('wxCopy')}</button>`:''}</div>${body}
+    <p class="wx-src muted small"><a href="https://open-meteo.com/" target="_blank" rel="noopener">${T('wxSrc')}</a></p>`;
+}
+
+function drawSec(){ const el=document.getElementById('wx-sec'); if(el) el.innerHTML=section(el.dataset.compact==='1'); }
+function draw(){ drawSec(); if(window.CL&&CL.redraw) CL.redraw(); }
+function copy(){
+  const L=candidates(); if(!L.length) return;
+  const g=(W.cal&&W.cal.game)||{start:'10:00',hours:3};
+  const lines=[`⚾ Softball Baku — ${T('wxHead')(`${g.start}–${pad(+g.start.slice(0,2)+g.hours)}:00`)}`];
+  L.forEach(e=>lines.push(`${VI[e.v]} ${dayName(e.ymd)}${e.period?` (${e.period.name[LANG]||e.period.name.az})`:''} — ${T(VL[e.v])}: ${icon(e.code)} ${e.dmax}°, ${e.why.length?e.why.join(', '):T('wxNoRain')}${e.best?` ★ ${T('wxBest')}`:''}`));
+  lines.push(SITE);
+  const t=lines.join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('tmCopied'))).catch(()=>prompt('',t));
+}
+function setGame(ymd){ lsSet('sb.prefillDate',ymd); location.hash='#admin'; }
+// значок погоды для карточки игры в расписании
+function chip(iso){
+  if(!W.data) return '';
+  const ymd=evYmd(iso), e=evalDay(ymd,evHM(iso)); if(!e) return '';
+  const t=e.tmax??e.dmax;
+  return `<span class="wx-chip ${e.v}" title="${esc(e.why.join(' · ')||T('wxNoRain'))}">${icon(e.code)} ${t}° · ${T(VL[e.v])}</span>`;
+}
+function refresh(){ const b=document.querySelector('.wx-ref'); if(b) b.textContent='…'; return load(true).then(draw); }
+window.WX={copy,setGame,chip,candidates,drawSec,refresh,ready:()=>!!W.data,day:j=>{ GW.day=j; drawSec(); },tab:k=>{ GW.tab=k; drawSec(); }};
+
+const _route=route; route=function(){
+  _route();
+  const h=(location.hash||'').slice(1), page=h.split('-')[0];
+  const FR=window.FEATURE_ROUTES||{}, isHome=!['player','game','games'].includes(page)&&!FR[page];
+  if(!(isHome||page==='games')||!S.league) return;
+  // с 11.11.2026 блок погоды видят все (и гости); «+ Назначить игру» — только админу, «буду / не буду» в карточке игры — только игрокам
+  const A=app(), sec=`<div id="wx-sec" class="wx-sec" data-compact="${isHome?1:0}">${section(isHome)}</div>`;
+  const anchor=isHome?document.getElementById('cl-next'):document.getElementById('cl-sched');
+  if(anchor) anchor.insertAdjacentHTML('afterend',sec); else A.insertAdjacentHTML('afterbegin',sec);
+  let at=0; try{ at=(JSON.parse(localStorage.getItem(CACHE)||'{}').at)||0; }catch(e){}
+  if(!W.data||Date.now()-at>TTL) load().then(draw);
+};
+load().then(draw);
+// автообновление: пока сайт открыт — раз в 15 минут; при возвращении в сайт / приложение — сразу, если данные старше 10 минут
+setInterval(()=>{ if(document.visibilityState==='visible') load(true).then(draw); },TTL);
+const stale=()=>!W.at||Date.now()-W.at>10*60e3;
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&stale()) load(true).then(draw); });
+window.addEventListener('pageshow',()=>{ if(stale()) load(true).then(draw); });
+window.addEventListener('online',()=>load(true).then(draw));
+})();
+;
+/* ==== extras.js ==== */
+// Softball Baku — лента событий на главной и карта ударов на странице игрока.
+// Всё считается из протоколов игр (data/games/*.json → box и plays), без сервера.
+'use strict';
+(function(){
+
+const HITS=['1B','2B','3B','HR'];
+Object.assign(I18N.ru,{
+  fdTitle:'Лента событий',fdHint:'обновляется после каждой игры',
+  fdGame:(a,sa,sb,b)=>`${a} ${sa}:${sb} ${b}`,fdGameSub:n=>`Игрок матча — ${n}`,
+  fdFirstHR:n=>`${n} выбил первый хоум-ран`,fdMultiHR:(n,k)=>`${n}: ${k} хоум-рана за игру`,
+  fdStreak:(n,k)=>`${n} — ${k} игры подряд с хитом`,fdBig:(n,r)=>`${n} сыграл на ${r}`,
+  fdRecH:(n,k)=>`Новый рекорд: ${n} — ${k} хитов за игру`,fdRecRBI:(n,k)=>`Новый рекорд: ${n} — ${k} RBI за игру`,
+  fdDebut:n=>`${n} провёл первую игру`,fdPerfect:(n,h,ab)=>`${n} — ${h} из ${ab}, ни одного аута на бите`,
+  spTitle:'Карта ударов',spGround:'по земле',spFly:'в воздухе',spLine:'лайн-драйв',spReplay:'Повторить',spHint:'куда игрок отправляет мяч',spHit:'хит',spOut:'аут',spErr:'ошибка защиты',
+  spLeft:'влево',spCenter:'центр',spRight:'вправо',spBalls:n=>`мячей в игре: ${n}`,
+  spNoDir:'Направление хитов записывается с новых игр — пока на карте в основном ауты.',spFew:'Пока нет мячей с известным направлением — карта заполнится с новыми играми.'
+});
+Object.assign(I18N.az,{
+  fdTitle:'Hadisələr lenti',fdHint:'hər oyundan sonra yenilənir',
+  fdGame:(a,sa,sb,b)=>`${a} ${sa}:${sb} ${b}`,fdGameSub:n=>`Oyunun ən yaxşısı — ${n}`,
+  fdFirstHR:n=>`${n} ilk homeranını vurdu`,fdMultiHR:(n,k)=>`${n}: bir oyunda ${k} homeran`,
+  fdStreak:(n,k)=>`${n} — ardıcıl ${k} oyunda hit`,fdBig:(n,r)=>`${n} ${r} reytinqlə oynadı`,
+  fdRecH:(n,k)=>`Yeni rekord: ${n} — bir oyunda ${k} hit`,fdRecRBI:(n,k)=>`Yeni rekord: ${n} — bir oyunda ${k} RBI`,
+  fdDebut:n=>`${n} ilk oyununu keçirdi`,fdPerfect:(n,h,ab)=>`${n} — ${ab} vuruşdan ${h} hit, bir dəfə də aut olmadı`,
+  spTitle:'Zərbə xəritəsi',spGround:'yerlə',spFly:'havadan',spLine:'düz zərbə',spReplay:'Təkrarla',spHint:'oyunçu topu hara göndərir',spHit:'hit',spOut:'aut',spErr:'müdafiə səhvi',
+  spLeft:'sola',spCenter:'mərkəz',spRight:'sağa',spBalls:n=>`oyundakı toplar: ${n}`,
+  spNoDir:'Hitlərin istiqaməti yeni oyunlardan qeyd olunur — hələlik xəritədə əsasən autlar var.',spFew:'Hələ istiqaməti məlum olan top yoxdur — xəritə yeni oyunlarla dolacaq.'
+});
+Object.assign(I18N.en,{
+  fdTitle:'Activity feed',fdHint:'updates after every game',
+  fdGame:(a,sa,sb,b)=>`${a} ${sa}:${sb} ${b}`,fdGameSub:n=>`Player of the game — ${n}`,
+  fdFirstHR:n=>`${n} hit his first home run`,fdMultiHR:(n,k)=>`${n}: ${k} home runs in one game`,
+  fdStreak:(n,k)=>`${n} — hits in ${k} straight games`,fdBig:(n,r)=>`${n} played to a ${r}`,
+  fdRecH:(n,k)=>`New record: ${n} — ${k} hits in a game`,fdRecRBI:(n,k)=>`New record: ${n} — ${k} RBI in a game`,
+  fdDebut:n=>`${n} played his first game`,fdPerfect:(n,h,ab)=>`${n} — ${h} for ${ab}, never out at the plate`,
+  spTitle:'Spray Chart',spGround:'ground ball',spFly:'fly ball',spLine:'line drive',spReplay:'Replay',spHint:'where this batter hits the ball',spHit:'hit',spOut:'out',spErr:'reached on error',
+  spLeft:'left field',spCenter:'center field',spRight:'right field',spBalls:n=>`batted balls: ${n}`,
+  spNoDir:'Hit locations are tracked from the next game on, so for now the chart mostly shows outs.',spFew:'No batted balls with a known location yet. The chart fills in as new games are scored.'
+});
+
+const P=id=>S.players[id];
+const nm=id=>{ const p=P(id); return p?esc(pname(p)):esc(id); };
+
+/* ---------- лента событий ---------- */
+function feedEvents(){
+  const games=S.games.filter(g=>g.stats), out=[];
+  const hrSeen={}, played={}, streak={}, rec={H:0,RBI:0};
+  games.forEach((g,gi)=>{
+    const ev=[], add=(ic,txt,href,pid,w)=>ev.push({g,ic,txt,href,pid,w});
+    const win=g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null, lose=win==='A'?'B':'A';
+    const a=win||'A', b=win?lose:'B';
+    add('game',T('fdGame')(esc(g.teams[a].name),g.score[a],g.score[b],esc(g.teams[b].name))+(g.mvp?`<span>${T('fdGameSub')(nm(g.mvp.player))}</span>`:''),`#game-${g.id}`,g.mvp&&g.mvp.player,0);
+    const recH=rec.H, recR=rec.RBI;
+    for(const x of g.box){ const id=x.player; if(!P(id)) continue;
+      if(gi>0&&!played[id]) add('debut',T('fdDebut')(nm(id)),`#player-${id}`,id,9);
+      played[id]=true;
+      if(x.HR>0&&!hrSeen[id]) add('hr',T('fdFirstHR')(nm(id)),`#player-${id}`,id,2);
+      if(x.HR>1) add('hr',T('fdMultiHR')(nm(id),x.HR),`#player-${id}`,id,3);
+      if(x.HR>0) hrSeen[id]=true;
+      streak[id]=x.H>0?(streak[id]||0)+1:0;
+      if(streak[id]>=3) add('streak',T('fdStreak')(nm(id),streak[id]),`#player-${id}`,id,4);
+      if(x.rating>=9) add('big',T('fdBig')(nm(id),x.rating.toFixed(1)),`#player-${id}`,id,5);
+      if(x.AB>=4&&x.H===x.AB) add('perfect',T('fdPerfect')(nm(id),x.H,x.AB),`#player-${id}`,id,6);
+      if(gi>0&&x.H>recH&&x.H>=3) add('rec',T('fdRecH')(nm(id),x.H),`#player-${id}`,id,1);
+      if(gi>0&&x.RBI>recR&&x.RBI>=3) add('rec',T('fdRecRBI')(nm(id),x.RBI),`#player-${id}`,id,1);
+      rec.H=Math.max(rec.H,x.H); rec.RBI=Math.max(rec.RBI,x.RBI);
+    }
+    out.push(...ev);
+  });
+  return out;
+}
+const FD_IC={game:'plate',debut:'cap',hr:'hr',streak:'fire',big:'star',perfect:'target',rec:'trophy'};
+/* ---------- лента событий в виде газеты (25.11.2026): 3 варианта оформления, выбор — localStorage sb.fdv (a/b/c) ---------- */
+Object.assign(I18N.ru,{npName:'Вестник Softball Baku',npTag:'Еженедельная газета любительского софтбола · Баку',npNo:n=>`№ ${n}`,npPrice:'Цена: одна хорошая подача',npPrev:'Прошлые выпуски',npMore:'Читать',npBrief:'Коротко',
+  npK:{game:'Итог игры',hr:'Хоум-ран',streak:'Серия',big:'Звезда игры',perfect:'Идеальная игра',rec:'Рекорд',debut:'Дебют'},npMvp:'Игрок матча',npRt:'рейтинг'});
+Object.assign(I18N.az,{npName:'Softball Baku Qəzeti',npTag:'Həvəskar softbolun həftəlik qəzeti · Bakı',npNo:n=>`№ ${n}`,npPrice:'Qiyməti: bir yaxşı atış',npPrev:'Əvvəlki saylar',npMore:'Oxu',npBrief:'Qısa xəbərlər',
+  npK:{game:'Oyunun nəticəsi',hr:'Homeran',streak:'Seriya',big:'Oyunun ulduzu',perfect:'Mükəmməl oyun',rec:'Rekord',debut:'Debüt'},npMvp:'Oyunun ən yaxşısı',npRt:'reytinq'});
+Object.assign(I18N.en,{npName:'The Softball Baku Times',npTag:'The weekly paper of amateur softball · Baku',npNo:n=>`No. ${n}`,npPrice:'Price: one good pitch',npPrev:'Past issues',npMore:'Read',npBrief:'In brief',
+  npK:{game:'Final score',hr:'Home run',streak:'Streak',big:'Star of the game',perfect:'Perfect day',rec:'Record',debut:'Debut'},npMvp:'Player of the game',npRt:'rating'});
+const strip=s=>String(s).replace(/<span>.*?<\/span>/,'');
+function paperIssues(){
+  const games=S.games.filter(g=>g.stats); if(!games.length) return [];
+  const all=feedEvents();
+  return [...games].reverse().map(g=>({g,no:games.indexOf(g)+1,ev:all.filter(e=>e.g===g&&e.ic!=='game').sort((p,q)=>p.w-q.w)}));
+}
+function bigPhoto(p,cls){ return p&&p.photo?`<img class="${cls}" src="${avSrc(p.photo,'xl')}" alt="${esc(pname(p))}" loading="lazy">`:`<span class="${cls} np-nophoto">⚾</span>`; }
+function feedBlock(){
+  const I=paperIssues(); if(!I.length) return '';
+  const v=(()=>{ try{ const q=new URLSearchParams(location.search).get('gazeta'); if(/^[abc]$/.test(q||'')) localStorage.setItem('sb.fdv',q); return localStorage.getItem('sb.fdv')||'c'; }catch(e){ return 'c'; } })(); // ?gazeta=a|b|c — посмотреть вариант
+  const cur=I[0], g=cur.g, win=g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null, a=win||'A', b=a==='A'?'B':'A';
+  const mvp=g.mvp&&P(g.mvp.player), K=T('npK'), date=fmtDate(g.date,{day:'numeric',month:'long',year:'numeric'});
+  const head=`${esc(g.teams[a].name)} ${g.score[a]}:${g.score[b]} ${esc(g.teams[b].name)}`;
+  const lead=mvp?`${T('npMvp')} — <b>${esc(pname(mvp))}</b>, ${T('npRt')} ${g.mvp.rating.toFixed(1)}`:''; // без вложенных ссылок: вся заметка — ссылка на игру
+  const items=cur.ev.slice(0,v==='c'?6:5);
+  const prev=I.slice(1,4).map(x=>{ const w=x.g.score.A>=x.g.score.B?'A':'B', l=w==='A'?'B':'A';
+    return `<a class="np-prev-i" href="#game-${x.g.id}"><b>${T('npNo')(x.no)}</b> · ${fmtDate(x.g.date,{day:'numeric',month:'short'})}<span>${esc(x.g.teams[w].name)} ${x.g.score[w]}:${x.g.score[l]} ${esc(x.g.teams[l].name)}</span></a>`; }).join('');
+  let h='';
+  if(v==='a'){ // классическая газета: шапка с названием, крупный заголовок, колонки
+    h=`<div class="np np-a"><div class="np-mast"><div class="np-meta"><span>${T('npNo')(cur.no)}</span><span>${date}</span><span>${T('npPrice')}</span></div>
+      <h3 class="np-title">${T('npName')}</h3><div class="np-tag">${T('npTag')}</div></div>
+      <a class="np-lead" href="#game-${g.id}"><div class="np-lead-t"><span class="np-kick">${K.game}</span><h4>${head}</h4><p>${lead}</p></div>${mvp?`<figure>${bigPhoto(mvp,'np-ph')}<figcaption>${esc(pname(mvp))}</figcaption></figure>`:''}</a>
+      <div class="np-cols">${items.map(e=>{ const p=e.pid&&P(e.pid); return `<a class="np-art" href="${e.href}"><span class="np-kick">${K[e.ic]||''}</span><p>${e.txt}</p>${p?`<span class="np-by">${av(p)}${esc(pname(p))}</span>`:''}</a>`; }).join('')}</div>
+      ${prev?`<div class="np-prev"><span class="np-prev-h">${T('npPrev')}</span>${prev}</div>`:''}</div>`;
+  } else if(v==='b'){ // спортивный таблоид: красная шапка, огромный заголовок, фото звезды, колонка «Коротко»
+    h=`<div class="np np-b"><div class="np-mast"><h3 class="np-title">${T('npName')}</h3><span>${T('npNo')(cur.no)} · ${date}</span></div>
+      <div class="np-b-grid"><a class="np-lead" href="#game-${g.id}">${mvp?bigPhoto(mvp,'np-ph'):''}<div class="np-lead-t"><span class="np-kick">${K.game}</span><h4>${head}</h4><p>${lead}</p></div></a>
+      <div class="np-brief"><div class="np-brief-h">${T('npBrief')}</div>${items.map(e=>{ const p=e.pid&&P(e.pid); return `<a class="np-art" href="${e.href}">${p?av(p):''}<div><span class="np-kick">${K[e.ic]||''}</span><p>${e.txt}</p></div></a>`; }).join('')}</div></div>
+      ${prev?`<div class="np-prev"><span class="np-prev-h">${T('npPrev')}</span>${prev}</div>`:''}</div>`;
+  } else { // вырезки из газеты на пробковой доске
+    const rot=[-2.2,1.6,-1.2,2.4,-1.8,1.1,-.8], seen=new Set(mvp?[mvp.id]:[]);
+    h=`<div class="np np-c"><a class="np-clip np-clip-lead" href="#game-${g.id}" style="--r:-1deg"${mvp?` data-pid="${mvp.id}"`:''}><span class="np-tape"></span><div class="np-paper-name">${T('npName')} · ${T('npNo')(cur.no)} · ${date}</div><div class="np-cl-row"><div><h4>${head}</h4><p>${lead}</p></div>${mvp?bigPhoto(mvp,'np-ph'):''}</div></a>
+      ${items.map((e,i)=>{ const p=e.pid&&P(e.pid), ph=p&&!seen.has(p.id); if(p) seen.add(p.id); return `<a class="np-clip" href="${e.href}" style="--r:${rot[i%rot.length]}deg"${p?` data-pid="${p.id}"`:''}><span class="np-tape"></span><span class="np-kick">${K[e.ic]||''}</span>${ph?bigPhoto(p,'np-ph'):''}<p>${e.txt}</p></a>`; }).join('')}</div>`;
+  }
+  return `<div class="section-title"><h2>${T('fdTitle')}</h2><span class="hint">${T('fdHint')}</span></div>${h}`;
+}
+window.fdVariant=v=>{ try{ localStorage.setItem('sb.fdv',v); }catch(e){} const s=document.querySelector('.feed-sec'); if(s) s.innerHTML=feedBlock(); };
+
+/* ---------- карта ударов ---------- */
+const XY={P:[150,168],C:[150,226],'1B':[204,160],'2B':[180,124],SS:[120,124],'3B':[96,160],LF:[62,82],LCF:[104,54],CF:[150,42],RCF:[196,54],RF:[238,82]};
+const SIDE={'3B':'L',SS:'L',LF:'L',LCF:'C',CF:'C',RCF:'C',P:'C',C:'C','2B':'R','1B':'R',RF:'R'};
+function posOf(g,id){ const b=g.box.find(x=>x.player===id); return b?b.pos:null; }
+// как летел мяч: g — по земле (прямая), l — лайн-драйв (лёгкая дуга), f — флай (высокая дуга)
+const INF=['P','C','1B','2B','3B','SS'];
+function trajOf(r,pos,bt){
+  if(bt==='g'||bt==='l'||bt==='f') return bt;   // записано в счётчике
+  const inf=INF.includes(pos);
+  if(r==='GO'||r==='FC') return 'g';
+  if(r==='FO'||r==='SAC') return 'f';
+  if(r==='HR'||r==='3B') return 'f';
+  if(r==='2B') return inf?'g':'l';
+  if(r==='1B') return inf?'g':'l';
+  return inf?'g':'f';   // ROE: по зоне ошибки
+}
+function ballsOf(p){
+  const out=[]; let hitsNoDir=0;
+  for(const {game:g} of p.log){ if(!g.plays) continue;
+    for(const x of g.plays){ if(x.b!==p.id) continue;
+      let pos=null, kind=null;
+      if(HITS.includes(x.r)){ kind='h'; pos=x.d||(x.f&&x.f[0]?posOf(g,x.f[0]):null); if(!pos){ hitsNoDir++; continue; } }
+      else if(['GO','FO','FC','SAC'].includes(x.r)&&(x.d||x.f&&x.f[0])){ kind='o'; pos=x.d||posOf(g,x.f[0]); }
+      else if(x.r==='ROE'&&(x.d||x.e&&x.e[0])){ kind='e'; pos=x.d||posOf(g,x.e[0]); }   // d — куда ушёл мяч (ошибиться мог принимающий, напр. 1B)
+      if(pos&&XY[pos]) out.push({pos,kind,r:x.r,tr:trajOf(x.r,pos,x.bt)});
+    } }
+  return {balls:out,hitsNoDir};
+}
+window.SPRAY={XY,SIDE,HITS,posOf,trajOf}; // для scout.js
+const R_=new Proxy({},{get:(o,k)=>((I18N[LANG]&&I18N[LANG].pbR)||{})[k]});
+window.spReplay=btn=>{ const sv=btn.closest('.spray').querySelector('.sp-svg'); sv.classList.remove('go'); void sv.getBoundingClientRect(); sv.classList.add('go'); };
+function spObserve(){
+  document.querySelectorAll('.sp-svg:not(.obs)').forEach(sv=>{ sv.classList.add('obs');
+    if(!('IntersectionObserver' in window)){ sv.classList.add('go'); return; }
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ sv.classList.add('go'); io.disconnect(); } }),{threshold:.35}); io.observe(sv); });
+}
+function spray(p){
+  if(!p.log||!p.log.some(l=>l.game.plays)) return '';
+  const {balls,hitsNoDir}=ballsOf(p);
+  let h=`<div class="section-title"><h2>${T('spTitle')}</h2><span class="hint">${T('spHint')}</span></div><div class="card spray">`;
+  if(balls.length<1) return h+`<p class="muted sp-note">${T('spFew')}</p></div>`;
+  const by={}; balls.forEach(b=>(by[b.pos]=by[b.pos]||[]).push(b));
+  const COL={h:'var(--r-good)',o:'var(--r-low)',e:'var(--amber)'};
+  let svg=`<svg viewBox="0 0 300 250" class="sp-svg" role="img" aria-label="${T('spTitle')}">
+    <path d="M150 236 L14 100 A190 190 0 0 1 286 100 Z" fill="#CFE8D6"/>
+    <path d="M150 236 L14 100 A190 190 0 0 1 286 100 Z" fill="none" stroke="#7FB894" stroke-width="2"/>
+    <path d="M150 236 L204 176 L150 124 L96 176 Z" fill="#E6D3BC"/>
+    <path d="M150 236 L204 176 L150 124 L96 176 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    ${[[204,176],[150,124],[96,176]].map(([x,y])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="#FFFFFF" stroke="#8A99B0" stroke-width=".8"/>`).join('')}
+    <path d="M145 233 h10 v4 l-5 4 l-5 -4 z" fill="#FFFFFF" stroke="#8A99B0" stroke-width=".8"/>`;
+  const HX=150, HY=230; let paths='', dots='', labels='', k=0;
+  for(const [pos,L] of Object.entries(by)){ const [cx,cy]=XY[pos], n=L.length;
+    L.sort((a,b)=>'hoe'.indexOf(a.kind)-'hoe'.indexOf(b.kind)).forEach((b,i)=>{ // точки по спирали вокруг зоны
+      const a=i*2.4, r=i?5+3.2*Math.sqrt(i):0;
+      let x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+      if(b.r==='HR'){ const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1; x=HX+dx/d*Math.max(d,200); y=HY+dy/d*Math.max(d,200); } // хоум-ран — за забор
+      const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1;
+      // дуга: контрольная точка сдвинута перпендикулярно (вид сверху, как на трансляциях)
+      const bend=b.tr==='f'?0.32:b.tr==='l'?0.12:0, side=dx>=0?-1:1;
+      const mx=HX+dx/2+(-dy/d)*d*bend*side, my=HY+dy/2+(dx/d)*d*bend*side;
+      const dpath=b.tr==='g'?`M${HX} ${HY} L${x.toFixed(1)} ${y.toFixed(1)}`:`M${HX} ${HY} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      const del=(k*0.12).toFixed(2); k++;
+      paths+=`<path class="sp-tr sp-${b.tr}" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"><title>${pos} · ${R_[b.r]||b.r}</title></path>`;
+      if(b.tr==='g') paths+=`<path class="sp-hop" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"/>`;
+      dots+=`<circle class="sp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${COL[b.kind]}" stroke="#FFFFFF" stroke-width="1.2" style="animation-delay:${(+del+0.55).toFixed(2)}s"><title>${pos} · ${R_[b.r]||b.r}</title></circle>`; });
+    labels+=`<text x="${cx}" y="${cy-12-Math.min(14,3.2*Math.sqrt(n))}" text-anchor="middle" font-size="10" font-weight="800" fill="#2C3F5C">${pos} · ${n}</text>`;
+  }
+  svg+=`<g fill="none">${paths}</g>${dots}${labels}`;
+  svg+='</svg>';
+  const side={L:0,C:0,R:0}; balls.forEach(b=>side[SIDE[b.pos]]++); const tot=balls.length, pct=k=>Math.round(side[k]/tot*100);
+  const cnt=k=>balls.filter(b=>b.kind===k).length;
+  h+=`<div class="sp-wrap">${svg}<div class="sp-side">
+      <div class="sp-bars">${[['L','spLeft'],['C','spCenter'],['R','spRight']].map(([k,l])=>`<div class="sp-bar"><span>${T(l)}</span><i><b style="width:${pct(k)}%"></b></i><em>${pct(k)}%</em></div>`).join('')}</div>
+      <div class="sp-leg"><span><i style="background:var(--r-good)"></i>${T('spHit')} · ${cnt('h')}</span><span><i style="background:var(--r-low)"></i>${T('spOut')} · ${cnt('o')}</span>${cnt('e')?`<span><i style="background:var(--amber)"></i>${T('spErr')} · ${cnt('e')}</span>`:''}</div>
+      <div class="sp-leg sp-leg2"><span><svg width="26" height="10" aria-hidden="true"><path d="M1 8 L25 2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 6.5 L19 3.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 6" fill="none" opacity=".6"/></svg>${T('spGround')}</span><span><svg width="26" height="12" aria-hidden="true"><path d="M1 10 Q10 -2 25 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>${T('spFly')}</span><button type="button" class="cl-link sp-replay" onclick="spReplay(this)">↻ ${T('spReplay')}</button></div>
+      <div class="muted sp-note">${T('spBalls')(tot)}${hitsNoDir?` · ${T('spNoDir')}`:''}</div></div></div></div>`;
+  return h;
+}
+
+/* ---------- подключение ---------- */
+const _pe=window.playerExtras;
+window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''}; return {top:r.top,bottom:spray(p)+r.bottom}; };
+const _route=route; route=function(){
+  _route();
+  setTimeout(spObserve,0);
+  const h=(location.hash||'').slice(1), page=h.split('-')[0], FR=window.FEATURE_ROUTES||{};
+  const isHome=!['player','game','games'].includes(page)&&!FR[page];
+  if(!isHome||!S.league) return;
+  const f=feedBlock(); if(!f) return;
+  // 16.11.2026: лента событий — после таблицы рейтинга (раньше была сразу после лидеров)
+  const lb=document.querySelector('#app #lb'), anchor=(lb&&lb.closest('.tablewrap'))||document.querySelector('#app .podium');
+  const box=document.createElement('div'); box.className='feed-sec'; box.innerHTML=f;
+  if(anchor) anchor.after(box); else app().appendChild(box);
+};
+})();
+;
+/* ==== mvpvote.js ==== */
+/* Голосование «Игрок матча» среди игроков (16.11.2026).
+   Админ на странице «Админ» создаёт голосование на дату игры и отмечает, кто был на игре.
+   Голосуют только вошедшие игроки, которые были на игре; за себя нельзя; голос можно поменять, пока голосование открыто.
+   Итоги видны всем после закрытия (админу — сразу). Карточка — на главной (открытое или недавно закрытое голосование)
+   и на странице игры с той же датой. Данные — Supabase: mvp_polls, mvp_votes, функции cast_mvp_vote / mvp_results / mvp_count
+   (supabase/schema.sql, раздел 6d). */
+(function(){
+  if(!window.CL||!CL.ctx) return;
+  Object.assign(I18N.ru,{mvTitle:'Игрок матча — голос игроков',mvSub:'голосуют те, кто был на игре · за себя нельзя',mvVoted:(n,m)=>`проголосовали ${n} из ${m}`,
+    mvLogin:'Войти, чтобы проголосовать',mvNotAtt:'Голосуют только игроки, которые были на этой игре.',mvNotPlayer:'Голосуют только игроки команды. Привяжите аккаунт к себе в составе в профиле.',
+    mvPick:'Выберите лучшего игрока матча:',mvMine:'ваш голос',mvChange:'Голос можно поменять, пока голосование открыто.',mvThanks:'Голос принят',
+    mvClosed:'Голосование закрыто',mvRes:'Итоги голосования',mvWinner:'Выбор игроков',mvVotesN:n=>`${n} ${n%10===1&&n%100!==11?'голос':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'голоса':'голосов'}`,
+    mvNoVotes:'Голосов не было',mvAdmin:'Голосование «Игрок матча»',mvAdmHint:'Отметьте, кто был на игре, — только они смогут голосовать (за себя нельзя).',
+    mvDate:'Дата игры',mvAtt:'Были на игре',mvAll:'все',mvNone:'никого',mvFrom:'Взять из «буду»',mvFromBox:'Взять из протокола',mvSave:'Сохранить и открыть голосование',mvSaved:'Голосование открыто',
+    mvClose:'Закрыть голосование',mvReopen:'Открыть снова',mvDel:'Удалить',mvDelQ:'Удалить голосование вместе с голосами?',mvEdit:'Изменить',mvStOpen:'идёт',mvStClosed:'закрыто',mvNoPolls:'Голосований пока нет',
+    mvNeed2:'Отметьте хотя бы двух игроков',mvAdmLive:'админу итоги видны сразу',mvLive:'голосование открытое',mvWho:'Кто за кого',
+    mvE:{mvp_not_player:'Голосуют только игроки команды',mvp_closed:'Голосование уже закрыто',mvp_not_attendee:'Голосуют только те, кто был на игре',mvp_bad_candidate:'Этого игрока не было на игре',mvp_self:'За себя голосовать нельзя'}});
+  Object.assign(I18N.az,{mvTitle:'Oyunun ən yaxşısı — oyunçuların səsi',mvSub:'oyunda olanlar səs verir · özünə səs vermək olmaz',mvVoted:(n,m)=>`${m} nəfərdən ${n} səs verdi`,
+    mvLogin:'Səs vermək üçün daxil olun',mvNotAtt:'Yalnız bu oyunda olan oyunçular səs verir.',mvNotPlayer:'Yalnız komanda oyunçuları səs verir. Profildə hesabınızı heyətdəki adınıza bağlayın.',
+    mvPick:'Oyunun ən yaxşı oyunçusunu seçin:',mvMine:'sizin səsiniz',mvChange:'Səsvermə açıq olduqca səsi dəyişmək olar.',mvThanks:'Səs qəbul edildi',
+    mvClosed:'Səsvermə bağlanıb',mvRes:'Səsvermənin nəticələri',mvWinner:'Oyunçuların seçimi',mvVotesN:n=>`${n} səs`,mvLive:'açıq səsvermə',mvWho:'Kim kimə səs verdi',
+    mvNoVotes:'Səs verilməyib',mvAdmin:'«Oyunun ən yaxşısı» səsverməsi',mvAdmHint:'Oyunda kimlərin olduğunu qeyd edin — yalnız onlar səs verə biləcək (özünə olmaz).',
+    mvDate:'Oyunun tarixi',mvAtt:'Oyunda olanlar',mvAll:'hamısı',mvNone:'heç kim',mvFrom:'«Gələcəyəm»dən götür',mvFromBox:'Protokoldan götür',mvSave:'Yadda saxla və səsverməni aç',mvSaved:'Səsvermə açıldı',
+    mvClose:'Səsverməni bağla',mvReopen:'Yenidən aç',mvDel:'Sil',mvDelQ:'Səsvermə səslərlə birlikdə silinsin?',mvEdit:'Dəyiş',mvStOpen:'gedir',mvStClosed:'bağlanıb',mvNoPolls:'Hələ səsvermə yoxdur',
+    mvNeed2:'Ən azı iki oyunçu qeyd edin',mvAdmLive:'admin nəticələri dərhal görür',
+    mvE:{mvp_not_player:'Yalnız komanda oyunçuları səs verir',mvp_closed:'Səsvermə artıq bağlanıb',mvp_not_attendee:'Yalnız oyunda olanlar səs verir',mvp_bad_candidate:'Bu oyunçu oyunda olmayıb',mvp_self:'Özünə səs vermək olmaz'}});
+  Object.assign(I18N.en,{mvTitle:'Player of the game — players’ vote',mvSub:'only those who played can vote · no voting for yourself',mvVoted:(n,m)=>`${n} of ${m} voted`,
+    mvLogin:'Log in to vote',mvNotAtt:'Only players who were at this game can vote.',mvNotPlayer:'Only team players can vote. Link your account to yourself in the roster in your profile.',
+    mvPick:'Pick the best player of the game:',mvMine:'your vote',mvChange:'You can change your vote while voting is open.',mvThanks:'Vote saved',
+    mvClosed:'Voting closed',mvRes:'Voting results',mvWinner:'Players’ choice',mvVotesN:n=>`${n} vote${n===1?'':'s'}`,mvLive:'open ballot',mvWho:'Who voted for whom',
+    mvNoVotes:'No votes',mvAdmin:'“Player of the game” vote',mvAdmHint:'Mark who was at the game — only they can vote (not for themselves).',
+    mvDate:'Game date',mvAtt:'At the game',mvAll:'all',mvNone:'none',mvFrom:'Take from “going”',mvFromBox:'Take from the box score',mvSave:'Save and open voting',mvSaved:'Voting is open',
+    mvClose:'Close voting',mvReopen:'Reopen',mvDel:'Delete',mvDelQ:'Delete this vote together with all votes?',mvEdit:'Edit',mvStOpen:'open',mvStClosed:'closed',mvNoPolls:'No votes yet',
+    mvNeed2:'Mark at least two players',mvAdmLive:'admin sees results right away',
+    mvE:{mvp_not_player:'Only team players can vote',mvp_closed:'Voting is already closed',mvp_not_attendee:'Only those who were at the game can vote',mvp_bad_candidate:'This player was not at the game',mvp_self:'You cannot vote for yourself'}});
+
+  const X=()=>CL.ctx(), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const M={polls:null,mine:{},count:{},res:{},at:0,busy:null};
+  const nm=id=>{ const p=S.players[id]; return p?pname(p):id; };
+  const me=()=>{ const c=X().C; return c.profile&&['player','admin'].includes(c.profile.role)?c.profile.player_id:null; };
+  const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const errMsg=e=>{ const m=(e&&e.message)||''; const k=Object.keys(T('mvE')).find(k=>m.includes(k)); return k?T('mvE')[k]:m; };
+
+  function load(force){
+    const c=X().C; if(!c.ok||!c.sb) return Promise.resolve();
+    const uid=c.user?c.user.id:''; if(!force&&M.polls&&Date.now()-M.at<60e3&&M.uid===uid) return Promise.resolve();
+    if(M.busy) return M.busy;
+    M.busy=(async()=>{
+      const {data,error}=await c.sb.from('mvp_polls').select('*').order('game_id',{ascending:false}).limit(8);
+      if(error){ console.warn('[mvp]',error.message); M.polls=[]; return; }
+      M.polls=data||[]; M.at=Date.now(); M.uid=c.user?c.user.id:'';
+      await Promise.all(M.polls.map(async p=>{
+        const a=await c.sb.rpc('mvp_count',{p_game:p.game_id}); M.count[p.game_id]=a.data||0;
+        const r=await c.sb.rpc('mvp_results',{p_game:p.game_id}); M.res[p.game_id]=r.data||[];
+        const b=await c.sb.rpc('mvp_ballots',{p_game:p.game_id}); M.bal=M.bal||{}; M.bal[p.game_id]=b.error?null:(b.data||[]);
+      }));
+      M.mine={};
+      if(c.user){ const v=await c.sb.from('mvp_votes').select('game_id,candidate,voter').eq('voter',c.user.id); (v.data||[]).forEach(x=>M.mine[x.game_id]=x.candidate); }
+    })().finally(()=>{M.busy=null;});
+    return M.busy;
+  }
+
+  function avatar(id){ const p=S.players[id]; return p?av(p):`<span class="av"></span>`; }
+  function card(p){
+    const c=X().C, mine=me(), att=p.attendees||[], n=M.count[p.game_id]||0, adm=X().isAdmin();
+    const g=S.games.find(x=>x.id===p.game_id);
+    let h=`<div class="card mv-card" data-mv="${esc(p.game_id)}"><div class="mv-head"><div><span class="eyebrow">🏆 ${T('mvTitle')}</span>
+      <div class="mv-date">${g?`<a href="#game-${esc(p.game_id)}">${fmtDate(p.game_id)}</a>`:fmtDate(p.game_id)} · ${p.status==='open'?T('mvVoted')(n,att.length):T('mvClosed')}</div></div>
+      ${adm?`<div class="mv-adm">${p.status==='open'?`<button class="btn sm" onclick="MV.status('${esc(p.game_id)}','closed')">${T('mvClose')}</button>`:`<button class="btn sm" onclick="MV.status('${esc(p.game_id)}','open')">${T('mvReopen')}</button>`}</div>`:''}</div>`;
+    let res=M.res[p.game_id]||[];
+    const bal=(M.bal||{})[p.game_id];   // открытое голосование: видно, кто за кого (SQL 6h)
+    if(bal&&bal.length){ const cn={}; bal.forEach(x=>cn[x.candidate]=(cn[x.candidate]||0)+1); res=Object.entries(cn).map(([candidate,votes])=>({candidate,votes})).sort((a,b)=>b.votes-a.votes); }
+    if(p.status==='closed'||(adm&&res.length)||(bal&&res.length)){
+      const tot=res.reduce((s,r)=>s+r.votes,0), top=res.length?res[0].votes:0;
+      h+=`<div class="mv-sub">${p.status==='closed'?T('mvRes'):bal?`${T('mvRes')} · ${T('mvLive')}`:`${T('mvRes')} · ${T('mvAdmLive')}`}</div>`;
+      h+=res.length?`<div class="mv-res">${res.slice(0,bal?20:6).map(r=>`<a class="mv-r${r.votes===top?' win':''}" href="#player-${esc(r.candidate)}">${avatar(r.candidate)}<span class="mv-rn">${esc(nm(r.candidate))}${r.votes===top&&p.status==='closed'?` <span class="chip main">${T('mvWinner')}</span>`:''}</span><span class="mv-bar"><i style="width:${tot?Math.round(r.votes/tot*100):0}%"></i></span><b>${T('mvVotesN')(r.votes)}</b></a>`+(bal?`<div class="mv-by">${bal.filter(x=>x.candidate===r.candidate).map(x=>`<span class="mv-bv" title="${esc(nm(x.voter_player))}">${avatar(x.voter_player)}<span>${esc(S.players[x.voter_player]?first(S.players[x.voter_player]):x.voter_player)}</span></span>`).join('')}</div>`:'')).join('')}</div>`:`<div class="muted">${T('mvNoVotes')}</div>`;
+    }
+    if(bal&&bal.length){
+      h+=`<details class="mv-who"><summary>${T('mvWho')} (${bal.length})</summary><div class="mv-wl">${bal.map(x=>`<div class="mv-w">${avatar(x.voter_player)}<span>${esc(nm(x.voter_player))}</span><i>→</i>${avatar(x.candidate)}<b>${esc(nm(x.candidate))}</b></div>`).join('')}</div></details>`;
+    }
+    if(p.status==='open'){
+      if(!c.user) h+=`<p class="mv-note">${T('mvSub')}</p><button class="btn pri" onclick="CL.auth('login')">${T('mvLogin')}</button>`;
+      else if(!mine) h+=`<p class="mv-note">${T('mvNotPlayer')}</p>`;
+      else if(!att.includes(mine)) h+=`<p class="mv-note">${T('mvNotAtt')}</p>`;
+      else{
+        const my=M.mine[p.game_id];
+        h+=`<p class="mv-note">${T('mvPick')}</p><div class="mv-grid">${att.filter(id=>id!==mine).sort((a,b)=>nm(a).localeCompare(nm(b))).map(id=>`<button type="button" class="mv-c${my===id?' on':''}" onclick="MV.vote('${esc(p.game_id)}','${esc(id)}',this)">${avatar(id)}<span>${esc(nm(id))}</span>${my===id?`<em>${T('mvMine')}</em>`:''}</button>`).join('')}</div><p class="mv-note muted">${T('mvChange')}</p>`;
+      }
+    }
+    return h+'</div>';
+  }
+  function homePoll(){ if(!M.polls) return null; const o=M.polls.find(p=>p.status==='open'); if(o) return o;
+    return M.polls.find(p=>p.status==='closed'&&p.closed_at&&Date.now()-new Date(p.closed_at).getTime()<4*864e5)||null; }
+  function page(){ const h=(location.hash||'').slice(1), i=h.indexOf('-'); return {page:i<0?h:h.slice(0,i), id:i<0?'':decodeURIComponent(h.slice(i+1))}; }
+  function place(){
+    const c=X().C; if(!c.ok) return;
+    const {page:pg,id}=page(), FR=window.FEATURE_ROUTES||{}, home=!['player','game','games'].includes(pg)&&!FR[pg];
+    document.querySelectorAll('.mv-sec').forEach(e=>e.remove());
+    if(pg==='admin'){ if(X().isAdmin()) adminBlock(); return; }
+    let p=null, anchor=null;
+    if(home){ p=homePoll(); anchor=document.getElementById('cl-next'); }
+    else if(pg==='game'){ p=(M.polls||[]).find(x=>x.game_id===id); anchor=document.querySelector('#app .lastgame'); }
+    if(!p) return;
+    const box=document.createElement('div'); box.className='mv-sec'; box.innerHTML=card(p);
+    if(anchor) anchor.after(box); else { const a=document.getElementById('app'); a&&a.prepend(box); }
+  }
+  async function refresh(force){ await load(force); place(); }
+
+  /* ---------- Админ ---------- */
+  const A={date:null,att:null};
+  function adminBlock(){
+    const live=document.getElementById('adm-live'); if(!live) return;
+    if(!A.date){ A.date=ymd(new Date()); }
+    const poll=(M.polls||[]).find(p=>p.game_id===A.date);
+    if(A.att==null) A.att=new Set(poll?poll.attendees:[]);
+    const ids=Object.keys(S.players).sort((a,b)=>nm(a).localeCompare(nm(b)));
+    const sec=document.createElement('div'); sec.className='mv-sec';
+    sec.innerHTML=`<div class="section-title"><h2>${T('mvAdmin')}</h2><span class="hint">${T('mvAdmHint')}</span></div>
+      <div class="card mv-admin"><div class="mv-arow"><label>${T('mvDate')} <input type="date" value="${A.date}" onchange="MV.date(this.value)"></label>
+        <span class="mv-qs"><button class="btn sm" onclick="MV.fill('all')">${T('mvAll')}</button><button class="btn sm" onclick="MV.fill('none')">${T('mvNone')}</button>
+        <button class="btn sm" onclick="MV.fill('rsvp')">${T('mvFrom')}</button>${S.games.some(g=>g.id===A.date&&g.box&&g.box.length)?`<button class="btn sm" onclick="MV.fill('box')">${T('mvFromBox')}</button>`:''}</span></div>
+        <div class="mv-alab">${T('mvAtt')}: <b id="mv-n">${A.att.size}</b></div>
+        <div class="mv-checks">${ids.map(id=>`<label class="mv-ck${A.att.has(id)?' on':''}"><input type="checkbox" value="${esc(id)}" ${A.att.has(id)?'checked':''} onchange="MV.tick(this)">${avatar(id)}<span>${esc(nm(id))}</span></label>`).join('')}</div>
+        <button class="btn pri" onclick="MV.save()">${T('mvSave')}</button></div>
+      <div class="card mv-list">${(M.polls||[]).length?(M.polls||[]).map(p=>`<div class="mv-li"><b>${fmtDate(p.game_id)}</b><span class="chip ${p.status==='open'?'main':''}">${p.status==='open'?T('mvStOpen'):T('mvStClosed')}</span>
+        <span class="muted">${T('mvVoted')(M.count[p.game_id]||0,(p.attendees||[]).length)}</span><span class="mv-li-b">
+        <button class="btn sm" onclick="MV.edit('${esc(p.game_id)}')">${T('mvEdit')}</button>
+        ${p.status==='open'?`<button class="btn sm" onclick="MV.status('${esc(p.game_id)}','closed')">${T('mvClose')}</button>`:`<button class="btn sm" onclick="MV.status('${esc(p.game_id)}','open')">${T('mvReopen')}</button>`}
+        <button class="btn sm danger" onclick="MV.del('${esc(p.game_id)}')">${T('mvDel')}</button></span></div>`).join(''):`<div class="muted">${T('mvNoPolls')}</div>`}</div>`;
+    const sectTitle=live.previousElementSibling; (sectTitle||live).before(sec);
+  }
+  async function fillFrom(kind){
+    const ids=Object.keys(S.players);
+    if(kind==='all') A.att=new Set(ids);
+    else if(kind==='none') A.att=new Set();
+    else if(kind==='box'){ const g=S.games.find(x=>x.id===A.date); A.att=new Set((g&&g.box||[]).map(b=>b.player)); }
+    else if(kind==='rsvp'){
+      const c=X().C, d0=new Date(A.date+'T00:00:00'), d1=new Date(d0.getTime()+864e5);
+      const ev=await c.sb.from('events').select('id,starts_at').gte('starts_at',d0.toISOString()).lt('starts_at',d1.toISOString());
+      const evIds=(ev.data||[]).map(e=>e.id); const set=new Set();
+      if(evIds.length){ const r=await c.sb.from('rsvps').select('event_id,user_id,status').in('event_id',evIds);
+        (r.data||[]).filter(x=>x.status==='yes').forEach(x=>{ const pr=c.profiles[x.user_id]; if(pr&&pr.player_id) set.add(pr.player_id); }); }
+      A.att=set; if(!set.size) toast('—');
+    }
+    place();
+  }
+  window.MV={
+    vote:async(gid,cand,btn)=>{ const c=X().C; if(btn) btn.classList.add('busy');
+      const {error}=await c.sb.rpc('cast_mvp_vote',{p_game:gid,p_candidate:cand});
+      if(error){ toast(errMsg(error)); if(btn) btn.classList.remove('busy'); return; }
+      toast(T('mvThanks')); M.mine[gid]=cand; await refresh(true); },
+    status:async(gid,st)=>{ const c=X().C; const {error}=await c.sb.from('mvp_polls').update({status:st,closed_at:st==='closed'?new Date().toISOString():null}).eq('game_id',gid);
+      if(error){ X().fail(error); return; } await refresh(true); },
+    del:async gid=>{ if(!confirm(T('mvDelQ'))) return; const c=X().C; const {error}=await c.sb.from('mvp_polls').delete().eq('game_id',gid); if(error){ X().fail(error); return; } if(A.date===gid) A.att=null; await refresh(true); },
+    edit:gid=>{ A.date=gid; A.att=null; place(); const el=document.querySelector('.mv-admin'); el&&el.scrollIntoView({block:'center',behavior:'smooth'}); },
+    date:v=>{ A.date=v; A.att=null; place(); },
+    tick:el=>{ el.checked?A.att.add(el.value):A.att.delete(el.value); el.closest('.mv-ck').classList.toggle('on',el.checked); const n=document.getElementById('mv-n'); if(n) n.textContent=A.att.size; },
+    fill:k=>fillFrom(k),
+    save:async()=>{ if(A.att.size<2){ toast(T('mvNeed2')); return; } const c=X().C;
+      const {error}=await c.sb.from('mvp_polls').upsert({game_id:A.date,attendees:[...A.att],status:'open',closed_at:null});
+      if(error){ X().fail(error); return; } toast(T('mvSaved')); await refresh(true); }
+  };
+  // после каждой отрисовки страницы (и после входа — club.js перерисовывает страницу)
+  const _route=route; route=function(){ _route(); place(); load().then(place); };
+  setInterval(()=>{ if(document.visibilityState==='visible'&&M.polls&&M.polls.some(p=>p.status==='open')) refresh(true); },90e3);
+})();
+;
+/* ==== lineupvote.js ==== */
+/* Голосование за деление на составы (20.11.2026).
+   Админ на странице «Составы» (#teams) получает варианты деления и кнопкой «В голосование» складывает их в черновик,
+   затем выбирает дату игры и игроков, которые голосуют, и открывает голосование.
+   Голосуют только отмеченные игроки (вошедшие, с привязкой к себе в составе); голос можно поменять.
+   Как только за вариант больше половины голосующих — он побеждает и голосование закрывается (это делает сервер).
+   Админ может закрыть голосование вручную, утвердив любой вариант (например, при ничьей).
+   Карточка — на главной (открытое или недавно закрытое голосование) и на странице «Составы».
+   Данные — Supabase: lineup_polls, lineup_votes, функции cast_lineup_vote / lineup_counts / lineup_voted (schema.sql, 6g). */
+(function(){
+  if(!window.CL||!CL.ctx) return;
+  Object.assign(I18N.ru,{lpTitle:'Голосование за составы',lpPubT:'Составы на игру',lpPub:'Опубликовать составы',lpPubQ:'Дата игры (ГГГГ-ММ-ДД):',lpPubbed:'Составы опубликованы',lpPubSQL:'Чтобы публиковать составы, выполните SQL из раздела 6j (supabase/schema.sql).',lpVoted:(n,m)=>`проголосовали ${n} из ${m}`,lpOpt:n=>`Вариант ${n}`,
+    lpVote:'Голосую за этот',lpMine:'ваш голос',lpLogin:'Войти, чтобы проголосовать',lpNotVoter:'Голосуют только игроки, которых отметил админ.',
+    lpNotPlayer:'Голосуют только игроки команды. Привяжите аккаунт к себе в составе (профиль).',lpRule:'Побеждает вариант, за который больше половины голосующих. Голос можно поменять.',
+    lpThanks:'Голос принят',lpWon:'Составы определены',lpWinner:'выбран',lpClosed:'Голосование закрыто',lpVotesN:n=>`${n} ${n%10===1&&n%100!==11?'голос':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'голоса':'голосов'}`,
+    lpWho:'Голосуют',lpOpenB:'Голосование открытое: видно, кто за какой вариант.',lpAvg:'сила',
+    lpAdd:'В голосование',lpAdded:n=>`Вариант добавлен в голосование (вариантов: ${n})`,lpDraft:'Новое голосование за составы',lpDraftHint:'Нажимайте «В голосование» под нужными вариантами деления — они появятся здесь. Позицию можно поменять, стрелкой ⇄ — перевести игрока в другую команду. Нужно минимум 2 варианта.',
+    lpDate:'Дата игры',lpVoters:'Кто голосует',lpFromPresent:'кто на игре',lpAll:'все',lpNone:'никого',lpOpen:'Открыть голосование',lpOpened:'Голосование открыто',
+    lpNeed2:'Добавьте хотя бы 2 варианта',lpNeedV:'Отметьте хотя бы двух голосующих',lpRm:'Убрать',lpClear:'Очистить',
+    lpApprove:'Утвердить этот',lpApproveQ:'Утвердить этот вариант и закрыть голосование?',lpReopen:'Открыть снова',lpDel:'Удалить',lpDelQ:'Удалить голосование вместе с голосами?',
+    lpShare:'Ссылка для WhatsApp',lpShareTxt:d=>`🗳 Голосование за составы на ${d}. Голосуйте здесь:`,lpCopied:'Скопировано',lpScorer:'В счётчик',lpNeedSQL:'Голосование ещё не включено: админу нужно выполнить SQL (раздел 6g).',
+    lpE:{lp_not_player:'Голосуют только игроки команды',lp_closed:'Голосование уже закрыто',lp_not_voter:'Вы не в списке голосующих',lp_bad_choice:'Такого варианта нет'}});
+  Object.assign(I18N.az,{lpTitle:'Heyətlər üçün səsvermə',lpPubT:'Oyun üçün heyətlər',lpPub:'Heyətləri dərc et',lpPubQ:'Oyunun tarixi (İİİİ-AA-GG):',lpPubbed:'Heyətlər dərc olundu',lpPubSQL:'Heyətləri dərc etmək üçün 6j bölməsindəki SQL-i icra edin (supabase/schema.sql).',lpVoted:(n,m)=>`${m} nəfərdən ${n} səs verdi`,lpOpt:n=>`Variant ${n}`,
+    lpVote:'Buna səs verirəm',lpMine:'sizin səsiniz',lpLogin:'Səs vermək üçün daxil olun',lpNotVoter:'Yalnız adminin qeyd etdiyi oyunçular səs verir.',
+    lpNotPlayer:'Yalnız komanda oyunçuları səs verir. Profildə hesabınızı heyətdəki adınıza bağlayın.',lpRule:'Səs verənlərin yarıdan çoxunun seçdiyi variant qalib gəlir. Səsi dəyişmək olar.',
+    lpThanks:'Səs qəbul edildi',lpWon:'Heyətlər müəyyən olundu',lpWinner:'seçildi',lpClosed:'Səsvermə bağlanıb',lpVotesN:n=>`${n} səs`,
+    lpWho:'Səs verənlər',lpOpenB:'Səsvermə açıqdır: kimin hansı varianta səs verdiyi görünür.',lpAvg:'güc',
+    lpAdd:'Səsverməyə',lpAdded:n=>`Variant səsverməyə əlavə olundu (variant: ${n})`,lpDraft:'Heyətlər üçün yeni səsvermə',lpDraftHint:'Lazımi bölgü variantlarının altında «Səsverməyə» düyməsini basın — onlar burada görünəcək. Mövqeyi dəyişmək, ⇄ oxu ilə oyunçunu digər komandaya keçirmək olar. Ən azı 2 variant lazımdır.',
+    lpDate:'Oyunun tarixi',lpVoters:'Kim səs verir',lpFromPresent:'oyunda olanlar',lpAll:'hamısı',lpNone:'heç kim',lpOpen:'Səsverməni aç',lpOpened:'Səsvermə açıldı',
+    lpNeed2:'Ən azı 2 variant əlavə edin',lpNeedV:'Ən azı iki səs verən qeyd edin',lpRm:'Çıxar',lpClear:'Təmizlə',
+    lpApprove:'Bunu təsdiqlə',lpApproveQ:'Bu variant təsdiqlənsin və səsvermə bağlansın?',lpReopen:'Yenidən aç',lpDel:'Sil',lpDelQ:'Səsvermə səslərlə birlikdə silinsin?',
+    lpShare:'WhatsApp üçün link',lpShareTxt:d=>`🗳 ${d} oyunu üçün heyətlər səsverməsi. Səs verin:`,lpCopied:'Kopyalandı',lpScorer:'Hesablayıcıya',lpNeedSQL:'Səsvermə hələ qoşulmayıb: admin SQL-i (6g bölməsi) icra etməlidir.',
+    lpE:{lp_not_player:'Yalnız komanda oyunçuları səs verir',lp_closed:'Səsvermə artıq bağlanıb',lp_not_voter:'Siz səs verənlərin siyahısında deyilsiniz',lp_bad_choice:'Belə variant yoxdur'}});
+  Object.assign(I18N.en,{lpTitle:'Team split vote',lpPubT:'Game lineups',lpPub:'Publish lineups',lpPubQ:'Game date (YYYY-MM-DD):',lpPubbed:'Lineups published',lpPubSQL:'To publish lineups, run the SQL from section 6j (supabase/schema.sql).',lpVoted:(n,m)=>`${n} of ${m} voted`,lpOpt:n=>`Option ${n}`,
+    lpVote:'Vote for this one',lpMine:'your vote',lpLogin:'Log in to vote',lpNotVoter:'Only players marked by the admin can vote.',
+    lpNotPlayer:'Only team players can vote. Link your account to yourself in the roster (profile).',lpRule:'The option backed by more than half of the voters wins. You can change your vote.',
+    lpThanks:'Vote saved',lpWon:'Teams are set',lpWinner:'chosen',lpClosed:'Voting closed',lpVotesN:n=>`${n} vote${n===1?'':'s'}`,
+    lpWho:'Voters',lpOpenB:'Open ballot: everyone sees who voted for which option.',lpAvg:'strength',
+    lpAdd:'Add to vote',lpAdded:n=>`Option added to the vote (options: ${n})`,lpDraft:'New team split vote',lpDraftHint:'Press “Add to vote” under the splits you like — they will appear here. You can change positions and move a player to the other team with ⇄. At least 2 options are needed.',
+    lpDate:'Game date',lpVoters:'Who votes',lpFromPresent:'present',lpAll:'all',lpNone:'none',lpOpen:'Open voting',lpOpened:'Voting is open',
+    lpNeed2:'Add at least 2 options',lpNeedV:'Mark at least two voters',lpRm:'Remove',lpClear:'Clear',
+    lpApprove:'Approve this',lpApproveQ:'Approve this option and close voting?',lpReopen:'Reopen',lpDel:'Delete',lpDelQ:'Delete this vote together with all votes?',
+    lpShare:'Link for WhatsApp',lpShareTxt:d=>`🗳 Team split vote for ${d}. Vote here:`,lpCopied:'Copied',lpScorer:'To scorer',lpNeedSQL:'Voting is not enabled yet: the admin needs to run the SQL (section 6g).',
+    lpE:{lp_not_player:'Only team players can vote',lp_closed:'Voting is already closed',lp_not_voter:'You are not on the voters list',lp_bad_choice:'No such option'}});
+
+  const X=()=>CL.ctx(), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const L={polls:null,cnt:{},voted:{},mine:{},at:0,busy:null,noTable:false};
+  const DK='sb.lpDraft';
+  const draft=()=>{ try{ const d=JSON.parse(localStorage.getItem(DK)||'null'); return d&&Array.isArray(d.opts)?d:{opts:[]}; }catch(e){ return {opts:[]}; } };
+  const setDraft=d=>{ try{ localStorage.setItem(DK,JSON.stringify(d)); }catch(e){} };
+  const me=()=>{ const c=X().C; return c.profile&&['player','admin'].includes(c.profile.role)?c.profile.player_id:null; };
+  const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const nextSun=()=>{ const d=new Date(); d.setDate(d.getDate()+((7-d.getDay())%7||7)); return ymd(d); };
+  const nextSat=()=>{ const d=new Date(); d.setDate(d.getDate()+((6-d.getDay()+7)%7||7)); return ymd(d); };
+  const errMsg=e=>{ const m=(e&&e.message)||''; const k=Object.keys(T('lpE')).find(k=>m.includes(k)); return k?T('lpE')[k]:m; };
+  const TD=()=>(typeof TEAM_DEF!=='undefined'?TEAM_DEF:[{name:'Bina Warriors',color:'#D85A30'},{name:'Gilavar Baku',color:'#1f6fc0'}]);
+  const str=id=>{ const p=S.players[id]; if(!p) return 6.5; try{ return strengthOf(p).v; }catch(e){ return p.level||6.5; } };
+
+  function load(force){
+    const c=X().C; if(!c.ok||!c.sb) return Promise.resolve();
+    const uid=c.user?c.user.id:''; if(!force&&L.polls&&Date.now()-L.at<60e3&&L.uid===uid) return Promise.resolve();
+    if(L.busy) return L.busy;
+    L.busy=(async()=>{
+      const {data,error}=await c.sb.from('lineup_polls').select('*').order('id',{ascending:false}).limit(6);
+      if(error){ L.noTable=true; L.polls=[]; return; }
+      L.noTable=false; L.polls=data||[]; L.at=Date.now(); L.uid=uid;
+      await Promise.all(L.polls.map(async p=>{
+        const a=await c.sb.rpc('lineup_counts',{p_poll:p.id}); L.cnt[p.id]=a.data||[];
+        const b=await c.sb.rpc('lineup_voted',{p_poll:p.id}); L.voted[p.id]=(b.data||[]).map(x=>typeof x==='string'?x:(x.lineup_voted||x.voter_player));
+        const q=await c.sb.rpc('lineup_ballots',{p_poll:p.id}); L.bal=L.bal||{}; L.bal[p.id]=q.error?null:(q.data||[]);
+      }));
+      L.mine={};
+      if(c.user){ const v=await c.sb.from('lineup_votes').select('poll_id,choice,voter').eq('voter',c.user.id); (v.data||[]).forEach(x=>L.mine[x.poll_id]=x.choice); }
+    })().finally(()=>{L.busy=null;});
+    return L.busy;
+  }
+
+  // один вариант: две команды в колонку
+  const POSL=['P','C','SS','1B','2B','3B','LF','LCF','CF','RCF','RF','SF','EH'];
+  function optHtml(o,ei){ const ed=ei!=null;
+    return `<div class="lp-teams">${['A','B'].map((k,ti)=>{ const d=TD()[ti], rows=o[k]||[], sub=ed?false:o[ti?'sb':'sa'];
+      const avg=rows.length?rows.reduce((s,[id])=>s+str(id),0)/rows.length:0;
+      return `<div class="lp-team"><div class="lp-th" style="--tc:${d.color}"><i></i><b>${esc(d.name)}</b><span>${T('lpAvg')} ${avg.toFixed(2)}</span></div>
+        ${rows.map(([id,pos],i)=>{ const p=S.players[id]; return (sub&&i===(rows[0]&&rows[0][1]==='P'?1:0)?`<div class="lp-r lp-subc"><span class="chip">C</span><span class="muted">${esc(T('tmSubCs')||'—')}</span></div>`:'')+
+          `<div class="lp-r">${ed?`<select class="lp-ps" onchange="LP.pos(${ei},'${k}',${i},this.value)">${POSL.map(x=>`<option ${x===pos?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="chip ${pos==='EH'?'':'main'}">${esc(pos)}</span>`}${p?av(p):''}<span class="lp-n">${esc(p?pname(p):id)}</span>${ed?`<button type="button" class="lp-mv" title="⇄" onclick="LP.move(${ei},'${k}',${i})">${ti?'⇠':'⇢'}</button>`:''}</div>`; }).join('')}</div>`; }).join('')}</div>`;
+  }
+  function card(p,full){
+    const c=X().C, adm=X().isAdmin(), mine=me(), voters=p.voters||[], voted=L.voted[p.id]||[], my=L.mine[p.id];
+    const cnt={}; (L.cnt[p.id]||[]).forEach(r=>cnt[r.choice]=r.votes);
+    const bal=(L.bal||{})[p.id], open=p.status==='open', canVote=open&&c.user&&mine&&voters.includes(mine);
+    const pub=(p.options||[]).length===1; // опубликованные админом составы без голосования
+    if(pub) return `<div class="card lp-card lp-pub" id="lp-${p.id}"><div class="lp-head"><div><span class="eyebrow">📋 ${T('lpPubT')}</span><div class="lp-date">${fmtDate(p.game_date)}</div></div>
+      <div class="lp-hb"><button class="btn sm" onclick="LP.share(${p.id})">🔗 ${T('lpShare')}</button>${adm?`<button class="btn sm danger" onclick="LP.del(${p.id})">${T('lpDel')}</button>`:''}</div></div>${optHtml(p.options[0])}</div>`;
+    let h=`<div class="card lp-card" id="lp-${p.id}"><div class="lp-head"><div><span class="eyebrow">🗳 ${T('lpTitle')}</span>
+      <div class="lp-date">${fmtDate(p.game_date)} · ${open?T('lpVoted')(voted.length,voters.length):`<b class="lp-won">✓ ${T('lpWon')}</b>`}</div></div>
+      <div class="lp-hb"><button class="btn sm" onclick="LP.share(${p.id})">🔗 ${T('lpShare')}</button>
+      ${adm?(open?'':`<button class="btn sm" onclick="LP.reopen(${p.id})">${T('lpReopen')}</button>`)+`<button class="btn sm danger" onclick="LP.del(${p.id})">${T('lpDel')}</button>`:''}</div></div>`;
+    if(open) h+=`<p class="lp-note">${T('lpRule')}${bal?' '+T('lpOpenB'):''}</p>`;
+    h+=`<div class="lp-opts">${(p.options||[]).map((o,i)=>{ const n=cnt[i]||0, win=!open&&p.winner===i, pct=voters.length?Math.round(n/voters.length*100):0;
+      if(!open&&!win&&!full) return '';
+      return `<div class="lp-opt${win?' win':''}${my===i?' mine':''}${!open&&!win?' lose':''}"><div class="lp-oh"><b>${T('lpOpt')(i+1)}</b>${win?`<span class="lp-badge">✓ ${T('lpWinner')}</span>`:''}${my===i?`<span class="lp-my">${T('lpMine')}</span>`:''}
+        <span class="lp-cnt">${T('lpVotesN')(n)}</span></div><div class="lp-bar"><i style="width:${pct}%"></i></div>${bal?`<div class="lp-by">${bal.filter(x=>x.choice===i).map(x=>{ const pl=S.players[x.voter_player]; return `<span class="lp-v ok">${pl?av(pl):''}<span>${esc(pl?first(pl):x.voter_player)}</span></span>`; }).join('')||`<span class="muted small">—</span>`}</div>`:''}${optHtml(o)}
+        ${canVote?`<button class="btn ${my===i?'':'pri'} lp-vb" ${my===i?'disabled':''} onclick="LP.vote(${p.id},${i},this)">${my===i?'✓ '+T('lpMine'):T('lpVote')}</button>`:''}
+        ${adm&&open?`<button class="btn sm lp-ab" onclick="LP.approve(${p.id},${i})">${T('lpApprove')}</button>`:''}
+        ${adm&&win&&S.scorer!==false?`<button class="btn sm pri lp-ab" onclick="LP.scorer(${p.id})">▶ ${T('lpScorer')}</button>`:''}</div>`; }).join('')}</div>`;
+    if(open){
+      if(!c.user) h+=`<button class="btn pri" onclick="CL.auth('login')">${T('lpLogin')}</button>`;
+      else if(!mine) h+=`<p class="lp-note">${T('lpNotPlayer')}</p>`;
+      else if(!voters.includes(mine)) h+=`<p class="lp-note">${T('lpNotVoter')}</p>`;
+      h+=`<div class="lp-who"><span class="muted small">${T('lpWho')}:</span>${voters.map(id=>{ const pl=S.players[id]; return `<span class="lp-v${voted.includes(id)?' ok':''}" title="${esc(pl?pname(pl):id)}">${pl?av(pl):''}<span>${esc(pl?first(pl):id)}</span>${bal&&bal.find(x=>x.voter_player===id)?`<em class="lp-to">→ ${bal.find(x=>x.voter_player===id).choice+1}</em>`:''}</span>`; }).join('')}</div>`;
+    }
+    return h+'</div>';
+  }
+
+  /* ---------- Админ: черновик на странице «Составы» ---------- */
+  const A={date:null,voters:null};
+  function adminDraft(){
+    const d=draft(); if(!X().isAdmin()) return '';
+    if(!A.date) A.date=d.date||nextSat();
+    if(!A.voters){ let pr=[]; try{ pr=JSON.parse(localStorage.getItem('sb.present')||'[]'); }catch(e){} A.voters=new Set((d.voters||pr).filter(id=>S.players[id])); }
+    const ids=Object.keys(S.players).sort((a,b)=>pname(S.players[a]).localeCompare(pname(S.players[b])));
+    return `<div class="card lp-draft"><div class="lp-head"><div><span class="eyebrow">🗳 ${T('lpDraft')}</span><div class="lp-note">${T('lpDraftHint')}</div></div>
+      ${d.opts.length?`<div class="lp-hb"><button class="btn sm" onclick="LP.clear()">${T('lpClear')}</button></div>`:''}</div>
+      ${d.opts.length?`<div class="lp-opts">${d.opts.map((o,i)=>`<div class="lp-opt"><div class="lp-oh"><b>${T('lpOpt')(i+1)}</b><button class="btn sm" onclick="LP.rm(${i})">✕ ${T('lpRm')}</button></div>${optHtml(o,i)}</div>`).join('')}</div>`:''}
+      <div class="lp-arow"><label>${T('lpDate')} <input type="date" value="${A.date}" onchange="LP.date(this.value)"></label>
+        <span class="lp-qs">${T('lpVoters')}: <b id="lp-vn">${A.voters.size}</b> <button class="btn sm" onclick="LP.fill('present')">${T('lpFromPresent')}</button><button class="btn sm" onclick="LP.fill('all')">${T('lpAll')}</button><button class="btn sm" onclick="LP.fill('none')">${T('lpNone')}</button></span></div>
+      <div class="mv-checks lp-checks">${ids.map(id=>`<label class="mv-ck${A.voters.has(id)?' on':''}"><input type="checkbox" value="${esc(id)}" ${A.voters.has(id)?'checked':''} onchange="LP.tick(this)">${av(S.players[id])}<span>${esc(pname(S.players[id]))}</span></label>`).join('')}</div>
+      <button class="btn pri big" onclick="LP.open()">${T('lpOpen')}</button></div>`;
+  }
+
+  /* ---------- Размещение ---------- */
+  function page(){ const h=(location.hash||'').slice(1), i=h.indexOf('-'); return i<0?h:h.slice(0,i); }
+  function homePoll(){ if(!L.polls) return null; const o=L.polls.find(p=>p.status==='open'); if(o) return o;
+    return L.polls.find(p=>p.status==='closed'&&p.closed_at&&Date.now()-new Date(p.closed_at).getTime()<3*864e5)||null; }
+  function place(){
+    const c=X().C; if(!c.ok) return;
+    const pg=page(), FR=window.FEATURE_ROUTES||{}, home=!['player','game','games','admin','me','live'].includes(pg)&&!FR[pg];
+    document.querySelectorAll('.lp-sec').forEach(e=>e.remove());
+    const box=document.createElement('div'); box.className='lp-sec';
+    if(pg==='teams'){
+      const head=document.querySelector('#app .pagehead'); if(!head) return;
+      const polls=(L.polls||[]).filter(p=>p.status==='open'||(p.closed_at&&Date.now()-new Date(p.closed_at).getTime()<7*864e5));
+      box.innerHTML=polls.map(p=>card(p,true)).join('')+(X().isAdmin()?(L.noTable?`<div class="card lp-note">${T('lpNeedSQL')}</div>`:adminDraft()):'');
+      if(box.innerHTML) head.after(box);
+      const nr=document.querySelector('#app .tm-nores'); if(nr) nr.hidden=polls.length>0;
+      addBtn();
+      if(location.hash.startsWith('#teams-lp')){ const el=box.querySelector('.lp-card'); el&&setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),50); }
+      return;
+    }
+    if(!home) return;
+    const p=homePoll(); if(!p) return;
+    box.innerHTML=card(p,false);
+    const anchor=document.querySelector('#app .mv-sec')||document.getElementById('cl-next');
+    if(anchor) anchor.after(box); else { const a=document.getElementById('app'); a&&a.prepend(box); }
+    if(location.hash==='#vote'&&!L.jumped){ L.jumped=true; setTimeout(()=>{ const el=document.querySelector('.lp-sec'); if(!el) return; const hd=document.querySelector('.top'); scrollTo({top:el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().bottom:0)-10,behavior:'smooth'}); },900); }
+  }
+  // кнопка «В голосование» под результатом деления (только админу)
+  function addBtn(){
+    if(!X().isAdmin()) return; const res=document.querySelector('#tmOut .tm-res'); if(!res||res.querySelector('.lp-add')) return;
+    const b=document.createElement('div'); b.className='btns center lp-add';
+    b.innerHTML=`<button class="btn pri" onclick="LP.publish()">📢 ${T('lpPub')}</button><button class="btn" onclick="LP.add()">🗳 ${T('lpAdd')}</button>`; res.appendChild(b);
+  }
+  async function refresh(force){ await load(force); place(); }
+
+  function winTeams(p){ return p.options[p.winner]; }
+  window.LP={
+    vote:async(id,i,btn)=>{ const c=X().C; if(btn) btn.classList.add('busy');
+      const {data,error}=await c.sb.rpc('cast_lineup_vote',{p_poll:id,p_choice:i});
+      if(error){ toast(errMsg(error)); if(btn) btn.classList.remove('busy'); return; }
+      toast(data&&data.closed?'✓ '+T('lpWon'):T('lpThanks')); L.mine[id]=i; await refresh(true); },
+    approve:async(id,i)=>{ if(!confirm(T('lpApproveQ'))) return; const c=X().C;
+      const {error}=await c.sb.from('lineup_polls').update({status:'closed',winner:i,closed_at:new Date().toISOString()}).eq('id',id);
+      if(error){ X().fail(error); return; } await refresh(true); },
+    reopen:async id=>{ const c=X().C; const {error}=await c.sb.from('lineup_polls').update({status:'open',winner:null,closed_at:null}).eq('id',id);
+      if(error){ X().fail(error); return; } await refresh(true); },
+    del:async id=>{ if(!confirm(T('lpDelQ'))) return; const c=X().C; const {error}=await c.sb.from('lineup_polls').delete().eq('id',id);
+      if(error){ X().fail(error); return; } await refresh(true); },
+    share:async id=>{ const p=(L.polls||[]).find(x=>x.id===id); if(!p) return;
+      const dd=fmtDate(p.game_date,{day:'numeric',month:'long'}), txt=(p.options||[]).length===1?`📋 ${T('lpPubT')} · ${dd}\n${location.origin}${location.pathname}#teams`:`${T('lpShareTxt')(dd)}\n${location.origin}${location.pathname}#vote`;
+      try{ await navigator.clipboard.writeText(txt); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(_){} ta.remove(); }
+      toast(T('lpCopied')); },
+    scorer:id=>{ const p=(L.polls||[]).find(x=>x.id===id); if(!p||p.winner==null) return; const w=winTeams(p), o={v:1};
+      ['A','B'].forEach((k,ti)=>{ o[k]={n:TD()[ti].name,c:TD()[ti].color,l:w[k]}; });
+      const b64=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      location.href=new URL('scorer/#lineup='+b64,location.href.split('#')[0]).href; },
+    // опубликовать текущее деление без голосования: lineup_polls с одним вариантом, сразу закрытое (schema.sql, 6j)
+    publish:async()=>{ if(typeof tmTeams!=='function') return; const t=tmTeams();
+      const ev=(CL.events?CL.events():[]).find(e=>e.status!=='cancelled'&&new Date(e.starts_at)>Date.now()-6*3600e3);
+      const d=prompt(T('lpPubQ'),ev?ymd(new Date(ev.starts_at)):nextSun()); if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.trim())) return;
+      const o={A:t[0].map(x=>[x.p.id,x.pos]),B:t[1].map(x=>[x.p.id,x.pos]),sa:!!t[0].subC,sb:!!t[1].subC};
+      const {error}=await X().C.sb.from('lineup_polls').insert({game_date:d.trim(),options:[o],voters:[],status:'closed',winner:0,closed_at:new Date().toISOString()});
+      if(error){ if(/check/i.test(error.message||'')) toast(T('lpPubSQL')); else X().fail(error); return; }
+      toast('✓ '+T('lpPubbed')); await refresh(true); const el=document.querySelector('.lp-card'); el&&el.scrollIntoView({block:'start',behavior:'smooth'}); },
+    // черновик (админ)
+    add:()=>{ if(typeof tmTeams!=='function') return; const t=tmTeams(), d=draft();
+      d.opts.push({A:t[0].map(x=>[x.p.id,x.pos]),B:t[1].map(x=>[x.p.id,x.pos]),sa:!!t[0].subC,sb:!!t[1].subC}); if(d.opts.length>6) d.opts.shift();
+      setDraft(d); toast(T('lpAdded')(d.opts.length)); place(); },
+    pos:(i,k,r,v)=>{ const d=draft(); d.opts[i][k][r][1]=v; setDraft(d); },
+    move:(i,k,r)=>{ const d=draft(), o=d.opts[i], to=k==='A'?'B':'A'; const [x]=o[k].splice(r,1); x[1]='EH'; o[to].push(x);
+      const ord=POSL; o[to].sort((a,b)=>ord.indexOf(a[1])-ord.indexOf(b[1])); setDraft(d); place(); },
+    rm:i=>{ const d=draft(); d.opts.splice(i,1); setDraft(d); place(); },
+    clear:()=>{ setDraft({opts:[]}); A.voters=null; place(); },
+    date:v=>{ A.date=v; const d=draft(); d.date=v; setDraft(d); },
+    tick:el=>{ el.checked?A.voters.add(el.value):A.voters.delete(el.value); el.closest('.mv-ck').classList.toggle('on',el.checked);
+      const d=draft(); d.voters=[...A.voters]; setDraft(d); const n=document.getElementById('lp-vn'); if(n) n.textContent=A.voters.size; },
+    fill:k=>{ let pr=[]; try{ pr=JSON.parse(localStorage.getItem('sb.present')||'[]'); }catch(e){}
+      A.voters=new Set(k==='all'?Object.keys(S.players):k==='none'?[]:pr.filter(id=>S.players[id])); const d=draft(); d.voters=[...A.voters]; setDraft(d); place(); },
+    open:async()=>{ const d=draft(); if(d.opts.length<2){ toast(T('lpNeed2')); return; } if(A.voters.size<2){ toast(T('lpNeedV')); return; }
+      d.opts.forEach(o=>{ o.sa=!o.A.some(x=>x[1]==='C'); o.sb=!o.B.some(x=>x[1]==='C'); });
+      const c=X().C; const {error}=await c.sb.from('lineup_polls').insert({game_date:A.date,options:d.opts,voters:[...A.voters]});
+      if(error){ X().fail(error); return; } setDraft({opts:[]}); A.voters=null; toast(T('lpOpened')); await refresh(true);
+      const el=document.querySelector('.lp-card'); el&&el.scrollIntoView({block:'start',behavior:'smooth'}); }
+  };
+  const _route=route; route=function(){ _route(); place(); load().then(place); };
+  if(typeof tmRender==='function'){ const _tr=tmRender; tmRender=function(){ _tr.apply(this,arguments); addBtn(); }; }
+  setInterval(()=>{ if(document.visibilityState==='visible'&&L.polls&&L.polls.some(p=>p.status==='open')) refresh(true); },60e3);
+})();
+;
+/* ==== teamrules.js ==== */
+/* Условия деления на команды (23.11.2026).
+   Админ на странице «Составы» (#teams) задаёт условия для балансировщика (splitTeams в features.js):
+     pitch    — эти игроки питчеры: если пришли, подают они; двое и больше — в разных командах;
+     apart    — двое игроков в разных командах;
+     together — двое игроков в одной команде;
+     rookies  — новичков (isRookie) поровну.
+   Условие применяется, только если его игроки отмечены как пришедшие. Нарушение условия — большой штраф,
+   поэтому балансировщик выполняет его всегда, когда это вообще возможно; под результатом видно ✓ / ⚠ по каждому.
+   Игроки видят список условий, менять может только админ.
+   Данные — Supabase, таблица team_rules (schema.sql, 6i); копия в localStorage, чтобы работало и без сети. */
+(function(){
+  if(!window.CL||!CL.ctx) return;
+  Object.assign(I18N.ru,{trTitle:'Условия деления',trSub:'Балансировщик выполняет их, если нужные игроки пришли. Всегда уравниваются общий рейтинг, нападение и защита.',
+    trPitch:'Питчеры',trPitchD:'подают они; если пришли двое — в разных командах',trApart:'в разных командах',trTogether:'в одной команде',trRookies:'Новичков поровну',
+    trAdd:'+ Добавить условие',trKind:'Условие',trKinds:{pitch:'Эти игроки — питчеры',apart:'Двое в разных командах',together:'Двое в одной команде',rookies:'Новичков поровну'},
+    trPick:{pitch:'Отметьте питчеров',apart:'Отметьте двух игроков',together:'Отметьте двух игроков',rookies:''},
+    trSave:'Сохранить',trCancel:'Отмена',trDel:'Удалить',trDelQ:'Удалить это условие?',trOff:'выключено',trOn:'включено',trNone:'Условий пока нет.',
+    trNeed1:'Отметьте хотя бы одного игрока',trNeed2:'Нужно ровно два игрока',trSaved:'Условие добавлено',trDup:'Такое условие уже есть',
+    trNeedSQL:'Условия ещё не подключены: нужно один раз выполнить SQL (раздел 6i в supabase/schema.sql).',
+    trCheck:'Условия',trBroken:'не удалось выполнить',trNoP:'нет'});
+  Object.assign(I18N.az,{trTitle:'Bölgü şərtləri',trSub:'Lazımi oyunçular gələndə balanslaşdırıcı bunlara əməl edir. Ümumi reytinq, hücum və müdafiə həmişə bərabərləşdirilir.',
+    trPitch:'Piçerlər',trPitchD:'atış onlardadır; iki nəfər gəlibsə — fərqli komandalarda',trApart:'fərqli komandalarda',trTogether:'eyni komandada',trRookies:'Yeni oyunçular bərabər',
+    trAdd:'+ Şərt əlavə et',trKind:'Şərt',trKinds:{pitch:'Bu oyunçular piçerdir',apart:'İkisi fərqli komandalarda',together:'İkisi eyni komandada',rookies:'Yeni oyunçular bərabər'},
+    trPick:{pitch:'Piçerləri qeyd edin',apart:'İki oyunçu qeyd edin',together:'İki oyunçu qeyd edin',rookies:''},
+    trSave:'Yadda saxla',trCancel:'Ləğv et',trDel:'Sil',trDelQ:'Bu şərt silinsin?',trOff:'söndürülüb',trOn:'aktivdir',trNone:'Hələ şərt yoxdur.',
+    trNeed1:'Ən azı bir oyunçu qeyd edin',trNeed2:'Düz iki oyunçu lazımdır',trSaved:'Şərt əlavə olundu',trDup:'Belə şərt artıq var',
+    trNeedSQL:'Şərtlər hələ qoşulmayıb: SQL-i bir dəfə icra etmək lazımdır (supabase/schema.sql, 6i bölməsi).',
+    trCheck:'Şərtlər',trBroken:'yerinə yetirilmədi',trNoP:'yoxdur'});
+  Object.assign(I18N.en,{trTitle:'Split conditions',trSub:'The balancer follows them when the players involved are present. Overall rating, offense and defense are always balanced.',
+    trPitch:'Pitchers',trPitchD:'they pitch; if two are present — on different teams',trApart:'on different teams',trTogether:'on the same team',trRookies:'Rookies split evenly',
+    trAdd:'+ Add condition',trKind:'Condition',trKinds:{pitch:'These players pitch',apart:'Two players on different teams',together:'Two players on the same team',rookies:'Rookies split evenly'},
+    trPick:{pitch:'Select the pitchers',apart:'Select two players',together:'Select two players',rookies:''},
+    trSave:'Save',trCancel:'Cancel',trDel:'Delete',trDelQ:'Delete this condition?',trOff:'off',trOn:'on',trNone:'No conditions yet.',
+    trNeed1:'Select at least one player',trNeed2:'Exactly two players are needed',trSaved:'Condition added',trDup:'This condition already exists',
+    trNeedSQL:'Conditions are not enabled yet: run the SQL once (section 6i in supabase/schema.sql).',
+    trCheck:'Conditions',trBroken:'could not be met',trNoP:'none'});
+
+  const X=()=>CL.ctx(), CK='sb.teamRules', W=40;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let RULES=lsGet(CK,[]), noTable=false, busy=null, form=null; // form: {kind, ids:Set}
+  const nm=id=>{ const p=S.players[id]; return p?esc(pname(p)):esc(id); };
+  const rk=p=>typeof isRookie==='function'&&isRookie(p);
+
+  function load(){
+    const c=X().C; if(!c.ok||!c.sb) return Promise.resolve();
+    if(busy) return busy;
+    busy=(async()=>{ const {data,error}=await c.sb.from('team_rules').select('*').order('id');
+      if(error){ noTable=true; } else { noTable=false; RULES=data||[]; lsSet(CK,RULES); } })().finally(()=>{ busy=null; });
+    return busy;
+  }
+
+  /* ---------- для балансировщика ---------- */
+  function applicable(ids){
+    const P=new Set(ids);
+    return RULES.filter(r=>r.active!==false).map(r=>{
+      if(r.kind==='rookies') return r;
+      const ps=(r.players||[]).filter(id=>P.has(id));
+      if(r.kind==='pitch') return ps.length?{...r,pp:ps}:null;
+      return ps.length===2&&r.players.length===2?r:null; }).filter(Boolean);
+  }
+  function judge(A,B,r){ // штраф одного условия (0 — выполнено)
+    const a=new Set(A.map(x=>x.p.id));
+    if(r.kind==='apart') return a.has(r.players[0])===a.has(r.players[1])?W:0;
+    if(r.kind==='together') return a.has(r.players[0])!==a.has(r.players[1])?W:0;
+    if(r.kind==='pitch'){ const n=r.pp.length, pa=r.pp.filter(id=>a.has(id)).length, pb=n-pa;
+      return (n>=2&&(!pa||!pb)?W:0)+Math.max(0,Math.abs(pa-pb)-n%2)*2; }
+    if(r.kind==='rookies'){ const ra=A.filter(x=>rk(x.p)).length, rb=B.filter(x=>rk(x.p)).length;
+      return Math.max(0,Math.abs(ra-rb)-(ra+rb)%2)*3; }
+    return 0;
+  }
+  const cost=(A,B,R)=>R.reduce((c,r)=>c+judge(A,B,r),0);
+  function pitcherOf(team){ // первый по списку условия питчер в этой команде
+    const ids=team.map(x=>x.p.id);
+    for(const r of RULES) if(r.active!==false&&r.kind==='pitch'){ const id=(r.players||[]).find(i=>ids.includes(i)); if(id) return id; }
+    return null;
+  }
+  window.TR={applicable,cost,pitcherOf};
+
+  /* ---------- Вид ---------- */
+  function desc(r){
+    const ps=r.players||[];
+    if(r.kind==='pitch') return `⚾ <b>${T('trPitch')}:</b> ${ps.map(nm).join(', ')} — ${T('trPitchD')}`;
+    if(r.kind==='apart') return `↔ <b>${nm(ps[0])}</b> ${'&'} <b>${nm(ps[1])}</b> — ${T('trApart')}`;
+    if(r.kind==='together') return `🤝 <b>${nm(ps[0])}</b> ${'&'} <b>${nm(ps[1])}</b> — ${T('trTogether')}`;
+    if(r.kind==='rookies'){ const n=Object.values(S.players).filter(rk); return `🌱 <b>${T('trRookies')}</b>${n.length?` <span class="muted">(${n.map(p=>esc(first(p))).join(', ')})</span>`:''}`; }
+    return esc(r.kind);
+  }
+  function card(){
+    const adm=X().isAdmin(); if(!adm) return ''; // условия видит только админ
+    let h=`<div class="card tr-card"><div class="tr-head"><h3>⚖ ${T('trTitle')}</h3></div><p class="muted small tr-sub">${T('trSub')}</p>`;
+    if(adm&&noTable) return h+`<div class="lp-note">${T('trNeedSQL')}</div></div>`;
+    h+=RULES.length?`<div class="tr-list">${RULES.map(r=>`<div class="tr-row${r.active===false?' off':''}"><span class="tr-d">${desc(r)}</span>
+      ${adm?`<span class="tr-a"><label class="tr-sw" title="${r.active===false?T('trOff'):T('trOn')}"><input type="checkbox" ${r.active===false?'':'checked'} onchange="TRU.toggle(${+r.id})"><i></i><span>${r.active===false?T('trOff'):T('trOn')}</span></label><button class="btn sm danger" title="${T('trDel')}" onclick="TRU.del(${+r.id})">✕</button></span>`:''}</div>`).join('')}</div>`
+      :`<p class="muted tr-none">${T('trNone')}</p>`;
+    if(adm) h+=form?formHtml():`<button class="btn sm" onclick="TRU.form()">${T('trAdd')}</button>`;
+    return h+'</div>';
+  }
+  function formHtml(){
+    const k=form.kind, ps=playersArr();
+    return `<div class="tr-form"><label>${T('trKind')} <select onchange="TRU.kind(this.value)">${Object.entries(T('trKinds')).map(([v,t])=>`<option value="${v}"${v===k?' selected':''}>${t}</option>`).join('')}</select></label>
+      ${k==='rookies'?'':`<p class="muted small">${T('trPick')[k]}</p><div class="mv-checks">${ps.map(p=>`<label class="mv-ck${form.ids.has(p.id)?' on':''}"><input type="checkbox" value="${esc(p.id)}" ${form.ids.has(p.id)?'checked':''} onchange="TRU.tick(this)">${av(p)}<span>${esc(pname(p))}</span></label>`).join('')}</div>`}
+      <div class="btns"><button class="btn pri" onclick="TRU.save()">${T('trSave')}</button><button class="btn" onclick="TRU.cancel()">${T('trCancel')}</button></div></div>`;
+  }
+  function place(){
+    if(!/^#teams/.test(location.hash||'')) return;
+    const pick=document.querySelector('#app .tm-pick'); if(!pick) return;
+    document.querySelectorAll('.tr-sec').forEach(e=>e.remove());
+    const h=card(); if(!h) return;
+    const box=document.createElement('div'); box.className='tr-sec'; box.innerHTML=h; pick.after(box);
+  }
+  // проверка под результатом деления
+  function checkBox(){
+    const res=document.querySelector('#tmOut .tm-res'); if(!res||typeof TM==='undefined'||!TM.sols[TM.idx]) return;
+    res.querySelectorAll('.tr-check').forEach(e=>e.remove());
+    const s=TM.sols[TM.idx], R=applicable([...s.A,...s.B].map(x=>x.p.id)); if(!R.length) return;
+    const d=document.createElement('div'); d.className='tr-check';
+    d.innerHTML=`<b>${T('trCheck')}:</b>`+R.map(r=>{ const ok=!judge(s.A,s.B,r); return `<span class="${ok?'ok':'bad'}">${ok?'✓':'⚠'} ${desc(r)}${ok?'':` — ${T('trBroken')}`}</span>`; }).join('');
+    const bal=res.querySelector('.tm-bal'); bal?bal.after(d):res.prepend(d);
+  }
+  const reset=()=>{ if(typeof TM!=='undefined'){ TM.sols=[]; const o=document.getElementById('tmOut'); if(o) o.innerHTML=''; } };
+
+  window.TRU={
+    form:()=>{ form={kind:'pitch',ids:new Set()}; place(); },
+    kind:v=>{ form.kind=v; if(v==='rookies') form.ids=new Set(); place(); },
+    tick:el=>{ el.checked?form.ids.add(el.value):form.ids.delete(el.value); el.closest('.mv-ck').classList.toggle('on',el.checked); },
+    cancel:()=>{ form=null; place(); },
+    save:async()=>{ const k=form.kind, ids=[...form.ids];
+      if(k==='pitch'&&!ids.length){ toast(T('trNeed1')); return; }
+      if((k==='apart'||k==='together')&&ids.length!==2){ toast(T('trNeed2')); return; }
+      const key=r=>r.kind+':'+[...(r.players||[])].sort().join(',');
+      if(RULES.some(r=>key(r)===key({kind:k,players:ids}))){ toast(T('trDup')); return; }
+      // питчеры — в порядке номеров, чтобы было видно, кто подаёт первым
+      const pl=k==='rookies'?[]:playersArr().map(p=>p.id).filter(id=>form.ids.has(id));
+      const {error}=await X().C.sb.from('team_rules').insert({kind:k,players:pl});
+      if(error){ X().fail(error); return; }
+      form=null; toast(T('trSaved')); await load(); reset(); place(); },
+    toggle:async id=>{ const r=RULES.find(x=>x.id===id); if(!r) return;
+      const {error}=await X().C.sb.from('team_rules').update({active:r.active===false}).eq('id',id);
+      if(error){ X().fail(error); return; } await load(); reset(); place(); },
+    del:async id=>{ if(!confirm(T('trDelQ'))) return;
+      const {error}=await X().C.sb.from('team_rules').delete().eq('id',id);
+      if(error){ X().fail(error); return; } await load(); reset(); place(); }
+  };
+
+  const _route=route; route=function(){ _route(); place(); load().then(place); };
+  if(typeof teamsPage==='function'){ const _tp=teamsPage; teamsPage=function(){ _tp.apply(this,arguments); place(); }; }
+  if(typeof tmRender==='function'){ const _tr=tmRender; tmRender=function(){ _tr.apply(this,arguments); checkBox(); }; }
+})();
+;
+/* ==== join.js ==== */
+/* «Хочу играть» для новичков (23.11.2026).
+   #join — страница: когда и где, сколько стоит (первая игра бесплатно, дальше 5 ₼), что взять, кто может (13+ или отцы с сыновьями),
+   форма заявки (Supabase join_requests, schema.sql 6k) и кнопка WhatsApp админу.
+   На главной — карточка-приглашение для тех, кто не игрок; в админке — список заявок. */
+(function(){
+  const WA='994517450079', FEE=5;
+  Object.assign(I18N.ru,{jnNav:'Хочу играть',jnEyebrow:'Для новичков',jnTitle:'Хочешь играть с нами?',
+    jnLead:'Мы — любительская группа софтбола в Баку. Играем для удовольствия, опыт не нужен: всему научим прямо на поле.',
+    jnWhen:'Когда и где',jnWhenTxt:'Обычно по воскресеньям в 08:00, в праздники бывают и другие дни. Поле в Амирджане. В дождь не играем.',jnMap:'Открыть на карте',jnNext:'Ближайшая игра',
+    jnCost:'Сколько стоит',jnCostTxt:`Первая игра — бесплатно. Дальше — ${FEE} ₼ за игру.`,
+    jnBring:'Что взять с собой',jnBringTxt:'Хорошее настроение и интерес. Перчатки, биты и мячи у нас есть.',
+    jnWho:'Кто может играть',jnWhoTxt:'С 13 лет. Отцы с сыновьями — особенно приветствуются.',
+    jnNew:'Никогда не играл?',jnNewTxt:'Это нормально. Коротко о правилах — в разделе «Правила», а как это выглядит — в наших видео.',jnRules:'Правила',jnVideo:'Видео игр',
+    jnForm:'Оставить заявку',jnFormTxt:'Админ напишет вам в WhatsApp и расскажет о ближайшей игре.',
+    jnName:'Имя',jnPhone:'Телефон (WhatsApp)',jnAge:'Возраст',jnAges:{teen:'13–17 лет',adult:'18+',dad:'Отец с сыном'},jnExp:'Опыт',jnExps:{none:'Никогда не играл',little:'Пробовал немного',yes:'Играю в бейсбол / софтбол'},
+    jnNote:'Комментарий (необязательно)',jnSend:'Отправить заявку',jnSent:'Заявка отправлена! Админ скоро напишет вам в WhatsApp.',jnOr:'или',jnWa:'Написать админу в WhatsApp',
+    jnWaTxt:'Здравствуйте! Хочу играть в софтбол с вами. Увидел сайт softball.az.',jnBadPhone:'Проверьте номер телефона',jnErr:'Не получилось отправить. Напишите админу в WhatsApp.',
+    jnCta:'Хочешь играть? Первая игра — бесплатно',jnCtaTxt:'Опыт не нужен, инвентарь есть. С 13 лет.',jnCtaBtn:'Подробнее',
+    jnNotListed:'Вас нет в списке и вы хотите играть? Оставьте заявку →',
+    jnAdm:'Заявки новичков',jnAdmNone:'Новых заявок нет.',jnAdmSQL:'Заявки ещё не подключены: выполните SQL из раздела 6k (supabase/schema.sql).',
+    jnSt:{new:'новая',contacted:'связались',added:'в составе',declined:'отказ'},jnDel:'Удалить',jnDelQ:'Удалить заявку?',jnWaHi:n=>`Здравствуйте, ${n}! Это Softball Baku, вы оставили заявку на сайте.`});
+  Object.assign(I18N.az,{jnNav:'Oynamaq istəyirəm',jnEyebrow:'Yeni oyunçular üçün',jnTitle:'Bizimlə oynamaq istəyirsən?',
+    jnLead:'Biz Bakıda həvəskar softbol qrupuyuq. Zövq üçün oynayırıq, təcrübə lazım deyil: hər şeyi elə meydançada öyrədərik.',
+    jnWhen:'Nə vaxt və harada',jnWhenTxt:'Adətən bazar günləri saat 08:00-da, bayramlarda başqa günlər də olur. Meydança Əmircandadır. Yağışda oynamırıq.',jnMap:'Xəritədə aç',jnNext:'Növbəti oyun',
+    jnCost:'Qiyməti',jnCostTxt:`İlk oyun pulsuzdur. Sonra hər oyun ${FEE} ₼.`,
+    jnBring:'Özünlə nə gətirməli',jnBringTxt:'Yaxşı əhval və maraq. Əlcək, bita və toplar bizdə var.',
+    jnWho:'Kim oynaya bilər',jnWhoTxt:'13 yaşdan. Ataların oğulları ilə gəlməsi xüsusilə xoşdur.',
+    jnNew:'Heç oynamamısan?',jnNewTxt:'Problem deyil. Qaydalar qısaca «Qaydalar» bölməsindədir, necə göründüyü isə videolarımızda.',jnRules:'Qaydalar',jnVideo:'Oyun videoları',
+    jnForm:'Müraciət et',jnFormTxt:'Admin sizə WhatsApp-da yazacaq və növbəti oyun barədə danışacaq.',
+    jnName:'Ad',jnPhone:'Telefon (WhatsApp)',jnAge:'Yaş',jnAges:{teen:'13–17 yaş',adult:'18+',dad:'Ata oğlu ilə'},jnExp:'Təcrübə',jnExps:{none:'Heç oynamamışam',little:'Bir az sınamışam',yes:'Beysbol / softbol oynayıram'},
+    jnNote:'Şərh (məcburi deyil)',jnSend:'Müraciəti göndər',jnSent:'Müraciət göndərildi! Admin tezliklə sizə WhatsApp-da yazacaq.',jnOr:'və ya',jnWa:'Adminə WhatsApp-da yaz',
+    jnWaTxt:'Salam! Sizinlə softbol oynamaq istəyirəm. softball.az saytını gördüm.',jnBadPhone:'Telefon nömrəsini yoxlayın',jnErr:'Göndərmək alınmadı. Adminə WhatsApp-da yazın.',
+    jnCta:'Oynamaq istəyirsən? İlk oyun pulsuzdur',jnCtaTxt:'Təcrübə lazım deyil, inventar var. 13 yaşdan.',jnCtaBtn:'Ətraflı',
+    jnNotListed:'Siyahıda yoxsunuz və oynamaq istəyirsiniz? Müraciət edin →',
+    jnAdm:'Yeni oyunçuların müraciətləri',jnAdmNone:'Yeni müraciət yoxdur.',jnAdmSQL:'Müraciətlər hələ qoşulmayıb: 6k bölməsindəki SQL-i icra edin (supabase/schema.sql).',
+    jnSt:{new:'yeni',contacted:'əlaqə saxlanıldı',added:'heyətdə',declined:'imtina'},jnDel:'Sil',jnDelQ:'Müraciət silinsin?',jnWaHi:n=>`Salam, ${n}! Bu Softball Baku-dur, saytda müraciət etmisiniz.`});
+  Object.assign(I18N.en,{jnNav:'Join us',jnEyebrow:'For newcomers',jnTitle:'Want to play with us?',
+    jnLead:'We are an amateur softball group in Baku. We play for fun and no experience is needed — we will teach you right on the field.',
+    jnWhen:'When and where',jnWhenTxt:'Usually on Sundays at 08:00, sometimes on other days during holidays. The field is in Amirjan. No games in the rain.',jnMap:'Open map',jnNext:'Next game',
+    jnCost:'Cost',jnCostTxt:`Your first game is free. After that — ${FEE} ₼ per game.`,
+    jnBring:'What to bring',jnBringTxt:'A good mood and curiosity. We have gloves, bats and balls.',
+    jnWho:'Who can play',jnWhoTxt:'Ages 13 and up. Fathers with sons are especially welcome.',
+    jnNew:'Never played?',jnNewTxt:'That is fine. The basics are in «Rules», and our videos show what it looks like.',jnRules:'Rules',jnVideo:'Game videos',
+    jnForm:'Sign up',jnFormTxt:'The admin will message you on WhatsApp about the next game.',
+    jnName:'Name',jnPhone:'Phone (WhatsApp)',jnAge:'Age',jnAges:{teen:'13–17',adult:'18+',dad:'Father with son'},jnExp:'Experience',jnExps:{none:'Never played',little:'Tried a little',yes:'I play baseball / softball'},
+    jnNote:'Comment (optional)',jnSend:'Send request',jnSent:'Request sent! The admin will message you on WhatsApp soon.',jnOr:'or',jnWa:'Message the admin on WhatsApp',
+    jnWaTxt:'Hello! I would like to play softball with you. I found softball.az.',jnBadPhone:'Please check the phone number',jnErr:'Could not send. Please message the admin on WhatsApp.',
+    jnCta:'Want to play? Your first game is free',jnCtaTxt:'No experience needed, equipment provided. Ages 13+.',jnCtaBtn:'Learn more',
+    jnNotListed:'Not on the list and want to play? Send a request →',
+    jnAdm:'Newcomer requests',jnAdmNone:'No new requests.',jnAdmSQL:'Requests are not enabled yet: run the SQL from section 6k (supabase/schema.sql).',
+    jnSt:{new:'new',contacted:'contacted',added:'on roster',declined:'declined'},jnDel:'Delete',jnDelQ:'Delete this request?',jnWaHi:n=>`Hello, ${n}! This is Softball Baku — you left a request on our site.`});
+
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ctx=()=>window.CL&&CL.ctx?CL.ctx():null;
+  const waLink=(num,txt)=>`https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
+  const isMember=()=>{ const c=ctx(); const r=c&&c.C.profile&&c.C.profile.role; return r==='player'||r==='admin'; };
+
+  function nextGame(){
+    const ev=(window.CL&&CL.events?CL.events():[]).find(e=>e.status!=='cancelled'&&new Date(e.starts_at)>Date.now()-3*3600e3);
+    if(!ev) return '';
+    const d=new Date(ev.starts_at);
+    return `<p class="jn-next">📅 <b>${T('jnNext')}:</b> ${fmtDate(ev.starts_at.slice(0,10),{weekday:'long',day:'numeric',month:'long'})}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</p>`;
+  }
+  function joinPage(){
+    const yt=(S.links||{}).youtube;
+    const info=[['📍',T('jnWhen'),T('jnWhenTxt')+nextGame()+`<a class="btn sm" href="https://maps.google.com/?q=40.4306275,49.9843899" target="_blank" rel="noopener">${T('jnMap')}</a>`],
+      ['💸',T('jnCost'),T('jnCostTxt')],['🧢',T('jnBring'),T('jnBringTxt')],['👨‍👦',T('jnWho'),T('jnWhoTxt')],
+      ['⚾',T('jnNew'),T('jnNewTxt')+`<span class="jn-links"><a class="btn sm" href="#rules">${T('jnRules')}</a>${yt?`<a class="btn sm" href="${esc(yt)}" target="_blank" rel="noopener">▶ ${T('jnVideo')}</a>`:''}</span>`]];
+    const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+    app().innerHTML=`<div class="pagehead"><span class="eyebrow">${T('jnEyebrow')}</span><h1>${T('jnTitle')}</h1><p class="muted">${T('jnLead')}</p></div>
+      <div class="jn-grid">${info.map(([i,h,t])=>`<div class="card jn-i"><div class="jn-ic">${i}</div><h3>${h}</h3><div class="jn-t">${t}</div></div>`).join('')}</div>
+      <div class="card jn-form" id="jn-form"><h2>${T('jnForm')}</h2><p class="muted">${T('jnFormTxt')}</p>
+        <form onsubmit="return JN.send(event)">
+          <label>${T('jnName')}<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+          <label>${T('jnPhone')}<input name="phone" required type="tel" inputmode="tel" maxlength="20" placeholder="+994 50 123 45 67" autocomplete="tel"></label>
+          <label>${T('jnAge')}<select name="age" required>${opt(T('jnAges'))}</select></label>
+          <label>${T('jnExp')}<select name="exp">${opt(T('jnExps'))}</select></label>
+          <label class="wide">${T('jnNote')}<textarea name="note" maxlength="300" rows="2"></textarea></label>
+          <label class="jn-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn pri big wide" type="submit">${T('jnSend')}</button>
+        </form>
+        <div class="jn-or"><span>${T('jnOr')}</span></div>
+        <a class="btn wa big jn-wa" href="${waLink(WA,T('jnWaTxt'))}" target="_blank" rel="noopener">💬 ${T('jnWa')}</a>
+      </div>`;
+    const sel=app().querySelector('select[name=age]'); if(sel) sel.value='adult';
+    shownAt=Date.now();
+  }
+
+  let shownAt=0;
+  const done=()=>{ document.getElementById('jn-form').innerHTML=`<div class="jn-done">✅ ${T('jnSent')}</div>`; };
+  async function send(ev){
+    ev.preventDefault(); const f=ev.target, btn=f.querySelector('button[type=submit]');
+    // ловушка для ботов: скрытое поле заполнено или форма отправлена быстрее 3 с — делаем вид, что всё ушло (24.11.2026)
+    if(f.website.value||Date.now()-shownAt<3000){ done(); return false; }
+    const name=f.name.value.trim(), phone=f.phone.value.trim().replace(/\s+/g,' ');
+    if(!/^[+0-9 ()-]{7,20}$/.test(phone)||phone.replace(/\D/g,'').length<7){ toast(T('jnBadPhone')); f.phone.focus(); return false; }
+    const row={name,phone,age:f.age.value,exp:f.exp.value,note:f.note.value.trim()||null,lang:LANG};
+    const c=ctx(); btn.disabled=true;
+    let ok=false;
+    if(c&&c.C.sb){ const {error}=await c.C.sb.from('join_requests').insert(row); ok=!error; if(error) console.warn('[join]',error); }
+    btn.disabled=false;
+    if(ok){ done(); return false; }
+    // нет базы / ошибка — то же самое через WhatsApp
+    toast(T('jnErr'));
+    window.open(waLink(WA,`${T('jnWaTxt')}\n${name}, ${phone}, ${T('jnAges')[row.age]}, ${T('jnExps')[row.exp]}${row.note?`\n${row.note}`:''}`),'_blank','noopener');
+    return false;
+  }
+
+  /* ---------- главная: приглашение (не игрокам) ---------- */
+  function cta(){
+    document.querySelectorAll('.jn-cta').forEach(e=>e.remove());
+    const h=(location.hash||'#rating').slice(1).split('-')[0]; if(h&&h!=='rating') return;
+    if(isMember()||S.demo) return;
+    const head=document.querySelector('#app .pagehead')||document.querySelector('#app > *'); if(!head) return;
+    const a=document.createElement('a'); a.className='card jn-cta'; a.href='#join';
+    a.innerHTML=`<span class="jn-cta-ic">⚾</span><span class="jn-cta-t"><b>${T('jnCta')}</b><span>${T('jnCtaTxt')}</span></span><span class="btn pri sm">${T('jnCtaBtn')} →</span>`;
+    head.parentNode.insertBefore(a,head); placeCta();
+  }
+  function placeCta(){ const a=document.querySelector('.jn-cta'), hb=document.querySelector('#app > .gl-hero-box'); if(a&&hb&&hb.nextElementSibling!==a) hb.after(a); } // сразу под фото команды
+  /* ---------- админка: заявки ---------- */
+  let REQ=null, noTable=false;
+  async function admLoad(){ const c=ctx(); if(!c||!c.C.sb||!c.isAdmin()) return;
+    const {data,error}=await c.C.sb.from('join_requests').select('*').order('created_at',{ascending:false}).limit(50);
+    noTable=!!error; REQ=error?[]:data||[]; }
+  function admDraw(){
+    const c=ctx(); if(!c||!c.isAdmin()||(location.hash||'')!=='#admin') return;
+    const head=document.querySelector('#app .pagehead'); if(!head||!REQ) return;
+    let box=document.getElementById('jn-adm'); if(!box){ box=document.createElement('div'); box.id='jn-adm'; head.after(box); }
+    const st=T('jnSt'), digits=s=>{ let d=String(s).replace(/\D/g,''); if(d.length===9) d='994'+d; else if(d.length===10&&d[0]==='0') d='994'+d.slice(1); return d; };
+    const n=REQ.filter(r=>r.status==='new').length;
+    box.innerHTML=`<div class="section-title" style="margin-top:0"><h2>${T('jnAdm')}${n?` <span class="jn-badge">${n}</span>`:''}</h2></div>`+
+      (noTable?`<div class="card lp-note">${T('jnAdmSQL')}</div>`:!REQ.length?`<div class="card empty" style="margin-top:0">${T('jnAdmNone')}</div>`:
+      `<div class="card adm-list">${REQ.map(r=>`<div class="jn-req ${esc(r.status)}"><div class="jn-req-t"><b>${esc(r.name)}</b>
+        <span class="muted">${esc(r.phone)} · ${esc((T('jnAges')||{})[r.age]||'')} · ${esc((T('jnExps')||{})[r.exp]||'')} · ${new Date(r.created_at).toLocaleDateString()}</span>${r.note?`<span class="jn-note">${esc(r.note)}</span>`:''}</div>
+        <div class="jn-req-a"><a class="btn sm wa" href="${waLink(digits(r.phone),T('jnWaHi')(r.name))}" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <select onchange="JN.status(${+r.id},this.value)">${Object.entries(st).map(([k,v])=>`<option value="${k}" ${k===r.status?'selected':''}>${v}</option>`).join('')}</select>
+          <button class="btn sm danger" onclick="JN.del(${+r.id})">✕</button></div></div>`).join('')}</div>`);
+  }
+  window.JN={send,
+    status:async(id,v)=>{ const c=ctx(); const {error}=await c.C.sb.from('join_requests').update({status:v}).eq('id',id); if(error){ c.fail(error); return; } await admLoad(); admDraw(); },
+    del:async id=>{ if(!confirm(T('jnDelQ'))) return; const c=ctx(); const {error}=await c.C.sb.from('join_requests').delete().eq('id',id); if(error){ c.fail(error); return; } await admLoad(); admDraw(); }};
+
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).join=joinPage;
+  const _route=route; route=function(){ _route(); cta(); if((location.hash||'')==='#admin'){ admDraw(); setTimeout(()=>admLoad().then(admDraw),300); } };
+  // вход / выход меняет, кому показывать приглашение
+  setInterval(()=>{ const has=!!document.querySelector('.jn-cta'); const h=(location.hash||'#rating').slice(1).split('-')[0];
+    if((!h||h==='rating')&&has===isMember()) cta(); else placeCta();
+    if((location.hash||'')==='#admin'&&REQ&&!document.getElementById('jn-adm')) admDraw(); },2000);
+})();
+;
+/* ==== scout.js ==== */
+/* Скаутинг отбивающего (23.11.2026): куда и как бьёт игрок — по всем играм с подробным протоколом (plays: d — зона, bt — тип удара).
+   1) Страница игрока: под «Картой ударов» блок «Как защищаться против него» — проценты и советы.
+   2) «Составы» (админ): под делением — «Скаутинг соперника»: по каждому отбивающему одна строка.
+   Нужны extras.js (XY, SIDE, HITS, posOf, trajOf). Считаем по p.logAll — за всё время, чтобы данных было больше. */
+(function(){
+  if(!window.SPRAY) return;
+  const {SIDE,HITS,posOf,trajOf}=window.SPRAY;
+  const MIN=5; // меньше мячей в игре — выводы не делаем
+  Object.assign(I18N.ru,{scTitle:'Как защищаться против него',scHint:n=>`по ${n} мячам в игре за все игры`,scFew:n=>`Пока мало данных: ${n} мячей в игре, нужно хотя бы ${MIN}.`,
+    scL:'влево',scC:'в центр',scR:'вправо',scG:'по земле',scLn:'лайн-драйв',scF:'флай',scIn:'в инфилд',scOut:'в аутфилд',
+    scDir:'Направление',scType:'Тип удара',scDepth:'Дальность',scTips:'Совет защите',scHitG:'хитов по земле',scHitF:'хитов по воздуху',
+    tPullL:'Чаще всего бьёт влево — сдвиньте 3B и SS к третьей базе, LF ближе к линии.',tPullR:'Чаще бьёт вправо — 2B и 1B шире к первой, RF ближе к линии.',
+    tCenter:'Бьёт в основном в центр — закройте середину: SS и 2B ближе к второй базе, CF по центру.',tSpray:'Бьёт во все стороны — стандартная расстановка.',
+    tGround:'В основном по земле — главное надёжный инфилд; аутфилд может стоять ближе.',tFly:'Много флаев — аутфилд глубже, ловите в воздухе.',tLine:'Много лайн-драйвов — следите за промежутками между аутфилдерами.',
+    tDeep:'Часто бьёт далеко — аутфилд на шаг-два глубже.',tShort:'Мяч редко уходит из инфилда — аутфилд ближе, страхуйте инфилдеров.',
+    tWeakF:(h,n)=>`Слабое место — флаи: хитов ${h} из ${n}.`,tWeakG:(h,n)=>`Слабое место — мячи по земле: хитов ${h} из ${n}.`,
+    tTop:z=>`Любимая зона: ${z}.`,
+    scTeam:'Скаутинг соперника',scTeamHint:'как бьют игроки этой команды — подсказка защите другой',scTeamFew:'мало данных'});
+  Object.assign(I18N.az,{scTitle:'Ona qarşı necə müdafiə olunmalı',scHint:n=>`bütün oyunlarda ${n} oyuna düşən topa görə`,scFew:n=>`Hələ məlumat azdır: ${n} top, ən azı ${MIN} lazımdır.`,
+    scL:'sola',scC:'mərkəzə',scR:'sağa',scG:'yerlə',scLn:'layn-drayv',scF:'flay',scIn:'infilde',scOut:'autfilde',
+    scDir:'İstiqamət',scType:'Zərbənin növü',scDepth:'Məsafə',scTips:'Müdafiəyə məsləhət',scHitG:'yerlə hit',scHitF:'havadan hit',
+    tPullL:'Daha çox sola vurur — 3B və SS-i üçüncü bazaya, LF-i xəttə yaxın çəkin.',tPullR:'Daha çox sağa vurur — 2B və 1B birinciyə tərəf, RF xəttə yaxın.',
+    tCenter:'Əsasən mərkəzə vurur — ortanı bağlayın: SS və 2B ikinci bazaya yaxın, CF mərkəzdə.',tSpray:'Hər tərəfə vurur — standart düzülüş.',
+    tGround:'Əsasən yerlə — əsas etibarlı infilddir; autfild yaxında dura bilər.',tFly:'Çox flay — autfild daha dərində, havada tutun.',tLine:'Çox layn-drayv — autfilderlər arasındakı boşluqlara diqqət.',
+    tDeep:'Tez-tez uzağa vurur — autfild bir-iki addım dərinə.',tShort:'Top nadir hallarda infilddən çıxır — autfild yaxına, infilderləri sığortalayın.',
+    tWeakF:(h,n)=>`Zəif yeri — flaylar: hit ${h} / ${n}.`,tWeakG:(h,n)=>`Zəif yeri — yerlə toplar: hit ${h} / ${n}.`,
+    tTop:z=>`Sevimli zona: ${z}.`,
+    scTeam:'Rəqibin skautinqi',scTeamHint:'bu komandanın oyunçuları necə vurur — o biri komandanın müdafiəsinə ipucu',scTeamFew:'məlumat azdır'});
+  Object.assign(I18N.en,{scTitle:'How to defend against him',scHint:n=>`based on ${n} balls in play across all games`,scFew:n=>`Not enough data yet: ${n} balls in play, at least ${MIN} needed.`,
+    scL:'left',scC:'center',scR:'right',scG:'ground',scLn:'line drive',scF:'fly',scIn:'infield',scOut:'outfield',
+    scDir:'Direction',scType:'Ball type',scDepth:'Depth',scTips:'Defensive tips',scHitG:'hits on the ground',scHitF:'hits in the air',
+    tPullL:'Mostly hits to the left — shift 3B and SS toward third, LF toward the line.',tPullR:'Mostly hits to the right — 2B and 1B wider toward first, RF toward the line.',
+    tCenter:'Mostly up the middle — close the middle: SS and 2B near second, CF centered.',tSpray:'Sprays the ball everywhere — standard alignment.',
+    tGround:'Mostly ground balls — a solid infield matters most; the outfield can play shallower.',tFly:'Lots of fly balls — play the outfield deeper.',tLine:'Lots of line drives — watch the gaps between outfielders.',
+    tDeep:'Often hits it far — outfield a step or two deeper.',tShort:'Rarely leaves the infield — bring the outfield in and back up the infielders.',
+    tWeakF:(h,n)=>`Weak spot — fly balls: ${h} hits out of ${n}.`,tWeakG:(h,n)=>`Weak spot — ground balls: ${h} hits out of ${n}.`,
+    tTop:z=>`Favorite zone: ${z}.`,
+    scTeam:'Scouting the opponent',scTeamHint:'how this team’s batters hit — a hint for the other team’s defense',scTeamFew:'not enough data'});
+
+  const INFP=['P','C','1B','2B','3B','SS'];
+  function balls(p){
+    const out=[];
+    for(const {game:g} of (p.logAll||p.log||[])){ if(!g.plays) continue;
+      for(const x of g.plays){ if(x.b!==p.id) continue;
+        let pos=null;
+        if(HITS.includes(x.r)) pos=x.d||(x.f&&x.f[0]?posOf(g,x.f[0]):null);
+        else if(['GO','FO','FC','SAC'].includes(x.r)) pos=x.d||(x.f&&x.f[0]?posOf(g,x.f[0]):null);
+        else if(x.r==='ROE') pos=x.d||(x.e&&x.e[0]?posOf(g,x.e[0]):null);
+        if(!pos||!SIDE[pos]) continue;
+        out.push({pos,hit:HITS.includes(x.r),tr:trajOf(x.r,pos,x.bt),side:SIDE[pos],inf:INFP.includes(pos)});
+      } }
+    return out;
+  }
+  function analyze(p){
+    const B=balls(p), n=B.length; if(n<MIN) return {n};
+    const pc=f=>Math.round(B.filter(f).length/n*100);
+    const s={L:pc(b=>b.side==='L'),C:pc(b=>b.side==='C'),R:pc(b=>b.side==='R'),g:pc(b=>b.tr==='g'),l:pc(b=>b.tr==='l'),f:pc(b=>b.tr==='f'),out:pc(b=>!b.inf)};
+    const tips=[];
+    if(s.L>=55) tips.push(T('tPullL')); else if(s.R>=45) tips.push(T('tPullR')); else if(s.C>=50) tips.push(T('tCenter')); else tips.push(T('tSpray'));
+    if(s.g>=55) tips.push(T('tGround')); else if(s.f>=45) tips.push(T('tFly')); else if(s.l>=35) tips.push(T('tLine'));
+    if(s.out>=65) tips.push(T('tDeep')); else if(s.out<=25&&s.g<55) tips.push(T('tShort'));
+    const fl=B.filter(b=>b.tr==='f'), gr=B.filter(b=>b.tr==='g'), hr=a=>a.filter(b=>b.hit).length;
+    if(fl.length>=3&&hr(fl)/fl.length<=0.2) tips.push(T('tWeakF')(hr(fl),fl.length));
+    else if(gr.length>=4&&hr(gr)/gr.length<=0.2) tips.push(T('tWeakG')(hr(gr),gr.length));
+    const z={}; B.forEach(b=>z[b.pos]=(z[b.pos]||0)+1); const top=Object.entries(z).sort((a,b)=>b[1]-a[1]);
+    if(top[0]&&top[0][1]/n>=0.25) tips.push(T('tTop')(`${top[0][0]} (${Math.round(top[0][1]/n*100)}%)`));
+    return {n,s,tips,top};
+  }
+  // короткая строка для скаутинга команды
+  function brief(a){
+    if(!a.s) return `<span class="muted">${T('scTeamFew')} (${a.n})</span>`;
+    const s=a.s, dir=[['L','scL'],['C','scC'],['R','scR']].sort((x,y)=>s[y[0]]-s[x[0]])[0], typ=[['g','scG'],['l','scLn'],['f','scF']].sort((x,y)=>s[y[0]]-s[x[0]])[0];
+    return `<b>${s[dir[0]]}% ${T(dir[1])}</b> · ${s[typ[0]]}% ${T(typ[1])} · ${s.out}% ${T('scOut')}`;
+  }
+  const bar=(l,v)=>`<div class="sc-b"><span>${l}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></div>`;
+  function block(p){
+    if(!(p.logAll||[]).some(l=>l.game.plays)) return '';
+    const a=analyze(p);
+    let h=`<div class="section-title"><h2>${T('scTitle')}</h2><span class="hint">${a.s?T('scHint')(a.n):''}</span></div><div class="card sc-card">`;
+    if(!a.s) return h+`<p class="muted">${T('scFew')(a.n)}</p></div>`;
+    const s=a.s;
+    h+=`<div class="sc-grid"><div><h4>${T('scDir')}</h4>${bar(T('scL'),s.L)}${bar(T('scC'),s.C)}${bar(T('scR'),s.R)}</div>
+      <div><h4>${T('scType')}</h4>${bar(T('scG'),s.g)}${bar(T('scLn'),s.l)}${bar(T('scF'),s.f)}</div>
+      <div><h4>${T('scDepth')}</h4>${bar(T('scIn'),100-s.out)}${bar(T('scOut'),s.out)}</div></div>
+      <h4 class="sc-th">🛡 ${T('scTips')}</h4><ul class="sc-tips">${a.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+    return h;
+  }
+  // страница игрока: сразу после «Карты ударов»
+  const _pe=window.playerExtras;
+  window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''}; const b=block(p);
+    if(!b) return r;
+    const i=r.bottom.indexOf('<div class="section-title"',r.bottom.indexOf('class="card spray"'));
+    return {top:r.top,bottom:i>0?r.bottom.slice(0,i)+b+r.bottom.slice(i):b+r.bottom}; };
+
+  // «Составы» (админ): скаутинг обеих команд под результатом деления
+  function teamBox(){
+    const res=document.querySelector('#tmOut .tm-res'); if(!res||typeof tmTeams!=='function') return;
+    res.querySelectorAll('.sc-team').forEach(e=>e.remove());
+    const t=tmTeams(), names=typeof TEAM_DEF!=='undefined'?TEAM_DEF:null;
+    const col=(team,i)=>{ const d=(typeof tmTeamName==='function'?tmTeamName(i):null)||(names&&names[i]&&names[i].name)||(i?'B':'A');
+      return `<div class="sc-tc"><h4>${esc(d)}</h4>${team.map(x=>`<div class="sc-row"><span class="sc-n">${esc(pname(x.p))}</span><span class="sc-v">${brief(analyze(x.p))}</span></div>`).join('')}</div>`; };
+    const d=document.createElement('details'); d.className='card sc-team';
+    d.innerHTML=`<summary><b>🔎 ${T('scTeam')}</b> <span class="muted small">${T('scTeamHint')}</span></summary><div class="sc-tcs">${col(t[0],0)}${col(t[1],1)}</div>`;
+    const anchor=res.querySelector('.tr-check')||res.querySelector('.tm-bal'); anchor?anchor.after(d):res.appendChild(d);
+  }
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if(typeof tmRender==='function'){ const _tr=tmRender; tmRender=function(){ _tr.apply(this,arguments); try{ teamBox(); }catch(e){ console.warn('[scout]',e); } }; }
+  window.SCOUT={analyze};
+})();
+;
+/* ==== gate.js ==== */
+/* Ограничения для незарегистрированных посетителей (16.11.2026, решение пользователя).
+   Без входа в аккаунт НЕ видно: страница игрока (рейтинг в таблице на главной виден, а внутрь профиля — нельзя),
+   протокол игры, «Моменты игры», карта ударов, онлайн-счёт (страница #live, значок в шапке и карточка на главной).
+   Разбор рейтинга по эпизодам закрыт в rbreak.js. Всем по-прежнему видно: главная с таблицей рейтинга, лидеры,
+   список игр, счёт по иннингам, таблицы команд, кнопка YouTube, рекорды, правила, галерея.
+   Если онлайн-функции не загрузились (старый браузер — войти нельзя), ничего не закрываем. */
+(function(){
+  if(!window.CL||!CL.ctx) return;
+  Object.assign(I18N.ru,{gtTitle:'Только для зарегистрированных пользователей',gtPlayer:'Профиль игрока — рейтинг по играм, разбор каждой игры, моменты на видео и карта ударов — доступен после регистрации.',
+    gtGame:'Протокол игры, моменты на видео и карта ударов доступны зарегистрированным пользователям.',gtLive:'Онлайн-счёт игры доступен зарегистрированным пользователям.',gtLogin:'Войти',gtSignup:'Регистрация',gtFree:'Это бесплатно и занимает минуту — можно через Google.'});
+  Object.assign(I18N.az,{gtTitle:'Yalnız qeydiyyatdan keçmiş istifadəçilər üçün',gtPlayer:'Oyunçu profili — oyunlar üzrə reytinq, hər oyunun təhlili, videodakı anlar və zərbə xəritəsi — qeydiyyatdan sonra açılır.',
+    gtGame:'Oyunun protokolu, videodakı anlar və zərbə xəritəsi qeydiyyatdan keçmiş istifadəçilər üçündür.',gtLive:'Oyunun canlı hesabı qeydiyyatdan keçmiş istifadəçilər üçündür.',gtLogin:'Daxil ol',gtSignup:'Qeydiyyat',gtFree:'Pulsuzdur və bir dəqiqə çəkir — Google ilə də olar.'});
+  Object.assign(I18N.en,{gtTitle:'For registered users only',gtPlayer:'The player profile — rating by game, every game’s breakdown, video moments and the spray chart — opens after you sign up.',
+    gtGame:'The play-by-play, video moments and spray chart are available to registered users.',gtLive:'The live score is available to registered users.',gtLogin:'Log in',gtSignup:'Sign up',gtFree:'It’s free and takes a minute — you can use Google.'});
+  // 'open' — показываем всё; 'locked' — гость; 'wait' — ещё не знаем (онлайн-функции грузятся)
+  const st=()=>{ const c=CL.ctx().C; if(c.failed) return 'open'; if(!c.ok||!c.ready) return 'wait'; return c.user?'open':'locked'; };
+  window.SB_GATE=st;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const card=txt=>`<div class="card gate-card"><div class="gate-ic">🔒</div><b>${T('gtTitle')}</b><p>${txt}</p>
+    <div class="btns"><button class="btn pri" onclick="CL.auth('signup')">${T('gtSignup')}</button><button class="btn" onclick="CL.auth('login')">${T('gtLogin')}</button></div><span class="muted">${T('gtFree')}</span></div>`;
+  const parse=()=>{ const h=(location.hash||'').slice(1), i=h.indexOf('-'); return {page:i<0?h:h.slice(0,i), id:i<0?'':decodeURIComponent(h.slice(i+1))}; };
+  const dropSec=sel=>document.querySelectorAll('#app '+sel).forEach(el=>{ const t=el.previousElementSibling; if(t&&t.classList.contains('section-title')) t.remove(); el.remove(); });
+  let waitN=0, waitT=0;
+  function apply(){
+    const s=st(), {page,id}=parse(), A=document.getElementById('app'); if(!A) return;
+    document.body.classList.toggle('gate-locked',s!=='open');
+    if(s==='wait'){ clearTimeout(waitT); if(waitN++<40) waitT=setTimeout(()=>{ if(st()!=='wait'){ waitN=0; route(); } else apply(); },250); }
+    else waitN=0;
+    if(s==='open') return;
+    if(page==='player'){
+      const p=S.players[id]; if(!p) return;
+      const back=A.querySelector('.back-btn'); const bk=back?back.outerHTML:'';
+      A.innerHTML=s==='wait'?`${bk}<div class="loading">…</div>`:`${bk}<div class="gate-head">${av(p,'m')}<div><h1>${esc(pname(p))}</h1><div class="muted">#${p.number}${p.pos&&p.pos[0]?` · ${p.pos[0][0]}`:''}</div></div>${p.t&&p.t.RAT!=null?rt(p.t.RAT,'lg'):''}</div>${card(T('gtPlayer'))}`;
+      return;
+    }
+    if(page==='live'){ const back=A.querySelector('.back-btn'); A.innerHTML=(back?back.outerHTML:'')+(s==='wait'?'<div class="loading">…</div>':card(T('gtLive'))); return; }
+    if(page==='game'){
+      dropSec('.card.pbp'); dropSec('.card.hls'); dropSec('.card.spray');
+      if(s==='locked'&&!A.querySelector('.gate-card')){ const tabs=A.querySelectorAll('[id^="gbox-"]'); const last=tabs[tabs.length-1]; const d=document.createElement('div'); d.innerHTML=card(T('gtGame')); (last||A.lastElementChild).after(d.firstElementChild); }
+    }
+  }
+  const _route=route; route=function(){ _route(); apply(); };
+  // онлайн-карточка на главной и значок в шапке обновляются сами (club.js) — прячем стилями (gate.css)
+})();
+;
+/* ==== rbreak.js ==== */
+/* Разбор рейтинга игрока за игру по эпизодам (16.11.2026).
+   Нажатие на рейтинг в «Все игры» на странице игрока или в таблице команды на странице игры →
+   окно: старт BASE, каждый эпизод с участием игрока (бита, ран, защита, ошибки, подача) с изменением рейтинга
+   и нарастающим итогом, кнопка ▶ — встроенный плеер (тот же, что у протокола: a.hl[data-yt] внутри .hls).
+   Очки считаются по тем же весам W, что и ratingParts() в app.js; сумма сходится с итогом box
+   (в plays для этого есть поля po, a, fpo, rbi, pk, pbb, ofb — см. tools/enrich_plays.py). */
+(function(){
+  Object.assign(I18N.ru,{rbTitle:'Разбор рейтинга',rbStart:'Старт',rbPos:'Бонус за позицию',rbTotal:'Итог за игру',rbHint:'нажмите ▶, чтобы посмотреть эпизод',
+    rbBat:'на бите',rbRun:'ран',rbRBI:'RBI',rbFPO:'сам сделал аут',rbFPO2:'ловля при бегуне на 2-й',rbFPO3:'ловля при бегуне на 3-й',rbA:'передача на аут',rbRA:'передача на аут (мяч от партнёра)',rbHA:'помог в розыгрыше',rbHPO:'аут на доме',rbPO:'принял бросок',rbE:'ошибка',rbE2:'ошибка (2 базы)',rbE3:'ошибка (3+ базы)',rbPK:'страйк-аут на подаче',rbPFO:'флай-аут после подачи',rbPGO:'граунд-аут после подачи',rbTempo:n=>`темп иннинга: ${n} отбивающих`,rbTempoE:n=>` (+${n} не в счёт — ошибки защиты)`,rbPBB:'уок на подаче',rbBRE:'ошибка бегуна',rbOut:'аут на бите',rbNoPlays:'Для этой игры нет подробного протокола.',rbClamp:'рейтинг ограничен шкалой 3–10',rbOpen:'Разбор по эпизодам',rbGo:'Разбор',rbLock:'Разбор доступен зарегистрированным пользователям',rbLockTxt:'Зарегистрируйтесь или войдите в аккаунт, чтобы увидеть каждый эпизод с видео и изменение рейтинга.',rbLockBtn:'Войти / Регистрация',rbTapHint:'нажмите на рейтинг игры — откроется разбор каждого момента'});
+  Object.assign(I18N.az,{rbTitle:'Reytinqin təhlili',rbStart:'Başlanğıc',rbPos:'Mövqe bonusu',rbTotal:'Oyun üzrə yekun',rbHint:'epizoda baxmaq üçün ▶ basın',
+    rbBat:'vuruşda',rbRun:'qaçış',rbRBI:'RBI',rbFPO:'özü aut etdi',rbFPO2:'2-ci bazada qaçışçı ilə tutma',rbFPO3:'3-cü bazada qaçışçı ilə tutma',rbA:'auta ötürmə',rbRA:'auta ötürmə (top yoldaşdan)',rbHA:'oyunda kömək etdi',rbHPO:'evdə aut',rbPO:'ötürməni qəbul etdi',rbE:'səhv',rbE2:'səhv (2 baza)',rbE3:'səhv (3+ baza)',rbPK:'atışda strayk-aut',rbPFO:'atışdan sonra flay-aut',rbPGO:'atışdan sonra qraund-aut',rbTempo:n=>`inninq tempi: ${n} vuruşçu`,rbTempoE:n=>` (+${n} sayılmır — müdafiə səhvləri)`,rbPBB:'atışda uok',rbBRE:'qaçışda səhv',rbOut:'vuruşda aut',rbNoPlays:'Bu oyun üçün ətraflı protokol yoxdur.',rbClamp:'reytinq 3–10 şkalası ilə məhdudlaşır',rbOpen:'Epizodlar üzrə təhlil',rbGo:'Təhlil',rbLock:'Təhlil qeydiyyatdan keçmiş istifadəçilər üçündür',rbLockTxt:'Hər epizodu videosu və reytinq dəyişikliyi ilə görmək üçün qeydiyyatdan keçin və ya hesabınıza daxil olun.',rbLockBtn:'Daxil ol / Qeydiyyat',rbTapHint:'oyunun reytinqinə basın — hər epizodun təhlili açılacaq'});
+  Object.assign(I18N.en,{rbTitle:'Rating breakdown',rbStart:'Start',rbPos:'Position bonus',rbTotal:'Game total',rbHint:'tap ▶ to watch the play',
+    rbBat:'at bat',rbRun:'run scored',rbRBI:'RBI',rbFPO:'unassisted out',rbFPO2:'catch, runner on 2nd',rbFPO3:'catch, runner on 3rd',rbA:'assist',rbRA:'assist (ball from a teammate)',rbHA:'helped on the play',rbHPO:'out at home',rbPO:'caught the throw',rbE:'error',rbE2:'error (2 bases)',rbE3:'error (3+ bases)',rbPK:'strikeout pitching',rbPFO:'flyout off his pitch',rbPGO:'groundout off his pitch',rbTempo:n=>`inning tempo: ${n} batters`,rbTempoE:n=>` (+${n} not counted — fielding errors)`,rbPBB:'walk allowed',rbBRE:'baserunning error',rbOut:'out at bat',rbNoPlays:'No detailed play-by-play for this game.',rbClamp:'rating is capped to the 3–10 scale',rbOpen:'Play-by-play breakdown',rbGo:'Breakdown',rbLock:'The breakdown is for registered users',rbLockTxt:'Sign up or log in to see every play with video and how the rating changed.',rbLockBtn:'Log in / Sign up',rbTapHint:'tap a game rating to see every play broken down'});
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const HIT=['1B','2B','3B','HR'];
+  function items(g,pid,b){
+    const pos=String(b.pos||'').split(/[\/,\s]/)[0], of=OF_POS.has(pos), R=T('pbR'), out=[];
+    const TM={}; (g.box||[]).forEach(z=>TM[z.player]=z.team);
+    for(const x of g.plays||[]){
+      const L=[];
+      if(x.b===pid){ const r=x.r;
+        if(HIT.includes(r)||['BB','ROE','K'].includes(r)) L.push([R[r]||r,W[r]]);
+        else if(r==='FC'&&!x.dp) L.push([R.FC,W.FC]);
+        else if(r==='SAC') L.push([R.SAC||'SAC',W.SAC||0]);
+        else L.push([`${T('rbOut')} · ${R[r]||r}`,W.OUT]);
+        if(x.rbi) L.push([`${T('rbRBI')}${x.rbi>1?' ×'+x.rbi:''}`,W.RBI*x.rbi]); }
+      if((x.sc||[]).includes(pid)) L.push([T('rbRun'),W.R]);
+      if(x.bre===pid) L.push([T('rbBRE'),W.BRE]);
+      if(x.fpo===pid){ const k=(x.ofb||{})[pid]; L.push(of?[k===3?T('rbFPO3'):k===2?T('rbFPO2'):T('rbFPO'),k===3?W.OFF3:k===2?W.OFF2:W.OFPO]:[T('rbFPO'),W.FPO]); }
+      if(x.fpo===pid&&x.fpo2) L.push(of?[T('rbFPO'),W.OFPO]:[T('rbFPO'),W.FPO]); // второй самостоятельный аут в том же розыгрыше
+      const npo=(x.po||[]).filter(q=>q===pid).length-(x.fpo===pid?(x.fpo2?2:1):0); for(let k=0;k<npo;k++) L.push(b.AV>=2&&pos==='C'&&new Set(x.f||[]).size>1?[T('rbHPO'),W.HPO]:[T('rbPO'),W.RPO]);
+      { const ch=[...new Set(x.f||[])]; // цепочка из 3+: первый помог (HA), средние получили и бросили (RA)
+        for(const q of x.a||[]) if(q===pid){ const i=ch.indexOf(pid), nw=b.AV>=2; L.push(nw&&ch.length>=3&&i===0?[T('rbHA'),W.HA]:nw&&ch.length>=3&&i>0?[T('rbRA'),W.RA]:[T('rbA'),of?W.OFA:W.A]); } }
+      (x.e||[]).forEach((q,k)=>{ if(q!==pid) return; const eb=x.eb?x.eb[k]:1, u=errUnit(b.pos); L.push(eb>=3?[T('rbE3'),-u*1.5]:eb===2?[T('rbE2'),-u*1.25]:[T('rbE'),-u]); });
+      if(W.PFO&&x.r==='FO'&&pos==='P'&&(b.PFO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPFO'),W.PFO]); // флай-аут после подачи
+      if(W.PGO&&x.r==='GO'&&pos==='P'&&(b.PGO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPGO'),W.PGO]); // граунд-аут после подачи
+      { const tk=g.tempo&&g.tempo[x.i+x.h]; if(tk&&tk.last===x.n&&tk.pit===pid&&tk.pts) L.push([T('rbTempo')(tk.n)+(tk.ue?T('rbTempoE')(tk.ue):''),tk.pts]); } // темп иннинга — в конце полуиннинга
+      if(x.pk===pid) L.push([T('rbPK'),W.PK]);
+      if(x.pbb===pid) L.push([T('rbPBB'),W.PBB]);
+      if(L.length) out.push({x,L,d:L.reduce((s,[,v])=>s+v,0)});
+    }
+    const posB=(of?W.OFPOS:0)+(pos==='C'?W.CPOS:0);
+    return {out,posB};
+  }
+  const sg=v=>{ const r=Math.round(v*100)/100; return `<span class="pts ${r>0?'pos':r<0?'neg':''}">${r>0?'+':r<0?'−':'±'}${Math.abs(r).toFixed(2)}</span>`; };
+  function spark(vals){
+    const w=560,h=70,p=6,mn=Math.min(...vals)-.25,mx=Math.max(...vals)+.25;
+    const X=i=>p+i*(w-2*p)/Math.max(1,vals.length-1), Y=v=>h-p-(v-mn)/(mx-mn)*(h-2*p);
+    const pts=vals.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    return `<svg class="rb-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${w}" y1="${Y(BASE)}" y2="${Y(BASE)}" class="rb-base"/><polyline points="${pts}" class="rb-line"/>${vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" class="rb-dot"/>`).join('')}</svg>`;
+  }
+  window.rbOpen=function(gid,pid){
+    const g=S.games.find(x=>x.id===gid), p=S.players[pid]; if(!g||!p) return;
+    const b=g.box.find(x=>x.player===pid); if(!b) return;
+    const yt=g.video?ytId(g.video):null, R=T('pbR'), nm=id=>{const q=S.players[id]; return q?esc(pname(q)):esc(id);};
+    let body='';
+    if(!g.plays||!g.plays.length){ body=`<div class="empty">${T('rbNoPlays')}</div>`; }
+    else{
+      const {out,posB}=items(g,pid,b); let cur=BASE; const vals=[BASE];
+      let rows=`<div class="rb-row rb-start"><span class="rb-ep">${T('rbStart')}</span><span class="rb-d"></span><span class="rb-cur">${BASE.toFixed(2)}</span></div>`;
+      if(posB){ cur+=posB; vals.push(cur); rows+=`<div class="rb-row"><span class="rb-ep">${T('rbPos')} · ${esc(b.pos)}</span><span class="rb-d">${sg(posB)}</span><span class="rb-cur">${cur.toFixed(2)}</span></div>`; }
+      let lastInn='';
+      for(const {x,L,d} of out){
+        cur+=d; vals.push(cur);
+        const inn=`${x.i}${x.h==='T'?'▲':'▼'}`;
+        if(inn!==lastInn){ rows+=`<div class="rb-inn">${x.i} ${T('pbInn')} · ${x.h==='T'?T('pbTop'):T('pbBot')}</div>`; lastInn=inn; }
+        const who=x.b===pid?'':`<span class="muted">${nm(x.b)} — ${R[x.r]||x.r} · </span>`;
+        const play=yt&&x.t!=null?`<a class="hl pb-play" href="${ytAt(g.video,x.t)}" target="_blank" rel="noopener" data-yt="${yt}" data-t="${x.t}" data-clip="${window.clipUrl?clipUrl(g,x.n):''}" data-lbl="${inn} · ${nm(x.b)} — ${R[x.r]||x.r}">▶ ${fmtT(x.t)}</a>`:'<span class="pb-play rb-noplay">—</span>';
+        rows+=`<div class="rb-row">${play}<span class="rb-ep">${who}${L.map(([n,v])=>`${esc(n)} <i>${sg(v)}</i>`).join(' · ')}</span><span class="rb-d">${sg(d)}</span><span class="rb-cur">${cur.toFixed(2)}</span></div>`;
+      }
+      const fin=b.rating, clamp=Math.abs(Math.min(10,Math.max(3,cur))-cur)>0.001;
+      rows+=`<div class="rb-row rb-end"><span class="rb-ep">${T('rbTotal')}${clamp?` <span class="muted">(${T('rbClamp')})</span>`:''}</span><span class="rb-d">${sg(cur-BASE)}</span><span class="rb-cur">${rt(fin)}</span></div>`;
+      const cx=window.CL&&CL.ctx?CL.ctx().C:null, locked=cx&&cx.ok&&!cx.user;  // гостю — первые 3 эпизода, остальное под «замком» (16.11.2026)
+      if(locked){
+        const tmp=document.createElement('div'); tmp.innerHTML=rows; const all=[...tmp.children]; let shown=0, cut=all.length;
+        for(let k=0;k<all.length;k++){ if(all[k].classList.contains('rb-inn')||(all[k].classList.contains('rb-row')&&all[k].querySelector('.pb-play'))){ cut=k; break; } }  // гостю эпизоды не показываем (16.11.2026)
+        const vis=all.slice(0,cut).map(e=>e.outerHTML).join(''), rest=all.slice(cut,cut+4).map(e=>e.outerHTML).join('');
+        body=`<div class="rb-list hls">${vis}</div>${cut<all.length?`<div class="rb-lock"><div class="rb-blur" aria-hidden="true">${rest}</div><div class="rb-lock-c"><b>🔒 ${T('rbLock')}</b><span>${T('rbLockTxt')}</span><button class="btn pri" onclick="document.querySelector('.rb-m').remove();CL.auth('login')">${T('rbLockBtn')}</button></div></div>`:''}`;
+      } else
+      body=`${spark(vals)}<div class="rb-list hls">${rows}</div><div class="rb-hint muted">${T('rbHint')}</div>`;
+    }
+    const tm=g.teams[b.team];
+    const m=document.createElement('div'); m.className='rb-m';
+    m.innerHTML=`<div class="rb-box" role="dialog" aria-label="${T('rbTitle')}"><div class="rb-top"><div class="rb-who">${av(p)}<div><b>${esc(pname(p))}</b><div class="muted">${T('rbTitle')} · ${fmtDate(g.date)} · <span style="color:${tm.color}">${esc(tm.name)}</span> ${g.score.A}:${g.score.B}</div></div></div><button class="hlp-x rb-x" aria-label="×">×</button></div>${body}</div>`;
+    const close=()=>{ m.remove(); document.removeEventListener('keydown',key,true); };
+    const key=e=>{ if(e.key==='Escape'&&!document.querySelector('.hlp')) close(); };
+    m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('.rb-x')) close(); });
+    document.addEventListener('keydown',key,true); document.body.appendChild(m);
+  };
+})();
+;
+/* ==== compare.js ==== */
+/* Сравнение игроков и советы «Что улучшить» (03.12.2026).
+   1) Страница #compare-<id>~<id>: выбор двух игроков вручную, разделы-переключатели
+      (по умолчанию включён только «Итог»; выбор запоминается в браузере).
+   2) Профиль игрока: кнопка «Сравнить» и блок «Что улучшить» — 2–3 самых слабых места
+      против топ-5 рейтинга, с цифрами в очках за игру.
+   Очки по категориям считаются теми же весами W, что и рейтинг: сумма категорий = нападение + защита. */
+(function(){
+  const L3={
+    ru:{navCompare:'Сравнение',cmpAddMore:'Добавить игрока',cmpHint2:n=>`до ${n} игроков · лучшее значение выделено`,cmpLeader:'лучший рейтинг в сравнении',cmpBehind:'Отставание остальных и где больше всего теряют (очки за игру):',cmpTitle:'Сравнение игроков',cmpHint:'выберите двух игроков и что сравнить',cmpPick:'Выберите игрока',cmpSwap:'Поменять местами',
+      cmpSecSum:'Итог',cmpSecCat:'Откуда очки',cmpSecStat:'Статистика',cmpSecChart:'По играм',cmpEmpty:'Выберите двух игроков, чтобы сравнить.',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: разница ${d} за игру.`,cmpEq:'без заметной разницы',cmpWhy:'Больше всего разница здесь:',cmpPerGame:'очков за игру',
+      cmpCat:'Категория',cmpStat:'Показатель',cmpBtn:'Сравнить',cmpGames:'игр',cmpNoGames:'нет игр за период',
+      cHits:'Хиты',cOnb:'На базе без хита (BB, ROE, SAC)',cRuns:'Раны и RBI',cOuts:'Ауты на бите, FC, страйк-ауты, ошибки бегуна',cPlays:'Розыгрыши в защите',cErr:'Ошибки в защите',cBonus:'Бонус за позицию',cPitch:'Подача',
+      sPlaysG:'Розыгрышей за игру',sErrG:'Ошибок за игру',sRel:'Надёжность в защите',sRat:'Рейтинг',
+      impTitle:'Что улучшить',impHint:'сравнение с топ-5 рейтинга, очки за игру',impNone:'Ни в одной категории не отстаёт от лучших заметно — так держать.',impTop:'Игрок в топ-5 — сравнение с остальными из топ-5.',
+      impYou:'у него',impBest:'у лучших',impStrong:'Сильная сторона',impCmp:'Сравнить с лидером',
+      tip:{hits:'Больше чистых хитов и экстра-баз: дабл стоит как два сингла, HR — как четыре.',onb:'Терпение на бите: не бить по неудобной подаче, чаще выходить на базу.',
+        runs:'Активнее бегать с базы на базу и бить в поле, когда на базах есть бегуны.',outs:'Меньше лёгких флаев и слабых ударов: бить по линии и в промежутки между защитниками.',
+        err:'Чище в защите: одна ошибка отнимает около полутора удачных розыгрышей своей позиции.'}},
+    az:{navCompare:'Müqayisə',cmpAddMore:'Oyunçu əlavə et',cmpHint2:n=>`${n} oyunçuya qədər · ən yaxşı dəyər seçilib`,cmpLeader:'müqayisədə ən yüksək reytinq',cmpBehind:'Digərlərinin geriliyi və ən çox harada itirirlər (oyun başına xal):',cmpTitle:'Oyunçuların müqayisəsi',cmpHint:'iki oyunçu və nəyi müqayisə edəcəyinizi seçin',cmpPick:'Oyunçu seçin',cmpSwap:'Yerlərini dəyiş',
+      cmpSecSum:'Nəticə',cmpSecCat:'Xallar haradan',cmpSecStat:'Statistika',cmpSecChart:'Oyunlar üzrə',cmpEmpty:'Müqayisə üçün iki oyunçu seçin.',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: fərq oyun başına ${d}.`,cmpEq:'nəzərəçarpan fərq yoxdur',cmpWhy:'Ən böyük fərq buradadır:',cmpPerGame:'xal oyun başına',
+      cmpCat:'Kateqoriya',cmpStat:'Göstərici',cmpBtn:'Müqayisə et',cmpGames:'oyun',cmpNoGames:'dövr üzrə oyun yoxdur',
+      cHits:'Hitlər',cOnb:'Hitsiz bazaya (BB, ROE, SAC)',cRuns:'Ranlar və RBI',cOuts:'Vuruşda autlar, FC, strayk-autlar, qaçış səhvləri',cPlays:'Müdafiədə oyunlar',cErr:'Müdafiə səhvləri',cBonus:'Mövqe bonusu',cPitch:'Atış',
+      sPlaysG:'Oyun başına oyunlar',sErrG:'Oyun başına səhv',sRel:'Müdafiədə etibarlılıq',sRat:'Reytinq',
+      impTitle:'Nəyi yaxşılaşdırmalı',impHint:'top-5 reytinqlə müqayisə, oyun başına xal',impNone:'Heç bir kateqoriyada liderlərdən nəzərəçarpacaq geri qalmır — belə davam.',impTop:'Oyunçu top-5-dədir — top-5-in qalanları ilə müqayisə.',
+      impYou:'onda',impBest:'liderlərdə',impStrong:'Güclü tərəf',impCmp:'Liderlə müqayisə et',
+      tip:{hits:'Daha çox təmiz hit və əlavə baza: dabl iki sinql, HR dörd sinql dəyərindədir.',onb:'Vuruşda səbir: narahat atışa vurmamaq, bazaya daha tez-tez çıxmaq.',
+        runs:'Bazadan bazaya daha fəal qaçmaq, bazalarda qaçışçı olanda sahəyə vurmaq.',outs:'Daha az asan flay və zəif vuruş: xətt üzrə və müdafiəçilər arasına vurmaq.',
+        err:'Müdafiədə təmiz oyun: bir səhv öz mövqeyinin təxminən bir yarım uğurlu oyununu aparır.'}},
+    en:{navCompare:'Compare',cmpAddMore:'Add a player',cmpHint2:n=>`up to ${n} players · best value highlighted`,cmpLeader:'top rating in this comparison',cmpBehind:'How far the others trail and where they lose most (points per game):',cmpTitle:'Compare players',cmpHint:'pick two players and what to compare',cmpPick:'Pick a player',cmpSwap:'Swap',
+      cmpSecSum:'Summary',cmpSecCat:'Where points come from',cmpSecStat:'Stats',cmpSecChart:'By game',cmpEmpty:'Pick two players to compare.',
+      cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: a gap of ${d} per game.`,cmpEq:'no notable gap',cmpWhy:'The biggest gaps are here:',cmpPerGame:'points per game',
+      cmpCat:'Category',cmpStat:'Stat',cmpBtn:'Compare',cmpGames:'games',cmpNoGames:'no games this period',
+      cHits:'Hits',cOnb:'On base without a hit (BB, ROE, SAC)',cRuns:'Runs and RBI',cOuts:'Outs at bat, FC, strikeouts, baserunning errors',cPlays:'Defensive plays',cErr:'Fielding errors',cBonus:'Position bonus',cPitch:'Pitching',
+      sPlaysG:'Plays per game',sErrG:'Errors per game',sRel:'Fielding reliability',sRat:'Rating',
+      impTitle:'What to improve',impHint:'compared with the top 5, points per game',impNone:'Not noticeably behind the best in any category — keep it up.',impTop:'Player is in the top 5 — compared with the rest of the top 5.',
+      impYou:'his',impBest:'top 5',impStrong:'Strength',impCmp:'Compare with the leader',
+      tip:{hits:'More clean hits and extra bases: a double is worth two singles, a HR four.',onb:'Patience at the plate: skip awkward pitches, get on base more often.',
+        runs:'Run the bases more aggressively and put the ball in play with runners on.',outs:'Fewer easy flies and weak contact: hit line drives and into the gaps.',
+        err:'Cleaner defense: one error costs about one and a half good plays at your position.'}}
+  };
+  for(const l in L3) Object.assign(I18N[l],L3[l]);
+  const TT=k=>T(k), tip=k=>(I18N[LANG].tip||I18N.ru.tip)[k];
+  const P0=b=>String(b.pos||'').split(/[\/,\s]/)[0];
+
+  // очки по категориям для одной игры — те же формулы, что в ratingParts()
+  function cats(b){
+    const roe=b.ROE||0, fc=b.FC||0, outs=Math.max(0,b.AB-b.H-b.K-roe-fc), pos=P0(b), of=OF_POS.has(pos);
+    const fpo=b.FPO||0,kpo=b.KPO||0,rpo=Math.max(0,(b.PO||0)-fpo-kpo);
+    return {
+      hits:W['1B']*b['1B']+W['2B']*b['2B']+W['3B']*b['3B']+W.HR*b.HR,
+      onb:W.BB*b.BB+W.ROE*roe+W.SAC*(b.SAC||0),
+      runs:W.R*b.R+W.RBI*b.RBI,
+      outs:W.OUT*outs+W.FC*fc+W.K*b.K+W.BRE*(b.BRE||0),
+      plays:(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)
+        +(of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0),
+      err:-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)),
+      bonus:(of?W.OFPOS:0)+(pos==='C'?W.CPOS:0),
+      pitch:W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)
+    };
+  }
+  const CATS=[['hits','cHits'],['onb','cOnb'],['runs','cRuns'],['outs','cOuts'],['plays','cPlays'],['err','cErr'],['bonus','cBonus'],['pitch','cPitch']];
+  // средние за игру по периоду (p.log)
+  function prof(p){
+    const L=p.log||[], n=L.length, s={}; CATS.forEach(([k])=>s[k]=0);
+    let pl=0,E=0; for(const {b} of L){ const c=cats(b); for(const k in c) s[k]+=c[k]; pl+=(b.FPO||0)+(b.A||0)+Math.max(0,(b.PO||0)-(b.FPO||0)-(b.KPO||0)); E+=b.E||0; }
+    const a={}; for(const k in s) a[k]=n?s[k]/n:0;
+    return {n,avg:a,plays:n?pl/n:0,errs:n?E/n:0,rel:pl+E?pl/(pl+E):null};
+  }
+  const sg=v=>(v>0.004?'+':v<-0.004?'−':'')+Math.abs(v).toFixed(2);
+  const nm=p=>pname(p);
+  const players=()=>Object.values(S.players).filter(p=>(p.log||[]).length).sort((a,b)=>nm(a).localeCompare(nm(b)));
+
+  // ---------- страница сравнения (2–5 игроков, все разделы сразу) ----------
+  const MAXP=5, PAL=['#2f80ed','#e8912d','#2fae66','#8b5cf6','#d9534f'];
+  const cur=()=>{ const h=(location.hash||'').slice(1); return h.startsWith('compare-')?h.slice(8):''; };
+  const ids=()=>[...new Set(cur().split('~').filter(id=>id&&S.players[id]))].slice(0,MAXP);
+  const go=v=>{ location.hash='#compare-'+v.join('~'); };
+  window.cmpAdd=id=>{ if(!id) return; const v=ids(); if(!v.includes(id)&&v.length<MAXP) v.push(id); go(v); };
+  window.cmpDel=id=>go(ids().filter(x=>x!==id));
+  const best=(vals,hi=true)=>{ const f=vals.filter(v=>v!=null&&isFinite(v)); if(f.length<2) return null; const m=hi?Math.max(...f):Math.min(...f); return f.filter(v=>v===m).length===f.length?null:m; };
+  const dot=i=>`<i class="cm-dot" style="background:${PAL[i]}"></i>`;
+
+  function comparePage(){
+    const v=ids(), Ps=v.map(id=>S.players[id]), ps=players().filter(p=>!v.includes(p.id));
+    const rk=Ps.map(p=>p.t.RAT??-1), top=Math.max(...rk);
+    const tile=(p,i)=>`<div class="cm-tile${Ps.length>1&&p.t.RAT===top?' lead':''}" style="--pc:${PAL[i]}"><a href="#player-${p.id}" class="cm-who">${av(p)}<span><b>${nm(p)}</b><small>#${p.number} · ${(p.log||[]).length} ${TT('cmpGames')}</small></span></a>
+      ${rt(p.t.RAT==null?null:Math.round(p.t.RAT*100)/100,'lg')}<button type="button" class="cm-x" onclick="cmpDel('${p.id}')" aria-label="✕">✕</button></div>`;
+    const add=v.length<MAXP?`<label class="cm-tile cm-add"><span class="cm-plus">+</span><select onchange="cmpAdd(this.value)"><option value="">${v.length?TT('cmpAddMore'):TT('cmpPick')}</option>${ps.map(p=>`<option value="${p.id}">${nm(p)} · #${p.number}</option>`).join('')}</select></label>`:'';
+    let h=periodTabs()+`<div class="cm"><div class="cm-head"><h2>${TT('cmpTitle')}</h2><span>${TT('cmpHint2')(MAXP)}</span></div>
+      <div class="cm-tiles">${Ps.map(tile).join('')}${add}</div>`;
+    const P=Ps.map(prof);
+    if(Ps.length<2||P.some(x=>!x.n)){ app().innerHTML=h+`<div class="cm-card cm-empty">${Ps.length<2?TT('cmpEmpty'):TT('cmpNoGames')}</div></div>`; return; }
+    const th=`<tr><th class="l"></th>${Ps.map((p,i)=>`<th><span class="cm-nm">${dot(i)}${nm(p)}</span></th>`).join('')}</tr>`;
+    const row=(label,vals,fmt,hi=true,cls='',nob=false)=>{ const b=nob?null:best(vals,hi); return `<tr class="${cls}"><td class="l">${label}</td>${vals.map(x=>`<td class="${b!=null&&x===b?'win':''}">${fmt(x)}</td>`).join('')}</tr>`; };
+    const card=(t,hint,body)=>`<section class="cm-card"><div class="cm-ct"><h3>${t}</h3>${hint?`<span>${hint}</span>`:''}</div>${body}</section>`;
+    // 1. статистика
+    const f3=x=>avg3(x), pct=x=>x==null?'–':Math.round(x*100)+'%', T_=Ps.map(p=>p.t);
+    const stat=`<div class="cm-tw"><table class="cm-t"><thead>${th}</thead><tbody>
+      ${row('AVG',T_.map(t=>t.AVG),f3)}${row('OBP',T_.map(t=>t.OBP),f3)}${row('SLG',T_.map(t=>t.SLG),f3)}${row('OPS',T_.map(t=>t.OPS),f3)}
+      ${row('HR',T_.map(t=>t.HR),x=>x)}${row('RBI',T_.map(t=>t.RBI),x=>x)}${row(T('R'),T_.map(t=>t.R),x=>x)}
+      ${row(TT('sPlaysG'),P.map(x=>x.plays),x=>x.toFixed(1),true,'sep')}${row(TT('sErrG'),P.map(x=>x.errs),x=>x.toFixed(2),false)}${row(TT('sRel'),P.map(x=>x.rel),pct)}</tbody></table></div>`;
+    h+=card(TT('cmpSecStat'),'',stat);
+    // 2. откуда очки
+    const used=CATS.filter(([k])=>P.some(x=>Math.abs(x.avg[k])>0.004));
+    const cat=`<div class="cm-tw"><table class="cm-t"><thead>${th}</thead><tbody>
+      ${used.map(([k,t])=>row(TT(t),P.map(x=>x.avg[k]),sg,true,'',k==='bonus'||k==='pitch')).join('')}
+      ${row(`<b>${TT('sRat')}</b>`,Ps.map(p=>p.t.RAT),x=>x==null?'–':`<b>${x.toFixed(2)}</b>`,true,'tot')}</tbody></table></div>`;
+    h+=card(TT('cmpSecCat'),TT('cmpPerGame'),cat);
+    // 3. по играм
+    const gid=[...new Set(Ps.flatMap(p=>p.log.map(x=>x.game.id)))].sort(), n=gid.length, mob=innerWidth<700, W0=mob?420:760,H0=mob?280:240,pl=30,pr=34, x=i=>n<2?W0/2:pl+i*(W0-pl-pr)/(n-1), y=r=>H0-30-((r-3)/7)*(H0-48);
+    let sv=`<svg viewBox="0 0 ${W0} ${H0}" class="cm-svg" role="img" aria-label="${TT('cmpSecChart')}">`;
+    for(const g of [4,6,8,10]) sv+=`<line x1="${pl}" x2="${W0-pr}" y1="${y(g)}" y2="${y(g)}" class="cm-grid"/><text x="${pl-8}" y="${y(g)+4}" class="cm-ax" text-anchor="end">${g}</text>`;
+    gid.forEach((g,i)=>{ const gm=S.games.find(z=>z.id===g); sv+=`<text x="${x(i)}" y="${H0-8}" class="cm-ax" text-anchor="middle">${fmtDate(gm.date,{day:'numeric',month:'short'})}</text>`; });
+    Ps.forEach((p,k)=>{ const pts=gid.map((g,i)=>{const e=p.log.find(z=>z.game.id===g);return e?[x(i),y(e.b.rating),e.b.rating]:null}).filter(Boolean);
+      sv+=`<polyline fill="none" stroke="${PAL[k]}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${PAL[k]}"><title>${nm(p)}: ${q[2].toFixed(2)}</title></circle>`).join('')+(Ps.length<=2?pts.map(q=>`<text x="${q[0]}" y="${q[1]-9}" class="cm-lb" text-anchor="middle" fill="${PAL[k]}">${q[2].toFixed(2)}</text>`).join(''):''); });
+    sv+='</svg>';
+    h+=card(TT('cmpSecChart'),'',`<div class="cm-leg">${Ps.map((p,i)=>`<span>${dot(i)}${nm(p)}</span>`).join('')}</div>`+sv);
+    // 4. итог: каждый против лидера сравнения
+    const L0=Ps.reduce((a,p,i)=>(p.t.RAT??-1)>(Ps[a].t.RAT??-1)?i:a,0), LP=P[L0];
+    const lines=Ps.map((p,i)=>{ if(i===L0) return ''; const d=(Ps[L0].t.RAT??0)-(p.t.RAT??0);
+      const gaps=CATS.filter(([k])=>k!=='bonus'&&k!=='pitch').map(([k,t])=>({t,d:P[i].avg[k]-LP.avg[k]})).filter(g=>g.d<=-0.05).sort((a,b)=>a.d-b.d).slice(0,3);
+      return `<li>${dot(i)}<div><b>${nm(p)}</b> <span class="neg">−${d.toFixed(2)}</span><div class="cm-gaps">${gaps.map(g=>`${TT(g.t)} <span class="neg">${sg(g.d)}</span>`).join(' · ')||TT('cmpEq')}</div></div></li>`; }).join('');
+    h+=card(TT('cmpSecSum'),'',`<p class="cm-lead">${dot(L0)}<b>${nm(Ps[L0])}</b> — ${TT('cmpLeader')} (${(Ps[L0].t.RAT??0).toFixed(2)}). ${TT('cmpBehind')}</p><ul class="cm-sum">${lines}</ul>`);
+    app().innerHTML=h+'</div>';
+  }
+  window.comparePage=comparePage;
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).compare=comparePage;
+
+  // ---------- «Что улучшить» в профиле ----------
+  function improve(p){
+    if(!(p.log||[]).length) return '';
+    const me=prof(p);
+    let pool=Object.values(S.players).filter(q=>q.t&&q.t.qual&&q.t.RAT!=null).sort((a,b)=>b.t.RAT-a.t.RAT);
+    const inTop=pool.slice(0,5).some(q=>q.id===p.id);
+    pool=pool.filter(q=>q.id!==p.id).slice(0,5); if(!pool.length) return '';
+    const best={}; for(const k of ['hits','onb','runs','outs','err']) best[k]=pool.reduce((s,q)=>s+prof(q).avg[k],0)/pool.length;
+    const names={hits:'cHits',onb:'cOnb',runs:'cRuns',outs:'cOuts',err:'cErr'};
+    const gaps=Object.keys(best).map(k=>({k,me:me.avg[k],best:best[k],d:best[k]-me.avg[k]}));
+    const weak=gaps.filter(g=>g.d>=0.1).sort((a,b)=>b.d-a.d).slice(0,3);
+    const strong=gaps.filter(g=>g.d<=-0.1).sort((a,b)=>a.d-b.d)[0];
+    const leader=Object.values(S.players).filter(q=>q.t&&q.t.qual&&q.t.RAT!=null&&q.id!==p.id).sort((a,b)=>b.t.RAT-a.t.RAT)[0];
+    let h=`<div class="section-title"><h2 data-ic="target">${TT('impTitle')}</h2><span class="hint">${TT('impHint')}</span></div><div class="card imp">`;
+    if(inTop) h+=`<p class="muted small">${TT('impTop')}</p>`;
+    h+=weak.length?`<ol class="imp-l">${weak.map(g=>`<li><b>${TT(names[g.k])}</b> <span class="neg">${sg(-g.d)}</span><div class="muted small">${TT('impYou')} ${sg(g.me)} · ${TT('impBest')} ${sg(g.best)}</div><div>${tip(g.k)}</div></li>`).join('')}</ol>`:`<p class="imp-ok">${TT('impNone')}</p>`;
+    if(strong) h+=`<p class="imp-s"><span class="ic" aria-hidden="true">💪</span><span><b>${TT('impStrong')}:</b> ${TT(names[strong.k])} — ${TT('impYou')} ${sg(strong.me)}, ${TT('impBest')} ${sg(strong.best)}</span></p>`;
+    if(leader) h+=`<div class="btns"><a class="btn" href="#compare-${p.id}~${leader.id}">⇄ ${TT('impCmp')}</a></div>`;
+    return h+'</div>';
+  }
+  const _pe=window.playerExtras;
+  window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''};
+    const btn=`<div class="btns pextra"><a class="btn" href="#compare-${p.id}">⇄ ${TT('cmpBtn')}</a></div>`;
+    let imp=''; try{ imp=improve(p); }catch(e){ console.warn('[compare]',e); }
+    const top=/<\/div>\s*$/.test(r.top)?r.top.replace(/<\/div>\s*$/,`<a class="btn" href="#compare-${p.id}">⇄ ${TT('cmpBtn')}</a></div>`):r.top+btn;
+    return {top, bottom:imp+r.bottom}; };
+
+  const st=document.createElement('style'); st.textContent=`
+  .cm{--pad:16px}.cm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}.cm-head h2{font-size:22px;font-weight:800;font-style:italic;letter-spacing:.5px;margin:0}.cm-head span{color:var(--muted);font-size:13px}
+  .cm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+  .cm-tile{position:relative;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 34px 10px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pc,var(--line));border-radius:var(--radius);min-height:68px}
+  .cm-tile.lead{box-shadow:0 0 0 2px var(--pc) inset}.cm-who{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:inherit;text-decoration:none}.cm-who>span:not(.av){display:flex;flex-direction:column;min-width:0}.cm-who b{line-height:1.2;overflow-wrap:anywhere}.cm-who small{color:var(--muted);font-size:12px}
+  .cm-who .av{flex:0 0 auto}.cm-tile .rt.lg{flex:0 0 auto;min-width:58px;height:38px;font-size:19px}.cm-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}.cm-x:hover{background:var(--panel2)}
+  .cm-add{border-style:dashed;border-left-width:1px;cursor:pointer;color:var(--muted);padding-right:12px}.cm-plus{font-size:24px;font-weight:300;width:40px;text-align:center}.cm-add select{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:8px 0}
+  .cm-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);margin-bottom:12px}.cm-ct{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .cm-ct h3{margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}.cm-ct>span{color:var(--muted);font-size:12px}.cm-empty{text-align:center;color:var(--muted);padding:28px}
+  .cm-tw{overflow-x:auto;margin:0 calc(-1*var(--pad))}.cm-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+  .cm-t th,.cm-t td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.cm-t th:first-child,.cm-t td:first-child{padding-left:var(--pad)}.cm-t th:last-child,.cm-t td:last-child{padding-right:var(--pad)}
+  .cm-t th{font-size:12px;font-weight:700;color:var(--muted);vertical-align:bottom}.cm-t .l{text-align:left;white-space:normal;color:var(--text,inherit)}.cm-t tbody tr:last-child td{border-bottom:0}
+  .cm-t td.win{color:var(--r-good);font-weight:800}.cm-t tr.sep td{border-top:2px solid var(--line)}.cm-t tr.tot td{border-top:2px solid var(--line);font-size:15px}
+  .cm-nm{display:inline-block;max-width:130px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;text-align:right;line-height:1.25}.cm-t td:first-child,.cm-t th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+  .cm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:0 0 auto}.cm-nm .cm-dot{display:block;margin:0 0 4px auto}
+  .cm-svg{width:100%;height:auto;display:block;max-height:320px}.cm-grid{stroke:var(--line)}.cm-ax{fill:var(--muted);font-size:11px}.cm-lb{font-size:11px;font-weight:800}.cm-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}.cm-leg span{display:inline-flex;align-items:center}
+  .cm-lead{margin:0 0 8px;font-size:15px;line-height:1.5}.cm-sum{list-style:none;margin:0;padding:0}.cm-sum li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.cm-sum li .cm-dot{margin-top:6px}
+  .cm-gaps{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}.pos{color:var(--r-good)}.neg{color:var(--r-low)}
+  @media(max-width:700px){.cm{--pad:12px}.cm-head h2{font-size:20px}.cm-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cm-tile{padding:8px 24px 8px 8px;gap:6px;min-height:58px}.cm-who{gap:0}.cm-who .av{display:none}.cm-who b{font-size:14px}.cm-tile .rt.lg{min-width:48px;height:32px;font-size:16px}.cm-add{padding:8px}.cm-plus{width:24px;font-size:20px}.cm-add select{font-size:13px}.cm-t{font-size:13px}.cm-t th,.cm-t td{padding:7px 6px}.cm-t .l{min-width:118px}.cm-nm{max-width:96px}.cm-add{grid-column:1/-1;min-height:46px}.cm-ax,.cm-lb{font-size:13px}}
+  .card.imp{padding:var(--pad,18px 20px);display:flex;flex-direction:column;gap:12px}.card.imp>*{margin:0}
+  .card.imp>.muted.small{font-size:12px;letter-spacing:.01em}
+  .imp-l{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:12px}.imp-l li{margin:0;line-height:1.45}.imp-l li::marker{font-weight:800;color:var(--muted)}.imp-l .neg{font-weight:800;margin-left:6px}.imp-l .muted.small{margin:2px 0 4px}
+  .imp-ok{font-size:15px;line-height:1.5}
+  .imp-s{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--r-good,#1E7F4C) 9%,transparent);border:1px solid color-mix(in srgb,var(--r-good,#1E7F4C) 22%,transparent);line-height:1.45}
+  .imp-s .ic{font-size:18px;line-height:1.2}
+  .card.imp .btns{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:600px){.card.imp{padding:14px 14px}}`;
+  document.head.appendChild(st);
+})();
+;
+/* ==== gallery.js ==== */
+/* Галерея команды вверху главной (16.11.2026) — вместо ленты новостей MLB.
+   Данные — data/gallery.json: items [{type:'photo'|'video', src, thumb, title:{ru,az,en}, date}], файлы в gallery/.
+   Карусель как у новостей: стрелки + медленная автопрокрутка (CSS transform). Видео в карточке — без звука,
+   крутятся, только пока карточка на экране. Нажатие — просмотр на весь экран (видео со звуком). */
+(function(){
+  Object.assign(I18N.ru,{bdTitle:n=>`С днём рождения, ${n}!`,bdWish:'Команда Softball Baku поздравляет! Здоровья, удачи и побольше хоум-ранов ⚾',bdToday:'Сегодня день рождения',glTitle:'Галерея',glHint:'фото и видео команды',glClose:'Закрыть',hrKick:'Любительский софтбол · Баку',hrTitle:'Наша команда',hrSub:'Две команды — Bina Warriors и Gilavar Baku — и одна большая семья. Играем в Амирджане, Баку.',hrPl:'игроков',hrGm:'игр',hrRt:'Рейтинг игроков',hrPh:'Фото целиком'});
+  Object.assign(I18N.az,{bdTitle:n=>`Ad günün mübarək, ${n}!`,bdWish:'Softball Baku komandası təbrik edir! Cansağlığı, uğurlar və daha çox hom-ran ⚾',bdToday:'Bu gün ad günüdür',glTitle:'Qalereya',glHint:'komandanın foto və videoları',glClose:'Bağla',hrKick:'Həvəskar softbol · Bakı',hrTitle:'Komandamız',hrSub:'İki komanda — Bina Warriors və Gilavar Baku — və bir böyük ailə. Əmircanda, Bakıda oynayırıq.',hrPl:'oyunçu',hrGm:'oyun',hrRt:'Oyunçu reytinqi',hrPh:'Tam foto'});
+  Object.assign(I18N.en,{bdTitle:n=>`Happy birthday, ${n}!`,bdWish:'Softball Baku wishes you health, luck and lots of home runs ⚾',bdToday:'Birthday today',glTitle:'Gallery',glHint:'team photos and videos',glClose:'Close',hrKick:'Amateur softball · Baku',hrTitle:'Our team',hrSub:'Two teams — Bina Warriors and Gilavar Baku — and one big family. We play in Əmircan, Baku.',hrPl:'players',hrGm:'games',hrRt:'Player rating',hrPh:'Full photo'});
+  const G={items:null};
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ttl=x=>esc((x.title&&(x.title[LANG]||x.title.ru))||'');
+  const dt=x=>{ try{ return x.date?fmtDate(x.date):''; }catch(e){ return x.date||''; } };
+  function load(){
+    if(G.items||G.loading) return; G.loading=true;
+    fetch('data/gallery.json?t='+Math.floor(Date.now()/600e3),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+      G.items=(d&&Array.isArray(d.items))?d.items.filter(x=>x&&x.src):[]; G.loading=false; draw();
+    }).catch(()=>{G.items=[];G.loading=false;});
+  }
+  const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  // Поздравление с днём рождения (19.11.2026): в players.json поле birthday "ММ-ДД" (без года).
+  // В этот день по времени Баку карточка встаёт в галерею сразу после фото «Наша команда».
+  function bdays(){
+    const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baku'}).slice(5);  // ММ-ДД
+    const out=Object.values(S.players||{}).filter(p=>p.birthday===today), have=new Set(out.map(p=>p.id));
+    // из аккаунтов (birthdays_on): игроки — с фото из состава; остальные — по имени
+    if(G.bd&&G.bd.md===today) for(const r of G.bd.list){ if(r.player_id&&S.players[r.player_id]){ if(!have.has(r.player_id)){ out.push(S.players[r.player_id]); have.add(r.player_id); } }
+      else if(r.display_name&&!out.some(x=>x.fan&&x.name===r.display_name)) out.push({fan:true,name:r.display_name,id:''}); }
+    return out;
+  }
+  const CONF='🎉🎂🎈⚾🎊';
+  function bdCard(p){
+    const nmx=p.fan?esc(p.name):esc(pname(p));
+    const ph=p.photo?`<img class="bd-ph" src="${esc(p.photo)}" alt="">`:`<span class="bd-ph bd-num">${p.fan?esc((p.name||'?').trim()[0]||'?').toUpperCase():esc(p.number)}</span>`;
+    return `<a class="nw-card gl-card gl-bday" ${p.fan?'':`href="#player-${esc(p.id)}"`}><span class="nw-img gl-img bd-img">
+      ${[...Array(14)].map((_,k)=>`<i class="bd-c" style="--x:${(k*37)%100}%;--d:${(k%7)*0.45}s;--r:${(k*53)%360}deg;--h:${(k*47)%360}"></i>`).join('')}
+      <span class="bd-ring">${ph}</span><span class="bd-emo">🎂</span></span>
+      <span class="nw-body"><span class="bd-kicker">${T('bdToday')}</span><span class="nw-t">${T('bdTitle')(nmx)} 🎉</span><span class="nw-when">${T('bdWish')}</span></span></a>`;
+  }
+  function fetchBd(){
+    const c=window.CL&&CL.ctx?CL.ctx().C:null; if(!c||!c.ok||!c.sb) return false;
+    const md=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baku'}).slice(5);
+    if(G.bd&&G.bd.md===md) return true; G.bd={md,list:[]};
+    c.sb.rpc('birthdays_on',{p_md:md}).then(r=>{ if(!r.error&&Array.isArray(r.data)&&r.data.length){ G.bd.list=r.data; draw(); } });
+    return true;
+  }
+  window.glBdayRefresh=()=>{ G.bd=null; fetchBd(); };
+  // Большое фото команды в самом верху главной (20.11.2026): элемент gallery.json с "hero":true
+  const pl=(n,k)=>{ if(LANG==='az') return k==='pl'?'oyunçu':'oyun'; if(LANG==='en') return (k==='pl'?'player':'game')+(n===1?'':'s');
+    const f=k==='pl'?['игрок','игрока','игроков']:['игра','игры','игр'], a=n%100, b=n%10;
+    return f[a>10&&a<20?2:b===1?0:b>=2&&b<=4?1:2]; };
+  window.glToRating=()=>{ const tw=document.querySelector('#app .tablewrap'); if(!tw) return false;
+    const t=(tw.previousElementSibling&&tw.previousElementSibling.classList.contains('section-title'))?tw.previousElementSibling:tw;
+    let off=8; document.querySelectorAll('.top, header').forEach(h=>{ const cs=getComputedStyle(h); if(cs.position==='sticky'||cs.position==='fixed') off=Math.max(off,h.getBoundingClientRect().bottom+8); });
+    scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'}); return false; };
+  // фото команды — встроено, чтобы рисовать сразу, не дожидаясь gallery.json (страница не «прыгает» при загрузке)
+  const HERO={hero:true,type:'photo',src:'gallery/team-2.jpg',webp:['gallery/team-2-800.webp','gallery/team-2-1200.webp'],title:{ru:'Наша команда',az:'Komandamız',en:'Our team'}};
+  // ссылки на YouTube и TikTok в углу фото команды (24.11.2026)
+  function socPills(){
+    const L=S.links||{}, I=window.SOC_ICON||{};
+    const a=[['youtube','YouTube'],['tiktok','TikTok']].filter(([k])=>L[k]&&I[k]);
+    return a.length?`<div class="hr-soc">${a.map(([k,n])=>`<a class="hr-soc-a hr-${k}" href="${esc(L[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${I[k]}</a>`).join('')}</div>`:''; // только значки, крупно (25.11.2026)
+  }
+  function hero(){
+    let i=(G.items||[]).findIndex(x=>x.hero); if(i<0&&G.items) return '';
+    const x=i<0?HERO:G.items[i], np=Object.keys(S.players||{}).length, ng=(S.games||[]).length;
+    return `<section class="gl-hero"><img src="${esc(x.webp?x.webp[0]:x.src)}" srcset="${x.webp?`${esc(x.webp[0])} 800w, ${esc(x.webp[1])} 1200w`:`${esc(x.thumb||x.src)} 800w, ${esc(x.src)} 1600w`}" sizes="(max-width:700px) 100vw, 1200px" width="1200" height="900" alt="${ttl(x)}" fetchpriority="high" onclick="glOpen(${Math.max(0,i)})">
+      <div class="hr-shade"></div>${socPills()}
+      <div class="hr-txt"><span class="hr-kick">${T('hrKick')}</span><h1>${T('hrTitle')}</h1><p>${T('hrSub')}</p>
+        <div class="hr-stats"><span><b>${np}</b> ${pl(np,'pl')}</span><span><b>${ng}</b> ${pl(ng,'gm')}</span><span><b>2</b> ${LANG==='ru'?'команды':LANG==='az'?'komanda':'teams'}</span></div>
+        <div class="hr-btns"><a class="hr-btn pri" href="#rating" onclick="return glToRating()">${T('hrRt')} ↓</a></div></div><button type="button" class="hr-full" onclick="glOpen(${Math.max(0,i)})" aria-label="${T('hrPh')}" title="${T('hrPh')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></section>`;
+  }
+  function block(){
+    if(!G.items||!G.items.length) return '';
+    const card=(x,i)=>`<button type="button" class="nw-card gl-card${x.special?' gl-'+esc(x.special):''}" onclick="glOpen(${i})">
+      <span class="nw-img gl-img">${x.type==='video'
+        ?`<video src="${esc(x.small||x.src)}" poster="${esc(x.poster||x.thumb||'')}" muted playsinline preload="none"></video><b class="gl-play">${PLAY}</b>`
+        :`<img src="${esc(x.thumb||x.src)}" alt="${ttl(x)}" loading="lazy">`}</span>
+      <span class="nw-body">${x.special==='az40'?'<i class="gl-flag"><b></b><b></b><b></b></i>':''}<span class="nw-t">${ttl(x)}</span><span class="nw-when">${x.sub?esc(x.sub[LANG]||x.sub.ru)+' · ':''}${dt(x)}</span></span></button>`;
+    return `<div class="section-title nw-head"><h2>${T('glTitle')}</h2><span class="hint">${T('glHint')}</span></div>
+      <div class="nw-wrap gl-wrap"><button type="button" class="nw-arr nw-prev" aria-label="‹" onclick="glScroll(this,-1)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="nw-row" onscroll="glArrows(this)"><div class="nw-track">${bdays().map(bdCard).join('')}${G.items.map((x,i)=>x.hero?'':card(x,i)).join('')}</div></div>
+      <button type="button" class="nw-arr nw-next" aria-label="›" onclick="glScroll(this,1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+  }
+  window.glScroll=(btn,dir)=>{ const row=btn.parentNode.querySelector('.nw-row'); if(row._freeze) row._freeze(); row.scrollBy({left:dir*Math.max(260,row.clientWidth*0.85),behavior:'smooth'}); };
+  window.glArrows=row=>{ const w=row.parentNode, max=row.scrollWidth-row.clientWidth-4;
+    if(w.classList.contains('nw-anim')){ w.querySelector('.nw-prev').hidden=false; w.querySelector('.nw-next').hidden=false; w.classList.remove('at-start','at-end'); return; }
+    w.querySelector('.nw-prev').hidden=row.scrollLeft<=4; w.querySelector('.nw-next').hidden=row.scrollLeft>=max;
+    w.classList.toggle('at-start',row.scrollLeft<=4); w.classList.toggle('at-end',row.scrollLeft>=max); };
+  // Движение карусели вместе с видео (16.11.2026): пока играет видео i, лента плавно едет от карточки i к карточке i+1
+  // и приходит к ней ровно к концу ролика; после последнего — плавный возврат к первому видео.
+  // Двигаем transform у .nw-track (видеокарта, без «дрожания» на iPhone). Касание / колёсико / стрелки — лента
+  // переходит на обычную прокрутку рукой, через 8 с без касаний плавно возвращается к играющему видео.
+  function follow(box,row){
+    const tr=row.querySelector('.nw-track'); if(!tr||!box._glState) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards=[...tr.children], st=box._glState;
+    let manual=false, idle=0, raf=0, x=0, lastCur=-1;
+    const maxX=()=>Math.max(0,tr.scrollWidth-row.clientWidth);
+    const pos=el=>Math.min(maxX(),Math.max(0,el.offsetLeft+el.offsetWidth/2-row.clientWidth/2));
+    const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const glide=(ms)=>{ tr.style.transition=`transform ${ms}ms cubic-bezier(.45,0,.25,1)`; clearTimeout(glide.t); glide.t=setTimeout(()=>tr.style.transition='',ms+30); };
+    const target=()=>{ const v=st.vids[st.cur], card=v.closest('.gl-card'), nx=st.vids[st.cur+1];
+      const a=pos(card), b=nx?pos(nx.closest('.gl-card')):a, p=(v.duration>0)?Math.min(1,v.currentTime/v.duration):0;
+      return a+(b-a)*ease(p); };
+    // кадр анимации только пока галерея на экране и идёт видео — иначе цикл останавливается (не грузит телефон)
+    const live=()=>box.isConnected&&!manual&&st.on&&!document.hidden;
+    const frame=()=>{ if(!live()){ raf=0; return; } raf=requestAnimationFrame(frame);
+      if(st.cur!==lastCur){ if(lastCur>=0&&st.cur<lastCur) glide(1400); lastCur=st.cur; }
+      if(maxX()<20){ tr.style.transform=''; return; }
+      x=target(); tr.style.transform=`translate3d(${-x.toFixed(2)}px,0,0)`; };
+    const auto=()=>{ manual=false; row.parentNode.classList.add('nw-anim'); setTimeout(()=>st.kick&&st.kick(),0);
+      const s=row.scrollLeft; tr.style.transition=''; tr.style.transform=`translate3d(${-s}px,0,0)`; row.scrollLeft=0; void tr.offsetWidth;
+      glide(1100); lastCur=st.cur; glArrows(row); };
+    const freeze=()=>{ clearTimeout(idle); idle=setTimeout(auto,8000); if(manual) return; manual=true;
+      const m=new DOMMatrixReadOnly(getComputedStyle(tr).transform), cx=-m.m41;
+      tr.style.transition=''; tr.style.transform=''; row.parentNode.classList.remove('nw-anim'); row.scrollLeft=cx; glArrows(row); };
+    row._freeze=freeze; st.kick=()=>{ if(!raf&&live()) raf=requestAnimationFrame(frame); };
+    ['touchstart','wheel','pointerdown'].forEach(ev=>row.addEventListener(ev,freeze,{passive:true}));
+    window.addEventListener('resize',()=>{ if(!manual){ tr.style.transition=''; } });
+    row.parentNode.classList.add('nw-anim'); glArrows(row); frame();
+  }
+  // видео в карточках — по очереди, без звука: одно закончилось — начинается следующее, после последнего снова первое.
+  // Пока галерея не видна на экране (или открыт просмотр на весь экран) — пауза.
+  function watchVideos(box){
+    const vids=[...box.querySelectorAll('.gl-card video')]; if(!vids.length) return;
+    let cur=0, seen=true; const st={vids,cur:0}; box._glState=st;
+    const cn=navigator.connection||{}, lite=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'');
+    const busy=()=>!G.ready||lite||!seen||document.hidden||document.querySelector('.gl-box');
+    const play=i=>{ cur=(i+vids.length)%vids.length; st.cur=cur;
+      vids.forEach((v,k)=>{ const on=k===cur; v.closest('.gl-card').classList.toggle('gl-on',on); if(!on&&!v.paused) v.pause(); });
+      const v=vids[cur]; st.on=!busy(); if(!st.on) return; if(v.preload==='none') v.preload='auto'; v.play().catch(()=>{}); st.kick&&st.kick(); };
+    vids.forEach((v,k)=>v.addEventListener('ended',()=>{ v.currentTime=0; play(k+1); }));
+    box._glResume=()=>play(cur); box._glPause=()=>{ st.on=false; vids.forEach(v=>v.pause()); };
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(e=>{ seen=e.isIntersecting; seen?play(cur):box._glPause(); }),{threshold:.2}).observe(box);
+    }
+    if(!G.vis){ G.vis=1; document.addEventListener('visibilitychange',()=>{ const b=document.querySelector('.gallery-sec'); if(!b||!b._glPause) return; document.hidden?b._glPause():b._glResume(); }); }
+    if(!G.ready&&!G.wait){ G.wait=1; const go=()=>setTimeout(()=>{ G.ready=1; const b=document.querySelector('.gallery-sec'); b&&b._glResume&&b._glResume(); },2500);
+      document.readyState==='complete'?go():addEventListener('load',go,{once:true}); }
+    play(0);
+  }
+  // просмотр на весь экран
+  window.glOpen=i=>{
+    const x=G.items&&G.items[i]; if(!x) return;
+    const row=document.querySelector('.gl-wrap .nw-row'); if(row&&row._freeze) row._freeze();
+    const sec=document.querySelector('.gallery-sec'); if(sec&&sec._glPause) sec._glPause();
+    const n=G.items.length, d=document.createElement('div'); d.className='gl-box';
+    d.innerHTML=`<div class="gl-stage">${x.type==='video'?`<video src="${esc(x.src)}" poster="${esc(x.thumb||'')}" controls autoplay playsinline></video>`:`<img src="${esc(x.src)}" alt="${ttl(x)}">`}
+      <div class="gl-cap"><b>${ttl(x)}</b>${x.sub?' · '+esc(x.sub[LANG]||x.sub.ru):''}${dt(x)?' · '+dt(x):''} <span>${i+1} / ${n}</span></div></div>
+      <button type="button" class="gl-x" aria-label="${T('glClose')}">×</button>
+      ${n>1?`<button type="button" class="gl-nav gl-l" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gl-nav gl-r" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`;
+    const close=()=>{ d.remove(); document.removeEventListener('keydown',key); document.body.style.overflow=''; const sec=document.querySelector('.gallery-sec'); if(sec&&sec._glResume&&!document.querySelector('.gl-box')) setTimeout(()=>sec._glResume(),0); };
+    const go=k=>{ close(); glOpen((i+k+n)%n); };
+    const key=e=>{ if(e.key==='Escape') close(); else if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1); };
+    d.addEventListener('click',e=>{ if(e.target===d||e.target.classList.contains('gl-stage')) close(); });
+    d.querySelector('.gl-x').onclick=close;
+    if(n>1){ d.querySelector('.gl-l').onclick=()=>go(-1); d.querySelector('.gl-r').onclick=()=>go(1); }
+    // свайп влево / вправо на телефоне
+    let sx=null; d.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+    d.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60&&n>1&&!(e.target.tagName==='VIDEO'&&Math.abs(dx)<120)) go(dx<0?1:-1); },{passive:true});
+    document.addEventListener('keydown',key); document.body.style.overflow='hidden'; document.body.appendChild(d);
+  };
+  const np=()=>Object.keys(S.players||{}).length+'/'+(S.games||[]).length;
+  function isHome(){ const h=(location.hash||'').slice(1), page=h.split('-')[0], FR=window.FEATURE_ROUTES||{}; return !page||page==='rating'||(!['player','game','games'].includes(page)&&!FR[page]); }
+  function draw(){
+    if(!fetchBd()) setTimeout(()=>{ if(fetchBd()) draw(); },1500);
+    const a=document.getElementById('app'); if(!a||!isHome()||!S.league) return;
+    const ld=a.querySelector(':scope > .loading'); if(ld) ld.remove(); // 25.11.2026: иначе «…» уезжает вниз под фото команды — большой сдвиг страницы на телефоне
+    let box=a.querySelector('.gallery-sec'); const h=G.items?block():`<div class="gl-skel"></div>`; if(!h){ if(box) box.remove(); return; }
+    if(!box){ box=document.createElement('div'); box.className='gallery-sec'; a.prepend(box); }
+    box.innerHTML=h;
+    let hb=a.querySelector('.gl-hero-box'); const hh=hero();
+    if(hh){ if(!hb){ hb=document.createElement('div'); hb.className='gl-hero-box'; a.prepend(hb); } if(hb.dataset.l!==LANG+np()){ hb.innerHTML=hh; hb.dataset.l=LANG+np(); } } else if(hb) hb.remove();
+    const row=box.querySelector('.nw-row'); if(!row) return;
+    watchVideos(box);
+    if(row){ requestAnimationFrame(()=>glArrows(row)); follow(box,row); }
+  }
+  load();
+  const _route=route; route=function(){ _route(); if(isHome()){ load(); draw(); } };
+})();
+;
+/* ==== scoresheet.js ==== */
+/* «Бланк → Excel» (01.12.2026) — для Сергея Молчанова и админа.
+   1) фото бумажного бланка → Edge Function scoresheet (Claude) → клетки «игрок × иннинг» (1B, F7, K, e6, пробежка, RBI);
+   2) сетка для проверки: любая клетка правится нажатием, статистика пересчитывается сама (считает сайт, не ИИ);
+   3) Excel в его формате: берём его текущий Stat.xlsx, добавляем лист игры (например 22-Nov-26) сразу после Total
+      и прибавляем цифры в Total; новые игроки — новой строкой. Оформление и формулы (AVG/OBP/SLG/OPS) — как у него.
+   Черновик, имена «бланк → Excel» и последний файл хранятся в браузере (localStorage). */
+(function(){
+  const ALLOWED=['sergey-molchanov'];
+  const COLS=['G','AB','R','H','2B','3B','HR','RBI','BB','SAC','E','SO'];   // B..M; H — только синглы, как у Сергея
+  const RES=['1B','2B','3B','HR','BB','SAC','E','FC','K','OUT'];
+  const L={
+    ru:{ssNav:'Бланк → Excel',ssEyebrow:'Статистика',ssTitle:'Бланк → Excel',ssLead:'Сфотографируйте бланк после игры — сайт перепишет клетки, посчитает статистику и соберёт Excel в вашем формате. Проверьте сетку и поправьте, если что-то распознано неверно.',
+      ssStep1:'1. Фото бланка',ssPhoto:'📷 Сфотографировать или выбрать фото',ssDate:'Дата игры',ssBusy:'Распознаю бланк… это занимает около 30–60 секунд',ssDone:'Готово! Проверьте клетки ниже — жёлтые ИИ прочитал неуверенно.',
+      ssStep2:'2. Проверьте клетки',ssHint:'Нажмите на клетку, чтобы исправить. ● — пробежка, | — RBI.',ssPlayer:'Игрок на бланке',ssXl:'Имя в Excel',ssAddP:'+ игрок',ssAddI:'+ иннинг',ssClear:'Очистить',ssClearQ:'Очистить сетку?',ssDelP:'Удалить игрока?',
+      ssStep3:'3. Статистика игры',ssStep4:'4. Excel',ssBase:'Ваш файл Stat.xlsx',ssBaseNone:'Загрузите ваш текущий Stat.xlsx — сайт добавит в него лист этой игры и обновит Total. Дальше сайт запомнит новый файл сам.',ssBaseHas:(n,d)=>`Текущий файл: <b>${n}</b> (обновлён ${d})`,ssUpload:'Загрузить Stat.xlsx',ssReplace:'Заменить файл',
+      ssMake:'⬇ Скачать Excel',ssMade:'Файл готов. Он же сохранён здесь как текущий — в следующий раз загружать не нужно.',ssExists:n=>`Лист «${n}» уже есть в файле — эта игра уже добавлена. Поменяйте дату или удалите лист в Excel.`,ssNoRows:'Сначала заполните сетку.',
+      ssEdit:'Клетка',ssInn:'иннинг',ssRun:'Добежал до дома (пробежка)',ssRbi:'RBI',ssNone:'Пусто',ssSave:'Сохранить',ssSeen:'ИИ увидел:',
+      ssErr:{forbidden:'Эта функция доступна только Сергею и админу.',limit:'Лимит на сегодня исчерпан (20 фото). Попробуйте завтра.',no_key:'Распознавание ещё не настроено: админ должен добавить ключ ANTHROPIC_API_KEY в Supabase.',nofn:'Распознавание ещё не подключено (Edge Function scoresheet). Напишите админу.',bad_image:'Не получилось прочитать фото. Попробуйте другое.',ai:'ИИ сейчас недоступен. Попробуйте через минуту.',parse:'ИИ ответил непонятно. Попробуйте ещё раз или сделайте фото ровнее.',def:'Не получилось распознать. Попробуйте ещё раз.'},
+      ssOnly:'Эта страница — для ведущего статистику.',ssLogin:'Войдите, чтобы открыть страницу.',ssXlErr:'Не получилось прочитать Excel. Это точно файл .xlsx?',ssTip:'Совет: снимайте прямо на сайте камерой телефона, сверху и при хорошем свете, чтобы бланк был целиком и ровно. Фото, пересланные через WhatsApp, сжаты — мелкие кружки 1B/2B/3B на них не видны.'},
+    az:{ssNav:'Blank → Excel',ssEyebrow:'Statistika',ssTitle:'Blank → Excel',ssLead:'Oyundan sonra blankın şəklini çəkin — sayt xanaları köçürəcək, statistikanı hesablayacaq və Excel-i sizin formatda hazırlayacaq. Şəbəkəni yoxlayın və səhv varsa düzəldin.',
+      ssStep1:'1. Blankın şəkli',ssPhoto:'📷 Şəkil çək və ya seç',ssDate:'Oyunun tarixi',ssBusy:'Blank oxunur… təxminən 30–60 saniyə',ssDone:'Hazırdır! Aşağıdakı xanaları yoxlayın — sarılar şübhəlidir.',
+      ssStep2:'2. Xanaları yoxlayın',ssHint:'Düzəltmək üçün xanaya basın. ● — ran, | — RBI.',ssPlayer:'Blankda oyunçu',ssXl:'Excel-də ad',ssAddP:'+ oyunçu',ssAddI:'+ inninq',ssClear:'Təmizlə',ssClearQ:'Şəbəkə təmizlənsin?',ssDelP:'Oyunçu silinsin?',
+      ssStep3:'3. Oyunun statistikası',ssStep4:'4. Excel',ssBase:'Sizin Stat.xlsx faylınız',ssBaseNone:'Cari Stat.xlsx faylınızı yükləyin — sayt ona bu oyunun vərəqini əlavə edəcək və Total-ı yeniləyəcək. Sonra yeni faylı özü yadda saxlayacaq.',ssBaseHas:(n,d)=>`Cari fayl: <b>${n}</b> (${d} yenilənib)`,ssUpload:'Stat.xlsx yüklə',ssReplace:'Faylı dəyiş',
+      ssMake:'⬇ Excel-i yüklə',ssMade:'Fayl hazırdır. O, burada cari fayl kimi saxlanıldı — növbəti dəfə yükləmək lazım deyil.',ssExists:n=>`«${n}» vərəqi faylda artıq var — bu oyun artıq əlavə olunub. Tarixi dəyişin və ya vərəqi Excel-də silin.`,ssNoRows:'Əvvəlcə şəbəkəni doldurun.',
+      ssEdit:'Xana',ssInn:'inninq',ssRun:'Evə çatdı (ran)',ssRbi:'RBI',ssNone:'Boş',ssSave:'Yadda saxla',ssSeen:'Süni intellekt gördü:',
+      ssErr:{forbidden:'Bu funksiya yalnız Sergey və admin üçündür.',limit:'Bugünkü limit bitib (20 şəkil). Sabah yoxlayın.',no_key:'Tanıma hələ qurulmayıb: admin Supabase-ə ANTHROPIC_API_KEY əlavə etməlidir.',nofn:'Tanıma hələ qoşulmayıb (Edge Function scoresheet). Adminə yazın.',bad_image:'Şəkli oxumaq alınmadı. Başqasını yoxlayın.',ai:'Süni intellekt hazırda əlçatan deyil. Bir dəqiqədən sonra yoxlayın.',parse:'Cavab aydın deyil. Yenidən cəhd edin və ya şəkli düz çəkin.',def:'Tanımaq alınmadı. Yenidən cəhd edin.'},
+      ssOnly:'Bu səhifə statistikanı aparan üçündür.',ssLogin:'Səhifəni açmaq üçün daxil olun.',ssXlErr:'Excel-i oxumaq alınmadı. Bu .xlsx faylıdır?',ssTip:'Məsləhət: birbaşa saytda telefon kamerası ilə, yuxarıdan və yaxşı işıqda çəkin. WhatsApp ilə göndərilən şəkillər sıxılır — kiçik 1B/2B/3B dairələri görünmür.'},
+    en:{ssNav:'Scoresheet → Excel',ssEyebrow:'Stats',ssTitle:'Scoresheet → Excel',ssLead:'Take a photo of the scoresheet after the game — the site transcribes the cells, computes the stats and builds the Excel in your format. Check the grid and fix anything misread.',
+      ssStep1:'1. Scoresheet photo',ssPhoto:'📷 Take or choose a photo',ssDate:'Game date',ssBusy:'Reading the scoresheet… about 30–60 seconds',ssDone:'Done! Check the cells below — yellow ones are uncertain.',
+      ssStep2:'2. Check the cells',ssHint:'Tap a cell to fix it. ● — run, | — RBI.',ssPlayer:'Player on sheet',ssXl:'Name in Excel',ssAddP:'+ player',ssAddI:'+ inning',ssClear:'Clear',ssClearQ:'Clear the grid?',ssDelP:'Remove player?',
+      ssStep3:'3. Game stats',ssStep4:'4. Excel',ssBase:'Your Stat.xlsx',ssBaseNone:'Upload your current Stat.xlsx — the site adds this game\'s sheet and updates Total. Afterwards it remembers the new file.',ssBaseHas:(n,d)=>`Current file: <b>${n}</b> (updated ${d})`,ssUpload:'Upload Stat.xlsx',ssReplace:'Replace file',
+      ssMake:'⬇ Download Excel',ssMade:'The file is ready and saved here as the current one — no need to upload it next time.',ssExists:n=>`Sheet “${n}” already exists — this game was already added. Change the date or delete the sheet in Excel.`,ssNoRows:'Fill in the grid first.',
+      ssEdit:'Cell',ssInn:'inning',ssRun:'Scored a run',ssRbi:'RBI',ssNone:'Empty',ssSave:'Save',ssSeen:'AI saw:',
+      ssErr:{forbidden:'This tool is only for Sergey and the admin.',limit:'Daily limit reached (20 photos). Try tomorrow.',no_key:'Recognition is not set up: the admin must add ANTHROPIC_API_KEY in Supabase.',nofn:'Recognition is not connected yet (Edge Function scoresheet). Message the admin.',bad_image:'Could not read the photo. Try another one.',ai:'The AI is unavailable right now. Try again in a minute.',parse:'The AI answer was unclear. Try again or take a straighter photo.',def:'Recognition failed. Try again.'},
+      ssOnly:'This page is for the stats keeper.',ssLogin:'Sign in to open this page.',ssXlErr:'Could not read the Excel. Is it an .xlsx file?',ssTip:'Tip: shoot right here with the phone camera, from above in good light. Photos forwarded via WhatsApp are compressed and the small 1B/2B/3B circles get lost.'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+
+  const ctx=()=>CL.ctx(), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}};
+  function can(){ try{ const c=ctx(); return !!c.C.user&&(c.isAdmin()||ALLOWED.includes((c.C.profile||{}).player_id)); }catch(e){ return false; } }
+  window.SHEET_OK=can;
+
+  const lastSunday=()=>{ const d=new Date(); d.setDate(d.getDate()-((d.getDay()+7)%7)); return d.toISOString().slice(0,10); };
+  let D=ls.get('sb.sheet.draft',null)||{date:lastSunday(),innings:9,players:[]};
+  const NAMES=ls.get('sb.sheet.names',{});
+  const save=()=>ls.set('sb.sheet.draft',D);
+
+  /* ---------- статистика из клеток ---------- */
+  function stat(p){
+    const s={G:1,AB:0,R:0,H:0,'2B':0,'3B':0,HR:0,RBI:0,BB:0,SAC:0,E:0,SO:0};
+    for(const c of Object.values(p.cells||{})){ if(!c||!c.res) continue;
+      if(['1B','2B','3B','HR','E','FC','K','OUT'].includes(c.res)) s.AB++;
+      if(c.res==='1B') s.H++; else if(c.res==='2B'||c.res==='3B'||c.res==='HR') s[c.res]++;
+      else if(c.res==='BB') s.BB++; else if(c.res==='SAC') s.SAC++; else if(c.res==='E') s.E++; else if(c.res==='K') s.SO++;
+      if(c.run) s.R++; s.RBI+=(+c.rbi||0); }
+    return s;
+  }
+  const rate=(a,b)=>b?Math.round(a/b*1000)/1000:0;
+  function rates(s){ const h=s.H+s['2B']+s['3B']+s.HR, avg=rate(h,s.AB), obp=rate(h+s.BB+s.E,s.AB+s.BB+s.SAC+s.E), slg=rate(s.H+2*s['2B']+3*s['3B']+4*s.HR,s.AB);
+    return {AVG:avg,OBP:obp,SLG:slg,OPS:Math.round((obp+slg)*1000)/1000}; }
+  const f3=v=>v.toFixed(3).replace('.',',');
+
+  /* ---------- страница ---------- */
+  function page(){
+    const c=ctx(); c.C.page='sheet';
+    if(!c.C.ready&&!c.C.failed){ app().innerHTML='<div class="loading">…</div>'; return; }
+    if(!c.C.user){ app().innerHTML=`<div class="card empty"><h2>${T('ssTitle')}</h2><p>${T('ssLogin')}</p><button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button></div>`; return; }
+    if(!can()){ app().innerHTML=`<div class="card empty"><h2>${T('ssTitle')}</h2><p>${T('ssOnly')}</p></div>`; return; }
+    const base=ls.get('sb.sheet.xlsx',null);
+    app().innerHTML=`<div class="pagehead"><span class="eyebrow">${T('ssEyebrow')}</span><h1>${T('ssTitle')}</h1><p class="muted">${T('ssLead')}</p></div>
+      <div class="card ss-card"><h3>${T('ssStep1')}</h3>
+        <div class="ss-row"><label class="btn pri ss-photo"><input type="file" accept="image/*" hidden onchange="SHEET.photo(this)">${T('ssPhoto')}</label>
+          <label class="ss-date">${T('ssDate')} <input type="date" value="${esc(D.date)}" onchange="SHEET.date(this.value)"></label></div>
+        <div class="ss-st" id="ss-st"><span class="muted">${T('ssTip')}</span></div></div>
+      <div class="card ss-card"><div class="ss-h"><h3>${T('ssStep2')}</h3><div class="ss-tools"><button class="btn sm" onclick="SHEET.addP()">${T('ssAddP')}</button><button class="btn sm" onclick="SHEET.addI()">${T('ssAddI')}</button>${D.players.length?`<button class="btn sm" onclick="SHEET.clear()">${T('ssClear')}</button>`:''}</div></div>
+        <p class="muted ss-hint">${T('ssHint')}</p><div class="ss-scroll" id="ss-grid">${grid()}</div></div>
+      <div class="card ss-card"><h3>${T('ssStep3')}</h3><div class="ss-scroll" id="ss-sum">${summary()}</div></div>
+      <div class="card ss-card"><h3>${T('ssStep4')}</h3>
+        <p class="ss-base">${base?T('ssBaseHas')(esc(base.name),new Date(base.at).toLocaleDateString()):T('ssBaseNone')}</p>
+        <div class="ss-row"><label class="btn sm"><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden onchange="SHEET.base(this)">${T(base?'ssReplace':'ssUpload')}</label>
+          <button class="btn pri" onclick="SHEET.make()" ${base?'':'disabled'}>${T('ssMake')}</button></div>
+        <div class="ss-st" id="ss-xl"></div></div>`;
+    names();
+  }
+  function cellHTML(p,pi,i){
+    const c=(p.cells||{})[i]; const k=c&&c.res;
+    const cls=!k?'':['1B','2B','3B','HR'].includes(k)?'hit':k==='BB'||k==='SAC'?'bb':k==='E'||k==='FC'?'fc':'out';
+    return `<button class="ss-c ${cls}${c&&c.unsure?' uns':''}" onclick="SHEET.edit(${pi},${i})" title="${esc(c&&c.txt||'')}">${k?`<b>${esc(k)}</b>${c.run?'<i class="ss-run">●</i>':''}${c.rbi?`<i class="ss-rbi">${'|'.repeat(Math.min(4,c.rbi))}</i>`:''}`:''}</button>`;
+  }
+  function grid(){
+    let h=`<table class="ss-g"><thead><tr><th class="ss-n">${T('ssPlayer')}</th><th class="ss-x">${T('ssXl')}</th>${Array.from({length:D.innings},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>`;
+    D.players.forEach((p,pi)=>{ h+=`<tr><td class="ss-n"><input value="${esc(p.name)}" onchange="SHEET.pn(${pi},this.value)"><button class="ss-del" onclick="SHEET.delP(${pi})" aria-label="×">×</button></td>
+      <td class="ss-x"><input list="ss-names" value="${esc(p.xl||'')}" onchange="SHEET.px(${pi},this.value)"></td>${Array.from({length:D.innings},(_,i)=>`<td>${cellHTML(p,pi,i+1)}</td>`).join('')}</tr>`; });
+    return h+'</tbody></table><datalist id="ss-names"></datalist>';
+  }
+  function summary(){
+    if(!D.players.length) return `<p class="muted">—</p>`;
+    let h=`<table class="ss-s"><thead><tr><th>Player</th>${COLS.map(k=>`<th>${k}</th>`).join('')}<th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th></tr></thead><tbody>`;
+    for(const p of D.players){ const s=stat(p), r=rates(s); h+=`<tr><td>${esc(p.xl||p.name)}</td>${COLS.map(k=>`<td>${s[k]||''}</td>`).join('')}<td>${f3(r.AVG)}</td><td>${f3(r.OBP)}</td><td>${f3(r.SLG)}</td><td>${f3(r.OPS)}</td></tr>`; }
+    return h+'</tbody></table>';
+  }
+  function redraw(){ const g=document.getElementById('ss-grid'), s=document.getElementById('ss-sum'); if(g) g.innerHTML=grid(); if(s) s.innerHTML=summary(); names(); save(); }
+  async function names(){ const dl=document.getElementById('ss-names'); if(!dl) return; const list=await totalNames(); dl.innerHTML=list.map(n=>`<option value="${esc(n)}">`).join(''); }
+  const st=(id,html,cls)=>{ const e=document.getElementById(id); if(e){ e.className='ss-st'+(cls?' '+cls:''); e.innerHTML=html; } };
+
+  /* ---------- редактор клетки ---------- */
+  function edit(pi,inn){
+    const p=D.players[pi]; if(!p) return; const c=Object.assign({res:'',run:false,rbi:0},(p.cells||{})[inn]||{});
+    const {openModal,sheetHead}=ctx();
+    openModal(sheetHead(`${esc(p.xl||p.name)} · ${inn} ${T('ssInn')}`)+`<form class="cl-form ss-ed" onsubmit="return SHEET.put(event,${pi},${inn})">
+      ${c.txt?`<p class="muted">${T('ssSeen')} <b>${esc(c.txt)}</b></p>`:''}
+      <div class="ss-chips">${['',...RES].map(r=>`<label><input type="radio" name="res" value="${r}" ${c.res===r?'checked':''}><span>${r||T('ssNone')}</span></label>`).join('')}</div>
+      <label class="ss-chk"><input type="checkbox" name="run" ${c.run?'checked':''}> ${T('ssRun')}</label>
+      <label class="ss-rbiin">${T('ssRbi')} <input type="number" name="rbi" min="0" max="4" value="${+c.rbi||0}"></label>
+      <button class="btn pri big" type="submit">${T('ssSave')}</button></form>`);
+  }
+  function put(ev,pi,inn){
+    ev.preventDefault(); const f=ev.target, p=D.players[pi]; p.cells=p.cells||{};
+    const res=(f.querySelector('input[name=res]:checked')||{}).value||'';
+    if(!res) delete p.cells[inn]; else p.cells[inn]={...(p.cells[inn]||{}),res,run:f.run.checked,rbi:Math.max(0,Math.min(4,+f.rbi.value||0)),unsure:false};
+    ctx().closeModal(); redraw(); return false;
+  }
+
+  /* ---------- распознавание ---------- */
+  // обзор всего бланка + 4 увеличенные четверти (с перекрытием) — ИИ уменьшает каждую картинку примерно до 1568 px,
+  // и на целом бланке мелкие подписи «1B 2B 3B HR SAC BB» с кружками не читаются (01.12.2026)
+  async function shrink(file){
+    let img; try{ img=await createImageBitmap(file,{imageOrientation:'from-image'}); }
+    catch(e){ img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=URL.createObjectURL(file); }); }
+    const W=img.width||img.naturalWidth, H=img.height||img.naturalHeight, MAX=1568;
+    const cut=(x,y,w,h,up)=>{ const k=up?MAX/Math.max(w,h):Math.min(1,MAX/Math.max(w,h)), cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+      const c=cv.getContext('2d'); c.imageSmoothingQuality='high'; c.drawImage(img,x,y,w,h,0,0,cv.width,cv.height); return {data:cv.toDataURL('image/jpeg',.9).split(',')[1],mime:'image/jpeg'}; };
+    const out=[cut(0,0,W,H)];
+    // четверти отправляем всегда; маленькие фото (например из WhatsApp) увеличиваем — ИИ видит кружки крупнее
+    const cw=Math.round(W*.56), ch=Math.round(H*.56);
+    for(const [x,y] of [[0,0],[W-cw,0],[0,H-ch],[W-cw,H-ch]]) out.push(cut(x,y,cw,ch,true));
+    return out;
+  }
+  async function photo(inp){
+    const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
+    st('ss-st',`<span class="ss-spin"></span> ${T('ssBusy')}`);
+    try{
+      const images=await shrink(f), {C}=ctx();
+      const {data,error}=await C.sb.functions.invoke('scoresheet',{body:{images}});
+      if(error){ let code='def'; try{ const r=error.context; if(r&&r.status===404) code='nofn'; else { const j=await r.json(); code=j.error||'def'; console.warn('[sheet] server',j); if(j.detail||j.stop) window.__ssDetail=(j.stop||'')+' '+(j.detail||''); } }catch(e){ if(/Failed to send|fetch/i.test(error.message||'')) code='nofn'; } throw Object.assign(new Error(code),{code}); }
+      if(!data||!data.ok||!data.sheet) throw Object.assign(new Error('parse'),{code:'parse'});
+      fill(data.sheet); st('ss-st',T('ssDone'),'ok');
+    }catch(e){ console.warn('[sheet]',e); const E=T('ssErr'); st('ss-st',(E[e.code]||E.def)+(window.__ssDetail?`<br><small class="muted">${esc(window.__ssDetail)}</small>`:''),'err'); window.__ssDetail=''; }
+  }
+  const norm=n=>String(n||'').toLowerCase().replace(/[^a-zа-яёəğıöşüç]/g,'');
+  function guessWith(tn){ const N=tn.map(norm);
+    return n=>{ const k=norm(n); if(!k) return ''; const saved=NAMES[String(n).trim().toLowerCase()]; if(saved) return saved;
+      let i=N.indexOf(k); if(i>=0) return tn[i];
+      const pre=N.map((x,j)=>x.startsWith(k)?j:-1).filter(j=>j>=0); if(pre.length===1) return tn[pre[0]];
+      return String(n).trim(); }; }
+  async function regroup(){ const g=guessWith(await totalNames()); D.players.forEach(p=>{ if(!p.xl||p.xl===p.name.trim()) p.xl=g(p.name); }); save(); }
+  async function fill(sh){
+    const guess=guessWith(await totalNames());
+    D.players=(sh.players||[]).filter(p=>p&&p.name).map(p=>{ const cells={};
+      for(const c of p.cells||[]){ const i=+c.inn; if(!i||!RES.includes(c.res)) continue; cells[i]={res:c.res,run:!!c.run,rbi:Math.max(0,Math.min(4,+c.rbi||0)),txt:String(c.txt||'').slice(0,60),unsure:!!c.unsure}; }
+      const name=String(p.name).trim(); return {name,xl:guess(name),cells}; });
+    D.innings=Math.max(9,+sh.innings||0,...D.players.flatMap(p=>Object.keys(p.cells).map(Number)));
+    page();
+  }
+
+  /* ---------- Excel (JSZip, правка XML его файла) ---------- */
+  const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const b64ToBuf=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)), bufToB64=u=>{ let s=''; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
+  let jszipP=null; const loadZip=()=>jszipP||(jszipP=window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='vendor/jszip.min.js'; s.onload=()=>ok(window.JSZip); s.onerror=no; document.head.appendChild(s); }));
+  const parse=x=>new DOMParser().parseFromString(x,'application/xml'), ser=d=>new XMLSerializer().serializeToString(d);
+  const colIdx=a=>{ let n=0; for(const ch of a.replace(/\d+/g,'')) n=n*26+ch.charCodeAt(0)-64; return n; }, colName=n=>{ let s=''; while(n){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=(n-1-m)/26|0; } return s; };
+  async function openBook(buf){
+    const JSZip=await loadZip(), zip=await JSZip.loadAsync(buf);
+    const wb=parse(await zip.file('xl/workbook.xml').async('string')), rels=parse(await zip.file('xl/_rels/workbook.xml.rels').async('string'));
+    const relT={}; for(const r of rels.getElementsByTagName('Relationship')) relT[r.getAttribute('Id')]=r.getAttribute('Target');
+    const sheets=[...wb.getElementsByTagNameNS(NS,'sheet')].map(s=>({name:s.getAttribute('name'),rid:s.getAttributeNS(RNS,'id')||s.getAttribute('r:id'),el:s})).map(s=>({...s,path:'xl/'+relT[s.rid].replace(/^\/?xl\//,'')}));
+    let ss=[]; const sf=zip.file('xl/sharedStrings.xml');
+    if(sf){ const d=parse(await sf.async('string')); ss=[...d.getElementsByTagNameNS(NS,'si')].map(si=>[...si.getElementsByTagNameNS(NS,'t')].map(t=>t.textContent).join('')); }
+    return {zip,wb,rels,sheets,ss};
+  }
+  function cellText(c,ss){ if(!c) return ''; const t=c.getAttribute('t'), v=c.getElementsByTagNameNS(NS,'v')[0];
+    if(t==='s') return ss[+(v&&v.textContent)]||''; if(t==='inlineStr') return [...c.getElementsByTagNameNS(NS,'t')].map(x=>x.textContent).join(''); return v?v.textContent:''; }
+  const rowsOf=d=>[...d.getElementsByTagNameNS(NS,'row')];
+  const cellOf=(row,ref)=>[...row.getElementsByTagNameNS(NS,'c')].find(c=>c.getAttribute('r')===ref);
+  async function totalNames(){
+    const base=ls.get('sb.sheet.xlsx',null); if(!base) return [];
+    if(totalNames.cache&&totalNames.cache.at===base.at) return totalNames.cache.list;
+    try{ const B=await openBook(b64ToBuf(base.b64)), T0=B.sheets.find(s=>s.name.toLowerCase()==='total')||B.sheets[0];
+      const d=parse(await B.zip.file(T0.path).async('string'));
+      const list=rowsOf(d).slice(1).map(r=>cellText(cellOf(r,'A'+r.getAttribute('r')),B.ss).trim()).filter(Boolean);
+      totalNames.cache={at:base.at,list}; return list; }catch(e){ return []; }
+  }
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const sheetName=iso=>{ const [y,m,d]=iso.split('-').map(Number); return `${d}-${MON[m-1]}-${String(y).slice(2)}`; };
+  const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const FORM=r=>[`ROUND((E${r}+F${r}+G${r}+H${r})/C${r},3)`,`ROUND((SUM(E${r}:H${r})+J${r}+L${r})/(C${r}+J${r}+K${r}+L${r}),3)`,`ROUND(SUM(E${r},F${r}*2,G${r}*3,H${r}*4)/C${r},3)`,`SUM(O${r}:P${r})`];
+
+  async function build(base,rows,name){
+    const B=await openBook(base), {zip,wb,rels,sheets}=B;
+    if(sheets.some(s=>s.name===name)) throw Object.assign(new Error('exists'),{code:'exists'});
+    const tot=sheets.find(s=>s.name.toLowerCase()==='total')||sheets[0], tpl=sheets.find(s=>s!==tot)||tot;
+    // стили берём с листа-образца: заголовок (A1), имя (A2), число (B2), формула (N2)
+    const tplX=await zip.file(tpl.path).async('string'), tplD=parse(tplX), tr=rowsOf(tplD);
+    const sOf=(ref,def)=>{ const r=tr.find(x=>x.getAttribute('r')===ref.replace(/\D/g,'')); const c=r&&cellOf(r,ref); return c&&c.getAttribute('s')||def; };
+    const S={hd:sOf('A1','0'),nm:sOf('A2','0'),num:sOf('B2','0'),fm:sOf('N2','0')};
+    const cols=(tplX.match(/<cols>[\s\S]*?<\/cols>/)||[''])[0], hr=(tplX.match(/<row r="1"[^>]*\sht="([\d.]+)"/)||[])[1]||'18';
+    const HEAD=['Player',...COLS,'AVG','OBP','SLG','OPS'];
+    let sd=`<row r="1" spans="1:17" ht="${hr}" customHeight="1">`+HEAD.map((h,i)=>`<c r="${colName(i+1)}1" s="${S.hd}" t="inlineStr"><is><t>${h}</t></is></c>`).join('')+'</row>';
+    rows.forEach((p,i)=>{ const r=i+2, s=p.s; sd+=`<row r="${r}" spans="1:17"><c r="A${r}" s="${S.nm}" t="inlineStr"><is><t>${xesc(p.xl)}</t></is></c>`+
+      COLS.map((k,j)=>`<c r="${colName(j+2)}${r}" s="${S.num}"${s[k]?`><v>${s[k]}</v></c>`:'/>'}`).join('')+FORM(r).map((f,j)=>`<c r="${colName(j+14)}${r}" s="${S.fm}"><f>${f}</f></c>`).join('')+'</row>'; });
+    const newX=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="${NS}" xmlns:r="${RNS}"><sheetPr><tabColor rgb="FFFF0000"/></sheetPr><dimension ref="A1:Q${rows.length+1}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols}<sheetData>${sd}</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
+    // Total: прибавить цифры; новые игроки — новые строки со стилем строки 2
+    const tX=await zip.file(tot.path).async('string'), tD=parse(tX), sdEl=tD.getElementsByTagNameNS(NS,'sheetData')[0];
+    let trs=rowsOf(tD); const r2=trs.find(x=>x.getAttribute('r')==='2'), st2={};
+    if(r2) for(const c of r2.getElementsByTagNameNS(NS,'c')) st2[colIdx(c.getAttribute('r'))]=c.getAttribute('s');
+    const byName={}; let last=1;
+    for(const r of trs){ const n=+r.getAttribute('r'), nm=cellText(cellOf(r,'A'+n),B.ss).trim(); if(nm&&n>1){ byName[nm.toLowerCase()]=r; last=Math.max(last,n); } }
+    const mk=(tag)=>tD.createElementNS(NS,tag);
+    const setNum=(row,ref,val,s)=>{ let c=cellOf(row,ref); if(!c){ c=mk('c'); c.setAttribute('r',ref); if(s) c.setAttribute('s',s); insertCell(row,c); }
+      c.removeAttribute('t'); while(c.firstChild) c.removeChild(c.firstChild); if(val){ const v=mk('v'); v.textContent=String(val); c.appendChild(v); } };
+    const insertCell=(row,c)=>{ const n=colIdx(c.getAttribute('r')); const after=[...row.getElementsByTagNameNS(NS,'c')].find(x=>colIdx(x.getAttribute('r'))>n); row.insertBefore(c,after||null); };
+    const dropCache=row=>{ for(const c of row.getElementsByTagNameNS(NS,'c')){ if(c.getElementsByTagNameNS(NS,'f')[0]){ const v=c.getElementsByTagNameNS(NS,'v')[0]; if(v) c.removeChild(v); } } };
+    for(const p of rows){
+      let row=byName[p.xl.trim().toLowerCase()];
+      if(row){ const n=row.getAttribute('r'); COLS.forEach((k,j)=>{ const ref=colName(j+2)+n, old=+cellText(cellOf(row,ref),B.ss)||0; setNum(row,ref,old+(p.s[k]||0),st2[j+2]); }); dropCache(row); continue; }
+      last++; const n=String(last); row=trs.find(x=>x.getAttribute('r')===n);
+      if(!row){ row=mk('row'); row.setAttribute('r',n); const after=trs.find(x=>+x.getAttribute('r')>last); sdEl.insertBefore(row,after||null); trs=rowsOf(tD); }
+      while(row.firstChild) row.removeChild(row.firstChild); row.setAttribute('spans','1:17');
+      const a=mk('c'); a.setAttribute('r','A'+n); a.setAttribute('s',st2[1]||S.nm); a.setAttribute('t','inlineStr'); const is=mk('is'), t=mk('t'); t.textContent=p.xl; is.appendChild(t); a.appendChild(is); row.appendChild(a);
+      COLS.forEach((k,j)=>{ const c=mk('c'); c.setAttribute('r',colName(j+2)+n); c.setAttribute('s',st2[j+2]||S.num); if(p.s[k]){ const v=mk('v'); v.textContent=String(p.s[k]); c.appendChild(v); } row.appendChild(c); });
+      FORM(n).forEach((f,j)=>{ const c=mk('c'); c.setAttribute('r',colName(j+14)+n); c.setAttribute('s',st2[j+14]||S.fm); const fe=mk('f'); fe.textContent=f; c.appendChild(fe); row.appendChild(c); });
+      byName[p.xl.trim().toLowerCase()]=row;
+    }
+    const dim=tD.getElementsByTagNameNS(NS,'dimension')[0]; if(dim){ const m=/:([A-Z]+)(\d+)/.exec(dim.getAttribute('ref')||''); const lc=m?Math.max(colIdx(m[1]),17):17, lr=Math.max(m?+m[2]:1,last); dim.setAttribute('ref',`A1:${colName(lc)}${lr}`); }
+    zip.file(tot.path,ser(tD).replace(/ tabSelected="1"/g,''));
+    for(const s of sheets) if(s!==tot){ const x=await zip.file(s.path).async('string'); zip.file(s.path,x.replace(/ tabSelected="1"/g,'')); }
+    // новый лист: файл, связь, тип, место сразу после Total, активная вкладка, пересчёт формул при открытии
+    let k=1; while(zip.file(`xl/worksheets/sheet${k}.xml`)) k++; const path=`xl/worksheets/sheet${k}.xml`; zip.file(path,newX);
+    const R=rels.documentElement, ids=[...rels.getElementsByTagName('Relationship')].map(r=>+(r.getAttribute('Id')||'').replace(/\D/g,'')||0);
+    const rid='rId'+(Math.max(0,...ids)+1), rel=rels.createElementNS(R.namespaceURI,'Relationship');
+    rel.setAttribute('Id',rid); rel.setAttribute('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet'); rel.setAttribute('Target',`worksheets/sheet${k}.xml`); R.appendChild(rel);
+    for(const r of [...rels.getElementsByTagName('Relationship')]) if(/calcChain/.test(r.getAttribute('Type'))) R.removeChild(r);
+    zip.remove('xl/calcChain.xml'); zip.file('xl/_rels/workbook.xml.rels',ser(rels));
+    const ct=parse(await zip.file('[Content_Types].xml').async('string')), CT=ct.documentElement, ov=ct.createElementNS(CT.namespaceURI,'Override');
+    ov.setAttribute('PartName','/'+path); ov.setAttribute('ContentType','application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'); CT.appendChild(ov);
+    for(const o of [...ct.getElementsByTagName('Override')]) if(/calcChain/.test(o.getAttribute('PartName'))) CT.removeChild(o);
+    zip.file('[Content_Types].xml',ser(ct));
+    const sh=wb.createElementNS(NS,'sheet'), maxId=Math.max(0,...sheets.map(s=>+s.el.getAttribute('sheetId')||0));
+    sh.setAttribute('name',name); sh.setAttribute('sheetId',String(maxId+1)); sh.setAttributeNS(RNS,'r:id',rid);
+    tot.el.parentNode.insertBefore(sh,tot.el.nextSibling);
+    const pos=[...wb.getElementsByTagNameNS(NS,'sheet')].indexOf(sh), bv=wb.getElementsByTagNameNS(NS,'workbookView')[0]; if(bv){ bv.setAttribute('activeTab',String(pos)); bv.removeAttribute('firstSheet'); }
+    let cp=wb.getElementsByTagNameNS(NS,'calcPr')[0]; if(!cp){ cp=wb.createElementNS(NS,'calcPr'); const ext=wb.getElementsByTagNameNS(NS,'extLst')[0]; wb.documentElement.insertBefore(cp,ext||null); } cp.setAttribute('fullCalcOnLoad','1');
+    zip.file('xl/workbook.xml',ser(wb));
+    return await zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
+  }
+  async function base(inp){
+    const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
+    try{ const buf=new Uint8Array(await f.arrayBuffer()); await openBook(buf);
+      if(!ls.set('sb.sheet.xlsx',{name:f.name,at:Date.now(),b64:bufToB64(buf)})) throw new Error('storage');
+      totalNames.cache=null; await regroup(); page(); }
+    catch(e){ console.warn('[sheet]',e); st('ss-xl',T('ssXlErr'),'err'); }
+  }
+  async function make(){
+    const b=ls.get('sb.sheet.xlsx',null); if(!b) return;
+    const rows=D.players.filter(p=>Object.keys(p.cells||{}).length).map(p=>({xl:(p.xl||p.name).trim(),s:stat(p)}));
+    if(!rows.length){ st('ss-xl',T('ssNoRows'),'err'); return; }
+    const name=sheetName(D.date);
+    try{
+      const out=await build(b64ToBuf(b.b64),rows,name);
+      D.players.forEach(p=>{ if(p.xl) NAMES[p.name.trim().toLowerCase()]=p.xl.trim(); }); ls.set('sb.sheet.names',NAMES);
+      ls.set('sb.sheet.xlsx.prev',b); ls.set('sb.sheet.xlsx',{name:b.name,at:Date.now(),b64:bufToB64(out)}); totalNames.cache=null;
+      const url=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      const a=document.createElement('a'); a.href=url; a.download=b.name||'Stat.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+      st('ss-xl',T('ssMade'),'ok');
+    }catch(e){ console.warn('[sheet]',e); st('ss-xl',e.code==='exists'?T('ssExists')(name):T('ssXlErr'),'err'); }
+  }
+
+  window.SHEET={photo,edit,put,base,make,
+    date:v=>{ D.date=v||lastSunday(); save(); },
+    pn:(i,v)=>{ D.players[i].name=v; save(); }, px:(i,v)=>{ D.players[i].xl=v; redraw(); },
+    addP:()=>{ D.players.push({name:'',xl:'',cells:{}}); redraw(); }, addI:()=>{ D.innings=Math.min(15,D.innings+1); redraw(); },
+    delP:i=>{ if(confirm(T('ssDelP'))){ D.players.splice(i,1); redraw(); } },
+    clear:()=>{ if(confirm(T('ssClearQ'))){ D={date:lastSunday(),innings:9,players:[]}; save(); page(); } },
+    _build:build,_stat:stat};
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).sheet=page;
+})();
+;
+/* ==== tips.js ==== */
+/* Подсказки к показателям: наведение (или касание на телефоне) на заголовок столбца — короткое пояснение.
+   Тексты терминов берутся из GLOSS (rules.js), плюс свои для «Рейтинг», «Игры», «В-П», «Нап.», «Защ.». */
+(function(){
+const EXTRA={
+ ru:{RAT:'Рейтинг за игру от 3 до 10: старт 6.0 + очки за биту и защиту. В таблице — среднее по играм.',G:'Сыгранные игры',WL:'Победы — поражения команд, за которые играл',
+   OFF:'Очки за нападение (бита). В таблице рейтинга — в среднем за игру, в журнале — за эту игру',DEF:'Очки за защиту. В таблице рейтинга — в среднем за игру, в журнале — за эту игру',POS:'Позиция в защите'},
+ az:{RAT:'Oyun üzrə reytinq 3-dən 10-a: başlanğıc 6.0 + vuruş və müdafiə balları. Cədvəldə — oyunlar üzrə orta.',G:'Oynanan oyunlar',WL:'Oynadığı komandaların qələbə — məğlubiyyətləri',
+   OFF:'Hücum (vuruş) balları. Reytinq cədvəlində — oyun başına orta, jurnalda — bu oyun üçün',DEF:'Müdafiə balları. Reytinq cədvəlində — oyun başına orta, jurnalda — bu oyun üçün',POS:'Müdafiədə mövqe'},
+ en:{RAT:'Game rating from 3 to 10: start 6.0 + points for batting and defense. In the table — the average per game.',G:'Games played',WL:'Wins — losses of the teams he played for',
+   OFF:'Offense (batting) points. In the rating table — average per game, in the game log — for that game',DEF:'Defense points. In the rating table — average per game, in the game log — for that game',POS:'Fielding position'}
+};
+const L=()=>(typeof LANG!=='undefined'&&EXTRA[LANG])?LANG:'en';
+function dict(){
+  const d={}, g=(typeof GLOSS!=='undefined'&&(GLOSS[L()]||GLOSS.en))||{items:[]};
+  for(const [k,v] of g.items){ if(k.includes('/')){ const ks=k.split('/').map(s=>s.trim()), vs=v.split('/').map(s=>s.trim()); ks.forEach((x,i)=>d[x]=vs[i]||v); } else d[k]=v; }
+  const X=EXTRA[L()], t=k=>{try{return T(k)}catch(_){return null}};
+  [[t('rating'),X.RAT],['RAT',X.RAT],[t('G'),X.G],[t('WL'),X.WL],[t('rOffS'),X.OFF],[t('rDefS'),X.DEF],[t('rOff'),X.OFF],[t('rDef'),X.DEF],[t('pos'),X.POS],[t('position'),X.POS]]
+    .forEach(([k,v])=>{ if(k) d[k]=v; });
+  return d;
+}
+const tip=document.createElement('div'); tip.className='stip'; tip.hidden=true;
+const st=document.createElement('style');
+st.textContent=`.stip{position:fixed;z-index:120;max-width:260px;padding:8px 11px;border-radius:9px;background:#f4f6fa;color:#0b1626;font-size:12.5px;line-height:1.4;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;text-transform:none;letter-spacing:0}
+.stip b{display:block;font-weight:800;margin-bottom:2px}
+th.has-tip{text-decoration:underline dotted rgba(143,160,184,.6);text-underline-offset:4px;cursor:help}`;
+document.head.appendChild(st);
+function keyOf(th){ return th.textContent.replace(/[↑↓▲▼]/g,'').trim(); }
+function textFor(th){ const k=keyOf(th); if(!k) return null; const v=dict()[k]; return v?{k,v}:null; }
+function show(th){
+  const x=textFor(th); if(!x){hide();return;}
+  if(!tip.isConnected) document.body.appendChild(tip);
+  tip.innerHTML=`<b>${x.k}</b>${x.v}`; tip.hidden=false;
+  const r=th.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+  let left=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8), top=r.bottom+8;
+  if(top+h>innerHeight-8) top=r.top-h-8;
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+function hide(){ tip.hidden=true; }
+// подчеркнуть заголовки, у которых есть пояснение
+function mark(){ const d=dict(); document.querySelectorAll('table th').forEach(th=>th.classList.toggle('has-tip',!!d[keyOf(th)])); }
+new MutationObserver(()=>{ clearTimeout(mark.t); mark.t=setTimeout(mark,50); }).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('mouseover',e=>{ const th=e.target.closest&&e.target.closest('th.has-tip'); if(th) show(th); else if(!tip.hidden&&!e.target.closest('.stip')) hide(); });
+let tt=null;
+document.addEventListener('touchstart',e=>{ const th=e.target.closest&&e.target.closest('th.has-tip'); if(!th){hide();return;} show(th); clearTimeout(tt); tt=setTimeout(hide,3500); },{passive:true});
+addEventListener('scroll',hide,{passive:true,capture:true});
+})();
+;
