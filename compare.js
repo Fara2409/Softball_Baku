@@ -10,7 +10,7 @@
       cmpSecSum:'Итог',cmpSecCat:'Откуда очки',cmpSecStat:'Статистика',cmpSecChart:'По играм',cmpEmpty:'Выберите двух игроков, чтобы сравнить.',
       cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: разница ${d} за игру.`,cmpEq:'без заметной разницы',cmpWhy:'Больше всего разница здесь:',cmpPerGame:'очков за игру',
       cmpCat:'Категория',cmpStat:'Показатель',cmpBtn:'Сравнить',cmpGames:'игр',cmpNoGames:'нет игр за период',
-      cHits:'Хиты',cOnb:'На базе без хита (BB, ROE, FC, SAC)',cRuns:'Раны и RBI',cOuts:'Ауты на бите, страйк-ауты, ошибки бегуна',cPlays:'Розыгрыши в защите',cErr:'Ошибки в защите',cBonus:'Бонус за позицию',cPitch:'Подача',
+      cHits:'Хиты',cOnb:'На базе без хита (BB, ROE, SAC)',cRuns:'Раны и RBI',cOuts:'Ауты на бите, FC, страйк-ауты, ошибки бегуна',cPlays:'Розыгрыши в защите',cErr:'Ошибки в защите',cBonus:'Бонус за позицию',cPitch:'Подача',
       sPlaysG:'Розыгрышей за игру',sErrG:'Ошибок за игру',sRel:'Надёжность в защите',sRat:'Рейтинг',
       impTitle:'Что улучшить',impHint:'сравнение с топ-5 рейтинга, очки за игру',impNone:'Ни в одной категории не отстаёт от лучших заметно — так держать.',impTop:'Игрок в топ-5 — сравнение с остальными из топ-5.',
       impYou:'у него',impBest:'у лучших',impStrong:'Сильная сторона',impCmp:'Сравнить с лидером',
@@ -21,7 +21,7 @@
       cmpSecSum:'Nəticə',cmpSecCat:'Xallar haradan',cmpSecStat:'Statistika',cmpSecChart:'Oyunlar üzrə',cmpEmpty:'Müqayisə üçün iki oyunçu seçin.',
       cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: fərq oyun başına ${d}.`,cmpEq:'nəzərəçarpan fərq yoxdur',cmpWhy:'Ən böyük fərq buradadır:',cmpPerGame:'xal oyun başına',
       cmpCat:'Kateqoriya',cmpStat:'Göstərici',cmpBtn:'Müqayisə et',cmpGames:'oyun',cmpNoGames:'dövr üzrə oyun yoxdur',
-      cHits:'Hitlər',cOnb:'Hitsiz bazaya (BB, ROE, FC, SAC)',cRuns:'Ranlar və RBI',cOuts:'Vuruşda autlar, strayk-autlar, qaçış səhvləri',cPlays:'Müdafiədə oyunlar',cErr:'Müdafiə səhvləri',cBonus:'Mövqe bonusu',cPitch:'Atış',
+      cHits:'Hitlər',cOnb:'Hitsiz bazaya (BB, ROE, SAC)',cRuns:'Ranlar və RBI',cOuts:'Vuruşda autlar, FC, strayk-autlar, qaçış səhvləri',cPlays:'Müdafiədə oyunlar',cErr:'Müdafiə səhvləri',cBonus:'Mövqe bonusu',cPitch:'Atış',
       sPlaysG:'Oyun başına oyunlar',sErrG:'Oyun başına səhv',sRel:'Müdafiədə etibarlılıq',sRat:'Reytinq',
       impTitle:'Nəyi yaxşılaşdırmalı',impHint:'top-5 reytinqlə müqayisə, oyun başına xal',impNone:'Heç bir kateqoriyada liderlərdən nəzərəçarpacaq geri qalmır — belə davam.',impTop:'Oyunçu top-5-dədir — top-5-in qalanları ilə müqayisə.',
       impYou:'onda',impBest:'liderlərdə',impStrong:'Güclü tərəf',impCmp:'Liderlə müqayisə et',
@@ -32,7 +32,7 @@
       cmpSecSum:'Summary',cmpSecCat:'Where points come from',cmpSecStat:'Stats',cmpSecChart:'By game',cmpEmpty:'Pick two players to compare.',
       cmpDiff:(a,b,d,ra,rb)=>`${a} — ${ra}, ${b} — ${rb}: a gap of ${d} per game.`,cmpEq:'no notable gap',cmpWhy:'The biggest gaps are here:',cmpPerGame:'points per game',
       cmpCat:'Category',cmpStat:'Stat',cmpBtn:'Compare',cmpGames:'games',cmpNoGames:'no games this period',
-      cHits:'Hits',cOnb:'On base without a hit (BB, ROE, FC, SAC)',cRuns:'Runs and RBI',cOuts:'Outs at bat, strikeouts, baserunning errors',cPlays:'Defensive plays',cErr:'Fielding errors',cBonus:'Position bonus',cPitch:'Pitching',
+      cHits:'Hits',cOnb:'On base without a hit (BB, ROE, SAC)',cRuns:'Runs and RBI',cOuts:'Outs at bat, FC, strikeouts, baserunning errors',cPlays:'Defensive plays',cErr:'Fielding errors',cBonus:'Position bonus',cPitch:'Pitching',
       sPlaysG:'Plays per game',sErrG:'Errors per game',sRel:'Fielding reliability',sRat:'Rating',
       impTitle:'What to improve',impHint:'compared with the top 5, points per game',impNone:'Not noticeably behind the best in any category — keep it up.',impTop:'Player is in the top 5 — compared with the rest of the top 5.',
       impYou:'his',impBest:'top 5',impStrong:'Strength',impCmp:'Compare with the leader',
@@ -50,9 +50,9 @@
     const fpo=b.FPO||0,kpo=b.KPO||0,rpo=Math.max(0,(b.PO||0)-fpo-kpo);
     return {
       hits:W['1B']*b['1B']+W['2B']*b['2B']+W['3B']*b['3B']+W.HR*b.HR,
-      onb:W.BB*b.BB+W.ROE*roe+W.FC*fc+W.SAC*(b.SAC||0),
+      onb:W.BB*b.BB+W.ROE*roe+W.SAC*(b.SAC||0),
       runs:W.R*b.R+W.RBI*b.RBI,
-      outs:W.OUT*outs+W.K*b.K+W.BRE*(b.BRE||0),
+      outs:W.OUT*outs+W.FC*fc+W.K*b.K+W.BRE*(b.BRE||0),
       plays:(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)
         +(of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0),
       err:-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)),
