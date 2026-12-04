@@ -7,20 +7,20 @@
   const SMALL=0.05, BIG=0.25;   // |Δ| < 0.05 — без стрелки; 0.05–0.25 — одна; ≥ 0.25 — две
   const L={
     ru:{trUp:'Рейтинг вырос',trDown:'Рейтинг снизился',trWas:'было',trNow:'стало',trGame:d=>`Игра ${d}`,trThis:'рейтинг в игре',trAvgBefore:'среднее до игры',
-      trWhyUp:(r,a)=>`В этой игре рейтинг <b>${r}</b> — выше вашего прежнего среднего <b>${a}</b>, поэтому средний рейтинг вырос.`,
-      trWhyDown:(r,a)=>`В этой игре рейтинг <b>${r}</b> — ниже вашего прежнего среднего <b>${a}</b>, поэтому средний рейтинг снизился.`,
+      trWhyUp:(r,a)=>`В прошлой игре рейтинг <b>${r}</b> — выше вашего прежнего среднего <b>${a}</b>, поэтому средний рейтинг вырос.`,
+      trWhyDown:(r,a)=>`В прошлой игре рейтинг <b>${r}</b> — ниже вашего прежнего среднего <b>${a}</b>, поэтому средний рейтинг снизился.`,
       trOff:'Нападение',trDef:'Защита',trVs:a=>`обычно ${a}`,trBetter:'лучше обычного',trWorse:'хуже обычного',trSame:'как обычно',trWin:'Победа',trLoss:'Поражение',trDraw:'Ничья',
-      trMore:'Подробный разбор игры',trSame0:'Рейтинг почти не изменился',trWhySame:(r,a)=>`В этой игре рейтинг <b>${r}</b> — почти как ваше прежнее среднее <b>${a}</b>, поэтому средний рейтинг остался прежним.`,trTip:'Изменение рейтинга после последней игры — нажмите, чтобы увидеть причины'},
+      trMore:'Подробный разбор игры',trSame0:'Рейтинг почти не изменился',trWhySame:(r,a)=>`В прошлой игре рейтинг <b>${r}</b> — почти как ваше прежнее среднее <b>${a}</b>, поэтому средний рейтинг остался прежним.`,trTip:'Изменение рейтинга после последней игры — нажмите, чтобы увидеть причины'},
     az:{trUp:'Reytinq artdı',trDown:'Reytinq düşdü',trWas:'idi',trNow:'oldu',trGame:d=>`Oyun ${d}`,trThis:'oyunda reytinq',trAvgBefore:'oyundan əvvəl orta',
-      trWhyUp:(r,a)=>`Bu oyunda reytinq <b>${r}</b> — əvvəlki ortanızdan <b>${a}</b> yüksəkdir, ona görə orta reytinq artdı.`,
-      trWhyDown:(r,a)=>`Bu oyunda reytinq <b>${r}</b> — əvvəlki ortanızdan <b>${a}</b> aşağıdır, ona görə orta reytinq düşdü.`,
+      trWhyUp:(r,a)=>`Son oyunda reytinq <b>${r}</b> — əvvəlki ortanızdan <b>${a}</b> yüksəkdir, ona görə orta reytinq artdı.`,
+      trWhyDown:(r,a)=>`Son oyunda reytinq <b>${r}</b> — əvvəlki ortanızdan <b>${a}</b> aşağıdır, ona görə orta reytinq düşdü.`,
       trOff:'Hücum',trDef:'Müdafiə',trVs:a=>`adətən ${a}`,trBetter:'adətdən yaxşı',trWorse:'adətdən zəif',trSame:'adət üzrə',trWin:'Qələbə',trLoss:'Məğlubiyyət',trDraw:'Heç-heçə',
-      trMore:'Oyunun ətraflı təhlili',trSame0:'Reytinq demək olar ki, dəyişmədi',trWhySame:(r,a)=>`Bu oyunda reytinq <b>${r}</b> — əvvəlki ortanıza <b>${a}</b> yaxındır, ona görə orta reytinq dəyişmədi.`,trTip:'Son oyundan sonra reytinqin dəyişməsi — səbəbləri görmək üçün basın'},
+      trMore:'Oyunun ətraflı təhlili',trSame0:'Reytinq demək olar ki, dəyişmədi',trWhySame:(r,a)=>`Son oyunda reytinq <b>${r}</b> — əvvəlki ortanıza <b>${a}</b> yaxındır, ona görə orta reytinq dəyişmədi.`,trTip:'Son oyundan sonra reytinqin dəyişməsi — səbəbləri görmək üçün basın'},
     en:{trUp:'Rating went up',trDown:'Rating went down',trWas:'was',trNow:'now',trGame:d=>`Game ${d}`,trThis:'game rating',trAvgBefore:'average before',
-      trWhyUp:(r,a)=>`In this game the rating was <b>${r}</b> — above the previous average <b>${a}</b>, so the average went up.`,
-      trWhyDown:(r,a)=>`In this game the rating was <b>${r}</b> — below the previous average <b>${a}</b>, so the average went down.`,
+      trWhyUp:(r,a)=>`In the last game the rating was <b>${r}</b> — above the previous average <b>${a}</b>, so the average went up.`,
+      trWhyDown:(r,a)=>`In the last game the rating was <b>${r}</b> — below the previous average <b>${a}</b>, so the average went down.`,
       trOff:'Offense',trDef:'Defense',trVs:a=>`usually ${a}`,trBetter:'better than usual',trWorse:'worse than usual',trSame:'as usual',trWin:'Win',trLoss:'Loss',trDraw:'Draw',
-      trMore:'Full game breakdown',trSame0:'Rating barely changed',trWhySame:(r,a)=>`In this game the rating was <b>${r}</b> — close to the previous average <b>${a}</b>, so the average stayed the same.`,trTip:'Rating change after the last game — tap to see why'}};
+      trMore:'Full game breakdown',trSame0:'Rating barely changed',trWhySame:(r,a)=>`In the last game the rating was <b>${r}</b> — close to the previous average <b>${a}</b>, so the average stayed the same.`,trTip:'Rating change after the last game — tap to see why'}};
   for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
 
   const f2=v=>(Math.round(v*100)/100).toFixed(2), sg=v=>(v>0?'+':v<0?'−':'±')+f2(Math.abs(v));
