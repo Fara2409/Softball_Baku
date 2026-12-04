@@ -605,6 +605,22 @@ drop policy if exists "dues: казначей удаляет" on public.dues;
 create policy "dues: казначей удаляет" on public.dues for delete to authenticated using (public.is_treasurer());
 grant select, insert, delete on public.dues to authenticated;
 
+-- ---------- 6o. Касса (04.12.2026) ----------
+-- Сколько денег в кассе группы: казначей вписывает сумму, каждая правка — новая строка (история). Видят все вошедшие.
+create table if not exists public.treasury_log (
+  id bigint generated always as identity primary key,
+  amount numeric(10,2) not null check (amount >= 0 and amount <= 1000000),
+  note text check (char_length(note) <= 120),
+  created_by uuid default auth.uid() references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+alter table public.treasury_log enable row level security;
+drop policy if exists "treasury: видят вошедшие" on public.treasury_log;
+create policy "treasury: видят вошедшие" on public.treasury_log for select to authenticated using (true);
+drop policy if exists "treasury: пишет казначей" on public.treasury_log;
+create policy "treasury: пишет казначей" on public.treasury_log for insert to authenticated with check (public.is_treasurer());
+grant select, insert on public.treasury_log to authenticated;
+
 -- ---------- 7. Доступ сайта к таблицам ----------
 -- С 30.05.2026 Supabase в новых проектах не открывает таблицы автоматически —
 -- выдаём права явно. Что именно разрешено каждому — решают политики RLS выше.

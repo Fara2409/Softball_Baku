@@ -28,5 +28,14 @@
 .du-y td.y{background:rgba(30,158,90,.14);font-weight:700}
 .du-y .t,.du-y tfoot td{font-weight:800}
 .du-mine-list{display:flex;flex-direction:column;gap:6px}
-.du-mine-list span{text-transform:capitalize}
+.du-mine-list b{display:inline-block}.du-mine-list b::first-letter{text-transform:uppercase}
 @media (max-width:560px){.du-row{grid-template-columns:auto minmax(0,1fr) 18px}.du-mark{grid-row:1;grid-column:3}.du-btns{grid-column:2/4}.du-mon h2{min-width:0;font-size:19px}}
+/* касса */
+.card.du-bank{padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(30,158,90,.10),rgba(31,95,191,.06))}
+.du-bank-t{display:flex;flex-direction:column;gap:2px;flex:1 1 220px}
+.du-bank-l{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.du-bank-v{font-size:30px;line-height:1.1;font-weight:900;color:#16804A}
+.du-bank-u{font-size:13px}
+.du-bank-h{flex-basis:100%;font-size:13.5px}.du-bank-h summary{cursor:pointer;color:var(--muted);font-weight:700}
+.du-bank-h div{padding:4px 0;border-top:1px solid var(--line)}
+.me-card+.du-bank,.me-grid .du-bank{margin-bottom:0}
