@@ -134,7 +134,8 @@
   // «Мои взносы» в профиле игрока (видно только ему самому)
   async function mine(){
     const c=ctx(), pid=c.C.profile&&c.C.profile.player_id; if(!pid) return '';
-    await loadBank(); const kitty=bankHTML(false);
+    // касса пока видна только казначею и админу (04.12.2026); игрокам — позже
+    let kitty=''; if(can()){ await loadBank(); kitty=bankHTML(false); }
     const {data,error}=await c.C.sb.from('dues').select('month,amount').eq('player_id',pid).order('month',{ascending:false}).limit(12);
     if(error) return kitty;
     const by={}; for(const r of data||[]) by[r.month]=(by[r.month]||0)+(+r.amount);
