@@ -581,6 +581,30 @@ drop policy if exists "scoresheet_log: добавить своё" on public.scor
 create policy "scoresheet_log: добавить своё" on public.scoresheet_log for insert to authenticated with check (user_id = auth.uid());
 grant select, insert on public.scoresheet_log to authenticated;
 
+-- ---------- 6n. Взносы (04.12.2026) ----------
+-- Учёт месячных взносов. Записывать/удалять — казначей (Сергей Молчанов) и админ; игрок видит только свои записи.
+create table if not exists public.dues (
+  id bigint generated always as identity primary key,
+  player_id text not null,
+  month date not null check (extract(day from month) = 1),
+  amount numeric(8,2) not null check (amount > 0 and amount <= 1000),
+  created_by uuid default auth.uid() references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create index if not exists dues_month on public.dues(month);
+create or replace function public.is_treasurer() returns boolean language sql stable security definer set search_path = public as $$
+  select public.is_admin() or exists (select 1 from public.profiles where id = auth.uid() and player_id in ('sergey-molchanov'));
+$$;
+alter table public.dues enable row level security;
+drop policy if exists "dues: казначей и свои" on public.dues;
+create policy "dues: казначей и свои" on public.dues for select to authenticated
+  using (public.is_treasurer() or player_id = (select player_id from public.profiles where id = auth.uid()));
+drop policy if exists "dues: казначей добавляет" on public.dues;
+create policy "dues: казначей добавляет" on public.dues for insert to authenticated with check (public.is_treasurer());
+drop policy if exists "dues: казначей удаляет" on public.dues;
+create policy "dues: казначей удаляет" on public.dues for delete to authenticated using (public.is_treasurer());
+grant select, insert, delete on public.dues to authenticated;
+
 -- ---------- 7. Доступ сайта к таблицам ----------
 -- С 30.05.2026 Supabase в новых проектах не открывает таблицы автоматически —
 -- выдаём права явно. Что именно разрешено каждому — решают политики RLS выше.

@@ -1,0 +1,128 @@
+/* «Взносы» (04.12.2026) — учёт месячных взносов для Сергея Молчанова (казначей) и админа.
+   Месяц ◀ ▶, список игроков, оплата одним нажатием (+20 / +30 / своя сумма), отмена ошибочной записи,
+   итог за месяц, текст для WhatsApp в его привычном формате («Пярвиз +20 ➕») и таблица за год.
+   Данные — таблица dues в Supabase (schema.sql 6n): видят и меняют только казначей и админ; игрок видит только свои взносы. */
+(function(){
+  const TREASURERS=['sergey-molchanov'];
+  const L={
+    ru:{duNav:'Взносы',duEyebrow:'Казна',duTitle:'Взносы',duLead:'Отмечайте, кто заплатил за месяц. Нажмите на сумму — запись сохранится сразу. Ошибочную запись можно удалить нажатием на неё.',
+      duPaid:(n,t)=>`Оплатили <b>${n}</b> из ${t}`,duSum:s=>`Собрано <b>${s} ₼</b>`,duSearch:'Поиск игрока',duOnlyDebt:'Только кто не платил',duOther:'Другая сумма',duOtherQ:'Сумма взноса, ₼',duDelQ:(n,a)=>`Удалить запись: ${n} — ${a} ₼?`,
+      duWa:'📋 Текст для WhatsApp',duCopied:'Скопировано — вставьте в WhatsApp',duWaHead:m=>`Взносы за ${m}:`,duWaTotal:(s,n)=>`Итого: ${s} ₼ (${n} чел.)`,duWaDebt:'Ещё не оплатили:',
+      duYear:'Год',duMonth:'Месяц',duTotal:'Итого',duOnly:'Эта страница — для казначея.',duLogin:'Войдите, чтобы открыть страницу.',duOff:'Учёт взносов ещё не включён: админ должен выполнить SQL (раздел 6n).',duErr:'Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.',
+      duAmounts:'Кнопки сумм',duAmountsQ:'Суммы для быстрых кнопок через запятую, ₼',duMine:'Мои взносы',duMineNone:'Пока нет записей о взносах.'},
+    az:{duNav:'Üzvlük haqları',duEyebrow:'Xəzinə',duTitle:'Üzvlük haqları',duLead:'Ay üzrə kimin ödədiyini qeyd edin. Məbləğə basın — qeyd dərhal saxlanılır. Səhv qeydi üzərinə basaraq silmək olar.',
+      duPaid:(n,t)=>`Ödəyib: <b>${n}</b> / ${t}`,duSum:s=>`Toplanıb <b>${s} ₼</b>`,duSearch:'Oyunçu axtar',duOnlyDebt:'Yalnız ödəməyənlər',duOther:'Başqa məbləğ',duOtherQ:'Məbləğ, ₼',duDelQ:(n,a)=>`Qeyd silinsin: ${n} — ${a} ₼?`,
+      duWa:'📋 WhatsApp üçün mətn',duCopied:'Kopyalandı — WhatsApp-a yapışdırın',duWaHead:m=>`${m} üzvlük haqları:`,duWaTotal:(s,n)=>`Cəmi: ${s} ₼ (${n} nəfər)`,duWaDebt:'Hələ ödəməyənlər:',
+      duYear:'İl',duMonth:'Ay',duTotal:'Cəmi',duOnly:'Bu səhifə xəzinədar üçündür.',duLogin:'Səhifəni açmaq üçün daxil olun.',duOff:'Hələ aktiv deyil: admin SQL-i (6n bölməsi) icra etməlidir.',duErr:'Saxlamaq alınmadı. İnterneti yoxlayıb yenidən cəhd edin.',
+      duAmounts:'Məbləğ düymələri',duAmountsQ:'Sürətli düymələr üçün məbləğlər vergüllə, ₼',duMine:'Mənim ödənişlərim',duMineNone:'Hələ ödəniş qeydi yoxdur.'},
+    en:{duNav:'Dues',duEyebrow:'Treasury',duTitle:'Monthly dues',duLead:'Mark who paid for the month. Tap an amount — it is saved at once. Tap a record to delete a mistake.',
+      duPaid:(n,t)=>`Paid: <b>${n}</b> of ${t}`,duSum:s=>`Collected <b>${s} ₼</b>`,duSearch:'Search player',duOnlyDebt:'Only unpaid',duOther:'Other amount',duOtherQ:'Amount, ₼',duDelQ:(n,a)=>`Delete record: ${n} — ${a} ₼?`,
+      duWa:'📋 Text for WhatsApp',duCopied:'Copied — paste it into WhatsApp',duWaHead:m=>`Dues for ${m}:`,duWaTotal:(s,n)=>`Total: ${s} ₼ (${n} players)`,duWaDebt:'Not paid yet:',
+      duYear:'Year',duMonth:'Month',duTotal:'Total',duOnly:'This page is for the treasurer.',duLogin:'Sign in to open this page.',duOff:'Dues are not enabled yet: the admin must run the SQL (section 6n).',duErr:'Could not save. Check the connection and try again.',
+      duAmounts:'Amount buttons',duAmountsQ:'Quick button amounts, comma-separated, ₼',duMine:'My dues',duMineNone:'No dues records yet.'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+
+  const ctx=()=>CL.ctx(), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+  function can(){ try{ const c=ctx(); return !!c.C.user&&(c.isAdmin()||TREASURERS.includes((c.C.profile||{}).player_id)); }catch(e){ return false; } }
+  window.DUES_OK=can;
+
+  const now=new Date(); let M={y:now.getFullYear(),m:now.getMonth()}, view='month', q='', onlyDebt=false;
+  let rows=[], loadedY=null, off=false;
+  const AM=()=>ls.get('sb.dues.amounts',[20,30]);
+  const mKey=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}-01`;
+  const mName=(y,m)=>new Date(y,m,1).toLocaleDateString(LANG==='az'?'az-Latn-AZ':LANG==='en'?'en-GB':'ru-RU',{month:'long',year:'numeric'});
+  const mShort=m=>new Date(2026,m,1).toLocaleDateString(LANG==='az'?'az-Latn-AZ':LANG==='en'?'en-GB':'ru-RU',{month:'short'}).replace('.','');
+  const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
+  const plist=()=>Object.values(S.players||{}).filter(p=>!p.hidden).sort((a,b)=>(first(a)+' '+last(a)).localeCompare(first(b)+' '+last(b),LANG));
+  const pname=p=>(first(p)+' '+last(p)).trim();
+
+  async function load(y,force){
+    if(!force&&loadedY===y) return; const {C}=ctx();
+    const {data,error}=await C.sb.from('dues').select('id,player_id,month,amount,created_at').gte('month',`${y}-01-01`).lte('month',`${y}-12-01`).order('created_at');
+    if(error){ console.warn('[dues]',error); off=/relation|does not exist|schema cache/i.test(error.message||''); rows=[]; loadedY=null; return; }
+    off=false; rows=data||[]; loadedY=y;
+  }
+  const monthRows=()=>rows.filter(r=>r.month===mKey(M.y,M.m));
+  const sumBy=(list)=>{ const o={}; for(const r of list) o[r.player_id]=(o[r.player_id]||0)+(+r.amount); return o; };
+
+  async function page(){
+    const c=ctx(); c.C.page='dues';
+    if(!c.C.ready&&!c.C.failed){ app().innerHTML='<div class="loading">…</div>'; return; }
+    if(!c.C.user){ app().innerHTML=`<div class="card empty"><h2>${T('duTitle')}</h2><p>${T('duLogin')}</p><button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button></div>`; return; }
+    if(!can()){ app().innerHTML=`<div class="card empty"><h2>${T('duTitle')}</h2><p>${T('duOnly')}</p></div>`; return; }
+    await load(M.y); draw();
+  }
+  function draw(){
+    if(location.hash.slice(1)!=='dues') return;
+    const head=`<div class="pagehead"><span class="eyebrow">${T('duEyebrow')}</span><h1>${T('duTitle')}</h1><p class="muted">${T('duLead')}</p></div>`;
+    if(off){ app().innerHTML=head+`<div class="card empty"><p>${T('duOff')}</p></div>`; return; }
+    const tabs=`<div class="du-tabs"><button class="${view==='month'?'on':''}" onclick="DUES.view('month')">${T('duMonth')}</button><button class="${view==='year'?'on':''}" onclick="DUES.view('year')">${T('duYear')}</button></div>`;
+    app().innerHTML=head+tabs+(view==='month'?monthHTML():yearHTML());
+  }
+  function monthHTML(){
+    const mr=monthRows(), by=sumBy(mr), P=plist(), paid=P.filter(p=>by[p.id]).length, total=mr.reduce((a,r)=>a+(+r.amount),0);
+    const k=q.trim().toLowerCase();
+    const list=P.filter(p=>(!k||pname(p).toLowerCase().includes(k)||(p.first+' '+p.last).toLowerCase().includes(k))&&(!onlyDebt||!by[p.id]));
+    const am=AM();
+    return `<div class="card du-card">
+      <div class="du-mon"><button class="btn sm" onclick="DUES.mon(-1)" aria-label="‹">‹</button><h2>${esc(mName(M.y,M.m))}</h2><button class="btn sm" onclick="DUES.mon(1)" aria-label="›">›</button></div>
+      <div class="du-sum"><span>${T('duPaid')(paid,P.length)}</span><span>${T('duSum')(fmt(total))}</span></div>
+      <div class="du-bar"><i style="width:${P.length?Math.round(paid/P.length*100):0}%"></i></div>
+      <div class="du-tools"><input type="search" placeholder="${T('duSearch')}" value="${esc(q)}" oninput="DUES.q(this.value)">
+        <label class="du-chk"><input type="checkbox" ${onlyDebt?'checked':''} onchange="DUES.debt(this.checked)"> ${T('duOnlyDebt')}</label>
+        <button class="btn sm pri" onclick="DUES.wa()">${T('duWa')}</button><button class="btn sm" onclick="DUES.amounts()" title="${T('duAmounts')}">⚙︎</button></div>
+      <div class="du-list">${list.map(p=>{ const mine=mr.filter(r=>r.player_id===p.id);
+        return `<div class="du-row${by[p.id]?' paid':''}">${av(p,'s')}<div class="du-nm"><b>${esc(pname(p))}</b>${mine.length?`<div class="du-recs">${mine.map(r=>`<button class="du-rec" onclick="DUES.del(${r.id})">+${fmt(+r.amount)} ₼ <small>${new Date(r.created_at).toLocaleDateString(LANG==='en'?'en-GB':'ru-RU',{day:'2-digit',month:'2-digit'})}</small> ✕</button>`).join('')}</div>`:''}</div>
+          <div class="du-btns">${am.map(a=>`<button class="btn sm" onclick="DUES.pay('${p.id}',${a})">+${a}</button>`).join('')}<button class="btn sm" onclick="DUES.payQ('${p.id}')">…</button></div>
+          <span class="du-mark">${by[p.id]?'✓':''}</span></div>`; }).join('')}</div></div>`;
+  }
+  function yearHTML(){
+    const P=plist(), cell={}; for(const r of rows){ const m=+r.month.slice(5,7)-1; cell[r.player_id+'|'+m]=(cell[r.player_id+'|'+m]||0)+(+r.amount); }
+    const colT=Array(12).fill(0); let all=0;
+    const body=P.map(p=>{ let t=0; const tds=Array.from({length:12},(_,m)=>{ const v=cell[p.id+'|'+m]||0; t+=v; colT[m]+=v; return `<td class="${v?'y':''}">${v?fmt(v):''}</td>`; }).join(''); all+=t;
+      return `<tr><th>${esc(pname(p))}</th>${tds}<td class="t">${t?fmt(t):''}</td></tr>`; }).join('');
+    return `<div class="card du-card"><div class="du-mon"><button class="btn sm" onclick="DUES.yr(-1)">‹</button><h2>${M.y}</h2><button class="btn sm" onclick="DUES.yr(1)">›</button></div>
+      <div class="du-scroll"><table class="du-y"><thead><tr><th></th>${Array.from({length:12},(_,m)=>`<th>${esc(mShort(m))}</th>`).join('')}<th>${T('duTotal')}</th></tr></thead><tbody>${body}</tbody>
+      <tfoot><tr><th>${T('duTotal')}</th>${colT.map(v=>`<td>${v?fmt(v):''}</td>`).join('')}<td class="t">${fmt(all)}</td></tr></tfoot></table></div></div>`;
+  }
+
+  async function pay(pid,amount){
+    const {C,toast}=ctx(); amount=Math.round(+amount*100)/100; if(!(amount>0&&amount<=1000)) return;
+    const {data,error}=await C.sb.from('dues').insert({player_id:pid,month:mKey(M.y,M.m),amount}).select('id,player_id,month,amount,created_at').single();
+    if(error){ console.warn('[dues]',error); toast(T('duErr')); return; }
+    rows.push(data); draw();
+  }
+  async function del(id){
+    const r=rows.find(x=>x.id===id); if(!r) return; const p=S.players[r.player_id];
+    if(!confirm(T('duDelQ')(p?pname(p):r.player_id,fmt(+r.amount)))) return;
+    const {C,toast}=ctx(); const {error}=await C.sb.from('dues').delete().eq('id',id);
+    if(error){ console.warn('[dues]',error); toast(T('duErr')); return; }
+    rows=rows.filter(x=>x.id!==id); draw();
+  }
+  async function wa(){
+    const mr=monthRows(), P=plist(), by=sumBy(mr), paidP=P.filter(p=>by[p.id]), total=mr.reduce((a,r)=>a+(+r.amount),0);
+    const short=p=>first(p)+(P.filter(x=>first(x)===first(p)).length>1&&last(p)?' '+last(p)[0]+'.':'');
+    const txt=[T('duWaHead')(mName(M.y,M.m)),...paidP.map(p=>`${short(p)} +${fmt(by[p.id])} ➕`),'',T('duWaTotal')(fmt(total),paidP.length)].join('\n');
+    try{ await navigator.clipboard.writeText(txt); ctx().toast(T('duCopied')); }catch(e){ prompt('',txt); }
+  }
+  async function mon(d){ let m=M.m+d, y=M.y; if(m<0){m=11;y--;} if(m>11){m=0;y++;} M={y,m}; await load(y); draw(); }
+  async function yr(d){ M.y+=d; await load(M.y); draw(); }
+
+  // «Мои взносы» в профиле игрока (видно только ему самому)
+  async function mine(){
+    const c=ctx(), pid=c.C.profile&&c.C.profile.player_id; if(!pid) return '';
+    const {data,error}=await c.C.sb.from('dues').select('month,amount').eq('player_id',pid).order('month',{ascending:false}).limit(12);
+    if(error) return '';
+    const by={}; for(const r of data||[]) by[r.month]=(by[r.month]||0)+(+r.amount);
+    const ks=Object.keys(by);
+    return `<div class="card me-card du-mine"><h3>${T('duMine')}</h3>${ks.length?`<div class="du-mine-list">${ks.map(k=>`<span><b>${esc(mName(+k.slice(0,4),+k.slice(5,7)-1))}</b> ${fmt(by[k])} ₼ ✓</span>`).join('')}</div>`:`<p class="muted">${T('duMineNone')}</p>`}</div>`;
+  }
+
+  window.DUES={pay,del,wa,mon,yr,mine,
+    payQ:pid=>{ const v=prompt(T('duOtherQ'),''); if(v!=null&&v.trim()) pay(pid,parseFloat(v.replace(',','.'))); },
+    view:v=>{ view=v; draw(); }, q:v=>{ q=v; const pos=document.activeElement&&document.activeElement.selectionStart; draw(); const i=document.querySelector('.du-tools input[type=search]'); if(i){ i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} } },
+    debt:v=>{ onlyDebt=v; draw(); },
+    amounts:()=>{ const v=prompt(T('duAmountsQ'),AM().join(', ')); if(v==null) return; const a=v.split(/[,; ]+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0&&x<=1000).slice(0,4); if(a.length){ ls.set('sb.dues.amounts',a); draw(); } }};
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).dues=page;
+})();

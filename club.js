@@ -272,6 +272,7 @@ function menu(ev){
     ${isAdmin()?`<a href="#admin" onclick="CL.closeMenu()">${T('cAdmin')}${n?` <i class="acct-dot">${n}</i>`:''}</a>`:''}
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
     ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
+    ${window.DUES_OK&&DUES_OK()?`<a href="#dues" onclick="CL.closeMenu()">💰 ${T('duNav')}</a>`:''}
     <button onclick="CL.logout()">${T('cLogout')}</button>`;
   $id('acct').appendChild(m);
   setTimeout(()=>document.addEventListener('click',closeMenuOut),0);
@@ -757,6 +758,7 @@ function mePage(){
   h+=`</div><div class="card me-card"><h3>${T('cChangePass')}</h3><form class="cl-row cl-col" onsubmit="return CL.changePass(event)"><input name="pass" type="password" autocomplete="new-password" minlength="6" placeholder="${T('cNewPass')} · ${T('cPassHint')}" required><input name="pass2" type="password" autocomplete="new-password" minlength="6" placeholder="${T('cPass2')}" required><button class="btn sm" type="submit">${T('cSave')}</button></form></div>
     </div><button class="btn me-out" onclick="CL.logout()">${T('cLogout')}</button>`;
   app().innerHTML=h;
+  if(window.DUES&&C.profile&&C.profile.player_id) DUES.mine().then(x=>{ const g=document.querySelector('.me-grid'); if(x&&g&&C.page==='me') g.insertAdjacentHTML('beforeend',x); });
   if(!C.profAt) loadProfiles().then(()=>{ if(C.page==='me'&&!p&&!req) { const s=app().querySelector('select[name=player]'); if(s) s.innerHTML=playerOptions(''); } });
 }
 // фото профиля гостя: квадрат 256×256 JPEG по центру, в хранилище avatars/<uid>/<время>.jpg (25.11.2026)
@@ -976,7 +978,7 @@ const NAV={n:-1}; window.addEventListener('hashchange',()=>{ NAV.n++; }); NAV.n=
 /* ---------- Подключение к сайту ---------- */
 window.CL={back:fb=>{ if(NAV.n>0) history.back(); else location.hash=fb; },oldBrowser:()=>openModal(sheetHead(T('cLogin'))+`<p class="cl-p">${T('cOldBrowser')}</p>`),redraw:()=>drawWidgets(),events:()=>C.events||[],isAdmin,canDecide:()=>C.ready&&canRsvp(),auth,google,close:closeModal,menu,closeMenu,logout,doLogin,doSignup,doReset,doNewPass,rsvp,toTeams,sendComment,delComment,saveName,photo,photoDel,admPhotoDel,request,changePass,
   saveBday,approve,reject,setRole,setPlayer,resetPass,setEmail,delUser,copy,addEvent,evStatus,delEvent,endLive,delLive,
-  ctx:()=>({C,role,isAdmin,canRsvp,fail,openModal,closeModal,sheetHead})};  // для mvpvote.js и rbreak.js (16.11.2026)
+  ctx:()=>({C,role,isAdmin,canRsvp,fail,openModal,closeModal,sheetHead,toast})};  // для mvpvote.js и rbreak.js (16.11.2026)
 const TEAMS_PAGE=(window.FEATURE_ROUTES||{}).teams||(()=>home());
 Object.assign(window.FEATURE_ROUTES=window.FEATURE_ROUTES||{},{live:livePage,me:mePage,admin:adminPage,teams:teamsGate});
 applyGates();

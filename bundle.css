@@ -1302,6 +1302,39 @@ table.lb.lv-bx{min-width:0}
 .cl-form.ss-ed .ss-chk{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:10px;text-align:left}
 .cl-form.ss-ed .ss-chk input{width:20px!important;height:20px;margin:0;flex:0 0 auto}
 .cl-form.ss-ed .ss-rbiin{justify-content:flex-start!important}
+/* ==== dues.css ==== */
+/* «Взносы» (04.12.2026) */
+.du-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel2);margin-bottom:14px}
+.du-tabs button{border:0;background:none;padding:8px 18px;border-radius:999px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.du-tabs button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card.du-card{padding:18px 20px}
+.du-mon{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.du-mon h2{margin:0;min-width:200px;text-align:center;text-transform:capitalize;font-size:22px}
+.du-sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.du-bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:8px 0 14px}
+.du-bar i{display:block;height:100%;background:#1E9E5A;border-radius:99px;transition:width .3s}
+.du-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.du-tools input[type=search]{flex:1 1 180px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit}
+.du-chk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.du-list{display:flex;flex-direction:column}
+.du-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 22px;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.du-row.paid{background:rgba(30,158,90,.07)}
+.du-nm b{display:block}
+.du-recs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.du-rec{border:1px solid rgba(30,158,90,.4);background:rgba(30,158,90,.12);color:#16804A;border-radius:999px;padding:2px 9px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.du-rec small{font-weight:500;opacity:.8}
+.du-btns{display:flex;gap:6px}
+.du-mark{color:#1E9E5A;font-weight:900;font-size:18px;text-align:center}
+.du-scroll{overflow-x:auto}
+.du-y{border-collapse:collapse;font-size:13px;width:100%}
+.du-y th,.du-y td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.du-y thead th{background:var(--panel2);text-transform:capitalize}
+.du-y tbody th,.du-y tfoot th{text-align:left;position:sticky;left:0;background:var(--panel)}
+.du-y td.y{background:rgba(30,158,90,.14);font-weight:700}
+.du-y .t,.du-y tfoot td{font-weight:800}
+.du-mine-list{display:flex;flex-direction:column;gap:6px}
+.du-mine-list span{text-transform:capitalize}
+@media (max-width:560px){.du-row{grid-template-columns:auto minmax(0,1fr) 18px}.du-mark{grid-row:1;grid-column:3}.du-btns{grid-column:2/4}.du-mon h2{min-width:0;font-size:19px}}
 /* ==== gate.css ==== */
 /* Ограничения для гостей (16.11.2026) */
 body.gate-locked #live-pill,body.gate-locked #cl-livecard{display:none!important}

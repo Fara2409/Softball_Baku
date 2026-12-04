@@ -13,6 +13,7 @@
   "join.css",
   "scout.css",
   "scoresheet.css",
+  "dues.css",
   "gate.css",
   "rbreak.css",
   "gallery.css",
@@ -43,6 +44,7 @@
   "compare.js",
   "gallery.js",
   "scoresheet.js",
+  "dues.js",
   "tips.js"
  ]
 }
