@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "The best baseball players born on Dec. 4",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-4",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/xnxtczig9mihxbjsbzfm",
+   "date": "2026-12-04T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "10 moments that defined Lee Smith's career",
+   "link": "https://www.mlb.com/news/lee-smith-top-career-moments",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/oezawahhznuwnahqtndy",
+   "date": "2026-12-04T04:23:00Z"
+  },
+  {
    "source": "CBS",
    "title": "When will MLB owners lift the lockout? Predicting the date of Opening Day 2027",
    "link": "https://www.cbssports.com/mlb/news/mlb-lockout-opening-day-2027-predictions/",
@@ -66,36 +82,20 @@
   },
   {
    "source": "MLB",
+   "title": "Australian Baseball League now available on MLB.TV",
+   "link": "https://www.mlb.com/news/australian-baseball-league-on-mlb-tv-for-2026-27-season",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wd0bewkal5gnurredxyu",
+   "date": "2026-12-02T05:30:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "Play Daily Walkoff: Trivia about your favorite team, 7 days a week",
    "link": "https://www.mlb.com/news/daily-walkoff-trivia-about-your-favorite-team",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xd4agdgxlz8aczh5wutz",
    "date": "2026-12-02T05:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Every team's retired numbers",
-   "link": "https://www.mlb.com/news/every-mlb-team-s-retired-numbers-c300753386",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zqe8yvnxm3a9af79vsan",
-   "date": "2026-12-02T05:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Best debut season in each team's history",
-   "link": "https://www.mlb.com/news/best-debut-season-in-each-mlb-team-s-history",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/qfix2ki7bppw2loqyp3t",
-   "date": "2026-12-02T05:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "1 guy you forgot was ever on your favorite team",
-   "link": "https://www.mlb.com/news/each-mlb-team-s-players-you-forgot-played-for-them",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/fhqxtslolw90zjzudf8t",
-   "date": "2026-12-02T05:30:00Z"
   }
  ],
- "updated": "2026-12-03T18:11:13Z"
+ "updated": "2026-12-04T09:41:23Z"
 }
