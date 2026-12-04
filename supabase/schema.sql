@@ -607,7 +607,7 @@ grant select, insert, delete on public.dues to authenticated;
 
 -- ---------- 6o. Касса (04.12.2026) ----------
 -- Сколько денег в кассе группы: казначей вписывает сумму, каждая правка — новая строка (история).
--- Пока видят только казначей и админ; чтобы показать всем игрокам, замените в политике select условие на (true).
+-- Видят казначей, админ и игроки, за которых отмечен хотя бы один взнос; менять — только казначей и админ.
 create table if not exists public.treasury_log (
   id bigint generated always as identity primary key,
   amount numeric(10,2) not null check (amount >= 0 and amount <= 1000000),
@@ -618,7 +618,9 @@ create table if not exists public.treasury_log (
 alter table public.treasury_log enable row level security;
 drop policy if exists "treasury: видят вошедшие" on public.treasury_log;
 drop policy if exists "treasury: видит казначей" on public.treasury_log;
-create policy "treasury: видит казначей" on public.treasury_log for select to authenticated using (public.is_treasurer());
+drop policy if exists "treasury: видят плательщики" on public.treasury_log;
+create policy "treasury: видят плательщики" on public.treasury_log for select to authenticated
+  using (public.is_treasurer() or exists (select 1 from public.dues d join public.profiles p on p.player_id = d.player_id where p.id = auth.uid()));
 drop policy if exists "treasury: пишет казначей" on public.treasury_log;
 create policy "treasury: пишет казначей" on public.treasury_log for insert to authenticated with check (public.is_treasurer());
 grant select, insert on public.treasury_log to authenticated;

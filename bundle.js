@@ -5112,10 +5112,11 @@ const _route=route; route=function(){
   // «Мои взносы» в профиле игрока (видно только ему самому)
   async function mine(){
     const c=ctx(), pid=c.C.profile&&c.C.profile.player_id; if(!pid) return '';
-    // касса пока видна только казначею и админу (04.12.2026); игрокам — позже
-    let kitty=''; if(can()){ await loadBank(); kitty=bankHTML(false); }
+    let kitty='';
     const {data,error}=await c.C.sb.from('dues').select('month,amount').eq('player_id',pid).order('month',{ascending:false}).limit(12);
-    if(error) return kitty;
+    if(error) return '';
+    // касса видна казначею/админу и игрокам, за которых уже отмечен хотя бы один взнос (так же ограничено в базе)
+    if(can()||(data||[]).length){ await loadBank(); kitty=bankHTML(false); }
     const by={}; for(const r of data||[]) by[r.month]=(by[r.month]||0)+(+r.amount);
     const ks=Object.keys(by);
     return kitty+`<div class="card me-card du-mine"><h3>${T('duMine')}</h3>${ks.length?`<div class="du-mine-list">${ks.map(k=>`<span><b>${esc(mName(+k.slice(0,4),+k.slice(5,7)-1))}</b> ${fmt(by[k])} ₼ ✓</span>`).join('')}</div>`:`<p class="muted">${T('duMineNone')}</p>`}</div>`;
