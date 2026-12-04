@@ -519,6 +519,7 @@ function initPeek(){
   if(!window.matchMedia||!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   PEEK.el=document.createElement('div'); PEEK.el.className='peek'; document.body.appendChild(PEEK.el);
   document.addEventListener('mouseover',e=>{
+    if(e.target.closest('.tr-b')){ PEEK.cur=null; clearTimeout(PEEK.timer); PEEK.el.classList.remove('on'); return; } // над стрелкой тренда мини-профиль не нужен
     const a=e.target.closest('[data-peek]'); if(!a||a===PEEK.cur) return;
     PEEK.cur=a; clearTimeout(PEEK.timer);
     PEEK.timer=setTimeout(()=>showPeek(a),180);
@@ -533,7 +534,8 @@ function initPeek(){
 function showPeek(a){
   const p=S.players[a.dataset.peek]; if(!p||PEEK.cur!==a) return;
   const el=PEEK.el; el.innerHTML=peekHTML(p); el.classList.add('measure');
-  const r=a.getBoundingClientRect(), W=el.offsetWidth, H=el.offsetHeight, gap=14, vw=innerWidth, vh=innerHeight;
+  // строка таблицы рейтинга широкая — карточку ставим справа от имени игрока, а не поверх аватара и стрелки тренда (04.12.2026)
+  const anc=a.tagName==='TR'?(a.querySelector('.pl')||a):a, r=anc.getBoundingClientRect(), W=el.offsetWidth, H=el.offsetHeight, gap=14, vw=innerWidth, vh=innerHeight;
   let x=r.right+gap; if(x+W>vw-8) x=r.left-gap-W; if(x<8) x=Math.min(vw-W-8,Math.max(8,r.left));
   let y=r.top+r.height/2-H/2; y=Math.max(8,Math.min(vh-H-8,y));
   el.style.left=(x+scrollX)+'px'; el.style.top=(y+scrollY)+'px';
