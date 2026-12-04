@@ -1416,6 +1416,27 @@ html .rt-btn .rt,html.theme-dark .rt-btn .rt{background:transparent!important;bo
 .bar-go{cursor:pointer;outline:none}
 .bar-go .bar-r{transition:filter .15s}
 .bar-go:hover .bar-r,.bar-go:focus-visible .bar-r{filter:brightness(1.12) drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+/* ==== trend.css ==== */
+/* стрелки тренда рейтинга (04.12.2026) */
+.tr-wrap{position:relative;display:inline-flex;flex:0 0 auto}
+.tr-b{position:absolute;top:-7px;right:-9px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:16px;padding:0 3px;border-radius:999px;border:1.5px solid var(--panel);font-size:8px;line-height:1;letter-spacing:-1px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);font-family:inherit}
+.tr-b.up{background:#1E9E5A}.tr-b.dn{background:#D64541}
+.tr-b.l2{min-width:24px}
+.tr-b:hover{transform:scale(1.15)}
+.tr-b::after{content:"";position:absolute;inset:-8px}
+.tr-rep{display:flex;flex-direction:column;gap:12px}
+.tr-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px}
+.tr-head.up{background:rgba(30,158,90,.12)}.tr-head.dn{background:rgba(214,69,65,.10)}
+.tr-head span{font-weight:800;flex-basis:100%;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tr-head b{font-size:26px;font-weight:900}.tr-head i{font-style:normal;font-weight:900;font-size:18px}
+.tr-head.up i{color:#1E9E5A}.tr-head.dn i{color:#D64541}
+.tr-why{margin:0;line-height:1.5}
+.tr-game{font-size:14px;color:var(--muted)}.tr-game b{color:var(--text)}
+.tr-parts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tr-part{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.tr-part span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tr-part b{font-size:20px}.tr-part small{color:var(--muted);font-size:12.5px}
+.tr-part.up b{color:#1E9E5A}.tr-part.dn b{color:#D64541}
 /* ==== gallery.css ==== */
 /* Галерея (16.11.2026): карточки и карусель — классы ленты новостей (news.css), здесь только своё */
 .gl-card{font:inherit;text-align:left;cursor:pointer;padding:0;border:0}

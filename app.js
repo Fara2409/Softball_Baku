@@ -263,7 +263,7 @@ function drawLB(ps){
   for(const p of ps){ const t=p.t; if(t.qual) rank++;
     if(!t.qual&&!sep){ sep=true; h+=`<tr class="lb-sep"><td colspan="${COLS.length+3}"><span>ⓘ ${T('qualSep')(S.qual)}</span></td></tr>`; } // разделитель: ниже — те, у кого мало игр (25.11.2026)
     h+=`<tr data-peek="${p.id}" onclick="location.hash='#player-${p.id}'" style="${t.qual?'':'opacity:.55'}"><td class="l rank">${t.qual?rank:'–'}</td>
-      <td class="l"><div class="pl">${av(p)}<div><div class="nm">${pname(p)}${rkBadge(p)}</div><div class="no">#${p.number}</div>${t.qual?'':`<div class="no few">${T('fewG')(p.logAll.length,S.qual)}</div>`}</div></div></td>
+      <td class="l"><div class="pl"><span class="tr-wrap">${av(p)}${window.trendBadge?trendBadge(p):''}</span><div><div class="nm">${pname(p)}${rkBadge(p)}</div><div class="no">#${p.number}</div>${t.qual?'':`<div class="no few">${T('fewG')(p.logAll.length,S.qual)}</div>`}</div></div></td>
       <td class="l">${p.pos.slice(0,2).map((x,i)=>`<span class="chip ${i?'':'main'}">${x[0]}</span>`).join(' ')}</td>
       <td>${rt(t.RAT)}</td><td>${pts(t.OFF)}</td><td>${pts(t.DEF)}</td><td>${t.G}</td><td class="wl">${t.W}–${t.L}</td><td>${avg3(t.AVG)}</td><td>${avg3(t.OBP)}</td><td>${avg3(t.OPS)}</td><td>${t.HR}</td><td>${t.RBI}</td><td>${t.R}</td><td>${t.E}</td></tr>`; }
   const el=document.getElementById('lb'); el.innerHTML=h+'</tbody>';
