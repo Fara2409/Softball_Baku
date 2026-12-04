@@ -1437,6 +1437,8 @@ html .rt-btn .rt,html.theme-dark .rt-btn .rt{background:transparent!important;bo
 .tr-part span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .tr-part b{font-size:20px}.tr-part small{color:var(--muted);font-size:12.5px}
 .tr-part.up b{color:#1E9E5A}.tr-part.dn b{color:#D64541}
+.tr-b.eq{background:#8A99B0;font-size:11px;letter-spacing:0}
+.tr-head.eq{background:rgba(138,153,176,.15)}.tr-head.eq i{color:var(--muted)}
 /* ==== gallery.css ==== */
 /* Галерея (16.11.2026): карточки и карусель — классы ленты новостей (news.css), здесь только своё */
 .gl-card{font:inherit;text-align:left;cursor:pointer;padding:0;border:0}
