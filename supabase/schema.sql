@@ -625,6 +625,40 @@ drop policy if exists "treasury: пишет казначей" on public.treasury
 create policy "treasury: пишет казначей" on public.treasury_log for insert to authenticated with check (public.is_treasurer());
 grant select, insert on public.treasury_log to authenticated;
 
+-- ---------- 6p. Расходы из кассы и расчёт кассы (04.12.2026) ----------
+-- Касса = последняя сумма, вписанная казначеем (treasury_log) + взносы, отмеченные после неё − расходы после неё.
+create table if not exists public.expenses (
+  id bigint generated always as identity primary key,
+  amount numeric(10,2) not null check (amount > 0 and amount <= 1000000),
+  what text not null check (char_length(what) between 1 and 120),
+  spent_on date not null default current_date,
+  created_by uuid default auth.uid() references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create or replace function public.can_see_kitty() returns boolean language sql stable security definer set search_path = public as $$
+  select public.is_treasurer() or exists (select 1 from public.dues d join public.profiles p on p.player_id = d.player_id where p.id = auth.uid());
+$$;
+alter table public.expenses enable row level security;
+drop policy if exists "expenses: видят плательщики" on public.expenses;
+create policy "expenses: видят плательщики" on public.expenses for select to authenticated using (public.can_see_kitty());
+drop policy if exists "expenses: казначей добавляет" on public.expenses;
+create policy "expenses: казначей добавляет" on public.expenses for insert to authenticated with check (public.is_treasurer());
+drop policy if exists "expenses: казначей удаляет" on public.expenses;
+create policy "expenses: казначей удаляет" on public.expenses for delete to authenticated using (public.is_treasurer());
+grant select, insert, delete on public.expenses to authenticated;
+
+create or replace function public.kitty() returns table(balance numeric, anchor numeric, anchor_at timestamptz, dues_in numeric, spent numeric)
+language sql stable security definer set search_path = public as $$
+  with a as (select amount, created_at from public.treasury_log order by created_at desc limit 1)
+  select (select amount from a) + coalesce((select sum(amount) from public.dues where created_at > (select created_at from a)),0)
+           - coalesce((select sum(amount) from public.expenses where created_at > (select created_at from a)),0),
+         (select amount from a), (select created_at from a),
+         coalesce((select sum(amount) from public.dues where created_at > (select created_at from a)),0),
+         coalesce((select sum(amount) from public.expenses where created_at > (select created_at from a)),0)
+  where public.can_see_kitty() and exists (select 1 from a);
+$$;
+grant execute on function public.kitty() to authenticated;
+
 -- ---------- 7. Доступ сайта к таблицам ----------
 -- С 30.05.2026 Supabase в новых проектах не открывает таблицы автоматически —
 -- выдаём права явно. Что именно разрешено каждому — решают политики RLS выше.

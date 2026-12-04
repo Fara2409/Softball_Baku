@@ -39,3 +39,11 @@
 .du-bank-h{flex-basis:100%;font-size:13.5px}.du-bank-h summary{cursor:pointer;color:var(--muted);font-weight:700}
 .du-bank-h div{padding:4px 0;border-top:1px solid var(--line)}
 .me-card+.du-bank,.me-grid .du-bank{margin-bottom:0}
+.du-bank-b{display:flex;gap:8px;flex-wrap:wrap}
+.du-exp-last{flex-basis:100%}.du-exp-last b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.du-sum .btn{margin-left:auto}
+.du-erow{display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.du-edate{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.du-eamt{color:#C0392B;white-space:nowrap}
+.du-edel{border:0;background:none;color:var(--dim);cursor:pointer;font-size:14px}
+.du-tabs{flex-wrap:wrap}
