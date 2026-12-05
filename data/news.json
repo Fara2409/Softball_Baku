@@ -1,6 +1,38 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Gentlemen, start your Turbo Tubs! Twins' affiliate launches new identity for '27",
+   "link": "https://www.mlb.com/news/twins-double-a-affiliate-unveils-turbo-tubs-logos",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/vxz8pjccvdlppcpt5i8v",
+   "date": "2026-12-04T23:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Astros announce coaching staff under Ausmus for 2027",
+   "link": "https://www.mlb.com/news/astros-coaching-staff-2027-season",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nvriwewmijnx0nm32z6b",
+   "date": "2026-12-04T21:36:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Why Gaston, greatest manager in Blue Jays history, is worthy of HOF",
+   "link": "https://www.mlb.com/news/cito-gaston-hall-of-fame-case",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zyatmnvtydhypf1mmzlq",
+   "date": "2026-12-04T20:37:37Z"
+  },
+  {
+   "source": "MLB",
+   "title": "6 reasons David Wright belongs in the Hall",
+   "link": "https://www.mlb.com/news/david-wright-hall-of-fame-case",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xxtaotqlhwjsyrt241y4",
+   "date": "2026-12-04T18:00:00Z"
+  },
+  {
    "source": "CBS",
    "title": "Rob Manfred: 'Terrible miscalculation' to believe MLB owners will back off salary cap demand over TV deals",
    "link": "https://www.cbssports.com/mlb/news/mlb-lockout-rob-manfred-salary-cap-tv-deals/",
@@ -63,39 +95,7 @@
    "summary": "The MLB owners locked out the players shortly after the CBA expired at 11:59 p.m. on Dec. 1",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/03/05351588-dba2-45a8-9bbb-f41fa29967b2/lockout-getty-1.png",
    "date": "2026-12-04T13:59:14Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Buehrle didn't need flash to be worthy of Hall of Fame",
-   "link": "https://www.mlb.com/news/mark-buehrle-career-hall-of-fame-worthy",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ojqithaweshv5upewges",
-   "date": "2026-12-04T11:15:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 4",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-4",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/xnxtczig9mihxbjsbzfm",
-   "date": "2026-12-04T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "10 moments that defined Lee Smith's career",
-   "link": "https://www.mlb.com/news/lee-smith-top-career-moments",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/oezawahhznuwnahqtndy",
-   "date": "2026-12-04T04:23:00Z"
-  },
-  {
-   "source": "CBS",
-   "title": "When will MLB owners lift the lockout? Predicting the date of Opening Day 2027",
-   "link": "https://www.cbssports.com/mlb/news/mlb-lockout-opening-day-2027-predictions/",
-   "summary": "Opening Day is currently set for March 25, with a special Opening Night game on March 24, but the lockout has put that all in jeopardy",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/02/179d048c-c0df-48e2-8457-08af4b6312aa/opening-day-getty.png",
-   "date": "2026-12-03T15:45:21Z"
   }
  ],
- "updated": "2026-12-04T19:05:04Z"
+ "updated": "2026-12-05T02:27:16Z"
 }
