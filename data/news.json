@@ -2,6 +2,14 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Everything you need to know about Baseball Hall of Fame voting",
+   "link": "https://www.mlb.com/news/baseball-hall-of-fame-voting-guide-dates-ballot-rules",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/inigk5gwwkjiw9yrhfji",
+   "date": "2026-12-05T21:48:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "The best baseball players born on Dec. 5",
    "link": "https://www.mlb.com/news/baseball-birthdays-for-december-5",
    "summary": "",
@@ -65,14 +73,6 @@
    "date": "2026-12-04T17:08:00Z"
   },
   {
-   "source": "MLB",
-   "title": "Groundbreaking exec Alderson a worthy Hall of Fame candidate",
-   "link": "https://www.mlb.com/news/sandy-alderson-baseball-hall-of-fame-case",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796259784/mlb/fr4hludsnd9zg1grupkk",
-   "date": "2026-12-04T16:20:38Z"
-  },
-  {
    "source": "CBS",
    "title": "MLB CBA negotiations timeline: League locks out players after failing to reach a deal",
    "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
@@ -97,5 +97,5 @@
    "date": "2026-12-04T13:59:14Z"
   }
  ],
- "updated": "2026-12-05T13:22:33Z"
+ "updated": "2026-12-05T21:54:25Z"
 }
