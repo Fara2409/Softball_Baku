@@ -2,11 +2,27 @@
  "items": [
   {
    "source": "MLB",
+   "title": "The best baseball players born on Dec. 5",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-5",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/kwoivanivpq9vihdmow6",
+   "date": "2026-12-05T05:00:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "Gentlemen, start your Turbo Tubs! Twins' affiliate launches new identity for '27",
    "link": "https://www.mlb.com/news/twins-double-a-affiliate-unveils-turbo-tubs-logos",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/vxz8pjccvdlppcpt5i8v",
    "date": "2026-12-04T23:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Former saves leader Estévez among 13 Giants non-roster invitees",
+   "link": "https://www.mlb.com/news/giants-2027-spring-training-non-roster-invitees",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ky82vixfrkzjfqpbe50i",
+   "date": "2026-12-04T22:13:31Z"
   },
   {
    "source": "MLB",
@@ -57,28 +73,12 @@
    "date": "2026-12-04T16:20:38Z"
   },
   {
-   "source": "MLB",
-   "title": "The 18th-inning swing that still holds special place in Astros history",
-   "link": "https://www.mlb.com/news/remembering-chris-burke-homer-in-game-4-of-2005-nlds",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/so138gh1gksiwrwmsqlt",
-   "date": "2026-12-04T16:12:44Z"
-  },
-  {
    "source": "CBS",
    "title": "MLB CBA negotiations timeline: League locks out players after failing to reach a deal",
    "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
    "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
    "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
    "date": "2026-12-04T15:33:08Z"
-  },
-  {
-   "source": "MLB",
-   "title": "These MiLB ballparks are spreading cheer with truly impressive holiday lights shows",
-   "link": "https://www.mlb.com/news/minor-league-teams-holiday-lights-display-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/efk3aygrwb51ayuiqfu5",
-   "date": "2026-12-04T15:03:06Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-04T13:59:14Z"
   }
  ],
- "updated": "2026-12-05T02:27:16Z"
+ "updated": "2026-12-05T13:22:33Z"
 }
