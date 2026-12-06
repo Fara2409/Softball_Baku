@@ -2,19 +2,43 @@
  "items": [
   {
    "source": "MLB",
+   "title": "The case for each HOF Contemporary Era candidate",
+   "link": "https://www.mlb.com/news/case-for-2027-mlb-hall-of-fame-contemporary-era-candidates",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yxgzxhjm8a4cg2nb1keh",
+   "date": "2026-12-06T03:08:26Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Remembering Gehrig's special HOF election",
+   "link": "https://www.mlb.com/news/lou-gehrig-hall-of-fame-special-election",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/ctq5aqx54dqphg4yxjui",
+   "date": "2026-12-05T21:55:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "HOF players and managers, broken down by team",
+   "link": "https://www.mlb.com/news/hall-of-famers-broken-down-by-mlb-team-c302916132",
+   "summary": "Cap choices accompany legends' Cooperstown plaques for eternity",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/o9jryy68usckg4blwtjq",
+   "date": "2026-12-05T21:53:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Every Baseball Hall of Fame class, ranked",
+   "link": "https://www.mlb.com/news/every-baseball-hall-of-fame-class-ranked",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/ydp0jdhtrua9pcpvvcqj",
+   "date": "2026-12-05T21:49:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "Everything you need to know about Baseball Hall of Fame voting",
    "link": "https://www.mlb.com/news/baseball-hall-of-fame-voting-guide-dates-ballot-rules",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/inigk5gwwkjiw9yrhfji",
    "date": "2026-12-05T21:48:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 5",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-5",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/kwoivanivpq9vihdmow6",
-   "date": "2026-12-05T05:00:00Z"
   },
   {
    "source": "MLB",
@@ -41,36 +65,12 @@
    "date": "2026-12-04T21:36:00Z"
   },
   {
-   "source": "MLB",
-   "title": "Why Gaston, greatest manager in Blue Jays history, is worthy of HOF",
-   "link": "https://www.mlb.com/news/cito-gaston-hall-of-fame-case",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zyatmnvtydhypf1mmzlq",
-   "date": "2026-12-04T20:37:37Z"
-  },
-  {
-   "source": "MLB",
-   "title": "6 reasons David Wright belongs in the Hall",
-   "link": "https://www.mlb.com/news/david-wright-hall-of-fame-case",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xxtaotqlhwjsyrt241y4",
-   "date": "2026-12-04T18:00:00Z"
-  },
-  {
    "source": "CBS",
    "title": "Rob Manfred: 'Terrible miscalculation' to believe MLB owners will back off salary cap demand over TV deals",
    "link": "https://www.cbssports.com/mlb/news/mlb-lockout-rob-manfred-salary-cap-tv-deals/",
    "summary": "Much has been made about the 60-game threshold, but Manfred says that is a mistake",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/04/9257c975-0a65-4f53-a09f-4aa5ee9bae5a/manfred-getty.png",
    "date": "2026-12-04T17:21:01Z"
-  },
-  {
-   "source": "MLB",
-   "title": "1 memorable cult hero from every team",
-   "link": "https://www.mlb.com/news/cult-heroes-for-all-30-major-league-teams",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/lwccmz3s81nitcmpf4il",
-   "date": "2026-12-04T17:08:00Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-04T13:59:14Z"
   }
  ],
- "updated": "2026-12-05T21:54:25Z"
+ "updated": "2026-12-06T03:15:30Z"
 }
