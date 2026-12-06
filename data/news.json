@@ -2,6 +2,30 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Core Four? The story of how the Yankees found the 'Fab Five'",
+   "link": "https://www.mlb.com/news/how-yankees-found-core-players-for-1990s-dynasty",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/dh6jimeckn8hovlo2acx",
+   "date": "2026-12-06T17:37:56Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Baseball Hall of Fame: Breaking down the cases for all eight candidates on the contemporary ballot",
+   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-contemporary-ballot-prediction-bochy-baker-sabean-maddon-piniella-anderson-turner-white/",
+   "summary": "Sandy Alderson, Dusty Baker, Bruce Bochy, Joe Maddon, Lou Piniella, Brian Sabean, Ted Turner and Bill White are up for election this cycle",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/01/1caed6ad-8ea0-4637-a1ab-1a3007a467e0/bochy-baker-getty.png",
+   "date": "2026-12-06T17:01:43Z"
+  },
+  {
+   "source": "CBS",
+   "title": "MLB rumors: Orioles infielder drew trade interest, Ketel Marte suitors and Yankees trade talks pre-lockout",
+   "link": "https://www.cbssports.com/mlb/news/mlb-rumors-orioles-jordan-westburg-yankees-casey-schmitt-ketel-marte-trade/",
+   "summary": "Before the owners shut down the league with a lockout, the hot stove was rumbling",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/06/4b456a34-ad65-4550-ace1-ef134b6eb422/westburg-getty.png",
+   "date": "2026-12-06T15:23:27Z"
+  },
+  {
+   "source": "MLB",
    "title": "The case for each HOF Contemporary Era candidate",
    "link": "https://www.mlb.com/news/case-for-2027-mlb-hall-of-fame-contemporary-era-candidates",
    "summary": "",
@@ -57,14 +81,6 @@
    "date": "2026-12-04T23:00:00Z"
   },
   {
-   "source": "MLB",
-   "title": "Former saves leader Estévez among 13 Giants non-roster invitees",
-   "link": "https://www.mlb.com/news/giants-2027-spring-training-non-roster-invitees",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ky82vixfrkzjfqpbe50i",
-   "date": "2026-12-04T22:13:31Z"
-  },
-  {
    "source": "CBS",
    "title": "Rob Manfred: 'Terrible miscalculation' to believe MLB owners will back off salary cap demand over TV deals",
    "link": "https://www.cbssports.com/mlb/news/mlb-lockout-rob-manfred-salary-cap-tv-deals/",
@@ -79,23 +95,7 @@
    "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
    "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
    "date": "2026-12-04T15:33:08Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Baseball Hall of Fame: Breaking down the cases for all eight candidates on the contemporary ballot",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-contemporary-ballot-prediction-bochy-baker-sabean-maddon-piniella-anderson-turner-white/",
-   "summary": "Sandy Alderson, Dusty Baker, Bruce Bochy, Joe Maddon, Lou Piniella, Brian Sabean, Ted Turner and Bill White are up for election this cycle",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/01/1caed6ad-8ea0-4637-a1ab-1a3007a467e0/bochy-baker-getty.png",
-   "date": "2026-12-04T14:29:52Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Strike or lockout? Explaining the language of MLB's labor stoppage and why it matters",
-   "link": "https://www.cbssports.com/mlb/news/mlb-strike-lockout-labor-stoppage/",
-   "summary": "The MLB owners locked out the players shortly after the CBA expired at 11:59 p.m. on Dec. 1",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/03/05351588-dba2-45a8-9bbb-f41fa29967b2/lockout-getty-1.png",
-   "date": "2026-12-04T13:59:14Z"
   }
  ],
- "updated": "2026-12-06T13:31:35Z"
+ "updated": "2026-12-06T21:53:36Z"
 }
