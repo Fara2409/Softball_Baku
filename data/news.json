@@ -1,101 +1,101 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "The best baseball players born on Dec. 8",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-8",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/jov5tdbcl5pcfztbfubk",
+   "date": "2026-12-08T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Warriors coach Kerr shouts out Baker, Bochy for HOF nods",
+   "link": "https://www.mlb.com/news/steve-kerr-congratulates-dusty-baker-bruce-bochy-on-hall-of-fame-selection",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796696202/mlb/uqkied6ggsetpsh5bzhf",
+   "date": "2026-12-08T02:26:28Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Hall call renders Baker, Bochy speechless — and grateful",
+   "link": "https://www.mlb.com/news/dusty-baker-and-bruce-bochy-reflect-on-hall-of-fame-election",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yl4qnph0cjhz44ugmirt",
+   "date": "2026-12-08T02:24:03Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Cooperstown is getting a whole lot cooler thanks to Dusty, toothpicks and all",
+   "link": "https://www.mlb.com/news/dusty-baker-lasting-impact-on-baseball",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/o45ulz2ck9nsbjbcuyiy",
+   "date": "2026-12-08T00:21:25Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Rays kick off 'Week of Giving' by building playhouses for Habitat for Humanity homeowners",
+   "link": "https://www.mlb.com/news/rays-habitat-for-humanity-annual-week-of-giving",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/azpsypgbcgvatkzpk1ns",
+   "date": "2026-12-07T23:19:02Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Bochy becomes first Hall of Fame manager born outside the U.S.",
+   "link": "https://www.mlb.com/news/mlb-hall-of-famers-born-outside-the-united-states",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/nbkfw1r3kite4w54wuvo",
+   "date": "2026-12-07T23:11:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Watch all-access MLBx: Mumbai, MLB's first live event in India",
+   "link": "https://www.mlb.com/news/watch-mlb-head-to-india-for-first-time-in-mlbx-mumbai",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/sglwvhxk4xsjm7dwevow",
+   "date": "2026-12-07T22:44:00Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Why MLB and the MLBPA have reportedly suspended drug testing",
+   "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-drug-testing-suspended-jda/",
+   "summary": "The Joint Drug Agreement lapsed on Dec. 1 and testing has been paused",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/07/f3189c7a-a9fd-48dc-9d08-d9b001070e58/mlb-logo-getty.png",
+   "date": "2026-12-07T21:32:47Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Emmanuel Clase found guilty on all counts in pitch-rigging case; Luis L. Ortiz cleared on all but one count",
+   "link": "https://www.cbssports.com/mlb/news/emmanuel-clase-luis-l-ortiz-pitch-rigging-gambling-verdict/",
+   "summary": "The Guardians pitchers now face sentencing and a possible punishment from MLB",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/07/1167f168-9320-47a3-8039-981ef675af81/ortiz-getty.png",
+   "date": "2026-12-07T20:39:10Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Inside the Rockies' history drafting ... quarterbacks?",
+   "link": "https://www.mlb.com/news/quarterbacks-drafted-by-rockies",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/kdazuketn7asdqug27vk",
+   "date": "2026-12-07T19:43:47Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Salary cap or die? There's another solution to fix MLB's parity problem that doesn't really exist anyway",
+   "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-salary-cap-local-revenue-sharing-parity/",
+   "summary": "Owners have locked out the players amid stalled CBA negotiations over a salary cap that the union insists it will never accept",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/07/a0f169a2-7ddc-48f9-ac88-11712bb3d0ae/manfred-attanasio-getty.png",
+   "date": "2026-12-07T18:36:21Z"
+  },
+  {
    "source": "CBS",
    "title": "Buster Posey's Hall of Fame case: Ballot newcomer had the peak, if not the counting stats",
    "link": "https://www.cbssports.com/mlb/news/buster-posey-baseball-hall-of-fame-case/",
    "summary": "The All-Star catcher racked up three World Series titles in his first five full seasons, as well as a Rookie of the Year and MVP",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/06/369cb1b2-06dd-482e-b9d3-ede53375dcb6/posey-getty-1.png",
    "date": "2026-12-07T14:01:07Z"
-  },
-  {
-   "source": "MLB",
-   "title": "MLB’s first live event heads to India in MLBx: Mumbai all-access show",
-   "link": "https://www.mlb.com/news/watch-mlb-head-to-india-for-first-time-in-mlbx-mumbai",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/sglwvhxk4xsjm7dwevow",
-   "date": "2026-12-07T12:29:50Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 7",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-7",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/v1641159554/mlb/rkt4rr4wx2vhqdoiinpw",
-   "date": "2026-12-07T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "How Bochy and Baker stack up among the game’s legendary managers",
-   "link": "https://www.mlb.com/news/bruce-bochy-dusty-baker-2027-hall-of-fame-did-you-know",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/jmxrtnplubsc0fplbpsl",
-   "date": "2026-12-07T04:11:22Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Baker to be enshrined in Hall of Fame following one-of-a-kind baseball career",
-   "link": "https://www.mlb.com/news/dusty-baker-elected-to-baseball-hall-of-fame-by-contemporary-baseball-era-committee",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/fyb4shmfroqvcdehqjf1",
-   "date": "2026-12-07T03:13:59Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The L.A. Browns? How one day in '41 changed MLB",
-   "link": "https://www.mlb.com/news/the-story-of-the-los-angeles-browns-changed-baseball-forever",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wkaeutsiwmwuohnvnl78",
-   "date": "2026-12-07T03:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Four-time World Series champ Bochy earns spot in Cooperstown",
-   "link": "https://www.mlb.com/news/bruce-bochy-elected-to-national-baseball-hall-of-fame",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/egrxjm3jmxpn0d6bhssy",
-   "date": "2026-12-07T02:45:40Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Every manager to reach 2,000 wins",
-   "link": "https://www.mlb.com/news/managers-with-2000-career-wins",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/aa71mjzw186ai4e07rkq",
-   "date": "2026-12-07T02:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Everything you need to know about Baseball Hall of Fame voting",
-   "link": "https://www.mlb.com/news/baseball-hall-of-fame-voting-guide-dates-ballot-rules",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/inigk5gwwkjiw9yrhfji",
-   "date": "2026-12-07T01:52:00Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Baseball Hall of Fame: Dusty Baker, Bruce Bochy elected to Cooperstown by Era Committee",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-dusty-baker-bruce-bochy-era-committee/",
-   "summary": "Baker is eighth all-time in managerial wins, while Bochy is one of just six managers with four World Series championships",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/06/0b86bdb4-3fe7-4c49-957c-16da38553ed1/dusty-getty.png",
-   "date": "2026-12-07T01:49:01Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Baseball Hall of Fame: Breaking down the cases for all eight candidates on the contemporary ballot",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-contemporary-ballot-prediction-bochy-baker-sabean-maddon-piniella-anderson-turner-white/",
-   "summary": "Sandy Alderson, Dusty Baker, Bruce Bochy, Joe Maddon, Lou Piniella, Brian Sabean, Ted Turner and Bill White are up for election this cycle",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/01/1caed6ad-8ea0-4637-a1ab-1a3007a467e0/bochy-baker-getty.png",
-   "date": "2026-12-06T17:01:43Z"
-  },
-  {
-   "source": "CBS",
-   "title": "MLB rumors: Orioles infielder drew trade interest, Ketel Marte suitors and Yankees trade talks pre-lockout",
-   "link": "https://www.cbssports.com/mlb/news/mlb-rumors-orioles-jordan-westburg-yankees-casey-schmitt-ketel-marte-trade/",
-   "summary": "Before the owners shut down the league with a lockout, the hot stove was rumbling",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/06/4b456a34-ad65-4550-ace1-ef134b6eb422/westburg-getty.png",
-   "date": "2026-12-06T15:23:27Z"
   }
  ],
- "updated": "2026-12-07T15:24:33Z"
+ "updated": "2026-12-08T05:03:10Z"
 }
