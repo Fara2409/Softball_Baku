@@ -697,3 +697,23 @@ grant execute on function public.admin_users(), public.admin_reset_password(uuid
 -- update public.profiles set role = 'admin', player_id = 'farhad-eyvazov'
 --   where id = (select id from auth.users where email = 'ВАША_ПОЧТА');
 -- =====================================================================
+
+-- ---------- 6r. Видеоэфир YouTube на странице «Онлайн» (09.12.2026) ----------
+-- Одна строка: показывать ли видео и (необязательно) ссылка на конкретный эфир. Видят все, меняет админ.
+create table if not exists public.live_video (
+  id         int primary key default 1 check (id = 1),
+  on_air     boolean not null default false,
+  url        text,
+  updated_at timestamptz not null default now()
+);
+alter table public.live_video enable row level security;
+drop policy if exists "live_video: читать всем" on public.live_video;
+create policy "live_video: читать всем" on public.live_video for select using (true);
+drop policy if exists "live_video: меняет админ" on public.live_video;
+create policy "live_video: меняет админ" on public.live_video for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.live_video to anon, authenticated;
+grant insert, update, delete on public.live_video to authenticated;
+insert into public.live_video (id, on_air) values (1, false) on conflict (id) do nothing;
+do $$ begin
+  alter publication supabase_realtime add table public.live_video;
+exception when duplicate_object then null; end $$;

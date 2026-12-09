@@ -1814,6 +1814,7 @@ const PL_RU={'1B':'Сингл','2B':'Дабл','3B':'Трипл',HR:'Хоум-р
 const PL_AZ={'1B':'Sinql','2B':'Dabl','3B':'Tripl',HR:'Homeran',BB:'BB',K:'Strayk-aut',GO:'Yerdən aut',FO:'Havada aut',FC:'Müdafiəçinin seçimi',E:'Müdafiə səhvi',SB:'Baza oğurluğu',ADV:'İrəliləmə',RO:'Qaçışçı autu',EH:'Yarım innin bitdi',END:'Oyun bitdi'};
 const PL_EN={'1B':'Single','2B':'Double','3B':'Triple',HR:'Home run',BB:'Walk',K:'Strikeout',GO:'Groundout',FO:'Flyout',FC:"Fielder's choice",E:'Error',SB:'Stolen base',ADV:'Advance',RO:'Runner out',EH:'Half-inning ended',END:'Game over'};
 Object.assign(I18N.ru,{
+  cVideo:'Видеоэфир',cVideoHow:'Когда эфир на YouTube запущен (PRISM / Larix), нажмите «Показать на сайте» — видео появится на странице «Онлайн» над счётом. Ссылку можно не указывать: сайт сам найдёт эфир канала. Если видео не находится (например, эфир по ссылке, а не публичный), вставьте ссылку на эфир.',cVideoUrl:'Ссылка на эфир (необязательно)',cVideoShow:'🎥 Показать на сайте',cVideoHide:'Убрать с сайта',cVideoIsOn:'Видео показывается на сайте',cVideoIsOff:'Видео не показывается',cOnYT:'Открыть на YouTube',cVideoNoTbl:'Сначала выполните SQL «6r. Видеоэфир» в Supabase',cVideoBadUrl:'Не похоже на ссылку YouTube',
   cGoogle:'Войти через Google',cOr:'или по почте',cGoogleErr:'Не получилось войти через Google. Попробуйте ещё раз.',cGooglePick:'Добро пожаловать! Выберите себя из состава, чтобы отмечаться на игры.',cLogin:'Войти',cSignup:'Регистрация',cGuest:'Продолжить как гость',cWelcome:'Добро пожаловать!',
   cWelcomeTxt:'Смотреть сайт можно без регистрации. С аккаунтом можно писать комментарии, а игроки отмечают, придут ли на игру.',
   cName:'Ваше имя',cEmail:'Эл. почта',cPass:'Пароль',cPass2:'Повторите пароль',cErrMismatch:'Пароли не совпадают',cPassHint:'минимум 6 символов',cIAm:'Вы играете в команде?',cFan:'— Нет, я болельщик —',
@@ -1848,6 +1849,7 @@ Object.assign(I18N.ru,{
   cOffline:'Онлайн-функции сейчас недоступны',cOldBrowser:'На этом устройстве вход не работает: браузер слишком старый для онлайн-функций (вход, «буду / не буду», онлайн-счёт). Статистику, игры и рейтинг можно смотреть как обычно. Войти можно с телефона или компьютера с более новой системой.',cTeamsOnly:'Деление на команды — только для игроков',cTeamsOnlyTxt:'Войдите под аккаунтом игрока. Если вы в команде, но ещё не подтверждены, отправьте заявку в профиле.',cPendingN:n=>`Новых заявок: ${n}`,cNow:'сейчас'
 });
 Object.assign(I18N.az,{
+  cVideo:'Video yayım',cVideoHow:'YouTube-da yayım başlayanda (PRISM / Larix) «Saytda göstər» düyməsini basın — video «Canlı» səhifəsində hesabın üstündə görünəcək. Linki yazmaq vacib deyil: sayt kanalın yayımını özü tapacaq. Video tapılmasa (məsələn, yayım ictimai deyil, linklədir), yayımın linkini yapışdırın.',cVideoUrl:'Yayımın linki (vacib deyil)',cVideoShow:'🎥 Saytda göstər',cVideoHide:'Saytdan götür',cVideoIsOn:'Video saytda göstərilir',cVideoIsOff:'Video göstərilmir',cOnYT:'YouTube-da aç',cVideoNoTbl:'Əvvəlcə Supabase-də «6r» SQL-ni icra edin',cVideoBadUrl:'Bu YouTube linkinə oxşamır',
   cGoogle:'Google ilə daxil ol',cOr:'və ya e-poçtla',cGoogleErr:'Google ilə daxil olmaq alınmadı. Yenidən cəhd edin.',cGooglePick:'Xoş gəlmisiniz! Oyunlara qeyd olunmaq üçün heyətdən özünüzü seçin.',cLogin:'Daxil ol',cSignup:'Qeydiyyat',cGuest:'Qonaq kimi davam et',cWelcome:'Xoş gəlmisiniz!',
   cWelcomeTxt:'Saytı izləmək üçün qeydiyyat lazım deyil. Hesabla şərh yaza bilərsiniz, oyunçular isə oyuna gəlib-gəlməyəcəklərini qeyd edir.',
   cName:'Adınız',cEmail:'E-poçt',cPass:'Şifrə',cPass2:'Şifrəni təkrarlayın',cErrMismatch:'Şifrələr eyni deyil',cPassHint:'ən azı 6 simvol',cIAm:'Komandada oynayırsınız?',cFan:'— Xeyr, mən azarkeşəm —',
@@ -1882,6 +1884,7 @@ Object.assign(I18N.az,{
   cOffline:'Onlayn funksiyalar hazırda əlçatan deyil',cOldBrowser:'Bu cihazda giriş işləmir: brauzer onlayn funksiyalar (giriş, «gələcəyəm / gəlməyəcəyəm», canlı hesab) üçün çox köhnədir. Statistikaya, oyunlara və reytinqə adi qaydada baxmaq olar. Daha yeni sistemli telefondan və ya kompüterdən daxil ola bilərsiniz.',cTeamsOnly:'Komandalara bölmə yalnız oyunçular üçündür',cTeamsOnlyTxt:'Oyunçu hesabı ilə daxil olun. Komandadasınızsa, amma hələ təsdiqlənməmisinizsə, profildə sorğu göndərin.',cPendingN:n=>`Yeni sorğular: ${n}`,cNow:'indi'
 });
 Object.assign(I18N.en,{
+  cVideo:'Video stream',cVideoHow:'Once the YouTube stream is running (PRISM / Larix), press “Show on site” — the video appears on the Live page above the score. The link is optional: the site finds the channel’s live stream itself. If the video isn’t found (e.g. the stream is unlisted), paste the stream link.',cVideoUrl:'Stream link (optional)',cVideoShow:'🎥 Show on site',cVideoHide:'Remove from site',cVideoIsOn:'Video is shown on the site',cVideoIsOff:'Video is not shown',cOnYT:'Open on YouTube',cVideoNoTbl:'Run the SQL “6r. Video stream” in Supabase first',cVideoBadUrl:'This doesn’t look like a YouTube link',
   cGoogle:'Continue with Google',cOr:'or with email',cGoogleErr:'Could not sign in with Google. Please try again.',cGooglePick:'Welcome! Pick yourself from the roster to reply to games.',cLogin:'Log in',cSignup:'Sign up',cGuest:'Continue as guest',cWelcome:'Welcome!',
   cWelcomeTxt:'You can browse without an account. With one you can comment, and players mark whether they are coming to games.',
   cName:'Your name',cEmail:'Email',cPass:'Password',cPass2:'Repeat password',cErrMismatch:"Passwords don't match",cPassHint:'at least 6 characters',cIAm:'Do you play on the team?',cFan:"— No, I'm a fan —",
@@ -1918,7 +1921,7 @@ Object.assign(I18N.en,{
 
 /* ---------- Состояние ---------- */
 const C={sb:null,ok:false,ready:false,user:null,profile:null,profiles:{},profAt:0,
-  events:null,rsvps:[],live:null,rt:'',page:'',welcomed:false,cm:{}};
+  events:null,rsvps:[],live:null,video:null,rt:'',page:'',welcomed:false,cm:{}};
 const WD_AZ=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'];
 const $id=id=>document.getElementById(id);
 const role=()=>C.profile?C.profile.role:null;
@@ -2022,9 +2025,46 @@ function setLive(row){
   const lc=$id('cl-livecard'); if(lc) lc.innerHTML=liveCard();
   if(C.page==='admin') drawAdminLive();
 }
+/* ---------- Видеоэфир YouTube ---------- */
+const YT_CH='UCFOyaVkJQDyZHFOzL22C1GA'; // канал @softball_baku
+const videoOn=()=>{ const v=C.video; return !!v&&v.on_air&&Date.now()-new Date(v.updated_at).getTime()<6*3600e3; };
+function ytId(u){
+  u=String(u||'').trim(); if(!u) return '';
+  const m=u.match(/(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null);
+}
+async function loadVideo(){
+  const {data,error}=await C.sb.from('live_video').select('*').eq('id',1).maybeSingle();
+  if(error){ C.videoErr=true; return; } C.videoErr=false; setVideo(data||null);
+}
+function setVideo(row){
+  C.video=row; renderPill(); drawVideo();
+  const lc=$id('cl-livecard'); if(lc) lc.innerHTML=liveCard();
+  if(C.page==='admin') drawAdminLive();
+  if(C.page==='live') drawLive();
+}
+function drawVideo(){
+  const el=$id('lv-video'); if(!el) return;
+  if(!videoOn()){ el.innerHTML=''; el.dataset.src=''; return; }
+  const id=ytId(C.video.url), q='autoplay=1&mute=1&playsinline=1&rel=0';
+  const src=id?`https://www.youtube.com/embed/${id}?${q}`:`https://www.youtube.com/embed/live_stream?channel=${YT_CH}&${q}`;
+  if(el.dataset.src===src) return; // не перезагружаем плеер при каждом обновлении счёта
+  el.dataset.src=src;
+  const link=id?`https://www.youtube.com/watch?v=${id}`:`https://www.youtube.com/channel/${YT_CH}/live`;
+  el.innerHTML=`<div class="card lv-video"><div class="lv-vframe"><iframe src="${src}" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="lv-vbar"><span class="lv-tag on"><i></i>${T('cLivePill')}</span><a href="${link}" target="_blank" rel="noopener">▶ ${T('cOnYT')}</a></div></div>`;
+}
+async function vidSet(on){
+  let url=null;
+  if(on){ const f=$id('adm-vurl'); url=(f&&f.value.trim())||null; if(url&&!ytId(url)){ toast(T('cVideoBadUrl')); return; } }
+  else url=(C.video&&C.video.url)||null;
+  const {error}=await C.sb.from('live_video').upsert({id:1,on_air:!!on,url,updated_at:new Date().toISOString()});
+  if(error){ if(/live_video|relation|schema cache/i.test(error.message||'')) toast(T('cVideoNoTbl')); else fail(error); return; }
+  toast('✓'); await loadVideo();
+}
 function subscribe(){
   try{
     C.sb.channel('club-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'live_video'},p=>{ if(p.new&&p.new.id===1) setVideo(p.new); else loadVideo(); })
       .on('postgres_changes',{event:'*',schema:'public',table:'live_games'},p=>{
         if(p.eventType==='DELETE'){ loadLive(); return; }
         const row=p.new; if(!row) return;
@@ -2058,8 +2098,8 @@ function renderAcct(){
 }
 function renderPill(){
   const el=$id('live-pill'); if(!el) return;
-  const on=isLiveNow(C.live); el.hidden=!on;
-  if(on){ const d=C.live.data||{}, s=d.score||{}; el.innerHTML=`<i></i>${T('cLivePill')} <b>${s.A??0}:${s.B??0}</b>`; }
+  const sc=isLiveNow(C.live), on=sc||videoOn(); el.hidden=!on;
+  if(on){ const d=sc?C.live.data||{}:{}, s=d.score||{}; el.innerHTML=`<i></i>${T('cLivePill')} ${sc?`<b>${s.A??0}:${s.B??0}</b>`:''}${videoOn()?' 🎥':''}`; }
 }
 function menu(ev){
   ev&&ev.stopPropagation();
@@ -2469,7 +2509,9 @@ async function waOut(eid){
 function teamSpan(d,k){ const t=(d.teams||{})[k]||{}; return `<span class="lv-tn"><i style="background:${okColor(t.color)}"></i>${esc(t.name||k)}</span>`; }
 const outsDots=n=>`<span class="lv-outs">${[0,1,2].map(i=>`<i class="${i<(n||0)?'on':''}"></i>`).join('')}</span>`;
 function liveCard(){
-  const r=C.live; if(!r) return ''; const live=isLiveNow(r); if(!live&&!isRecentFinal(r)) return '';
+  const r=C.live, vid=videoOn();
+  if(vid&&!(r&&isLiveNow(r))) return `<a class="card lv-mini on" href="#live"><span class="lv-tag on"><i></i>${T('cLivePill')}</span><span class="lv-t">🎥 ${T('cVideo')}</span><span class="lv-go">${T('cWatchLive')} →</span></a>`;
+  if(!r) return ''; const live=isLiveNow(r); if(!live&&!isRecentFinal(r)) return '';
   const d=r.data||{}, s=d.score||{};
   return `<a class="card lv-mini ${live?'on':''}" href="#live"><span class="lv-tag ${live?'on':''}">${live?`<i></i>${T('cLivePill')}`:T('cFinal')}</span>
     <span class="lv-t">${teamSpan(d,'A')}<b>${s.A??0}</b><em>:</em><b>${s.B??0}</b>${teamSpan(d,'B')}</span>
@@ -2562,7 +2604,7 @@ function liveMain(){
 }
 function drawLive(){
   const m=$id('lv-main'); if(!m) return;
-  if(!C.live){ m.innerHTML=noLiveHTML(); return; }
+  if(!C.live||(videoOn()&&!isLiveNow(C.live)&&!isRecentFinal(C.live))){ m.innerHTML=videoOn()?'':noLiveHTML(); return; }
   m.innerHTML=liveMain();
   const cm=$id('lv-cm'), t='live:'+C.live.id;
   if(cm&&cm.dataset.t!==t){ cm.dataset.t=t; cm.innerHTML=commentsBlock(t); loadComments(t); }
@@ -2574,8 +2616,8 @@ function noLiveHTML(){
 function livePage(){
   C.page='live';
   if(!C.ok){ app().innerHTML=notReady(); return; }
-  app().innerHTML=`<div class="pagehead"><span class="eyebrow">${S.league||''}</span><h1>${T('cLive')}</h1></div><div id="lv-main"><div class="loading">…</div></div><div id="lv-cm"></div>`;
-  drawLive(); loadLive(); if(C.events==null) loadEvents().then(()=>{ if(!C.live) drawLive(); });
+  app().innerHTML=`<div class="pagehead"><span class="eyebrow">${S.league||''}</span><h1>${T('cLive')}</h1></div><div id="lv-video"></div><div id="lv-main"><div class="loading">…</div></div><div id="lv-cm"></div>`;
+  drawVideo(); drawLive(); loadLive(); loadVideo(); if(C.events==null) loadEvents().then(()=>{ if(!C.live) drawLive(); });
 }
 
 const notReady=()=>C.failed?`<div class="card empty">${T('cOffline')}</div>`:`<div class="loading">…</div>`;
@@ -2723,7 +2765,7 @@ async function adminPage(){
     <div class="section-title"><h2>${T('cLiveAdmin')}</h2></div><div id="adm-live"></div>
     <div class="section-title"><h2>${T('cUsers')}</h2></div><div id="adm-users"><div class="loading">…</div></div>`;
   if(pre){ const f=document.querySelector('.adm-add'); if(f){ f.scrollIntoView({block:'center'}); f.classList.add('flash'); } }
-  drawAdminLive(); await Promise.all([admLoadUsers(),admLoadEvents()]);
+  drawAdminLive(); loadVideo(); await Promise.all([admLoadUsers(),admLoadEvents()]);
 }
 async function admLoadUsers(){
   const {data,error}=await C.sb.rpc('admin_users');
@@ -2759,7 +2801,12 @@ function drawAdminLive(){
     ${r?`<div class="adm-live-row"><span class="lv-tag ${isLiveNow(r)?'on':''}">${isLiveNow(r)?`<i></i>${T('cLivePill')}`:r.status==='final'?T('cFinal'):T('cPaused')}</span>
       <b>${esc(r.id)}</b><span>${esc(((d.teams||{}).A||{}).name||'A')} ${s.A??0} : ${s.B??0} ${esc(((d.teams||{}).B||{}).name||'B')}</span>
       <span class="muted">${T('cUpdated')} ${whenShort(r.updated_at)}</span>
-      ${r.status==='live'?`<button class="btn sm" onclick="CL.endLive()">${T('cEndLive')}</button>`:''}<button class="btn sm danger" onclick="CL.delLive()">🗑 ${T('cDelLive')}</button></div>`:`<p class="muted">${T('cNoLiveRow')}</p>`}</div>`;
+      ${r.status==='live'?`<button class="btn sm" onclick="CL.endLive()">${T('cEndLive')}</button>`:''}<button class="btn sm danger" onclick="CL.delLive()">🗑 ${T('cDelLive')}</button></div>`:`<p class="muted">${T('cNoLiveRow')}</p>`}</div>
+    <div class="card adm-live adm-video"><b>🎥 ${T('cVideo')}</b><p class="cl-p">${T('cVideoHow')}</p>
+      <label class="adm-vlab">${T('cVideoUrl')}<input id="adm-vurl" type="url" inputmode="url" placeholder="https://youtube.com/live/…" value="${esc((C.video&&C.video.url)||'')}"></label>
+      <div class="adm-live-row"><span class="lv-tag ${videoOn()?'on':''}">${videoOn()?`<i></i>${T('cVideoIsOn')}`:T('cVideoIsOff')}</span>
+        <button class="btn sm pri" onclick="CL.vidSet(true)">${T('cVideoShow')}</button>${videoOn()?`<button class="btn sm" onclick="CL.vidSet(false)">${T('cVideoHide')}</button>`:''}${videoOn()?'<a class="btn sm" href="#live">→ #live</a>':''}</div>
+      ${C.videoErr?`<p class="muted">${T('cVideoNoTbl')}</p>`:''}</div>`;
 }
 function drawAdminUsers(){
   const el=$id('adm-users'), rq=$id('adm-req'); if(!el||!ADM.users) return;
@@ -2856,7 +2903,7 @@ const NAV={n:-1}; window.addEventListener('hashchange',()=>{ NAV.n++; }); NAV.n=
 
 /* ---------- Подключение к сайту ---------- */
 window.CL={waIn,waParse,waSave,waOut,back:fb=>{ if(NAV.n>0) history.back(); else location.hash=fb; },oldBrowser:()=>openModal(sheetHead(T('cLogin'))+`<p class="cl-p">${T('cOldBrowser')}</p>`),redraw:()=>drawWidgets(),events:()=>C.events||[],isAdmin,canDecide:()=>C.ready&&canRsvp(),auth,google,close:closeModal,menu,closeMenu,logout,doLogin,doSignup,doReset,doNewPass,rsvp,toTeams,sendComment,delComment,saveName,photo,photoDel,admPhotoDel,request,changePass,
-  saveBday,approve,reject,setRole,setPlayer,resetPass,setEmail,delUser,copy,addEvent,evStatus,delEvent,endLive,delLive,
+  saveBday,approve,reject,setRole,setPlayer,resetPass,setEmail,delUser,copy,addEvent,evStatus,delEvent,endLive,delLive,vidSet,
   ctx:()=>({C,role,isAdmin,canRsvp,fail,openModal,closeModal,sheetHead,toast})};  // для mvpvote.js и rbreak.js (16.11.2026)
 const TEAMS_PAGE=(window.FEATURE_ROUTES||{}).teams||(()=>home());
 Object.assign(window.FEATURE_ROUTES=window.FEATURE_ROUTES||{},{live:livePage,me:mePage,admin:adminPage,teams:teamsGate});
@@ -2893,11 +2940,11 @@ function init(){
   rerender();
   finishOAuth();
   C.sb.auth.onAuthStateChange((ev,session)=>{ setTimeout(()=>onSession(session,false),0); });
-  loadLive(); subscribe();
+  loadLive(); loadVideo(); subscribe();
   setInterval(()=>{ if(document.visibilityState!=='visible') return;
     if(C.page==='live'&&C.rt!=='SUBSCRIBED') loadLive();
     if(C.page==='live'&&C.live) loadComments('live:'+C.live.id); },15e3);
-  setInterval(()=>{ if(document.visibilityState==='visible'){ loadLive(); if(['home','games'].includes(C.page)) loadEvents().then(drawWidgets); } },120e3);
+  setInterval(()=>{ if(document.visibilityState==='visible'){ loadLive(); loadVideo(); if(['home','games'].includes(C.page)) loadEvents().then(drawWidgets); } },120e3);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ loadLive(); if(['home','games'].includes(C.page)) loadEvents().then(drawWidgets); } });
 }
 loadSdk();
