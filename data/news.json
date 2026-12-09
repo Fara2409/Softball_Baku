@@ -2,6 +2,70 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Minor League phase of Rule 5 Draft results, pick by pick",
+   "link": "https://www.mlb.com/news/2026-rule-5-draft-minor-league-phase",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nnn6i9tzeaeo9nir9cfd",
+   "date": "2026-12-09T19:50:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Jack Quinlan, Cubs broadcaster in '50s and '60s, named Frick Award winner",
+   "link": "https://www.mlb.com/news/jack-quinlan-named-2027-ford-c-frick-award-winner",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/psz6x3pqqq1mtmpb2bar",
+   "date": "2026-12-09T18:35:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Joe Espada returns to Yanks as senior director of baseball development",
+   "link": "https://www.mlb.com/news/joe-espada-joins-yankees-senior-director-of-baseball-development",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xezcmqd2onmhwpyesrnl",
+   "date": "2026-12-09T16:28:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Where will 2026's Top 10 Draft picks start next season? Experts weigh in",
+   "link": "https://www.mlb.com/news/potential-opening-day-assignments-2026-draft-picks",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/m9h6v22srtjqzs9fhsjz",
+   "date": "2026-12-09T15:37:34Z"
+  },
+  {
+   "source": "CBS",
+   "title": "MLB players united against salary cap, but lockout threatens to test union solidarity",
+   "link": "https://www.cbssports.com/mlb/news/mlb-players-united-salary-cap-lockout-mlbpa-solidarity/",
+   "summary": "It's easy to stand strong in December, but what about in April or August?",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/09/a09a4b9a-f978-4d62-aa46-c3f8c69fd5ab/mlbpa-getty.png",
+   "date": "2026-12-09T15:30:19Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Celtics, Spurs advance to NBA Cup final; Michigan finds new focus for coaching search",
+   "link": "https://www.cbssports.com/nba/news/celtics-spurs-advance-to-nba-cup-final-michigan-finds-new-focus-for-coaching-search/",
+   "summary": "Plus Pete Prisco's Week 14 NFL Power Rankings",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/09/2ed10ed8-35fe-46aa-8a7a-0b7b2f5e2806/tatum-cup-semis-getty.png",
+   "date": "2026-12-09T14:07:02Z"
+  },
+  {
+   "source": "MLB",
+   "title": "From 25-game winner to naval hero",
+   "link": "https://www.mlb.com/news/bob-feller-enlists-in-navy-for-world-war-ii",
+   "summary": "Two days after Pearl Harbor, Bob Feller enlisted in the Navy",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/amcfxbc61s1dmexxq0xs",
+   "date": "2026-12-09T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Crime Dog part of multiple history-making trades",
+   "link": "https://www.mlb.com/news/fred-mcgriff-trade-history",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/lms494rsmillvqzesjui",
+   "date": "2026-12-09T05:00:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "MLB, MLBPA scheduled to meet on Thursday",
    "link": "https://www.mlb.com/news/mlb-mlbpa-meeting",
    "summary": "",
@@ -18,11 +82,11 @@
   },
   {
    "source": "MLB",
-   "title": "Scott Miller posthumously honored with BBWAA Career Excellence Award",
-   "link": "https://www.mlb.com/news/scott-miller-wins-bbwaa-career-excellence-award",
+   "title": "Flying bags, ump bumps, midgame naps: The Reds' wildest ejections",
+   "link": "https://www.mlb.com/news/reds-most-memorable-ejections",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/o5szbvd6bivutbid6tsu",
-   "date": "2026-12-08T18:34:31Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pndtkvps5pb9bbepmkeb",
+   "date": "2026-12-08T19:41:06Z"
   },
   {
    "source": "CBS",
@@ -31,71 +95,7 @@
    "summary": "Unlike the other sports at the time they installed a cap, MLB is thriving right now",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/08/7e326f42-517d-43fb-9c8a-86d7965172ab/boras-imagn.png",
    "date": "2026-12-08T16:30:32Z"
-  },
-  {
-   "source": "CBS",
-   "title": "A brief history of MLB strikes and lockouts amid the 10th work stoppage in modern league history",
-   "link": "https://www.cbssports.com/mlb/news/mlb-strikes-lockouts-history/",
-   "summary": "The current owner lockout, which kicked in minutes after the CBA expired at 11:59 p.m. on Dec. 1, has once again threatened the state of baseball as we know it",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/08/2bde3c32-184a-4f00-8e5d-5f800f2b6671/selig-getty.png",
-   "date": "2026-12-08T15:51:13Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Seahawks improve NFL playoffs outlook with rout of Cowboys; Michigan must pivot after DeBoer rejection",
-   "link": "https://www.cbssports.com/nfl/news/seahawks-improve-nfl-playoffs-outlook-with-rout-of-cowboys-michigan-must-pivot-after-deboer-rejection/",
-   "summary": "Plus, we rank all 42 college bowl games",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/08/5dc1c31c-7b46-4790-b37c-35e4a4383bd7/gettyimages-2308764491-2.jpg",
-   "date": "2026-12-08T13:56:20Z"
-  },
-  {
-   "source": "MLB",
-   "title": "11 moments that got Moose to Cooperstown",
-   "link": "https://www.mlb.com/news/mike-mussina-s-top-moments-c303002702",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/rphkox9ochx4cumlvukg",
-   "date": "2026-12-08T13:46:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 8",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-8",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/jov5tdbcl5pcfztbfubk",
-   "date": "2026-12-08T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Warriors coach Kerr shouts out Baker, Bochy for HOF nods",
-   "link": "https://www.mlb.com/news/steve-kerr-congratulates-dusty-baker-bruce-bochy-on-hall-of-fame-selection",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796696202/mlb/uqkied6ggsetpsh5bzhf",
-   "date": "2026-12-08T02:26:28Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Hall call renders Baker, Bochy speechless — and grateful",
-   "link": "https://www.mlb.com/news/dusty-baker-and-bruce-bochy-reflect-on-hall-of-fame-election",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yl4qnph0cjhz44ugmirt",
-   "date": "2026-12-08T02:24:03Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Cooperstown is getting a whole lot cooler thanks to Dusty, toothpicks and all",
-   "link": "https://www.mlb.com/news/dusty-baker-lasting-impact-on-baseball",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/o45ulz2ck9nsbjbcuyiy",
-   "date": "2026-12-08T00:21:25Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Rays kick off 'Week of Giving' by building playhouses for Habitat for Humanity homeowners",
-   "link": "https://www.mlb.com/news/rays-habitat-for-humanity-annual-week-of-giving",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/azpsypgbcgvatkzpk1ns",
-   "date": "2026-12-07T23:19:02Z"
   }
  ],
- "updated": "2026-12-09T04:48:06Z"
+ "updated": "2026-12-09T21:02:00Z"
 }
