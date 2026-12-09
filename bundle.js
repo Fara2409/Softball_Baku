@@ -1830,7 +1830,7 @@ Object.assign(I18N.ru,{
   cNext:'Ближайшие игры',cNextOne:'Следующая игра',cYes:'Буду',cNo:'Не буду',cMaybe:'Может быть',cComing:'будут',
   cCountNo:n=>`не будут: ${n}`,cYesL:'Будут',cMaybeL:'Может быть',cNoL:'Не будут',cOnlyPlayers:'Отмечаться могут только игроки',cPlayerLogin:'Вы игрок? Войдите',cWaitApproval:'Ваша заявка игрока ждёт подтверждения админа',
   cLineups:'Составы на игру',cNoLineups:'Составы ещё не опубликованы. Как только админ разделит команды, они появятся здесь и на главной.',
-  cCancelled:'Отменена',cNoEvents:'⏳ Ждём подтверждения следующей игры',cAwait:'Ждём подтверждения игры',cAwaitAdm:'Назначить игру',cToTeams:'Разделить пришедших на команды',
+  waIn:'Из WhatsApp',waOut:'Список для WhatsApp',waT:'Список из WhatsApp',waHow:'Скопируйте сообщение со списком из группы целиком и вставьте сюда. Те, кто записался на сайте, останутся как есть.',waParse:'Дальше',waNone:'В тексте не нашлось имён. Нужен нумерованный список: «1. Сергей М.»',waDate:(a,b)=>`⚠ В списке дата ${a}, а игра — ${b}. Проверьте, тот ли это список.`,waPick:'— кто это? —',waSkip:'не записывать',waOnSite:'уже записан на сайте',waNew:'новый',waHas:'уже в списке',waRemove:'Нет в новом списке — убрать?',waSave:'Сохранить',waSaved:(a,r)=>`Готово: добавлено ${a}${r?`, убрано ${r}`:''}`,waCopied:'Список скопирован — вставьте его в группу WhatsApp',waOff:'Нужно выполнить SQL для списка из WhatsApp (раздел 6q).',waMark:'из WhatsApp',cCancelled:'Отменена',cNoEvents:'⏳ Ждём подтверждения следующей игры',cAwait:'Ждём подтверждения игры',cAwaitAdm:'Назначить игру',cToTeams:'Разделить пришедших на команды',
   cAdminTitle:'Панель админа',cRequests:'Заявки игроков',cNoRequests:'Новых заявок нет',cApprove:'Подтвердить',cReject:'Отклонить',cWants:'хочет быть',
   cMailNo:d=>`Почты на домене «${d}» не существует — проверьте адрес.`,cMailMean:s=>`Может быть, вы имели в виду ${s}?`,cMailFix:'Исправить',cMailKeep:'Нет, адрес верный',cMailBtn:'Почта',cMailQ:n=>`Новая почта для ${n}:`,cMailDone:'Почта изменена. Теперь вход по новому адресу (пароль прежний).',cMailNeedSQL:'Сначала обновите базу: запустите supabase/schema.sql в Supabase → SQL Editor.',
   cUsers:'Пользователи',cDel:'Удалить',cDelUQ:(n,e)=>`Удалить аккаунт ${n} (${e})?\n\nВместе с ним удалятся его отметки «буду», комментарии и голоса. Игрок из состава и статистика останутся. Отменить нельзя.`,cDelDone:'Аккаунт удалён',cDelNeedSQL:'Сначала выполните в Supabase SQL для удаления аккаунтов (раздел 6e)',cDelNoAdm:'Админа удалить нельзя — сначала смените роль',cPlayerL:'Игрок',cReset:'Сбросить пароль',cResetQ:n=>`Задать ${n} новый временный пароль?`,cTempPass:'Временный пароль',
@@ -1864,7 +1864,7 @@ Object.assign(I18N.az,{
   cNext:'Növbəti oyunlar',cNextOne:'Növbəti oyun',cYes:'Gələcəyəm',cNo:'Gəlməyəcəyəm',cMaybe:'Bəlkə',cComing:'gəlir',
   cCountNo:n=>`gəlmir: ${n}`,cYesL:'Gələcəklər',cMaybeL:'Bəlkə',cNoL:'Gəlməyəcəklər',cOnlyPlayers:'Qeyd olunmaq yalnız oyunçular üçündür',cPlayerLogin:'Oyunçusunuz? Daxil olun',cWaitApproval:'Oyunçu sorğunuz admin təsdiqini gözləyir',
   cLineups:'Oyun üçün heyətlər',cNoLineups:'Heyətlər hələ dərc olunmayıb. Admin komandaları böləndə burada və ana səhifədə görünəcək.',
-  cCancelled:'Ləğv edildi',cNoEvents:'⏳ Növbəti oyunun təsdiqi gözlənilir',cAwait:'Oyunun təsdiqi gözlənilir',cAwaitAdm:'Oyun təyin et',cToTeams:'Gələnləri komandalara böl',
+  waIn:'WhatsApp-dan',waOut:'WhatsApp üçün siyahı',waT:'WhatsApp siyahısı',waHow:'Qrupdakı siyahını tam kopyalayıb bura yapışdırın. Saytda yazılanlar olduğu kimi qalır.',waParse:'Davam',waNone:'Mətndə ad tapılmadı. Nömrəli siyahı lazımdır: «1. Sergey M.»',waDate:(a,b)=>`⚠ Siyahıda tarix ${a}, oyun isə ${b}. Düzgün siyahı olduğunu yoxlayın.`,waPick:'— bu kimdir? —',waSkip:'yazma',waOnSite:'saytda artıq yazılıb',waNew:'yeni',waHas:'artıq siyahıda',waRemove:'Yeni siyahıda yoxdur — çıxarılsın?',waSave:'Yadda saxla',waSaved:(a,r)=>`Hazırdır: ${a} əlavə${r?`, ${r} çıxarıldı`:''}`,waCopied:'Siyahı kopyalandı — WhatsApp qrupuna yapışdırın',waOff:'WhatsApp siyahısı üçün SQL icra olunmalıdır (6q bölməsi).',waMark:'WhatsApp-dan',cCancelled:'Ləğv edildi',cNoEvents:'⏳ Növbəti oyunun təsdiqi gözlənilir',cAwait:'Oyunun təsdiqi gözlənilir',cAwaitAdm:'Oyun təyin et',cToTeams:'Gələnləri komandalara böl',
   cAdminTitle:'Admin paneli',cRequests:'Oyunçu sorğuları',cNoRequests:'Yeni sorğu yoxdur',cApprove:'Təsdiq et',cReject:'Rədd et',cWants:'olmaq istəyir',
   cMailNo:d=>`«${d}» domenində e-poçt yoxdur — ünvanı yoxlayın.`,cMailMean:s=>`Bəlkə ${s} nəzərdə tutursunuz?`,cMailFix:'Düzəlt',cMailKeep:'Xeyr, ünvan düzgündür',cMailBtn:'E-poçt',cMailQ:n=>`${n} üçün yeni e-poçt:`,cMailDone:'E-poçt dəyişdirildi. İndi giriş yeni ünvanla (şifrə əvvəlki).',cMailNeedSQL:'Əvvəlcə bazanı yeniləyin: supabase/schema.sql faylını Supabase → SQL Editor-da işə salın.',
   cUsers:'İstifadəçilər',cDel:'Sil',cDelUQ:(n,e)=>`${n} (${e}) hesabı silinsin?\n\nOnunla birlikdə «gələcəyəm» qeydləri, şərhləri və səsləri silinəcək. Heyətdəki oyunçu və statistika qalacaq. Geri qaytarmaq olmaz.`,cDelDone:'Hesab silindi',cDelNeedSQL:'Əvvəlcə Supabase-də hesabların silinməsi üçün SQL-i icra edin (bölmə 6e)',cDelNoAdm:'Admini silmək olmaz — əvvəlcə rolu dəyişin',cPlayerL:'Oyunçu',cReset:'Şifrəni sıfırla',cResetQ:n=>`${n} üçün yeni müvəqqəti şifrə yaradılsın?`,cTempPass:'Müvəqqəti şifrə',
@@ -1898,7 +1898,7 @@ Object.assign(I18N.en,{
   cNext:'Upcoming games',cNextOne:'Next game',cYes:"I'm in",cNo:"Can't make it",cMaybe:'Maybe',cComing:'coming',
   cCountNo:n=>`out: ${n}`,cYesL:'Coming',cMaybeL:'Maybe',cNoL:'Not coming',cOnlyPlayers:'Only players can respond',cPlayerLogin:'Are you a player? Log in',cWaitApproval:'Your player request is waiting for admin approval',
   cLineups:'Game lineups',cNoLineups:'Lineups are not published yet. Once the admin splits the teams, they will appear here and on the home page.',
-  cCancelled:'Cancelled',cNoEvents:'⏳ Awaiting confirmation of the next game',cAwait:'Awaiting game confirmation',cAwaitAdm:'Schedule a game',cToTeams:'Split those coming into teams',
+  waIn:'From WhatsApp',waOut:'List for WhatsApp',waT:'List from WhatsApp',waHow:'Copy the whole list message from the group and paste it here. People who signed up on the site stay as they are.',waParse:'Next',waNone:'No names found. A numbered list is needed: “1. Sergey M.”',waDate:(a,b)=>`⚠ The list says ${a}, but the game is on ${b}. Check it is the right list.`,waPick:'— who is it? —',waSkip:'skip',waOnSite:'already signed up on the site',waNew:'new',waHas:'already listed',waRemove:'Not in the new list — remove?',waSave:'Save',waSaved:(a,r)=>`Done: ${a} added${r?`, ${r} removed`:''}`,waCopied:'List copied — paste it into the WhatsApp group',waOff:'Run the SQL for the WhatsApp list first (section 6q).',waMark:'from WhatsApp',cCancelled:'Cancelled',cNoEvents:'⏳ Awaiting confirmation of the next game',cAwait:'Awaiting game confirmation',cAwaitAdm:'Schedule a game',cToTeams:'Split those coming into teams',
   cAdminTitle:'Admin panel',cRequests:'Player requests',cNoRequests:'No new requests',cApprove:'Approve',cReject:'Reject',cWants:'wants to be',
   cMailNo:d=>`There is no email on the domain “${d}” — check the address.`,cMailMean:s=>`Did you mean ${s}?`,cMailFix:'Fix it',cMailKeep:'No, it is correct',cMailBtn:'Email',cMailQ:n=>`New email for ${n}:`,cMailDone:'Email changed. Log in with the new address (same password).',cMailNeedSQL:'Update the database first: run supabase/schema.sql in Supabase → SQL Editor.',
   cUsers:'Users',cDel:'Delete',cDelUQ:(n,e)=>`Delete the account ${n} (${e})?\n\nTheir RSVPs, comments and votes will be deleted too. The roster player and stats stay. This cannot be undone.`,cDelDone:'Account deleted',cDelNeedSQL:'First run the account-deletion SQL in Supabase (section 6e)',cDelNoAdm:'Admins can’t be deleted — change the role first',cPlayerL:'Player',cReset:'Reset password',cResetQ:n=>`Set a new temporary password for ${n}?`,cTempPass:'Temporary password',
@@ -2004,6 +2004,7 @@ function loadEvents(){
     const ids=C.events.map(e=>e.id);
     if(ids.length){ const r=await C.sb.from('rsvps').select('event_id,user_id,status').in('event_id',ids); if(r.error) throw r.error; C.rsvps=r.data||[]; }
     else C.rsvps=[];
+    C.wa=[]; if(ids.length){ const w=await C.sb.from('wa_rsvps').select('event_id,player_id,created_at').in('event_id',ids).order('created_at'); if(!w.error) C.wa=w.data||[]; }
     await loadProfiles();
   })().catch(e=>{console.warn('[club] events',e); if(!C.events) C.events=[];}).finally(()=>{evBusy=null;});
   return evBusy;
@@ -2340,7 +2341,7 @@ const siteLoaded=()=>!!S.league&&Object.values(S.players||{}).length>0&&Object.v
 function rerender(){ if(typeof route==='function'&&siteLoaded()){ const y=scrollY; route(); scrollTo(0,y); } }
 
 /* ---------- Расписание и «буду / не буду» ---------- */
-function whoChip(r,cls){ const pr=C.profiles[r.user_id]||{}; return `<span class="who-chip ${cls}" title="${esc(personName(pr))}">${personAv(pr,'s')}<span>${esc(shortName(pr))}</span></span>`; }
+function whoChip(r,cls){ if(r.pid){ const p=S.players[r.pid]; return p?`<span class="who-chip ${cls} wa" title="${esc(pname(p))} · ${T('waMark')}">${av(p,'s')}<span>${esc(first(p))}</span></span>`:''; } const pr=C.profiles[r.user_id]||{}; return `<span class="who-chip ${cls}" title="${esc(personName(pr))}">${personAv(pr,'s')}<span>${esc(shortName(pr))}</span></span>`; }
 // списки «будут / может быть / не будут»; имена отказавшихся видят игроки и админ, гости — только число
 function whoGroups(yes,maybe,no){
   const g=(L,c,ic,lbl)=>L.length?`<div class="who-row ${c}"><span class="who-lbl">${ic} ${lbl} · ${L.length}</span><div class="who">${L.map(r=>whoChip(r,c)).join('')}</div></div>`:'';
@@ -2352,7 +2353,10 @@ function whoGroups(yes,maybe,no){
 const EV_BADGES={'2026-11-15':{src:'img/az-baseball-40.webp',alt:'Azərbaycanda beysbolun 40 ili · 1986–2026'}};
 function evCard(e,compact){
   const R=C.rsvps.filter(r=>r.event_id===e.id), by=s=>R.filter(r=>r.status===s);
-  const yes=by('yes'), maybe=by('maybe'), no=by('no'), mine=C.user?(R.find(r=>r.user_id===C.user.id)||{}).status:null;
+  // записанные админом из списка WhatsApp (без аккаунта) — к «будут», если игрок сам не отметился на сайте
+  const sitePids=new Set(R.map(r=>(C.profiles[r.user_id]||{}).player_id).filter(Boolean));
+  const waYes=(C.wa||[]).filter(w=>w.event_id===e.id&&!sitePids.has(w.player_id)&&S.players[w.player_id]).map(w=>({pid:w.player_id}));
+  const yes=by('yes').concat(waYes), maybe=by('maybe'), no=by('no'), mine=C.user?(R.find(r=>r.user_id===C.user.id)||{}).status:null;
   const cx=e.status==='cancelled', can=!cx&&canRsvp(), pr=C.profile||{};
   const b=(s,l,c)=>`<button class="rsvp-b ${c} ${mine===s?'on':''}" ${can?'':'disabled'} onclick="CL.rsvp(${+e.id},'${s}')">${l}</button>`;
   // гости не решают, играть или нет: без кнопок, только кто придёт
@@ -2367,7 +2371,7 @@ function evCard(e,compact){
     ${cx?'':`${can?`<div class="rsvp">${b('yes','✓ '+T('cYes'),'y')}${b('maybe','? '+T('cMaybe'),'m')}${b('no','✕ '+T('cNo'),'n')}</div>`:''}
     ${hint?`<div class="ev-hint">${hint}</div>`:''}
     ${whoGroups(yes,maybe,no)}
-    ${yes.length>=4&&isAdmin()?`<button class="btn sm ev-teams" onclick="CL.toTeams(${+e.id})">⚖ ${T('cToTeams')}</button>`:''}`}
+    ${isAdmin()?`<div class="ev-adm">${yes.length>=4?`<button class="btn sm ev-teams" onclick="CL.toTeams(${+e.id})">⚖ ${T('cToTeams')}</button>`:''}<button class="btn sm" onclick="CL.waIn(${+e.id})">📥 ${T('waIn')}</button><button class="btn sm" onclick="CL.waOut(${+e.id})">📋 ${T('waOut')}</button></div>`:''}`}
   </div>${badge?'</div>':''}</div>`;
 }
 async function rsvp(eid,status){
@@ -2381,8 +2385,84 @@ async function rsvp(eid,status){
   if(error){ C.rsvps=backup; drawWidgets(); fail(error); }
 }
 function toTeams(eid){
-  const ids=C.rsvps.filter(r=>r.event_id===eid&&r.status==='yes').map(r=>(C.profiles[r.user_id]||{}).player_id).filter(id=>id&&S.players[id]);
+  const ids=[...new Set(C.rsvps.filter(r=>r.event_id===eid&&r.status==='yes').map(r=>(C.profiles[r.user_id]||{}).player_id)
+    .concat((C.wa||[]).filter(w=>w.event_id===eid&&!C.rsvps.some(r=>r.event_id===eid&&(C.profiles[r.user_id]||{}).player_id===w.player_id)).map(w=>w.player_id)))].filter(id=>id&&S.players[id]);
   lsSet(PRESENT_KEY,ids); try{ TM.sols=[]; }catch(e){} location.hash='#teams';
+}
+
+/* ---------- Список из WhatsApp ⇄ сайт (09.12.2026, только админ) ----------
+   Вставка сообщения из группы («1. Сергей М.») → сопоставление имён с игроками (запоминаются в браузере)
+   → записи в wa_rsvps (без аккаунтов). Отметки игроков на сайте не трогаются. Обратно — общий нумерованный список. */
+const WA_ALIAS='sb.wa.alias', waNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яəğıöşüç0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const WA_NICK={'даня':'данил','саша':'александр','серёжа':'сергей','сережа':'сергей','эмиль':'эмиль','эмилиен':'эмильен','эмилиан':'эмильен'};
+function waMatch(raw){
+  const k=waNorm(raw); if(!k) return null; const al=lsGet(WA_ALIAS,{}); if(al[k]) return al[k];
+  const P=Object.values(S.players).filter(p=>!p.hidden), w=k.split(' '), f0=WA_NICK[w[0]]||w[0], li=(w[1]||'').replace(/\s/g,'');
+  const nf=p=>[p.first_ru,p.first,p.first_az].map(waNorm), nl=p=>[p.last_ru,p.last,p.last_az].map(waNorm);
+  let c=P.filter(p=>nf(p).includes(f0));
+  if(li) { const byL=c.filter(p=>nl(p).some(l=>l&&l.startsWith(li))); if(byL.length) c=byL; }
+  if(c.length===1) return c[0].id;
+  if(!c.length){ const byLast=P.filter(p=>nl(p).includes(f0)); if(byLast.length===1) return byLast[0].id; }
+  return null;
+}
+function waParseText(txt){
+  const names=[]; for(const line of String(txt||'').split(/\r?\n/)){ const m=/^\s*\d{1,2}\s*[.)]\s*(.+?)\s*$/.exec(line); if(m&&m[1].replace(/[\s.\-–—_]/g,'')) names.push(m[1].replace(/[✅✔️☑️+]+$/u,'').trim()); }
+  const d=/(\d{1,2})[./](\d{1,2})[./](\d{4})/.exec(txt||''); return {names,date:d?`${d[1].padStart(2,'0')}.${d[2].padStart(2,'0')}.${d[3]}`:null};
+}
+let WA_DRAFT=null;
+function waIn(eid){
+  if(!isAdmin()) return;
+  openModal(sheetHead(T('waT'))+`<form class="cl-form wa-f" onsubmit="return CL.waParse(event,${+eid})"><p class="cl-p">${T('waHow')}</p>
+    <textarea name="t" rows="12" class="wa-ta" placeholder="1. Сергей М.&#10;2. Фахри&#10;3. Фархад"></textarea><div class="cl-err" id="cl-err"></div>
+    <button class="btn pri big" type="submit">${T('waParse')}</button></form>`);
+  setTimeout(()=>{ const t=document.querySelector('.wa-ta'); if(t) t.focus(); },50);
+}
+function waParse(ev,eid){
+  ev.preventDefault(); const {names,date}=waParseText(ev.target.t.value); if(!names.length){ formErr(T('waNone')); return false; }
+  const e=(C.events||[]).find(x=>x.id===eid); const ed=e?new Date(e.starts_at).toLocaleDateString('ru-RU',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}):'';
+  const R=C.rsvps.filter(r=>r.event_id===eid), site=new Map(R.map(r=>[(C.profiles[r.user_id]||{}).player_id,r.status]));
+  const cur=new Set((C.wa||[]).filter(w=>w.event_id===eid).map(w=>w.player_id));
+  WA_DRAFT={eid,rows:names.map(n=>({raw:n,pid:waMatch(n)}))};
+  const P=Object.values(S.players).filter(p=>!p.hidden).sort((a,b)=>pname(a).localeCompare(pname(b),'ru'));
+  const opts=sel=>`<option value="">${T('waPick')}</option><option value="-" ${sel==='-'?'selected':''}>✕ ${T('waSkip')}</option>`+P.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(pname(p))}</option>`).join('');
+  const st=pid=>!pid?'':site.has(pid)?`<span class="wa-st s">${T('waOnSite')}</span>`:cur.has(pid)?`<span class="wa-st h">${T('waHas')}</span>`:`<span class="wa-st n">${T('waNew')}</span>`;
+  const gone=[...cur].filter(pid=>!WA_DRAFT.rows.some(r=>r.pid===pid));
+  openModal(sheetHead(T('waT'))+`<form class="cl-form wa-f" onsubmit="return CL.waSave(event)">
+    ${date&&ed&&date!==ed?`<p class="wa-warn">${T('waDate')(date,ed)}</p>`:''}
+    <div class="wa-rows">${WA_DRAFT.rows.map((r,i)=>`<div class="wa-row"><span class="wa-raw">${i+1}. ${esc(r.raw)}</span><select name="p${i}" class="${r.pid?'':'need'}" onchange="this.className=this.value?'':'need'">${opts(r.pid)}</select>${st(r.pid)}</div>`).join('')}</div>
+    ${gone.length?`<p class="cl-p wa-gone-h">${T('waRemove')}</p>${gone.map(pid=>`<label class="wa-gone"><input type="checkbox" name="g_${esc(pid)}" checked> ${esc(pname(S.players[pid]))}</label>`).join('')}`:''}
+    <div class="cl-err" id="cl-err"></div><button class="btn pri big" type="submit">${T('waSave')}</button></form>`);
+  return false;
+}
+async function waSave(ev){
+  ev.preventDefault(); const f=ev.target, D=WA_DRAFT; if(!D||!isAdmin()) return false;
+  const eid=D.eid, al=lsGet(WA_ALIAS,{}), want=new Set();
+  D.rows.forEach((r,i)=>{ const v=f[`p${i}`].value; if(v&&v!=='-'){ want.add(v); al[waNorm(r.raw)]=v; } else if(v==='-') al[waNorm(r.raw)]=undefined; });
+  lsSet(WA_ALIAS,JSON.parse(JSON.stringify(al)));
+  const sitePids=new Set(C.rsvps.filter(r=>r.event_id===eid).map(r=>(C.profiles[r.user_id]||{}).player_id).filter(Boolean));
+  const cur=new Set((C.wa||[]).filter(w=>w.event_id===eid).map(w=>w.player_id));
+  const add=[...want].filter(p=>!cur.has(p)&&!sitePids.has(p));
+  const del=[...f.querySelectorAll('input[type=checkbox][name^="g_"]')].filter(x=>x.checked).map(x=>x.name.slice(2));
+  formBusy(f,true);
+  if(add.length){ const {error}=await C.sb.from('wa_rsvps').upsert(add.map(player_id=>({event_id:eid,player_id})),{onConflict:'event_id,player_id',ignoreDuplicates:true});
+    if(error){ formBusy(f,false); formErr(/relation|does not exist|schema cache/i.test(error.message||'')?T('waOff'):errText(error)); return false; } }
+  if(del.length){ const {error}=await C.sb.from('wa_rsvps').delete().eq('event_id',eid).in('player_id',del); if(error){ formBusy(f,false); formErr(errText(error)); return false; } }
+  const now=new Date().toISOString();
+  C.wa=(C.wa||[]).filter(w=>!(w.event_id===eid&&del.includes(w.player_id))).concat(add.map(player_id=>({event_id:eid,player_id,created_at:now})));
+  WA_DRAFT=null; closeModal(); drawWidgets(); toast(T('waSaved')(add.length,del.length)); return false;
+}
+async function waOut(eid){
+  if(!isAdmin()) return; const e=(C.events||[]).find(x=>x.id===eid); if(!e) return;
+  const R=C.rsvps.filter(r=>r.event_id===eid&&r.status==='yes').sort((a,b)=>String(a.updated_at||'').localeCompare(String(b.updated_at||'')));
+  const sitePids=new Set(C.rsvps.filter(r=>r.event_id===eid).map(r=>(C.profiles[r.user_id]||{}).player_id).filter(Boolean));
+  const ppl=R.map(r=>{ const pr=C.profiles[r.user_id]||{}; const p=plOf(pr); return p?{p}:{n:pr.display_name||'—'}; })
+    .concat((C.wa||[]).filter(w=>w.event_id===eid&&!sitePids.has(w.player_id)&&S.players[w.player_id]).map(w=>({p:S.players[w.player_id]})));
+  const ru=p=>p.first_ru||p.first, dup=p=>Object.values(S.players).filter(x=>ru(x)===ru(p)).length>1; // «Сергей М.» как в группе
+  const nm=x=>x.p?ru(x.p)+(dup(x.p)&&(x.p.last_ru||x.p.last)?' '+(x.p.last_ru||x.p.last)[0]+'.':''):x.n;
+  const d=new Date(e.starts_at), day=d.toLocaleDateString('ru-RU',{timeZone:'Asia/Baku',weekday:'long'}), date=d.toLocaleDateString('ru-RU',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}), tm=d.toLocaleTimeString('ru-RU',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit'}).replace(':','.');
+  const n=Math.max(20,ppl.length);
+  const txt=['Salamlar','Softball Azerbaijan,',`${day[0].toUpperCase()+day.slice(1)}, ${date} в ${tm}`,`«${e.place||'Amiradjan Stadium'}»`,'',...Array.from({length:n},(_,i)=>`${i+1}. ${ppl[i]?nm(ppl[i]):''}`.trimEnd())].join('\n');
+  try{ await navigator.clipboard.writeText(txt); toast(T('waCopied')); }catch(err){ prompt('',txt); }
 }
 
 /* ---------- Блоки на главной и на странице «Игры» ---------- */
@@ -2775,7 +2855,7 @@ async function delLive(){
 const NAV={n:-1}; window.addEventListener('hashchange',()=>{ NAV.n++; }); NAV.n=0;
 
 /* ---------- Подключение к сайту ---------- */
-window.CL={back:fb=>{ if(NAV.n>0) history.back(); else location.hash=fb; },oldBrowser:()=>openModal(sheetHead(T('cLogin'))+`<p class="cl-p">${T('cOldBrowser')}</p>`),redraw:()=>drawWidgets(),events:()=>C.events||[],isAdmin,canDecide:()=>C.ready&&canRsvp(),auth,google,close:closeModal,menu,closeMenu,logout,doLogin,doSignup,doReset,doNewPass,rsvp,toTeams,sendComment,delComment,saveName,photo,photoDel,admPhotoDel,request,changePass,
+window.CL={waIn,waParse,waSave,waOut,back:fb=>{ if(NAV.n>0) history.back(); else location.hash=fb; },oldBrowser:()=>openModal(sheetHead(T('cLogin'))+`<p class="cl-p">${T('cOldBrowser')}</p>`),redraw:()=>drawWidgets(),events:()=>C.events||[],isAdmin,canDecide:()=>C.ready&&canRsvp(),auth,google,close:closeModal,menu,closeMenu,logout,doLogin,doSignup,doReset,doNewPass,rsvp,toTeams,sendComment,delComment,saveName,photo,photoDel,admPhotoDel,request,changePass,
   saveBday,approve,reject,setRole,setPlayer,resetPass,setEmail,delUser,copy,addEvent,evStatus,delEvent,endLive,delLive,
   ctx:()=>({C,role,isAdmin,canRsvp,fail,openModal,closeModal,sheetHead,toast})};  // для mvpvote.js и rbreak.js (16.11.2026)
 const TEAMS_PAGE=(window.FEATURE_ROUTES||{}).teams||(()=>home());

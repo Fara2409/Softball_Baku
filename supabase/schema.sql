@@ -659,6 +659,22 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.kitty() to authenticated;
 
+-- ---------- 6q. Записи из списка WhatsApp (09.12.2026) ----------
+-- Админ вставляет список из группы — игроки без аккаунта записываются на игру. Видят все, меняет только админ.
+create table if not exists public.wa_rsvps (
+  event_id   bigint not null references public.events(id) on delete cascade,
+  player_id  text   not null,
+  created_at timestamptz not null default now(),
+  primary key (event_id, player_id)
+);
+alter table public.wa_rsvps enable row level security;
+drop policy if exists "wa_rsvps: читать всем" on public.wa_rsvps;
+create policy "wa_rsvps: читать всем" on public.wa_rsvps for select using (true);
+drop policy if exists "wa_rsvps: меняет админ" on public.wa_rsvps;
+create policy "wa_rsvps: меняет админ" on public.wa_rsvps for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.wa_rsvps to anon, authenticated;
+grant insert, update, delete on public.wa_rsvps to authenticated;
+
 -- ---------- 7. Доступ сайта к таблицам ----------
 -- С 30.05.2026 Supabase в новых проектах не открывает таблицы автоматически —
 -- выдаём права явно. Что именно разрешено каждому — решают политики RLS выше.
