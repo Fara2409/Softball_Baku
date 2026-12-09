@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "MLB, MLBPA scheduled to meet on Thursday",
+   "link": "https://www.mlb.com/news/mlb-mlbpa-meeting",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xdjt6wi4kmiihtuurtwy",
+   "date": "2026-12-09T04:00:00Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Why it's good news that MLB and the MLBPA are already negotiating during the lockout",
+   "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-lockout-negotiations-good-news/",
+   "summary": "The two sides are expected to go back to the table on Thursday, unlike the last lockout, when they waited nearly six weeks to talk again",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/08/bd209f92-ab49-45d7-9bbe-80911730ca0f/meyer-getty.png",
+   "date": "2026-12-08T22:26:15Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Scott Miller posthumously honored with BBWAA Career Excellence Award",
+   "link": "https://www.mlb.com/news/scott-miller-wins-bbwaa-career-excellence-award",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/o5szbvd6bivutbid6tsu",
+   "date": "2026-12-08T18:34:31Z"
+  },
+  {
    "source": "CBS",
    "title": "Scott Boras isn't buying the cross-sport comparison for why MLB owners insist they need a salary cap",
    "link": "https://www.cbssports.com/mlb/news/mlb-salary-cap-scott-boras-popularity-attendance-tv-viewership/",
@@ -71,31 +95,7 @@
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/azpsypgbcgvatkzpk1ns",
    "date": "2026-12-07T23:19:02Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Bochy becomes first Hall of Fame manager born outside the U.S.",
-   "link": "https://www.mlb.com/news/mlb-hall-of-famers-born-outside-the-united-states",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/nbkfw1r3kite4w54wuvo",
-   "date": "2026-12-07T23:11:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Watch all-access MLBx: Mumbai, MLB's first live event in India",
-   "link": "https://www.mlb.com/news/watch-mlb-head-to-india-for-first-time-in-mlbx-mumbai",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/sglwvhxk4xsjm7dwevow",
-   "date": "2026-12-07T22:44:00Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Why MLB and the MLBPA have reportedly suspended drug testing",
-   "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-drug-testing-suspended-jda/",
-   "summary": "The Joint Drug Agreement lapsed on Dec. 1 and testing has been paused",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/07/f3189c7a-a9fd-48dc-9d08-d9b001070e58/mlb-logo-getty.png",
-   "date": "2026-12-07T21:32:47Z"
   }
  ],
- "updated": "2026-12-08T18:29:44Z"
+ "updated": "2026-12-09T04:48:06Z"
 }
