@@ -2,35 +2,83 @@
  "items": [
   {
    "source": "MLB",
-   "title": "Minor League phase of Rule 5 Draft results, pick by pick",
+   "title": "The youngest ranked hitting prospect in each farm system",
+   "link": "https://www.mlb.com/news/youngest-ranked-hitting-prospect-on-each-team-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796868274/mlb/casmitiuzggh3qsc0dsm",
+   "date": "2026-12-10T02:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "A's take familiar face in Pérez in Minors phase of Rule 5 Draft",
+   "link": "https://www.mlb.com/news/athletics-select-carlos-perez-in-minor-league-rule-5-draft",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wnbdgyioyparioquuqcr",
+   "date": "2026-12-10T01:24:25Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Red Sox pitcher who nearly no-hit Yankees in MLB debut dies at 81",
+   "link": "https://www.mlb.com/news/billy-rohr-red-sox-dies",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/jrizsmbs45soso52bcoa",
+   "date": "2026-12-10T01:19:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Guardians trade for Minor Leaguer Knorr, select 3 in Minors phase of Rule 5 Draft",
+   "link": "https://www.mlb.com/news/guardians-trade-for-michael-knorr-from-astros-select-3-in-minor-league-rule-5-draft",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/mp7bfxdf0zhcjrczagom",
+   "date": "2026-12-10T00:09:37Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Rockies take RHP Messinger from Yankees, 3 others in Minors phase of Rule 5 Draft",
+   "link": "https://www.mlb.com/news/rockies-select-zach-messinger-in-minor-league-rule-5-draft",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796858107/mlb/gnkep343fylh21bjszl1",
+   "date": "2026-12-09T23:39:34Z"
+  },
+  {
+   "source": "MLB",
+   "title": "A banner year for giving: Brewers raise record $7.3 million",
+   "link": "https://www.mlb.com/news/brewers-community-foundation-record-fundraising-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/vlrq4petawrexiosw7tf",
+   "date": "2026-12-09T23:27:32Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Emmanuel Clase found guilty on all counts in pitch-rigging case; Luis L. Ortiz cleared on all but one count",
+   "link": "https://www.cbssports.com/mlb/news/emmanuel-clase-luis-l-ortiz-pitch-rigging-gambling-verdict/",
+   "summary": "The Guardians pitchers now face sentencing and a possible punishment from MLB",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/07/1167f168-9320-47a3-8039-981ef675af81/ortiz-getty.png",
+   "date": "2026-12-09T21:32:58Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Breaking down the results from the Minor League phase of the Rule 5 Draft",
    "link": "https://www.mlb.com/news/2026-rule-5-draft-minor-league-phase",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nnn6i9tzeaeo9nir9cfd",
-   "date": "2026-12-09T19:50:00Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zcac57kiq0f5o24giosw",
+   "date": "2026-12-09T20:58:00Z"
   },
   {
    "source": "MLB",
-   "title": "Jack Quinlan, Cubs broadcaster in '50s and '60s, named Frick Award winner",
-   "link": "https://www.mlb.com/news/jack-quinlan-named-2027-ford-c-frick-award-winner",
+   "title": "Rowand laid it all on the line for 'The Catch' -- and captured Philly hearts",
+   "link": "https://www.mlb.com/news/aaron-rowand-crashes-into-fence-to-make-catch-in-2006",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/psz6x3pqqq1mtmpb2bar",
-   "date": "2026-12-09T18:35:00Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/zfv3vjdamfkrykrsywkl",
+   "date": "2026-12-09T20:42:09Z"
   },
   {
-   "source": "MLB",
-   "title": "Joe Espada returns to Yanks as senior director of baseball development",
-   "link": "https://www.mlb.com/news/joe-espada-joins-yankees-senior-director-of-baseball-development",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xezcmqd2onmhwpyesrnl",
-   "date": "2026-12-09T16:28:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Where will 2026's Top 10 Draft picks start next season? Experts weigh in",
-   "link": "https://www.mlb.com/news/potential-opening-day-assignments-2026-draft-picks",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/m9h6v22srtjqzs9fhsjz",
-   "date": "2026-12-09T15:37:34Z"
+   "source": "CBS",
+   "title": "2026 minor-league Rule 5 Draft: Five picks to know, including a former top Yankees prospect",
+   "link": "https://www.cbssports.com/mlb/news/2026-minor-league-rule-5-draft/",
+   "summary": "The major-league version of this draft is canceled during the lockout, but MiLB forges ahead",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/09/80b8d0f7-6686-45bd-8d9d-548abebed88b/messinger-getty.png",
+   "date": "2026-12-09T20:06:44Z"
   },
   {
    "source": "CBS",
@@ -47,55 +95,7 @@
    "summary": "Plus Pete Prisco's Week 14 NFL Power Rankings",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/09/2ed10ed8-35fe-46aa-8a7a-0b7b2f5e2806/tatum-cup-semis-getty.png",
    "date": "2026-12-09T14:07:02Z"
-  },
-  {
-   "source": "MLB",
-   "title": "From 25-game winner to naval hero",
-   "link": "https://www.mlb.com/news/bob-feller-enlists-in-navy-for-world-war-ii",
-   "summary": "Two days after Pearl Harbor, Bob Feller enlisted in the Navy",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/amcfxbc61s1dmexxq0xs",
-   "date": "2026-12-09T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Crime Dog part of multiple history-making trades",
-   "link": "https://www.mlb.com/news/fred-mcgriff-trade-history",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/lms494rsmillvqzesjui",
-   "date": "2026-12-09T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "MLB, MLBPA scheduled to meet on Thursday",
-   "link": "https://www.mlb.com/news/mlb-mlbpa-meeting",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xdjt6wi4kmiihtuurtwy",
-   "date": "2026-12-09T04:00:00Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Why it's good news that MLB and the MLBPA are already negotiating during the lockout",
-   "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-lockout-negotiations-good-news/",
-   "summary": "The two sides are expected to go back to the table on Thursday, unlike the last lockout, when they waited nearly six weeks to talk again",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/08/bd209f92-ab49-45d7-9bbe-80911730ca0f/meyer-getty.png",
-   "date": "2026-12-08T22:26:15Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Flying bags, ump bumps, midgame naps: The Reds' wildest ejections",
-   "link": "https://www.mlb.com/news/reds-most-memorable-ejections",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pndtkvps5pb9bbepmkeb",
-   "date": "2026-12-08T19:41:06Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Scott Boras isn't buying the cross-sport comparison for why MLB owners insist they need a salary cap",
-   "link": "https://www.cbssports.com/mlb/news/mlb-salary-cap-scott-boras-popularity-attendance-tv-viewership/",
-   "summary": "Unlike the other sports at the time they installed a cap, MLB is thriving right now",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/08/7e326f42-517d-43fb-9c8a-86d7965172ab/boras-imagn.png",
-   "date": "2026-12-08T16:30:32Z"
   }
  ],
- "updated": "2026-12-09T21:02:00Z"
+ "updated": "2026-12-10T10:25:26Z"
 }
