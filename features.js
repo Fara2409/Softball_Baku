@@ -240,45 +240,8 @@ async function tmCopy(btn){
 /* =====================================================================
    2. ДОСТИЖЕНИЯ, РЕКОРДЫ, НАГРАДЫ
    ===================================================================== */
-const BADGES=[
-  {id:'debut',once:1,ic:'1',tier:1,t:{ru:'Дебют',az:'Debüt',en:'Debut'},d:{ru:'Первая игра',az:'İlk oyun',en:'First game'},game:b=>true},
-  {id:'hit',once:1,ic:'H',tier:1,t:{ru:'Первый хит',az:'İlk hit',en:'First hit'},d:{ru:'Хит в игре',az:'Oyunda hit',en:'A hit in a game'},game:b=>b.H>=1},
-  {id:'hr',once:1,ic:'HR',tier:2,t:{ru:'Первый хоум-ран',az:'İlk homeran',en:'First home run'},d:{ru:'Хоум-ран',az:'Homeran',en:'A home run'},game:b=>b.HR>=1},
-  {id:'multi',ic:'2H',tier:1,t:{ru:'Мульти-хит',az:'Multi-hit',en:'Multi-hit'},d:{ru:'2+ хита за игру',az:'Bir oyunda 2+ hit',en:'2+ hits in a game'},game:b=>b.H>=2},
-  {id:'three',ic:'3H',tier:2,t:{ru:'Три хита',az:'Üç hit',en:'Three hits'},d:{ru:'3+ хита за игру',az:'Bir oyunda 3+ hit',en:'3+ hits in a game'},game:b=>b.H>=3},
-  {id:'perfect',ic:'100',tier:3,t:{ru:'Идеальная бита',az:'Mükəmməl vuruş',en:'Perfect at the plate'},d:{ru:'Хит в каждом выходе (от 3)',az:'Hər çıxışda hit (3+)',en:'A hit every at-bat (3+)'},game:b=>b.AB>=3&&b.H===b.AB},
-  {id:'twohr',ic:'2HR',tier:3,t:{ru:'Два хоум-рана',az:'İki homeran',en:'Two homers'},d:{ru:'2+ HR за игру',az:'Bir oyunda 2+ HR',en:'2+ HR in a game'},game:b=>b.HR>=2},
-  {id:'cycle',ic:'↻',tier:4,t:{ru:'Сайкл',az:'Dövrə',en:'Hit for the cycle'},d:{ru:'Сингл, дабл, трипл и HR в одной игре',az:'Bir oyunda sinql, dabl, tripl və HR',en:'Single, double, triple and HR in one game'},game:b=>b['1B']&&b['2B']&&b['3B']&&b.HR},
-  {id:'rbi5',ic:'5',tier:3,t:{ru:'Пять RBI',az:'Beş RBI',en:'Five RBI'},d:{ru:'5+ RBI за игру',az:'Bir oyunda 5+ RBI',en:'5+ RBI in a game'},game:b=>b.RBI>=5},
-  {id:'star',ic:'★',tier:3,t:{ru:'Звёздная игра',az:'Ulduz oyun',en:'Star game'},d:{ru:'Рейтинг 9.0+',az:'Reytinq 9.0+',en:'Rating 9.0+'},game:b=>b.rating>=9},
-  {id:'mvp',ic:'MVP',tier:2,t:{ru:'Игрок матча',az:'Oyunun ən yaxşısı',en:'Player of the game'},d:{ru:'Лучший рейтинг в игре',az:'Oyunda ən yüksək reytinq',en:'Top rating in a game'},game:(b,g)=>g.mvp===b},
-  {id:'glove',ic:'✋',tier:2,t:{ru:'Надёжная перчатка',az:'Etibarlı əlcək',en:'Sure hands'},d:{ru:'5+ аутов в защите без ошибок',az:'Səhvsiz 5+ müdafiə autu',en:'5+ outs on defense, no errors'},game:b=>(b.PO||0)+(b.A||0)>=5&&!(b.E||0)},
-  {id:'kmaster',ic:'K',tier:2,t:{ru:'Мастер страйк-аутов',az:'Strayk-aut ustası',en:'Strikeout artist'},d:{ru:'3+ страйк-аута на подаче',az:'Pitçer kimi 3+ strayk-aut',en:'3+ strikeouts pitching'},game:b=>(b.PK||0)>=3},
-  {id:'streak3',ic:'3▸',tier:2,t:{ru:'Серия 3',az:'Seriya 3',en:'Streak 3'},d:{ru:'Хит в 3 играх подряд',az:'Ardıcıl 3 oyunda hit',en:'A hit in 3 straight games'},career:p=>maxStreak(p)>=3},
-  {id:'streak5',ic:'5▸',tier:3,t:{ru:'Серия 5',az:'Seriya 5',en:'Streak 5'},d:{ru:'Хит в 5 играх подряд',az:'Ardıcıl 5 oyunda hit',en:'A hit in 5 straight games'},career:p=>maxStreak(p)>=5},
-  {id:'g5',ic:'5G',tier:1,t:{ru:'5 игр',az:'5 oyun',en:'5 games'},d:{ru:'Сыграл 5 игр',az:'5 oyun oynadı',en:'Played 5 games'},career:p=>p.t.G>=5},
-  {id:'g10',ic:'10G',tier:2,t:{ru:'10 игр',az:'10 oyun',en:'10 games'},d:{ru:'Сыграл 10 игр',az:'10 oyun oynadı',en:'Played 10 games'},career:p=>p.t.G>=10},
-  {id:'g20',ic:'20G',tier:3,t:{ru:'20 игр',az:'20 oyun',en:'20 games'},d:{ru:'Сыграл 20 игр',az:'20 oyun oynadı',en:'Played 20 games'},career:p=>p.t.G>=20},
-];
-const BL=x=>x[LANG]||x.en;
+// достижения — ach.js (щиты-эмблемы с уровнями, 10.12.2026)
 function maxStreak(p){ let m=0,c=0; for(const {b} of p.log){ if(b.H>=1){c++;m=Math.max(m,c)} else c=0 } return m; }
-function badgesOf(p){
-  const got={};
-  for(const bd of BADGES){
-    if(bd.game){ const hit=p.log.find(({game,b})=>bd.game(b,game)); if(hit){ got[bd.id]={date:hit.game.date,count:bd.once?1:p.log.filter(({game,b})=>bd.game(b,game)).length}; } }
-    else if(bd.career&&p.t.G&&bd.career(p)) got[bd.id]={date:p.log[p.log.length-1].game.date,count:1};
-  }
-  return got;
-}
-const badgeIcon=(bd,on)=>`<span class="bdg t${bd.tier} ${on?'':'off'}">${bd.ic}</span>`;
-function badgesBlock(p){
-  if(!p.t.G) return '';
-  const got=badgesOf(p), n=Object.keys(got).length;
-  let h=`<div class="section-title"><h2>${T('bgTitle')}</h2><span class="hint">${T('bgOf')(n,BADGES.length)}</span></div><div class="card bgrid">`;
-  for(const bd of [...BADGES].sort((a,b)=>!!got[b.id]-!!got[a.id])){ const g=got[bd.id];
-    h+=`<div class="bitem ${g?'':'off'}" title="${esc(BL(bd.d))}">${badgeIcon(bd,!!g)}<div><b>${esc(BL(bd.t))}${g&&g.count>1?` ×${g.count}`:''}</b><span>${esc(BL(bd.d))}${g?` · ${fmtDate(g.date,{day:'numeric',month:'short'})}`:''}</span></div></div>`; }
-  return h+'</div>';
-}
 function awardsList(){
   const ps=playersArr().filter(p=>p.t.G), q=ps.filter(p=>p.t.qual);
   const top=(arr,f,min)=>{ const s=arr.filter(p=>isFinite(f(p))&&(min==null||f(p)>min)).sort((a,b)=>f(b)-f(a)); return s[0]?{p:s[0],v:f(s[0])}:null; };
@@ -308,29 +271,19 @@ function recordsData(){
 }
 function recordsPage(){
   let h=periodTabs()+`<div class="pagehead"><span class="eyebrow">${periodName()}</span><h1>${T('rcTitle')}</h1></div>`;
-  if(!statGames().length){ app().innerHTML=h+`<div class="card empty">${T('rcEmpty')}</div>`+badgeGallery(); return; }
+  if(!statGames().length){ app().innerHTML=h+`<div class="card empty">${T('rcEmpty')}</div>`+achGallery(); return; }
   h+=`<div class="section-title"><h2>${T('rcAwards')}</h2><span class="hint">${T('rcLeader')}</span></div><div class="awards">`;
   for(const [t,d,w,fmt,ic] of awardsList()){
-    h+=`<div class="card award">${'<span class="aw-ic">'+ic+'</span>'}<div class="aw-t"><b>${T(t)}</b><span>${T(d)}</span></div>
+    h+=`<div class="card award">${achAward(ic)}<div class="aw-t"><b>${T(t)}</b><span>${T(d)}</span></div>
       ${w?`<a class="aw-p" href="#player-${w.p.id}" data-peek="${w.p.id}">${av(w.p,'m')}<div><b>${esc(pname(w.p))}</b><span>${fmt(w.v)}</span></div></a>`:`<div class="aw-p muted">${T('rcNobody')}</div>`}</div>`; }
   const {recs,season}=recordsData();
   h+=`</div><div class="rec-cols"><div><div class="section-title"><h2>${T('rcGame')}</h2></div><div class="card reclist">`;
   for(const r of recs) h+=`<a class="rec" href="#game-${r.g.id}"><span class="rl">${r.label}</span><b class="rv">${r.v}</b>${av(r.p)}<span class="rp">${esc(pname(r.p))}<i>${fmtDate(r.g.date,{day:'numeric',month:'short'})}</i></span></a>`;
   h+=`</div></div><div><div class="section-title"><h2>${T('rcSeason')}</h2></div><div class="card reclist">`;
   for(const r of season) h+=`<a class="rec" href="#player-${r.p.id}"><span class="rl">${r.label}</span><b class="rv">${r.v}</b>${av(r.p)}<span class="rp">${esc(pname(r.p))}</span></a>`;
-  h+=`</div></div></div>`+badgeGallery();
+  h+=`</div></div></div>`+achGallery();
   app().innerHTML=h;
 }
-function badgeGallery(){
-  const ps=playersArr().filter(p=>p.t.G), owners={};
-  for(const p of ps){ const g=badgesOf(p); for(const id in g) (owners[id]=owners[id]||[]).push(p); }
-  let h=`<div class="section-title"><h2>${T('rcBadges')}</h2><span class="hint">${BADGES.length}</span></div><div class="card bgal">`;
-  for(const bd of BADGES){ const o=owners[bd.id]||[];
-    h+=`<div class="bg-row">${badgeIcon(bd,o.length>0)}<div class="bg-t"><b>${esc(BL(bd.t))}</b><span>${esc(BL(bd.d))}</span></div>
-      <div class="bg-own">${o.length?o.slice(0,8).map(p=>`<a href="#player-${p.id}" data-peek="${p.id}">${av(p)}</a>`).join('')+(o.length>8?`<span class="more">+${o.length-8}</span>`:''):`<span class="muted small">${T('rcNobody')}</span>`}</div></div>`; }
-  return h+'</div>';
-}
-
 /* =====================================================================
    3. С КЕМ ПОБЕЖДАЕШЬ, МОМЕНТЫ
    ===================================================================== */
@@ -374,7 +327,7 @@ window.gameHighlights=function(g){
 };
 window.playerExtras=function(p){
   const top=`<div class="btns pextra"><button class="btn" onclick="shareCard('${p.id}')">⇪ ${T('shBtn')}</button></div>`;
-  return {top, bottom:badgesBlock(p)+hlBlock(p)+chemBlock(p)};
+  return {top, bottom:achBlock(p)+hlBlock(p)+chemBlock(p)};
 };
 /* =====================================================================
    4. КАРТИНКА КАРТОЧКИ ДЛЯ WHATSAPP / INSTAGRAM (1080×1350)

@@ -67,16 +67,17 @@ function feedEvents(){
     }
     out.push(...ev);
   });
+  if(window.achFeed) for(const a of achFeed()) out.push({g:a.g,ic:'ach',txt:a.txt,href:`#player-${a.pid}`,pid:a.pid,w:a.w});
   return out;
 }
-const FD_IC={game:'plate',debut:'cap',hr:'hr',streak:'fire',big:'star',perfect:'target',rec:'trophy'};
+const FD_IC={game:'plate',debut:'cap',hr:'hr',streak:'fire',big:'star',perfect:'target',rec:'trophy',ach:'medal'};
 /* ---------- лента событий в виде газеты (25.11.2026): 3 варианта оформления, выбор — localStorage sb.fdv (a/b/c) ---------- */
 Object.assign(I18N.ru,{npName:'Вестник Softball Baku',npTag:'Еженедельная газета любительского софтбола · Баку',npNo:n=>`№ ${n}`,npPrice:'Цена: одна хорошая подача',npPrev:'Прошлые выпуски',npMore:'Читать',npBrief:'Коротко',
-  npK:{game:'Итог игры',hr:'Хоум-ран',streak:'Серия',big:'Звезда игры',perfect:'Идеальная игра',rec:'Рекорд',debut:'Дебют'},npMvp:'Игрок матча',npRt:'рейтинг'});
+  npK:{game:'Итог игры',hr:'Хоум-ран',streak:'Серия',big:'Звезда игры',perfect:'Идеальная игра',rec:'Рекорд',debut:'Дебют',ach:'Достижение'},npMvp:'Игрок матча',npRt:'рейтинг'});
 Object.assign(I18N.az,{npName:'Softball Baku Qəzeti',npTag:'Həvəskar softbolun həftəlik qəzeti · Bakı',npNo:n=>`№ ${n}`,npPrice:'Qiyməti: bir yaxşı atış',npPrev:'Əvvəlki saylar',npMore:'Oxu',npBrief:'Qısa xəbərlər',
-  npK:{game:'Oyunun nəticəsi',hr:'Homeran',streak:'Seriya',big:'Oyunun ulduzu',perfect:'Mükəmməl oyun',rec:'Rekord',debut:'Debüt'},npMvp:'Oyunun ən yaxşısı',npRt:'reytinq'});
+  npK:{game:'Oyunun nəticəsi',hr:'Homeran',streak:'Seriya',big:'Oyunun ulduzu',perfect:'Mükəmməl oyun',rec:'Rekord',debut:'Debüt',ach:'Nailiyyət'},npMvp:'Oyunun ən yaxşısı',npRt:'reytinq'});
 Object.assign(I18N.en,{npName:'The Softball Baku Times',npTag:'The weekly paper of amateur softball · Baku',npNo:n=>`No. ${n}`,npPrice:'Price: one good pitch',npPrev:'Past issues',npMore:'Read',npBrief:'In brief',
-  npK:{game:'Final score',hr:'Home run',streak:'Streak',big:'Star of the game',perfect:'Perfect day',rec:'Record',debut:'Debut'},npMvp:'Player of the game',npRt:'rating'});
+  npK:{game:'Final score',hr:'Home run',streak:'Streak',big:'Star of the game',perfect:'Perfect day',rec:'Record',debut:'Debut',ach:'Achievement'},npMvp:'Player of the game',npRt:'rating'});
 const strip=s=>String(s).replace(/<span>.*?<\/span>/,'');
 function paperIssues(){
   const games=S.games.filter(g=>g.stats); if(!games.length) return [];

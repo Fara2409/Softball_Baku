@@ -1,0 +1,107 @@
+/* Достижения-щиты (10.12.2026) — см. ach.js */
+.ash{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(20,30,50,.22))}
+.ash.t0{--gc:#59616d}.ash.t1{--gc:#5a260a}.ash.t2{--gc:#3a4658}.ash.t3{--gc:#7a4300}.ash.t4{--gc:#35237e}
+.ash-g{fill:var(--gc);stroke:var(--gc);transform-box:view-box;transform-origin:50px 55px;animation:ashSway 4.6s ease-in-out infinite}
+.ash-g .s{fill:none}.ash-g :not(.s):not(g){stroke:none}
+.ash-hl{fill:rgba(255,255,255,.5);stroke:rgba(255,255,255,.5)}
+.ash-hl .s{fill:none}
+.ash.t0 .ash-hl{opacity:.6}
+.ash-shine{animation:ashShine 6s ease-in-out infinite;mix-blend-mode:screen}
+.ash.t0 .ash-shine{display:none}
+.ash.t4 .ash-in{animation:ashIri 7s linear infinite}
+.ash-st{fill:rgba(0,0,0,.22);transform-box:fill-box;transform-origin:center}
+.ash-st.on{fill:#fff;filter:drop-shadow(0 0 2px rgba(255,255,255,.9));animation:ashStar .5s cubic-bezier(.3,1.8,.5,1) both,ashTw 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.16s + .2s),calc(var(--i)*.4s + 1.2s)}
+.ash.t3 .ash-st.on{fill:#fffbe6}.ash.t4 .ash-st.on{fill:#fff}
+@keyframes ashSway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes ashShine{0%{transform:translateX(0)}22%,100%{transform:translateX(200px)}}
+@keyframes ashIri{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+@keyframes ashStar{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes ashTw{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* карточка */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;padding:14px}
+.ach{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 8px 12px;border-radius:14px;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.ach:hover,.ach:focus-visible{background:var(--panel2)}
+.ach:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ach-sh{position:relative;display:block;width:74px;height:87px;margin-bottom:6px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);will-change:transform}
+.ach:active .ach-sh{transform:scale(.94)}
+@media (hover:none){.ach:active .ach-sh{transform:perspective(420px) rotateY(14deg) scale(1.05)}}
+.ach-t{font-size:13.5px;line-height:1.2;font-weight:800}
+.ach-s{font-size:11.5px;color:var(--muted);line-height:1.25}
+.ach.off .ach-sh{opacity:.55;filter:saturate(.4)}.ach.off .ach-t{color:var(--muted)}
+.ach-bar{display:block;width:78%;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
+.ach-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f0a92a,#ffd35a)}
+.ach-pg{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:700}
+.ach-pg.max{color:#8b6cff}
+.ach-n{position:absolute;right:-6px;top:2px;font-style:normal;font-size:11px;font-weight:900;padding:2px 6px;border-radius:99px;background:#1b2b45;color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.ach-lock{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:#6b7584;color:#6b7584;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--panel)}
+.ach-lock svg{width:12px;height:12px;fill:#fff;color:#fff}
+.ach-new{position:absolute;left:50%;top:-8px;transform:translateX(-50%) scale(0);font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:#e5484d;color:#fff;white-space:nowrap;z-index:2}
+.ach.pend .ach-sh svg{opacity:0;transform:scale(.3)}
+.ach.new .ach-sh svg{animation:achPop 1.1s cubic-bezier(.2,1.4,.4,1) both}
+.ach.new .ach-new{animation:achTag .5s .7s cubic-bezier(.3,1.8,.5,1) forwards}
+.ach.new .ach-sh::before{content:"";position:absolute;inset:-34px;z-index:-1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,64,.55) 0 10deg,transparent 10deg 24deg);
+  -webkit-mask:radial-gradient(closest-side,#000 35%,transparent 100%);mask:radial-gradient(closest-side,#000 35%,transparent 100%);
+  animation:achRays 2.8s ease-out forwards}
+.ach-cf{position:absolute;left:50%;top:45%;width:7px;height:10px;border-radius:2px;z-index:3;pointer-events:none;animation:achConf 1.3s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes achPop{0%{opacity:0;transform:scale(.2) rotate(-25deg);filter:brightness(3)}55%{opacity:1;transform:scale(1.25) rotate(6deg);filter:brightness(1.7)}78%{transform:scale(.95) rotate(-2deg)}100%{opacity:1;transform:none;filter:none}}
+@keyframes achTag{to{transform:translateX(-50%) scale(1)}}
+@keyframes achRays{0%{opacity:0;transform:scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(120deg)}}
+@keyframes achConf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 40px)) rotate(var(--r));opacity:0}}
+
+/* галерея на «Рекордах» */
+.ach-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px;padding:10px}
+.ach-gi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:14px;transition:background .2s}
+.ach-gi:hover,.ach-gi:focus-visible{background:var(--panel2)}
+.ach-gi .ach-sh{width:58px;height:68px;margin:0;flex:none}
+.ach-gi.off .ach-sh{opacity:.55}
+.ach-gt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ach-gt b{font-size:14.5px}.ach-gt>span:not(.ach-own){font-size:12px;color:var(--muted)}
+.ach-own{display:flex;align-items:center;gap:3px;margin-top:4px;flex-wrap:wrap}
+.ach-own em{font-style:normal;font-size:12px;color:var(--dim)}
+.ach-own i{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:3px}
+.ach-av{border-radius:50%;padding:2px;display:inline-flex}
+.ach-av .av{width:26px;height:26px;font-size:10px}
+.ach-av.t1{background:linear-gradient(145deg,#f6c894,#a35a27)}.ach-av.t2{background:linear-gradient(145deg,#fff,#8a96a8)}
+.ach-av.t3{background:linear-gradient(145deg,#fff1a8,#df9414)}.ach-av.t4{background:linear-gradient(145deg,#bff4ff,#9a7bff)}
+
+/* награды сезона */
+.aw-ic.aw-sh{background:none;border:0;width:56px;height:66px;border-radius:0;padding:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.award:hover .aw-sh{transform:perspective(420px) rotateY(16deg) translateY(-2px) scale(1.06)}
+
+/* мини-щит (лента, уровни, лидеры) */
+.ach-mini{display:inline-block;width:22px;height:26px;vertical-align:-7px;margin-right:6px;flex:none}
+.ach-mini .ash{filter:none}.ach-mini .ash-g,.ach-mini .ash-shine{animation:none}
+.np-clip .ach-mini{width:20px;height:24px}
+
+/* окно подробностей */
+.ach-modal .sheet{max-width:440px}
+.ach-big{display:flex;align-items:center;gap:18px;padding:6px 2px 12px}
+.ach-big .ach-sh{width:110px;height:129px;flex:none;margin:0}
+.ach-big.off .ach-sh{opacity:.75}
+.ach-big b{display:block;font-size:20px;line-height:1.15}
+.ach-big span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.ach-big em{display:inline-block;font-style:normal;font-weight:700;font-size:12.5px;margin-top:8px;padding:3px 9px;border-radius:99px;background:var(--panel2)}
+.ach-lvls{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.ach-lvls h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ach-lv{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;opacity:.6}
+.ach-lv.ok{opacity:1}
+.ach-lv b{min-width:70px}.ach-lv span{color:var(--muted);flex:1}.ach-lv i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.ach-lv.ok i{color:#2f9e44}
+.ach-dates{margin:0;font-size:13px;color:var(--muted)}
+.ach-ld{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;font-size:13.5px;color:inherit;text-decoration:none}
+.ach-ld:hover{background:var(--panel2)}.ach-ld.me{background:var(--panel2);font-weight:700}
+.ach-ld .n{width:16px;color:var(--dim);font-weight:800;text-align:right}.ach-ld .ach-mini{margin:0}
+.ach-ld .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ach-ld b{font-variant-numeric:tabular-nums}
+
+@media (max-width:560px){
+  .ach-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:2px}
+  .ach-sh{width:62px;height:73px}
+  .ach-t{font-size:12.5px}
+  .ach-gal{grid-template-columns:minmax(0,1fr);padding:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ash-g,.ash-shine,.ash-st.on,.ash.t4 .ash-in,.ach.new .ach-sh svg,.ach.new .ach-sh::before{animation:none!important}
+  .ach.pend .ach-sh svg{opacity:1;transform:none}.ach.new .ach-new{transform:translateX(-50%) scale(1)}
+}

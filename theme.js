@@ -70,7 +70,7 @@
   // ключ перевода заголовка → значок; заголовок узнаём по тексту на текущем языке
   const TITLE_IC={roster:'users',leaders:'medal',leadersOff:'medal',table:'chart',byGame:'chart',allGames:'list',games:'cal',
     cNext:'cal',cPlays:'list',cLiveBox:'chart',cComments:'chat',cRequests:'users',cSchedule:'cal',cLiveAdmin:'live',cUsers:'users',
-    pitching:'ball',scTitle:'shield',mvAdmin:'medal',bgTitle:'star',rcAwards:'trophy',rcGame:'star',rcSeason:'cal',rcBadges:'star',chTitle:'users',hlTitle:'play',hlGame:'play',pbT:'list',
+    pitching:'ball',scTitle:'shield',mvAdmin:'medal',bgTitle:'star',rcAwards:'trophy',rcGame:'star',rcSeason:'cal',rcBadges:'star',achT:'star',achGallery:'medal',chTitle:'users',hlTitle:'play',hlGame:'play',pbT:'list',
     fdTitle:'news',spTitle:'field',wxTitle2:'sun',wxTitle:'sun',nwTitle:'news',glTitle:'play'};
   function titleIcon(txt){
     const L=I18N[LANG]||{};

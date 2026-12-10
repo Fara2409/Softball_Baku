@@ -22,6 +22,7 @@
   "light.css",
   "dark.css",
   "paper.css",
+  "ach.css",
   "polish.css"
  ],
  "js": [
@@ -29,6 +30,7 @@
   "app.js",
   "theme.js",
   "features.js",
+  "ach.js",
   "rules.js",
   "rulesviz.js",
   "captcha.js",
