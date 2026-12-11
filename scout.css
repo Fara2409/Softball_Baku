@@ -16,3 +16,52 @@
 .sc-n{font-weight:700}
 .sc-v{color:var(--muted)}.sc-v b{color:var(--text,inherit)}
 @media (max-width:700px){.sc-grid,.sc-tcs{grid-template-columns:1fr}.sc-card{padding:16px}}
+
+/* Скаутинг соперника — красивый вид (11.12.2026) */
+.sc-team{padding:0;overflow:hidden}
+.scx summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+.scx summary::-webkit-details-marker{display:none}
+.scx summary:hover{background:var(--panel2)}
+.scx-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--tint);flex:none}
+.scx summary b{display:block;font-size:16px}.scx summary small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.scx-ch{margin-left:auto;font-size:14px;color:var(--muted);transition:transform .25s}
+.scx[open] .scx-ch{transform:rotate(180deg)}
+.scx-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 16px 16px}
+.scx-col{border-radius:14px;background:var(--panel2);padding:4px 4px 8px;min-width:0}
+.scx-h{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 8px}
+.scx-h>i{width:5px;align-self:stretch;border-radius:3px;background:var(--tc);flex:none}
+.scx-h b{font-size:16px}.scx-h span{color:var(--muted);font-size:13px}
+.scx-h em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.scx-all{display:flex;align-items:center;gap:14px;margin:4px 6px 8px;padding:12px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 3px 0 0 var(--tc)}
+.scx-all>div{min-width:0;flex:1}
+.scx-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.scx-m{font-size:13px;color:var(--muted);margin:3px 0 6px}.scx-m b{color:var(--text)}
+.scx-lg{display:flex;flex-wrap:wrap;gap:4px 12px;white-space:nowrap;margin-top:6px;font-size:11px;color:var(--muted)}
+.scx-lg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.scx-lg .g::before{background:#c98a3a}.scx-lg .l::before{background:#e8590c}.scx-lg .f::before{background:#3d86e8}
+.scx-p{display:flex;gap:12px;align-items:flex-start;padding:10px 10px;margin:0 6px;border-radius:12px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.scx-p:first-of-type{border-top:0}
+.scx-p:hover{background:var(--panel)}
+.scx-b{min-width:0;flex:1}
+.scx-n{display:flex;align-items:center;gap:8px}.scx-n .av{width:26px;height:26px;font-size:10px}
+.scx-n b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scx-c{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap}
+.scx-p .scx-m{margin:4px 0 5px}
+.scx-tip{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35;padding-left:18px;position:relative}
+.scx-tip::before{content:"🛡";position:absolute;left:0;top:0;font-size:11px}
+.sct{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;max-width:240px}
+.sct i{display:block;min-width:2px}.sct .g{background:#c98a3a}.sct .l{background:#e8590c}.sct .f{background:#3d86e8}
+.scf{width:64px;height:40px;flex:none;margin-top:2px}
+.scf.big{width:118px;height:72px;margin:0}
+.scf-w{fill:var(--tc,#1f6fc0);fill-opacity:var(--o);stroke:var(--panel);stroke-width:1.2}
+.scf-w.top{stroke:var(--tc,#1f6fc0);stroke-width:1.6;stroke-opacity:.9}
+.scf-t{font:800 8px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:1.6px}
+.scf-in{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1;stroke-dasharray:2 2}
+.scf-l{stroke:rgba(255,255,255,.7);stroke-width:.8}
+.scf-hp{fill:#fff;stroke:var(--tc,#1f6fc0);stroke-width:.8}
+.scx-few{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 4px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin:4px 6px 0}
+.scx-fp{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 2px;border-radius:99px;background:var(--panel);color:var(--text);font-weight:600}
+.scx-fp .av{width:20px;height:20px;font-size:9px}
+.lp-scout{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (max-width:760px){.scx-cols{grid-template-columns:1fr;padding:4px 8px 10px}.scx summary{padding:12px 14px}.scf.big{width:96px;height:58px}}
+@media (max-width:760px){.scx-all{flex-direction:column;align-items:flex-start}.scx-all .scf.big{width:150px;height:90px;align-self:center}}

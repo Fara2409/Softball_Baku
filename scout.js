@@ -15,7 +15,7 @@
     tDeep:'Часто бьёт далеко — аутфилд на шаг-два глубже.',tShort:'Мяч редко уходит из инфилда — аутфилд ближе, страхуйте инфилдеров.',
     tWeakF:(h,n)=>`Слабое место — флаи: хитов ${h} из ${n}.`,tWeakG:(h,n)=>`Слабое место — мячи по земле: хитов ${h} из ${n}.`,
     tTop:z=>`Любимая зона: ${z}.`,
-    scTeam:'Скаутинг соперника',scTeamHint:'как бьют игроки этой команды — подсказка защите другой',scTeamFew:'мало данных'});
+    scTeam:'Скаутинг соперника',scTeamHint:'как бьют игроки этой команды — подсказка защите другой',scTeamFew:'мало данных',scBat:'бьют',scDefFor:t=>`подсказки защите ${t}`,scWhole:'Команда в целом',scFewList:'Мало данных',scOpen:'куда бьёт каждый игрок и где стоять защите',scBalls:n=>`${n} мячей`});
   Object.assign(I18N.az,{scTitle:'Ona qarşı necə müdafiə olunmalı',scHint:n=>`bütün oyunlarda ${n} oyuna düşən topa görə`,scFew:n=>`Hələ məlumat azdır: ${n} top, ən azı ${MIN} lazımdır.`,
     scL:'sola',scC:'mərkəzə',scR:'sağa',scG:'yerlə',scLn:'layn-drayv',scF:'flay',scIn:'infilde',scOut:'autfilde',
     scDir:'İstiqamət',scType:'Zərbənin növü',scDepth:'Məsafə',scTips:'Müdafiəyə məsləhət',scHitG:'yerlə hit',scHitF:'havadan hit',
@@ -25,7 +25,7 @@
     tDeep:'Tez-tez uzağa vurur — autfild bir-iki addım dərinə.',tShort:'Top nadir hallarda infilddən çıxır — autfild yaxına, infilderləri sığortalayın.',
     tWeakF:(h,n)=>`Zəif yeri — flaylar: hit ${h} / ${n}.`,tWeakG:(h,n)=>`Zəif yeri — yerlə toplar: hit ${h} / ${n}.`,
     tTop:z=>`Sevimli zona: ${z}.`,
-    scTeam:'Rəqibin skautinqi',scTeamHint:'bu komandanın oyunçuları necə vurur — o biri komandanın müdafiəsinə ipucu',scTeamFew:'məlumat azdır'});
+    scTeam:'Rəqibin skautinqi',scTeamHint:'bu komandanın oyunçuları necə vurur — o biri komandanın müdafiəsinə ipucu',scTeamFew:'məlumat azdır',scBat:'vurur',scDefFor:t=>`${t} müdafiəsinə ipucları`,scWhole:'Bütün komanda',scFewList:'Məlumat azdır',scOpen:'hər oyunçu hara vurur və müdafiə harada dayanmalı',scBalls:n=>`${n} top`});
   Object.assign(I18N.en,{scTitle:'How to defend against him',scHint:n=>`based on ${n} balls in play across all games`,scFew:n=>`Not enough data yet: ${n} balls in play, at least ${MIN} needed.`,
     scL:'left',scC:'center',scR:'right',scG:'ground',scLn:'line drive',scF:'fly',scIn:'infield',scOut:'outfield',
     scDir:'Direction',scType:'Ball type',scDepth:'Depth',scTips:'Defensive tips',scHitG:'hits on the ground',scHitF:'hits in the air',
@@ -35,7 +35,7 @@
     tDeep:'Often hits it far — outfield a step or two deeper.',tShort:'Rarely leaves the infield — bring the outfield in and back up the infielders.',
     tWeakF:(h,n)=>`Weak spot — fly balls: ${h} hits out of ${n}.`,tWeakG:(h,n)=>`Weak spot — ground balls: ${h} hits out of ${n}.`,
     tTop:z=>`Favorite zone: ${z}.`,
-    scTeam:'Scouting the opponent',scTeamHint:'how this team’s batters hit — a hint for the other team’s defense',scTeamFew:'not enough data'});
+    scTeam:'Scouting the opponent',scTeamHint:'how this team’s batters hit — a hint for the other team’s defense',scTeamFew:'not enough data',scBat:'at the plate',scDefFor:t=>`tips for ${t}’s defense`,scWhole:'Team overall',scFewList:'Not enough data',scOpen:'where each batter hits and where the defense should stand',scBalls:n=>`${n} balls`});
 
   const INFP=['P','C','1B','2B','3B','SS'];
   function balls(p){
@@ -51,8 +51,9 @@
       } }
     return out;
   }
-  function analyze(p){
-    const B=balls(p), n=B.length; if(n<MIN) return {n};
+  function analyze(p){ return analyzeB(balls(p)); }
+  function analyzeB(B){
+    const n=B.length; if(n<MIN) return {n};
     const pc=f=>Math.round(B.filter(f).length/n*100);
     const s={L:pc(b=>b.side==='L'),C:pc(b=>b.side==='C'),R:pc(b=>b.side==='R'),g:pc(b=>b.tr==='g'),l:pc(b=>b.tr==='l'),f:pc(b=>b.tr==='f'),out:pc(b=>!b.inf)};
     const tips=[];
@@ -92,18 +93,51 @@
     const i=r.bottom.indexOf('<div class="section-title"',r.bottom.indexOf('class="card spray"'));
     return {top:r.top,bottom:i>0?r.bottom.slice(0,i)+b+r.bottom.slice(i):b+r.bottom}; };
 
-  // «Составы» (админ): скаутинг обеих команд под результатом деления
+  /* ---------- Красивый скаутинг двух команд (11.12.2026) ----------
+     Веер поля: три сектора (влево / центр / вправо), чем насыщеннее — тем чаще туда бьёт. Полоска — тип удара.
+     Видят все в утверждённых составах (lineupvote.js), админ — ещё и под делением на «Составах». */
+  const FAN_A={L:[105,135],C:[75,105],R:[45,75]};
+  const pt=(r,deg)=>[50+r*Math.cos(deg*Math.PI/180),56-r*Math.sin(deg*Math.PI/180)];
+  function fan(st,big){
+    const R=48, mx=Math.max(st.L,st.C,st.R); let h='';
+    for(const k of ['L','C','R']){ const [a0,a1]=FAN_A[k], [x0,y0]=pt(R,a0), [x1,y1]=pt(R,a1), v=st[k];
+      h+=`<path d="M50 56 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" class="scf-w${v===mx?' top':''}" style="--o:${(0.12+v/100*0.88).toFixed(2)}"/>`;
+      if(big){ const [tx,ty]=pt(R*0.8,(a0+a1)/2); h+=`<text x="${tx.toFixed(1)}" y="${(ty+3).toFixed(1)}" class="scf-t">${v}%</text>`; } }
+    const [ix0,iy0]=pt(22,135),[ix1,iy1]=pt(22,45);
+    h+=`<path d="M${ix0.toFixed(1)} ${iy0.toFixed(1)} A22 22 0 0 1 ${ix1.toFixed(1)} ${iy1.toFixed(1)}" class="scf-in"/><path d="M50 56 L${pt(R,135).map(v=>v.toFixed(1)).join(' ')} M50 56 L${pt(R,45).map(v=>v.toFixed(1)).join(' ')}" class="scf-l"/><rect x="47.2" y="53.2" width="5.6" height="5.6" transform="rotate(45 50 56)" class="scf-hp"/>`;
+    return `<svg class="scf${big?' big':''}" viewBox="0 0 100 60" aria-hidden="true">${h}</svg>`;
+  }
+  const tbar=st=>`<span class="sct" title="${T('scG')} ${st.g}% · ${T('scLn')} ${st.l}% · ${T('scF')} ${st.f}%"><i class="g" style="flex:${st.g||0.01}"></i><i class="l" style="flex:${st.l||0.01}"></i><i class="f" style="flex:${st.f||0.01}"></i></span>`;
+  function mainLine(st){
+    const dir=[['L','scL'],['C','scC'],['R','scR']].sort((x,y)=>st[y[0]]-st[x[0]])[0], typ=[['g','scG'],['l','scLn'],['f','scF']].sort((x,y)=>st[y[0]]-st[x[0]])[0];
+    return `<b>${st[dir[0]]}% ${T(dir[1])}</b> · ${st[typ[0]]}% ${T(typ[1])} · ${st.out}% ${T('scOut')}`;
+  }
+  function teamCol(team,oppName){
+    const ps=team.ids.map(id=>S.players[id]).filter(Boolean), A=ps.map(p=>({p,a:analyze(p)}));
+    const ok=A.filter(x=>x.a.s), few=A.filter(x=>!x.a.s), all=analyzeB(ps.flatMap(balls));
+    let h=`<div class="scx-col" style="--tc:${team.color}"><div class="scx-h"><i></i><div><b>${esc(team.name)}</b> <span>${T('scBat')}</span><em>🛡 ${esc(T('scDefFor')(oppName))}</em></div></div>`;
+    if(all.s) h+=`<div class="scx-all">${fan(all.s,true)}<div><span class="scx-k">${T('scWhole')} · ${T('scBalls')(all.n)}</span><div class="scx-m">${mainLine(all.s)}</div>${tbar(all.s)}<div class="scx-lg"><span class="g">${T('scG')}</span><span class="l">${T('scLn')}</span><span class="f">${T('scF')}</span></div></div></div>`;
+    h+=ok.map(({p,a})=>`<a class="scx-p" href="#player-${p.id}">${fan(a.s,false)}<div class="scx-b"><div class="scx-n">${av(p)}<b>${esc(pname(p))}</b><span class="scx-c">${T('scBalls')(a.n)}</span></div>
+      <div class="scx-m">${mainLine(a.s)}</div>${tbar(a.s)}${a.tips[0]?`<div class="scx-tip">${esc(a.tips[0])}</div>`:''}</div></a>`).join('');
+    if(few.length) h+=`<div class="scx-few"><span>${T('scFewList')}:</span> ${few.map(x=>`<span class="scx-fp">${av(x.p)}${esc(first?first(x.p):pname(x.p))}</span>`).join('')}</div>`;
+    return h+'</div>';
+  }
+  // teams: [{name,color,ids},{…}] → <details> со скаутингом обеих команд
+  function scoutHtml(teams,open){
+    if(!teams.some(t=>t.ids.some(id=>{ const p=S.players[id]; return p&&(p.logAll||[]).some(l=>l.game.plays); }))) return '';
+    return `<details class="scx"${open?' open':''}><summary><span class="scx-ic">🔎</span><span><b>${T('scTeam')}</b><small>${T('scOpen')}</small></span><span class="scx-ch">▾</span></summary>
+      <div class="scx-cols">${teamCol(teams[0],teams[1].name)}${teamCol(teams[1],teams[0].name)}</div></details>`;
+  }
+  // «Составы» (админ): под результатом деления
   function teamBox(){
     const res=document.querySelector('#tmOut .tm-res'); if(!res||typeof tmTeams!=='function') return;
-    res.querySelectorAll('.sc-team').forEach(e=>e.remove());
-    const t=tmTeams(), names=typeof TEAM_DEF!=='undefined'?TEAM_DEF:null;
-    const col=(team,i)=>{ const d=(typeof tmTeamName==='function'?tmTeamName(i):null)||(names&&names[i]&&names[i].name)||(i?'B':'A');
-      return `<div class="sc-tc"><h4>${esc(d)}</h4>${team.map(x=>`<div class="sc-row"><span class="sc-n">${esc(pname(x.p))}</span><span class="sc-v">${brief(analyze(x.p))}</span></div>`).join('')}</div>`; };
-    const d=document.createElement('details'); d.className='card sc-team';
-    d.innerHTML=`<summary><b>🔎 ${T('scTeam')}</b> <span class="muted small">${T('scTeamHint')}</span></summary><div class="sc-tcs">${col(t[0],0)}${col(t[1],1)}</div>`;
-    const anchor=res.querySelector('.tr-check')||res.querySelector('.tm-bal'); anchor?anchor.after(d):res.appendChild(d);
+    const was=res.querySelector('.sc-team details'), open=was?was.open:false; res.querySelectorAll('.sc-team').forEach(e=>e.remove());
+    const t=tmTeams(), D=typeof TEAM_DEF!=='undefined'?TEAM_DEF:[{name:'A',color:'#D85A30'},{name:'B',color:'#1f6fc0'}];
+    const html=scoutHtml(t.map((team,i)=>({name:(typeof tmTeamName==='function'&&tmTeamName(i))||D[i].name,color:D[i].color,ids:team.map(x=>x.p.id)})),open);
+    if(!html) return; const w=document.createElement('div'); w.className='card sc-team'; w.innerHTML=html;
+    const anchor=res.querySelector('.tr-check')||res.querySelector('.tm-bal'); anchor?anchor.after(w):res.appendChild(w);
   }
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   if(typeof tmRender==='function'){ const _tr=tmRender; tmRender=function(){ _tr.apply(this,arguments); try{ teamBox(); }catch(e){ console.warn('[scout]',e); } }; }
-  window.SCOUT={analyze};
+  window.SCOUT={analyze,html:scoutHtml};
 })();

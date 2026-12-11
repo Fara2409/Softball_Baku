@@ -83,13 +83,16 @@
         ${rows.map(([id,pos],i)=>{ const p=S.players[id]; return (sub&&i===(rows[0]&&rows[0][1]==='P'?1:0)?`<div class="lp-r lp-subc"><span class="chip">C</span><span class="muted">${esc(T('tmSubCs')||'—')}</span></div>`:'')+
           `<div class="lp-r">${ed?`<select class="lp-ps" onchange="LP.pos(${ei},'${k}',${i},this.value)">${POSL.map(x=>`<option ${x===pos?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="chip ${pos==='EH'?'':'main'}">${esc(pos)}</span>`}${p?av(p):''}<span class="lp-n">${esc(p?pname(p):id)}</span>${ed?`<button type="button" class="lp-mv" title="⇄" onclick="LP.move(${ei},'${k}',${i})">${ti?'⇠':'⇢'}</button>`:''}</div>`; }).join('')}</div>`; }).join('')}</div>`;
   }
+  // скаутинг соперника под утверждёнными составами — видят все (scout.js)
+  function scoutOf(o){ if(!window.SCOUT||!SCOUT.html||!o) return ''; const D=TD();
+    try{ return `<div class="lp-scout">${SCOUT.html(['A','B'].map((k,i)=>({name:D[i].name,color:D[i].color,ids:(o[k]||[]).map(r=>r[0])})),false)}</div>`; }catch(e){ console.warn('[scout]',e); return ''; } }
   function card(p,full){
     const c=X().C, adm=X().isAdmin(), mine=me(), voters=p.voters||[], voted=L.voted[p.id]||[], my=L.mine[p.id];
     const cnt={}; (L.cnt[p.id]||[]).forEach(r=>cnt[r.choice]=r.votes);
     const bal=(L.bal||{})[p.id], open=p.status==='open', canVote=open&&c.user&&mine&&voters.includes(mine);
     const pub=(p.options||[]).length===1; // опубликованные админом составы без голосования
     if(pub) return `<div class="card lp-card lp-pub" id="lp-${p.id}"><div class="lp-head"><div><span class="eyebrow">📋 ${T('lpPubT')}</span><div class="lp-date">${fmtDate(p.game_date)}</div></div>
-      <div class="lp-hb"><button class="btn sm" onclick="LP.share(${p.id})">🔗 ${T('lpShare')}</button>${adm?`<button class="btn sm danger" onclick="LP.del(${p.id})">${T('lpDel')}</button>`:''}</div></div>${optHtml(p.options[0])}</div>`;
+      <div class="lp-hb"><button class="btn sm" onclick="LP.share(${p.id})">🔗 ${T('lpShare')}</button>${adm?`<button class="btn sm danger" onclick="LP.del(${p.id})">${T('lpDel')}</button>`:''}</div></div>${optHtml(p.options[0])}${scoutOf(p.options[0])}</div>`;
     let h=`<div class="card lp-card" id="lp-${p.id}"><div class="lp-head"><div><span class="eyebrow">🗳 ${T('lpTitle')}</span>
       <div class="lp-date">${fmtDate(p.game_date)} · ${open?T('lpVoted')(voted.length,voters.length):`<b class="lp-won">✓ ${T('lpWon')}</b>`}</div></div>
       <div class="lp-hb"><button class="btn sm" onclick="LP.share(${p.id})">🔗 ${T('lpShare')}</button>
@@ -102,6 +105,7 @@
         ${canVote?`<button class="btn ${my===i?'':'pri'} lp-vb" ${my===i?'disabled':''} onclick="LP.vote(${p.id},${i},this)">${my===i?'✓ '+T('lpMine'):T('lpVote')}</button>`:''}
         ${adm&&open?`<button class="btn sm lp-ab" onclick="LP.approve(${p.id},${i})">${T('lpApprove')}</button>`:''}
         ${adm&&win&&S.scorer!==false?`<button class="btn sm pri lp-ab" onclick="LP.scorer(${p.id})">▶ ${T('lpScorer')}</button>`:''}</div>`; }).join('')}</div>`;
+    if(!open&&p.winner!=null&&p.options[p.winner]) h+=scoutOf(p.options[p.winner]);
     if(open){
       if(!c.user) h+=`<button class="btn pri" onclick="CL.auth('login')">${T('lpLogin')}</button>`;
       else if(!mine) h+=`<p class="lp-note">${T('lpNotPlayer')}</p>`;
