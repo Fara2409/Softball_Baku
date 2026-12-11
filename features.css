@@ -292,3 +292,16 @@ select.chip.tm-pos{appearance:none;border:0;min-width:50px;-webkit-appearance:no
   padding-right:16px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
   background-position:calc(100% - 8px) 52%,calc(100% - 4.5px) 52%;background-size:3.5px 3.5px;background-repeat:no-repeat;outline-offset:2px}
 select.chip.tm-pos:hover{filter:brightness(1.08);box-shadow:0 0 0 2px var(--amber)}
+/* перетаскивание игроков по позициям (админ) */
+.tm-slot[data-pid]{cursor:grab;user-select:none;-webkit-user-select:none}
+.tm-grip{color:var(--dim);font-size:16px;line-height:1;padding:6px 2px;cursor:grab;touch-action:none;margin-left:-4px}
+.tm-slot.empty{background:repeating-linear-gradient(-45deg,transparent 0 8px,var(--panel2) 8px 16px)}
+.tm-slot.empty .nm{font-style:italic;font-size:13px}
+.tm-del{all:unset;cursor:pointer;margin-left:auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.tm-del:hover{background:var(--panel2);color:var(--text)}
+.tm-slot.tm-over{background:var(--tint);box-shadow:inset 0 0 0 2px var(--amber)}
+.tm-slot.tm-src{opacity:.35}
+.tm-ghost{position:fixed;z-index:9999;pointer-events:none;background:var(--panel);border-radius:12px;box-shadow:0 14px 34px rgba(15,25,45,.3);transform:rotate(-1.5deg) scale(1.03);opacity:.96}
+body.tm-dragging,body.tm-dragging *{cursor:grabbing!important}
+.tm-add{all:unset;box-sizing:border-box;width:calc(100% - 36px);cursor:pointer;display:block;margin:8px 18px 4px;padding:9px;border:1.5px dashed var(--line);border-radius:10px;text-align:center;font-weight:700;font-size:13px;color:var(--muted)}
+.tm-add:hover{border-color:var(--amber);color:var(--amber)}
