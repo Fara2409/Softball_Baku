@@ -2424,3 +2424,9 @@ html .np-c .np-clip,html:not(.theme-dark) .np-clip{background:none;clip-path:non
 /* SEO-текст под футером (25.11.2026): мелкий, не мешает */
 .seo-txt{margin:0 auto 24px;padding:0 18px;font-size:12px;opacity:.75}
 .seo-txt h1{font-size:15px}.seo-txt h2{font-size:13px;margin-top:10px}
+/* iPhone увеличивает страницу при нажатии на поле/список с шрифтом меньше 16px — из-за этого «уезжало» нижнее меню (11.12.2026) */
+@media (pointer:coarse){
+  input,select,textarea{font-size:16px!important}
+  select.chip.tm-pos{min-width:60px;padding-top:3px;padding-bottom:3px}
+  .lp-ps{width:auto;min-width:58px}
+}
