@@ -875,7 +875,7 @@ Object.assign(I18N.ru,{
   rtg:'Рейтинг',navTeams:'Составы',navRecords:'Рекорды',navRules:'Правила',
   demoBanner:'ДЕМО: статистика вымышленная, игроки настоящие · <a href="./">выйти из демо</a>',
   tmTitle:'Разделить на команды',tmSub:'Отметьте, кто пришёл, — сайт разделит всех на две равные команды по рейтингу и позициям.',
-  tmAll:'Выбрать всех',tmNone:'Очистить',tmPresent:n=>`Пришли: ${n}`,tmGo:'Разделить',tmAgain:'Другой вариант',tmCopy:'Скопировать для WhatsApp',tmCopied:'Скопировано',tmScorer:'Начать игру в счётчике',tmScorerLink:'Ссылка на счётчик с этими составами',tmLinkCopied:'Ссылка скопирована: откройте её на телефоне',
+  tmEditHint:'✎ Нажмите на позицию, чтобы поменять. Если позиция занята — игроки поменяются местами.',tmEditReset:'Вернуть позиции программы',tmEdited:'изменено вручную',tmAll:'Выбрать всех',tmNone:'Очистить',tmPresent:n=>`Пришли: ${n}`,tmGo:'Разделить',tmAgain:'Другой вариант',tmCopy:'Скопировать для WhatsApp',tmCopied:'Скопировано',tmScorer:'Начать игру в счётчике',tmScorerLink:'Ссылка на счётчик с этими составами',tmLinkCopied:'Ссылка скопирована: откройте её на телефоне',
   tmNeed:'Отметьте хотя бы 4 игроков',tmPC:'Питчер и кэтчер в каждой команде',tmLevels:'Уровень игроков',tmLevelsHint:'Для игроков без статистики сила — ваша оценка (по умолчанию 6.5). После игр берётся настоящий рейтинг.',
   tmBalance:'Баланс',tmSubC:'сменный кэтчер — ловит любой свободный игрок',tmSubCs:'сменный',tmAvg:'средняя сила',tmEH:'EH',tmEst:'оценка',
   rcTitle:'Рекорды и награды',rcAwards:'Награды сезона',rcLeader:'текущий лидер',rcGame:'Рекорды одной игры',rcSeason:'Рекорды сезона',rcBadges:'Достижения',rcEmpty:'Рекорды и награды появятся после первых игр сезона.',
@@ -897,7 +897,7 @@ Object.assign(I18N.az,{
   rtg:'Reytinq',navTeams:'Komandalar',navRecords:'Rekordlar',navRules:'Qaydalar',
   demoBanner:'DEMO: statistika uydurmadır, oyunçular realdır · <a href="./">demodan çıx</a>',
   tmTitle:'Komandalara böl',tmSub:'Gələnləri qeyd edin — sayt hamını reytinq və mövqelərə görə iki bərabər komandaya bölər.',
-  tmAll:'Hamısını seç',tmNone:'Təmizlə',tmPresent:n=>`Gələnlər: ${n}`,tmGo:'Böl',tmAgain:'Başqa variant',tmCopy:'WhatsApp üçün kopyala',tmCopied:'Kopyalandı',tmScorer:'Oyunu hesablayıcıda başla',tmScorerLink:'Bu heyətlərlə hesablayıcı linki',tmLinkCopied:'Link kopyalandı: telefonda açın',
+  tmEditHint:'✎ Dəyişmək üçün mövqeyə basın. Mövqe tutulubsa — oyunçular yer dəyişəcək.',tmEditReset:'Proqramın mövqelərini qaytar',tmEdited:'əl ilə dəyişdirilib',tmAll:'Hamısını seç',tmNone:'Təmizlə',tmPresent:n=>`Gələnlər: ${n}`,tmGo:'Böl',tmAgain:'Başqa variant',tmCopy:'WhatsApp üçün kopyala',tmCopied:'Kopyalandı',tmScorer:'Oyunu hesablayıcıda başla',tmScorerLink:'Bu heyətlərlə hesablayıcı linki',tmLinkCopied:'Link kopyalandı: telefonda açın',
   tmNeed:'Ən azı 4 oyunçu seçin',tmPC:'Hər komandada pitçer və ketçer',tmLevels:'Oyunçuların səviyyəsi',tmLevelsHint:'Statistikası olmayan oyunçular üçün güc — sizin qiymətiniz (standart 6.5). Oyunlardan sonra real reytinq götürülür.',
   tmBalance:'Balans',tmSubC:'növbəli ketçer — boş olan istənilən oyunçu tutur',tmSubCs:'növbəli',tmAvg:'orta güc',tmEH:'EH',tmEst:'qiymət',
   rcTitle:'Rekordlar və mükafatlar',rcAwards:'Mövsümün mükafatları',rcLeader:'hazırkı lider',rcGame:'Bir oyunun rekordları',rcSeason:'Mövsüm rekordları',rcBadges:'Nailiyyətlər',rcEmpty:'Rekordlar və mükafatlar mövsümün ilk oyunlarından sonra görünəcək.',
@@ -919,7 +919,7 @@ Object.assign(I18N.en,{
   rtg:'Rating',navTeams:'Teams',navRecords:'Records',navRules:'Rules',
   demoBanner:'DEMO: made-up stats, real players · <a href="./">exit demo</a>',
   tmTitle:'Split into teams',tmSub:'Tick who showed up — the site splits everyone into two even teams by rating and positions.',
-  tmAll:'Select all',tmNone:'Clear',tmPresent:n=>`Present: ${n}`,tmGo:'Split',tmAgain:'Another option',tmCopy:'Copy for WhatsApp',tmCopied:'Copied',tmScorer:'Start game in scorer',tmScorerLink:'Scorer link with these lineups',tmLinkCopied:'Link copied: open it on the phone',
+  tmEditHint:'✎ Tap a position to change it. If it’s taken, the two players swap.',tmEditReset:'Restore suggested positions',tmEdited:'edited manually',tmAll:'Select all',tmNone:'Clear',tmPresent:n=>`Present: ${n}`,tmGo:'Split',tmAgain:'Another option',tmCopy:'Copy for WhatsApp',tmCopied:'Copied',tmScorer:'Start game in scorer',tmScorerLink:'Scorer link with these lineups',tmLinkCopied:'Link copied: open it on the phone',
   tmNeed:'Select at least 4 players',tmPC:'Pitcher and catcher on each team',tmLevels:'Player levels',tmLevelsHint:'For players without stats, strength is your estimate (default 6.5). After games the real rating is used.',
   tmBalance:'Balance',tmSubC:'rotating catcher — any free player catches',tmSubCs:'rotating',tmAvg:'avg strength',tmEH:'EH',tmEst:'estimate',
   rcTitle:'Records and awards',rcAwards:'Season awards',rcLeader:'current leader',rcGame:'Single-game records',rcSeason:'Season records',rcBadges:'Achievements',rcEmpty:'Records and awards will appear after the first games of the season.',
@@ -1058,23 +1058,40 @@ function tmLv(id,d){ const lv=lsGet(LV_KEY,{}); lv[id]=Math.max(3,Math.min(10,(l
 function tmSplit(fresh){
   const ids=lsGet(PRESENT_KEY,[]).filter(id=>S.players[id]);
   if(ids.length<4){ toast(T('tmNeed')); return; }
-  if(fresh||!TM.sols.length){ TM.sols=splitTeams(ids.map(id=>({p:S.players[id],s:strengthOf(S.players[id]).v})),TM.rng,lsGet('sb.needPC',true)); TM.idx=0; }
+  if(fresh||!TM.sols.length){ TM.man={}; TM.sols=splitTeams(ids.map(id=>({p:S.players[id],s:strengthOf(S.players[id]).v})),TM.rng,lsGet('sb.needPC',true)); TM.idx=0; }
   else TM.idx=(TM.idx+1)%TM.sols.length;
   tmRender(); document.getElementById('tmOut').scrollIntoView({behavior:'smooth',block:'start'});
 }
 const TEAM_DEF=[{name:'Bina Warriors',color:'#D85A30'},{name:'Gilavar Baku',color:'#1f6fc0'}];
-function tmTeams(){ const s=TM.sols[TM.idx]; return [assignPositions(s.A),assignPositions(s.B)]; }
+// ручные позиции админа: TM.man[номер варианта][команда] = {игрок: позиция}
+const TM_POS=['P','C','1B','2B','3B','SS','LF','LCF','CF','RCF','RF','SF','EH'];
+const tmAdmin=()=>{ try{ return !!(window.CL&&CL.ctx&&CL.ctx().isAdmin()); }catch(e){ return false; } };
+function tmTeams(){ const s=TM.sols[TM.idx], man=(TM.man||{})[TM.idx]||[];
+  return [assignPositions(s.A),assignPositions(s.B)].map((t,k)=>{ const m=man[k]; if(!m) return t;
+    const sub=t.subC, ord=[...TM_POS], out=t.map(x=>({...x,pos:m[x.p.id]||x.pos})).sort((a,b)=>ord.indexOf(a.pos)-ord.indexOf(b.pos));
+    out.subC=sub&&!out.some(x=>x.pos==='C'); out.edited=true; return out; }); }
+function tmSetPos(k,id,pos){
+  const t=tmTeams()[k]; TM.man=TM.man||{}; const man=TM.man[TM.idx]=TM.man[TM.idx]||[];
+  const cur=Object.fromEntries(t.map(x=>[x.p.id,x.pos])), was=cur[id];
+  if(pos!=='EH'){ const other=t.find(x=>x.pos===pos&&x.p.id!==id); if(other) cur[other.p.id]=was; } // занято — меняем местами
+  cur[id]=pos; man[k]=cur; tmRender();
+}
+function tmResetPos(){ if(TM.man) delete TM.man[TM.idx]; tmRender(); }
 function tmRender(){
   const teams=tmTeams(), avg=t=>t.reduce((a,x)=>a+x.s,0)/t.length;
   const avgF=(t,f)=>t.reduce((a,x)=>a+(f(x)||0),0)/t.length, sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2), rkN=t=>t.filter(x=>isRookie(x.p)).length;
+  const adm=tmAdmin(), edited=teams.some(t=>t.edited);
   const a=avg(teams[0]), b=avg(teams[1]), bal=Math.max(0,Math.round(100-Math.abs(a-b)/Math.max(a,b)*100*4));
   let h=`<div class="tm-res"><div class="tm-bal"><span>${T('tmBalance')}</span><div class="meter"><i style="width:${bal}%"></i></div><b>${bal}%</b>
-    <span class="muted small">${TM.sols.length>1?`${TM.idx+1}/${TM.sols.length}`:''}</span></div><div class="tm-teams">`;
+    <span class="muted small">${TM.sols.length>1?`${TM.idx+1}/${TM.sols.length}`:''}</span></div>
+    ${adm?`<div class="tm-edit"><span>${T('tmEditHint')}</span>${edited?`<b>${T('tmEdited')}</b><button class="btn sm" onclick="tmResetPos()">↺ ${T('tmEditReset')}</button>`:''}</div>`:''}<div class="tm-teams">`;
   teams.forEach((t,k)=>{ const d=TEAM_DEF[k];
     h+=`<div class="card tm-team"><div class="tm-head" style="border-color:${d.color}"><i style="background:${d.color}"></i><b>${d.name}</b><span>${T('tmAvg')} ${avg(t).toFixed(2)} · ${t.length}</span></div>
       <div class="tm-od"><span>${T('rOff')} <b>${sg(avgF(t,x=>x.o))}</b></span><span>${T('rDef')} <b>${sg(avgF(t,x=>x.d))}</b></span>${rkN(t)?`<span>${T('rookie')}: <b>${rkN(t)}</b></span>`:''}</div>`;
     const ci=t[0]&&t[0].pos==='P'?1:0; t.forEach((x,i)=>{ if(t.subC&&i===ci) h+=`<div class="tm-row tm-subc"><span class="chip">C</span><span class="nm muted">${T('tmSubC')}</span></div>`;
-      h+=`<div class="tm-row" data-peek="${x.p.id}"><span class="chip ${x.pos==='EH'?'':'main'}">${x.pos}</span>${av(x.p)}<span class="nm">${esc(pname(x.p))}</span><span class="no">#${x.p.number}</span>${rt(Math.round(x.s*100)/100)}</div>`; });
+      const chip=adm?`<select class="chip tm-pos ${x.pos==='EH'?'':'main'}" aria-label="${esc(pname(x.p))}" onclick="event.stopPropagation()" onchange="tmSetPos(${k},'${x.p.id}',this.value)">${TM_POS.map(q=>`<option ${q===x.pos?'selected':''}>${q}</option>`).join('')}</select>`
+        :`<span class="chip ${x.pos==='EH'?'':'main'}">${x.pos}</span>`;
+      h+=`<div class="tm-row" data-peek="${x.p.id}">${chip}${av(x.p)}<span class="nm">${esc(pname(x.p))}</span><span class="no">#${x.p.number}</span>${rt(Math.round(x.s*100)/100)}</div>`; });
     h+=`</div>`; });
   h+=`</div><div class="btns center"><button class="btn" onclick="tmSplit(false)">↻ ${T('tmAgain')}</button><button class="btn wa" onclick="tmCopy(this)">${T('tmCopy')}</button></div>
     ${S.scorer===false?'':`<div class="btns center"><button class="btn pri" onclick="tmScorer()">▶ ${T('tmScorer')}</button><button class="btn" title="${T('tmScorerLink')}" aria-label="${T('tmScorerLink')}" onclick="tmScorerLink()">🔗</button></div>`}</div>`;
