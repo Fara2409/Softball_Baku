@@ -2,6 +2,22 @@
  "items": [
   {
    "source": "MLB",
+   "title": "A multiyear deal for a 47-year-old?!",
+   "link": "https://www.mlb.com/news/julio-franco-signs-with-mets",
+   "summary": "We'll never see anyone like Julio Franco again",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/v1638991654/mlb/jnjk5lt23tvxw1wcjxt5",
+   "date": "2026-12-12T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The best baseball players born on Dec. 12",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-12",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/shewuv7rfhuecqmq4dch",
+   "date": "2026-12-12T05:00:00Z"
+  },
+  {
+   "source": "MLB",
    "title": "Why Maroth's 21-loss season might never be matched",
    "link": "https://www.mlb.com/news/mike-maroth-baseball-last-20-game-loser",
    "summary": "",
@@ -34,35 +50,19 @@
   },
   {
    "source": "MLB",
+   "title": "Twins add to coaching staff, bolster Minor League depth",
+   "link": "https://www.mlb.com/news/twins-offseason-notes-coaching-staff-minor-league-signings",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nl46ahh0m04isjwcwkjz",
+   "date": "2026-12-11T19:15:25Z"
+  },
+  {
+   "source": "MLB",
    "title": "Big Mo prefaced Papi when he capped monster rally with walk-off slam",
    "link": "https://www.mlb.com/news/mo-vaughn-hits-walk-off-grand-slam-in-red-sox-1998-home-opener",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796939273/mlb/swdsanywnir9x8bd0jh5",
    "date": "2026-12-11T18:33:35Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Leo Cardenas, 5-time All-Star and Reds Hall of Famer, dies at 87",
-   "link": "https://www.mlb.com/news/leo-cardenas-reds-hall-of-famer-dies",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nufeifo9pryomojofoko",
-   "date": "2026-12-11T18:17:23Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Exploring the ripple effects of blockbuster that brought Miggy to Detroit",
-   "link": "https://www.mlb.com/news/miguel-cabrera-trade-lasting-impact-tigers-mlb",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ubnv2jieenamnojeaoor",
-   "date": "2026-12-11T18:15:48Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Were these the 9 greatest Minor League promos of the 2026 season?",
-   "link": "https://www.mlb.com/news/top-9-best-minor-league-baseball-promos-of-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/bjs2ubuzr8uybxtnclua",
-   "date": "2026-12-11T15:33:12Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-10T16:09:41Z"
   }
  ],
- "updated": "2026-12-11T23:33:11Z"
+ "updated": "2026-12-12T14:49:45Z"
 }
