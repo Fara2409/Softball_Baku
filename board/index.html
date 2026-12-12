@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-192.png?v=2">
 <link rel="icon" href="../favicon.ico">
 <!-- Табло (24.11.2026): только счёт двух команд (±) и номер иннинга (±) — крупно, кнопками.
-     Ничего никуда не отправляет: работает полностью офлайн (sw.js), счёт хранится только на этом устройстве (localStorage). -->
+     Работает офлайн (sw.js), счёт хранится на этом устройстве; с 12.12.2026 по желанию отправляет счёт на сайт (live.js) (localStorage). -->
 <style>
 :root{--bg:#0B1626;--pan:#13233A;--pan2:#1B2F4C;--line:#29405F;--tx:#F3F6FB;--mut:#8EA3C0;--a:#D85A30;--b:#1f6fc0;--ok:#1E9E5A;--red:#E5484D}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -127,5 +127,6 @@ if(G.id!==today()&&total('A')+total('B')===0){ const a=G.A,b=G.B; G=fresh(); G.A
 draw(); wake();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e=>console.warn('[board] sw',e));
 </script>
+<script src="live.js?v=202612121"></script>
 </body>
 </html>

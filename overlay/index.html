@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Счёт для трансляции · Softball Baku</title>
+<!-- Оверлей счёта для видеотрансляции (12.12.2026).
+     PRISM Live Studio → My Studio → Widget → Web → URL: https://softball.az/overlay/
+     Прозрачный фон; плашка растягивается на весь размер виджета — размер и место задаются в PRISM.
+     Счёт берётся из live_games (Табло на iPad или полная запись игры) и обновляется мгновенно (Realtime).
+     Параметры: ?demo=1 — пример счёта (чтобы расставить виджет до игры), ?lang=az|en, ?theme=light. -->
+<style>
+html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bug{--u:min(1.9vw,9.5vh);display:flex;align-items:stretch;height:calc(var(--u)*5.2);width:calc(var(--u)*50);border-radius:calc(var(--u)*1.1);overflow:hidden;
+  background:linear-gradient(180deg,#14284A,#0A1730);color:#fff;box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.6) rgba(0,0,0,.45);border:calc(var(--u)*.12) solid rgba(255,255,255,.14);
+  opacity:0;transform:translateY(calc(var(--u)*-1.5));transition:opacity .5s,transform .5s cubic-bezier(.2,1.3,.4,1)}
+.bug.show{opacity:1;transform:none}
+.lg{flex:none;width:calc(var(--u)*5.2);display:flex;align-items:center;justify-content:center;background:#fff;font-size:calc(var(--u)*2.9)}
+.lg img{width:78%;height:78%;object-fit:contain}
+.tm{flex:1;display:flex;align-items:center;gap:calc(var(--u)*.9);padding:0 calc(var(--u)*1.1) 0 calc(var(--u)*.9);position:relative;min-width:0;border-left:calc(var(--u)*.08) solid rgba(255,255,255,.12)}
+.tm::before{content:"";width:calc(var(--u)*.55);align-self:stretch;margin:calc(var(--u)*1) 0;border-radius:99px;background:var(--c);flex:none}
+.nm{flex:1;min-width:0;font-weight:800;font-size:calc(var(--u)*1.22);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.sc{font-weight:900;font-size:calc(var(--u)*3.3);font-variant-numeric:tabular-nums;min-width:calc(var(--u)*3.2);text-align:right;line-height:1}
+.sc.bump{animation:bump 1.1s cubic-bezier(.2,1.4,.4,1)}
+.tm.bump::after{content:"";position:absolute;inset:0;background:var(--c);opacity:0;animation:flash 1.2s ease-out}
+@keyframes bump{0%{transform:scale(1)}25%{transform:scale(1.45);color:#FFD34D}100%{transform:scale(1)}}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+.inn{flex:none;width:calc(var(--u)*7.2);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-left:calc(var(--u)*.08) solid rgba(255,255,255,.14)}
+.inn small{font-size:calc(var(--u)*.95);font-weight:800;letter-spacing:.14em;color:#9DB4D6}
+.inn b{font-size:calc(var(--u)*2.5);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.inn.fin b{font-size:calc(var(--u)*1.5);letter-spacing:.06em;color:#FFD34D}
+.live{position:absolute;top:calc(var(--u)*.45);right:calc(var(--u)*.6);display:none}
+body.theme-light .bug{background:linear-gradient(180deg,#fff,#EEF3FA);color:#0B1626;border-color:rgba(11,22,38,.12)}
+body.theme-light .inn{background:rgba(11,22,38,.05)}body.theme-light .inn small{color:#5B6E8C}
+</style>
+</head>
+<body>
+<div class="bug" id="bug">
+  <div class="lg"><img src="../icons/icon-192.png" alt=""></div>
+  <div class="tm" id="tA" style="--c:#D85A30"><span class="nm" id="nA">Bina Warriors</span><span class="sc" id="sA">0</span></div>
+  <div class="tm" id="tB" style="--c:#1f6fc0"><span class="nm" id="nB">Gilavar Baku</span><span class="sc" id="sB">0</span></div>
+  <div class="inn" id="inn"><small id="iL">ИННИНГ</small><b id="iN">1</b></div>
+</div>
+<script>
+'use strict';
+const SB_URL='https://walqgchpwehlaqgizwxj.supabase.co', SB_KEY='sb_publishable_p4odhSPoZi-rvOKZ9-9Ngg_P6lA9ehM';
+const Q=new URLSearchParams(location.search), LANG=Q.get('lang')||'ru';
+const L={ru:{inn:'ИННИНГ',fin:'ФИНАЛ'},az:{inn:'İNNİNQ',fin:'FİNAL'},en:{inn:'INNING',fin:'FINAL'}}[LANG]||{inn:'ИННИНГ',fin:'ФИНАЛ'};
+if(Q.get('theme')==='light') document.body.classList.add('theme-light');
+const $=id=>document.getElementById(id), okC=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#8fa0b8';
+let prev=null;
+function show(row){
+  const bug=$('bug');
+  const fresh=row&&((row.status==='live'&&Date.now()-new Date(row.updated_at)<5*3600e3)||(row.status==='final'&&Date.now()-new Date(row.updated_at)<90*60e3));
+  if(!fresh){ bug.classList.remove('show'); return; }
+  const d=row.data||{}, t=d.teams||{}, s=d.score||{}, fin=row.status==='final'||d.over;
+  for(const k of ['A','B']){
+    const tm=t[k]||{}; $('t'+k).style.setProperty('--c',okC(tm.color)); $('n'+k).textContent=tm.name||k;
+    const v=s[k]??0, el=$('s'+k);
+    if(prev&&prev[k]!==v&&v>prev[k]){ el.classList.remove('bump'); $('t'+k).classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); $('t'+k).classList.add('bump'); }
+    el.textContent=v;
+  }
+  prev={A:s.A??0,B:s.B??0};
+  $('inn').classList.toggle('fin',!!fin); $('iL').textContent=fin?'':(d.top==null?L.inn:(d.top?'▲ ':'▼ ')+L.inn); $('iN').textContent=fin?L.fin:(d.inning||1);
+  bug.classList.add('show');
+}
+if(Q.get('demo')){ show({status:'live',updated_at:new Date().toISOString(),data:{teams:{A:{name:'Bina Warriors',color:'#D85A30'},B:{name:'Gilavar Baku',color:'#1f6fc0'}},score:{A:7,B:5},inning:4}});
+  let n=7; setInterval(()=>{ n++; show({status:'live',updated_at:new Date().toISOString(),data:{teams:{A:{name:'Bina Warriors',color:'#D85A30'},B:{name:'Gilavar Baku',color:'#1f6fc0'}},score:{A:n,B:5},inning:4}}); },5000); }
+else {
+  let sb=null, last=null;
+  async function load(){ const {data,error}=await sb.from('live_games').select('*').order('updated_at',{ascending:false}).limit(1); if(!error){ last=data&&data[0]; show(last); } }
+  function init(){
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+    load();
+    sb.channel('ov').on('postgres_changes',{event:'*',schema:'public',table:'live_games'},p=>{ if(p.new&&p.new.id){ if(!last||p.new.updated_at>=last.updated_at){ last=p.new; show(last); } } else load(); }).subscribe();
+    setInterval(load,20000);                    // запасной вариант, если Realtime отвалится
+    setInterval(()=>show(last),60000);          // спрятать, когда игра давно закончилась
+  }
+  const src=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2.45.4'];
+  (function next(i){ if(window.supabase&&window.supabase.createClient) return init(); if(i>=src.length) return;
+    const sc=document.createElement('script'); sc.src=src[i]; sc.onload=()=>next(i+1); sc.onerror=()=>next(i+1); document.head.appendChild(sc); })(0);
+}
+</script>
+</body>
+</html>

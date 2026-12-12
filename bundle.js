@@ -2055,6 +2055,7 @@ const PL_RU={'1B':'Сингл','2B':'Дабл','3B':'Трипл',HR:'Хоум-р
 const PL_AZ={'1B':'Sinql','2B':'Dabl','3B':'Tripl',HR:'Homeran',BB:'BB',K:'Strayk-aut',GO:'Yerdən aut',FO:'Havada aut',FC:'Müdafiəçinin seçimi',E:'Müdafiə səhvi',SB:'Baza oğurluğu',ADV:'İrəliləmə',RO:'Qaçışçı autu',EH:'Yarım innin bitdi',END:'Oyun bitdi'};
 const PL_EN={'1B':'Single','2B':'Double','3B':'Triple',HR:'Home run',BB:'Walk',K:'Strikeout',GO:'Groundout',FO:'Flyout',FC:"Fielder's choice",E:'Error',SB:'Stolen base',ADV:'Advance',RO:'Runner out',EH:'Half-inning ended',END:'Game over'};
 Object.assign(I18N.ru,{
+  cInnL:'иннинг',
   cVideo:'Видеоэфир',cVideoHow:'Когда эфир на YouTube запущен (PRISM / Larix), нажмите «Показать на сайте» — видео появится на странице «Онлайн» над счётом. Ссылку можно не указывать: сайт сам найдёт эфир канала. Если видео не находится (например, эфир по ссылке, а не публичный), вставьте ссылку на эфир.',cVideoUrl:'Ссылка на эфир (необязательно)',cVideoShow:'🎥 Показать на сайте',cVideoHide:'Убрать с сайта',cVideoIsOn:'Видео показывается на сайте',cVideoIsOff:'Видео не показывается',cOnYT:'Открыть на YouTube',cVideoNoTbl:'Сначала выполните SQL «6r. Видеоэфир» в Supabase',cVideoBadUrl:'Не похоже на ссылку YouTube',
   cGoogle:'Войти через Google',cOr:'или по почте',cGoogleErr:'Не получилось войти через Google. Попробуйте ещё раз.',cGooglePick:'Добро пожаловать! Выберите себя из состава, чтобы отмечаться на игры.',cLogin:'Войти',cSignup:'Регистрация',cGuest:'Продолжить как гость',cWelcome:'Добро пожаловать!',
   cWelcomeTxt:'Смотреть сайт можно без регистрации. С аккаунтом можно писать комментарии, а игроки отмечают, придут ли на игру.',
@@ -2082,7 +2083,7 @@ Object.assign(I18N.ru,{
   cCancelEv:'Отменить',cRestoreEv:'Вернуть',cDelete:'Удалить',cDelQ:'Удалить?',cPast:'прошла',cLiveAdmin:'Онлайн-счёт',
   cScorerOff:'Счётчик игры временно отключён. Вернуть: в data/index.json поставить "scorer": true.',
   cLiveHow:'Откройте на телефоне приложение для записи игры, войдя под аккаунтом админа, — счёт будет транслироваться на сайт автоматически.',
-  cOpenBoard:'Табло',cBoardHow:'Табло — крупный счёт и иннинг. Работает без интернета, счёт хранится только на этом телефоне.',cOpenScorer:'Открыть запись игры',cEndLive:'Завершить трансляцию',cDelLive:'Удалить',cDelLiveQ:'Удалить этот онлайн-счёт вместе с комментариями? Отменить будет нельзя.',cNoLiveRow:'Трансляций пока не было',cYou:'вы',cLastSeen:'вход',cNever:'не входил',cSeen:'на сайте',cVisits:n=>`визитов: ${n}`,cSeenSum:(d,w,a)=>`Сегодня заходили: ${d} · за 7 дней: ${w} · всего аккаунтов: ${a}`,
+  cOpenBoard:'Табло',cBoardHow:'Табло — крупный счёт и иннинг. Если на этом устройстве вы вошли как админ, в табло нажмите значок вверху и включите «отправку счёта на сайт»: счёт появится на странице «Онлайн» и в видео (адрес для PRISM: softball.az/overlay/). Без интернета табло тоже работает.',cOpenScorer:'Открыть запись игры',cEndLive:'Завершить трансляцию',cDelLive:'Удалить',cDelLiveQ:'Удалить этот онлайн-счёт вместе с комментариями? Отменить будет нельзя.',cNoLiveRow:'Трансляций пока не было',cYou:'вы',cLastSeen:'вход',cNever:'не входил',cSeen:'на сайте',cVisits:n=>`визитов: ${n}`,cSeenSum:(d,w,a)=>`Сегодня заходили: ${d} · за 7 дней: ${w} · всего аккаунтов: ${a}`,
   cLive:'Онлайн',cLivePill:'ОНЛАЙН',cNoLive:'Сейчас игра не идёт',cNoLiveTxt:'Когда начнётся игра, счёт появится здесь в реальном времени.',
   cFinal:'Игра окончена',cFinalShort:'Итог',cPaused:'Нет обновлений',cAtBat:'Отбивает',cOnDeck:'Следующий',cFirstPA:'первый выход сегодня',cTodayL:'сегодня',
   cPlays:'Последние розыгрыши',cLiveBox:'Статистика по ходу игры',cLiveRt:'рейтинг по ходу игры',cUpdated:'обновлено',cWatchLive:'Смотреть онлайн',cRuns:'ран',
@@ -2090,6 +2091,7 @@ Object.assign(I18N.ru,{
   cOffline:'Онлайн-функции сейчас недоступны',cOldBrowser:'На этом устройстве вход не работает: браузер слишком старый для онлайн-функций (вход, «буду / не буду», онлайн-счёт). Статистику, игры и рейтинг можно смотреть как обычно. Войти можно с телефона или компьютера с более новой системой.',cTeamsOnly:'Деление на команды — только для игроков',cTeamsOnlyTxt:'Войдите под аккаунтом игрока. Если вы в команде, но ещё не подтверждены, отправьте заявку в профиле.',cPendingN:n=>`Новых заявок: ${n}`,cNow:'сейчас'
 });
 Object.assign(I18N.az,{
+  cInnL:'inninq',
   cVideo:'Video yayım',cVideoHow:'YouTube-da yayım başlayanda (PRISM / Larix) «Saytda göstər» düyməsini basın — video «Canlı» səhifəsində hesabın üstündə görünəcək. Linki yazmaq vacib deyil: sayt kanalın yayımını özü tapacaq. Video tapılmasa (məsələn, yayım ictimai deyil, linklədir), yayımın linkini yapışdırın.',cVideoUrl:'Yayımın linki (vacib deyil)',cVideoShow:'🎥 Saytda göstər',cVideoHide:'Saytdan götür',cVideoIsOn:'Video saytda göstərilir',cVideoIsOff:'Video göstərilmir',cOnYT:'YouTube-da aç',cVideoNoTbl:'Əvvəlcə Supabase-də «6r» SQL-ni icra edin',cVideoBadUrl:'Bu YouTube linkinə oxşamır',
   cGoogle:'Google ilə daxil ol',cOr:'və ya e-poçtla',cGoogleErr:'Google ilə daxil olmaq alınmadı. Yenidən cəhd edin.',cGooglePick:'Xoş gəlmisiniz! Oyunlara qeyd olunmaq üçün heyətdən özünüzü seçin.',cLogin:'Daxil ol',cSignup:'Qeydiyyat',cGuest:'Qonaq kimi davam et',cWelcome:'Xoş gəlmisiniz!',
   cWelcomeTxt:'Saytı izləmək üçün qeydiyyat lazım deyil. Hesabla şərh yaza bilərsiniz, oyunçular isə oyuna gəlib-gəlməyəcəklərini qeyd edir.',
@@ -2117,7 +2119,7 @@ Object.assign(I18N.az,{
   cCancelEv:'Ləğv et',cRestoreEv:'Bərpa et',cDelete:'Sil',cDelQ:'Silinsin?',cPast:'keçib',cLiveAdmin:'Canlı hesab',
   cScorerOff:'Oyun hesablayıcısı müvəqqəti söndürülüb. Qaytarmaq üçün: data/index.json faylında "scorer": true.',
   cLiveHow:'Telefonda oyun qeydi tətbiqini admin hesabı ilə açın — hesab sayta avtomatik canlı ötürüləcək.',
-  cOpenBoard:'Tablo (meydançada hesab)',cBoardHow:'Tablo — böyük hesab və inninq. İnternetsiz işləyir, hesab yalnız bu telefonda saxlanılır.',cOpenScorer:'Oyun qeydini aç',cEndLive:'Yayımı bitir',cDelLive:'Sil',cDelLiveQ:'Bu canlı hesab şərhləri ilə birlikdə silinsin? Geri qaytarmaq olmayacaq.',cNoLiveRow:'Hələ canlı yayım olmayıb',cYou:'siz',cLastSeen:'giriş',cNever:'daxil olmayıb',cSeen:'saytda',cVisits:n=>`ziyarət: ${n}`,cSeenSum:(d,w,a)=>`Bu gün girənlər: ${d} · 7 gündə: ${w} · cəmi hesab: ${a}`,
+  cOpenBoard:'Tablo (meydançada hesab)',cBoardHow:'Tablo — böyük hesab və inninq. Bu cihazda admin kimi daxil olmusunuzsa, tabloda yuxarıdakı nişanı basıb «hesabı sayta göndər»i yandırın: hesab «Canlı» səhifəsində və videoda görünəcək (PRISM üçün ünvan: softball.az/overlay/). İnternetsiz də işləyir.',cOpenScorer:'Oyun qeydini aç',cEndLive:'Yayımı bitir',cDelLive:'Sil',cDelLiveQ:'Bu canlı hesab şərhləri ilə birlikdə silinsin? Geri qaytarmaq olmayacaq.',cNoLiveRow:'Hələ canlı yayım olmayıb',cYou:'siz',cLastSeen:'giriş',cNever:'daxil olmayıb',cSeen:'saytda',cVisits:n=>`ziyarət: ${n}`,cSeenSum:(d,w,a)=>`Bu gün girənlər: ${d} · 7 gündə: ${w} · cəmi hesab: ${a}`,
   cLive:'Canlı',cLivePill:'CANLI',cNoLive:'Hazırda oyun getmir',cNoLiveTxt:'Oyun başlayanda hesab burada canlı göstəriləcək.',
   cFinal:'Oyun bitdi',cFinalShort:'Yekun',cPaused:'Yenilənmə yoxdur',cAtBat:'Vuruşda',cOnDeck:'Növbəti',cFirstPA:'bu gün ilk çıxışı',cTodayL:'bu gün',
   cPlays:'Son anlar',cLiveBox:'Oyun boyu statistika',cLiveRt:'oyun boyu reytinq',cUpdated:'yeniləndi',cWatchLive:'Canlı izlə',cRuns:'ran',
@@ -2125,6 +2127,7 @@ Object.assign(I18N.az,{
   cOffline:'Onlayn funksiyalar hazırda əlçatan deyil',cOldBrowser:'Bu cihazda giriş işləmir: brauzer onlayn funksiyalar (giriş, «gələcəyəm / gəlməyəcəyəm», canlı hesab) üçün çox köhnədir. Statistikaya, oyunlara və reytinqə adi qaydada baxmaq olar. Daha yeni sistemli telefondan və ya kompüterdən daxil ola bilərsiniz.',cTeamsOnly:'Komandalara bölmə yalnız oyunçular üçündür',cTeamsOnlyTxt:'Oyunçu hesabı ilə daxil olun. Komandadasınızsa, amma hələ təsdiqlənməmisinizsə, profildə sorğu göndərin.',cPendingN:n=>`Yeni sorğular: ${n}`,cNow:'indi'
 });
 Object.assign(I18N.en,{
+  cInnL:'inning',
   cVideo:'Video stream',cVideoHow:'Once the YouTube stream is running (PRISM / Larix), press “Show on site” — the video appears on the Live page above the score. The link is optional: the site finds the channel’s live stream itself. If the video isn’t found (e.g. the stream is unlisted), paste the stream link.',cVideoUrl:'Stream link (optional)',cVideoShow:'🎥 Show on site',cVideoHide:'Remove from site',cVideoIsOn:'Video is shown on the site',cVideoIsOff:'Video is not shown',cOnYT:'Open on YouTube',cVideoNoTbl:'Run the SQL “6r. Video stream” in Supabase first',cVideoBadUrl:'This doesn’t look like a YouTube link',
   cGoogle:'Continue with Google',cOr:'or with email',cGoogleErr:'Could not sign in with Google. Please try again.',cGooglePick:'Welcome! Pick yourself from the roster to reply to games.',cLogin:'Log in',cSignup:'Sign up',cGuest:'Continue as guest',cWelcome:'Welcome!',
   cWelcomeTxt:'You can browse without an account. With one you can comment, and players mark whether they are coming to games.',
@@ -2152,7 +2155,7 @@ Object.assign(I18N.en,{
   cCancelEv:'Cancel',cRestoreEv:'Restore',cDelete:'Delete',cDelQ:'Delete?',cPast:'past',cLiveAdmin:'Live score',
   cScorerOff:'The game scorer is temporarily turned off. To bring it back, set "scorer": true in data/index.json.',
   cLiveHow:'Open the game scorer on your phone while logged in as admin — the score will stream to the site automatically.',
-  cOpenBoard:'Scoreboard (on the field)',cBoardHow:'The scoreboard shows the score and inning in large type. It works offline and keeps the score only on this phone.',cOpenScorer:'Open the scorer',cEndLive:'End broadcast',cDelLive:'Delete',cDelLiveQ:'Delete this live score together with its comments? This cannot be undone.',cNoLiveRow:'No broadcasts yet',cYou:'you',cLastSeen:'login',cNever:'never',cSeen:'on site',cVisits:n=>`visits: ${n}`,cSeenSum:(d,w,a)=>`Visited today: ${d} · last 7 days: ${w} · accounts: ${a}`,
+  cOpenBoard:'Scoreboard (on the field)',cBoardHow:'The scoreboard shows the score and inning in large type. If you are signed in as admin on this device, tap the badge at the top of the scoreboard and turn on “send score to the site”: the score appears on the Live page and in the video (PRISM address: softball.az/overlay/). It also works offline.',cOpenScorer:'Open the scorer',cEndLive:'End broadcast',cDelLive:'Delete',cDelLiveQ:'Delete this live score together with its comments? This cannot be undone.',cNoLiveRow:'No broadcasts yet',cYou:'you',cLastSeen:'login',cNever:'never',cSeen:'on site',cVisits:n=>`visits: ${n}`,cSeenSum:(d,w,a)=>`Visited today: ${d} · last 7 days: ${w} · accounts: ${a}`,
   cLive:'Live',cLivePill:'LIVE',cNoLive:'No game in progress',cNoLiveTxt:'When a game starts, the score will appear here in real time.',
   cFinal:'Final',cFinalShort:'Final',cPaused:'No updates',cAtBat:'At bat',cOnDeck:'On deck',cFirstPA:'first time up today',cTodayL:'today',
   cPlays:'Latest plays',cLiveBox:'Live box score',cLiveRt:'live rating',cUpdated:'updated',cWatchLive:'Watch live',cRuns:'runs',
@@ -2756,7 +2759,7 @@ function liveCard(){
   const d=r.data||{}, s=d.score||{};
   return `<a class="card lv-mini ${live?'on':''}" href="#live"><span class="lv-tag ${live?'on':''}">${live?`<i></i>${T('cLivePill')}`:T('cFinal')}</span>
     <span class="lv-t">${teamSpan(d,'A')}<b>${s.A??0}</b><em>:</em><b>${s.B??0}</b>${teamSpan(d,'B')}</span>
-    ${live?`<span class="lv-inn">${d.top?'▲':'▼'} ${d.inning||1} ${outsDots(d.outs)}</span>`:''}<span class="lv-go">${T('cWatchLive')} →</span></a>`;
+    ${live?`<span class="lv-inn">${d.top==null?T('cInnL'):d.top?'▲':'▼'} ${d.inning||1} ${d.outs==null?'':outsDots(d.outs)}</span>`:''}<span class="lv-go">${T('cWatchLive')} →</span></a>`;
 }
 function drawWidgets(){
   const top=$id('cl-next'); if(top){ const e=(C.events||[]).find(x=>x.status!=='cancelled')||(C.events||[])[0];
@@ -2808,12 +2811,12 @@ function lineToday(b){
 }
 function liveMain(){
   const r=C.live, d=r.data||{}, live=isLiveNow(r), fin=r.status==='final'||!!d.over;
-  const s=d.score||{A:0,B:0}, tm=d.teams||{}, k=d.batting||'A';
+  const s=d.score||{A:0,B:0}, tm=d.teams||{}, k=d.batting||(d.src==='board'?null:'A');
   const win=fin?(s.A>s.B?'A':s.B>s.A?'B':null):null;
   const tmBox=x=>{const t=tm[x]||{}; return `<div class="lv-tm ${live&&k===x?'bat':''} ${win===x?'win':''}"><i style="background:${okColor(t.color)}"></i><span>${esc(t.name||x)}</span><b>${s[x]??0}</b></div>`;};
   let h=`<div class="card lv-board"><div class="lv-status"><span class="lv-tag ${live?'on':''}">${live?`<i></i>${T('cLivePill')}`:fin?T('cFinal'):T('cPaused')}</span>
       <span class="muted">${/^\d{4}-\d\d-\d\d$/.test(r.id)?fmtDate(r.id):esc(r.id)}${d.venue?` · ${esc(d.venue)}`:''}</span></div>
-    <div class="lv-score">${tmBox('A')}<div class="lv-mid">${live?`<b>${d.top?'▲':'▼'} ${d.inning||1}</b>${outsDots(d.outs)}`:`<b>${T('cFinalShort')}</b>`}</div>${tmBox('B')}</div></div>`;
+    <div class="lv-score">${tmBox('A')}<div class="lv-mid">${live?`<b>${d.top==null?`<small class="lv-innl">${T('cInnL')}</small>`:d.top?'▲':'▼'} ${d.inning||1}</b>${d.outs==null?'':outsDots(d.outs)}`:`<b>${T('cFinalShort')}</b>`}</div>${tmBox('B')}</div></div>`;
   const box=d.box||[], bx=(id,t)=>box.find(b=>b.player===id&&b.team===t);
   if(live&&d.batter){
     const b=bx(d.batter,k), p=S.players[d.batter];
