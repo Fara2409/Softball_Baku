@@ -2,67 +2,75 @@
  "items": [
   {
    "source": "MLB",
+   "title": "The best baseball players born on Dec. 13",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-13",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/wbsitohrmduxxp3pmkmb",
+   "date": "2026-12-13T05:05:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Hall of Famer Fergie Jenkins' top 10 moments",
+   "link": "https://www.mlb.com/news/fergie-jenkins-best-moments",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/cf94qyoi73obw2kn7rfh",
+   "date": "2026-12-13T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "In a David vs. Goliath matchup, they turned to the greatest trick play ever executed",
+   "link": "https://www.mlb.com/news/the-greatest-trick-play-in-baseball-history",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/canobemlauqluyjviqkc",
+   "date": "2026-12-13T01:30:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "A lineup of the most underrated HOFers",
+   "link": "https://www.mlb.com/news/most-underrated-hall-of-famers",
+   "summary": "These 9 deserve more recognition",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/grjfspdtaeymw5l0nxqg",
+   "date": "2026-12-12T21:40:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "These players hit multiple home runs in three straight games",
+   "link": "https://www.mlb.com/news/players-to-hit-multiple-home-runs-in-three-straight-mlb-games",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nmq6zpclwqedizuzciyx",
+   "date": "2026-12-12T21:39:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "This amazing Phillies pitching performance remains one of a kind",
+   "link": "https://www.mlb.com/news/chris-short-pitches-15-scoreless-innings-strikes-out-18-for-phillies",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/fzg1glftbp1n2akipa8j",
+   "date": "2026-12-12T21:39:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Best moment of Bell's career? A life-changing $1 million grand slam",
+   "link": "https://www.mlb.com/news/jay-bell-grand-slam-helps-fan-win-contest-promotion",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hrymk4ykqk1n58fdzaom",
+   "date": "2026-12-12T15:47:30Z"
+  },
+  {
+   "source": "CBS",
+   "title": "MLB rumors: Twins plan to be 'aggressive' after lockout, Rockies mulling trades, Angels GM search progressing",
+   "link": "https://www.cbssports.com/mlb/news/mlb-rumors-lockout-twins-rockies-marlins-angels-cubs-pirates/",
+   "summary": "Even amid a lockout, a few notable hot stove rumors have come across the wire in recent days",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/12/7ebf8135-b701-4c53-a7da-8c615b9c9036/twins-getty.png",
+   "date": "2026-12-12T15:23:08Z"
+  },
+  {
+   "source": "MLB",
    "title": "A multiyear deal for a 47-year-old?!",
    "link": "https://www.mlb.com/news/julio-franco-signs-with-mets",
    "summary": "We'll never see anyone like Julio Franco again",
    "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/v1638991654/mlb/jnjk5lt23tvxw1wcjxt5",
    "date": "2026-12-12T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 12",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-12",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/shewuv7rfhuecqmq4dch",
-   "date": "2026-12-12T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Why Maroth's 21-loss season might never be matched",
-   "link": "https://www.mlb.com/news/mike-maroth-baseball-last-20-game-loser",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/r97t1iatskspgu2whrhb",
-   "date": "2026-12-11T22:40:52Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Inbox: Which prospects could climb onto the Top 100 list?",
-   "link": "https://www.mlb.com/news/pipeline-inbox-prospects-nearing-the-top-100-best-milb-rule-5-picks",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/cjatvc21bttw9ehuerqt",
-   "date": "2026-12-11T21:02:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "How Rocky Colavito somehow became the most popular athlete in South Dakota",
-   "link": "https://www.mlb.com/news/why-is-rocky-colavito-most-searched-player-in-south-dakota",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/h0jogyhsxjtxwgikfkpk",
-   "date": "2026-12-11T20:21:10Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Why Jon Lester is a deserving Hall of Fame candidate",
-   "link": "https://www.mlb.com/news/why-jon-lester-should-make-the-hall-of-fame",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ydng9tjprkzwkgdhwyp5",
-   "date": "2026-12-11T20:15:50Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Twins add to coaching staff, bolster Minor League depth",
-   "link": "https://www.mlb.com/news/twins-offseason-notes-coaching-staff-minor-league-signings",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nl46ahh0m04isjwcwkjz",
-   "date": "2026-12-11T19:15:25Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Big Mo prefaced Papi when he capped monster rally with walk-off slam",
-   "link": "https://www.mlb.com/news/mo-vaughn-hits-walk-off-grand-slam-in-red-sox-1998-home-opener",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1796939273/mlb/swdsanywnir9x8bd0jh5",
-   "date": "2026-12-11T18:33:35Z"
   },
   {
    "source": "CBS",
@@ -87,15 +95,7 @@
    "summary": "The ballot newcomer spent 16 seasons in the majors and racked up 200 wins, along with an NLCS MVP and three rings",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/07/1fb2945a-caa7-40ea-977d-a96d6de9831c/lester-getty.png",
    "date": "2026-12-11T14:15:19Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Athletics sued after funding for $250 million entrance plaza for new Las Vegas stadium falls through",
-   "link": "https://www.cbssports.com/mlb/news/athletics-las-vegas-stadium-lawsuit-ballys/",
-   "summary": "Bally's Corp. has sued the MLB team after being unable to secure funds for the construction",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/10/d9bdb607-8a54-4db1-a1d4-08f7618aa037/as-getty.png",
-   "date": "2026-12-10T16:09:41Z"
   }
  ],
- "updated": "2026-12-12T14:49:45Z"
+ "updated": "2026-12-13T06:26:50Z"
 }
