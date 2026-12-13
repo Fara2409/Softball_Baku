@@ -1447,6 +1447,13 @@ table.lb.lv-bx{min-width:0}
 .du-eamt{color:#C0392B;white-space:nowrap}
 .du-edel{border:0;background:none;color:var(--dim);cursor:pointer;font-size:14px}
 .du-tabs{flex-wrap:wrap}
+/* взносы за игру (13.12.2026) */
+.du-dlead{margin:0 0 10px;font-size:13px}
+.du-date{font:inherit;font-weight:800;font-size:16px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);text-align:center}
+.du-dchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;font-size:13px}
+.du-dchip{all:unset;cursor:pointer;padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.du-dchip.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.du-rec.d small{font-weight:700}
 /* ==== gate.css ==== */
 /* Ограничения для гостей (16.11.2026) */
 body.gate-locked #live-pill,body.gate-locked #cl-livecard{display:none!important}

@@ -717,3 +717,11 @@ insert into public.live_video (id, on_air) values (1, false) on conflict (id) do
 do $$ begin
   alter publication supabase_realtime add table public.live_video;
 exception when duplicate_object then null; end $$;
+
+-- ---------- 6s. Взносы за игру — по дням (13.12.2026) ----------
+-- day — день игры, за которую сдали. month остаётся 1-м числом того же месяца, поэтому взнос за игру
+-- сразу входит в итог месяца, в таблицу за год и в кассу (kitty()). Без day — обычный месячный взнос.
+alter table public.dues add column if not exists day date;
+alter table public.dues drop constraint if exists dues_day_in_month;
+alter table public.dues add constraint dues_day_in_month check (day is null or date_trunc('month', day)::date = month);
+create index if not exists dues_day on public.dues(day);
