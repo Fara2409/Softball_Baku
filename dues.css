@@ -54,3 +54,4 @@
 .du-dchip{all:unset;cursor:pointer;padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
 .du-dchip.on{background:var(--amber);border-color:var(--amber);color:#fff}
 .du-rec.d small{font-weight:700}
+.du-rec.m small{font-weight:600;opacity:.8}
