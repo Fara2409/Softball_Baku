@@ -216,7 +216,7 @@ G={'id':'2026-12-13','date':'2026-12-13','venue':'Amirajan, Baku','video':VIDEO,
    'teams':{'A':{'name':'Gilavar Baku','color':'#1f6fc0'},'B':{'name':'Bina Warriors','color':'#D85A30'}},
    'linescore':line,'score':score,'box':list(box.values()),
    'note':'Протокол по видео (диктовка 14.12.2026). Gilavar 19:8, 7 иннингов. Gilavar бьёт первым. Первая игра с прямой трансляцией.',
-   'highlights':hl,'plays':pbp}
+   'highlights':hl,'plays':pbp,'clips':True}
 if VIDEO: G['video']=VIDEO
 else: G.pop('video',None)
 json.dump(G,open('data/games/2026-12-13.json','w'),ensure_ascii=False,indent=1)
