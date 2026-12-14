@@ -9,6 +9,8 @@ GAMES={
  '2026-11-22':dict(ev='/home/claude/g2211/events.json',off=5.3,ver=2,src=ROOT+r'\Game 22.11.2026\Gilavar Baku vs Bina Warriors - Condensed Game 22.11.2026.mp4'),
  # 29.11: интро с составами 12.8 с + пауза 9.25 с на смене в низ 1-го (78.4 с монтажа)
  '2026-11-29':dict(ev='/home/claude/g2911/events.json',off=12.8,hold=(78.4,9.25),ver=2,src=ROOT+r'\Game 29.11.2026\Gilavar Baku vs Bina Warriors - Condensed Game 29.11.2026.mp4'),
+  # 13.12: интро 12.8 с + пауза 9.25 с на смене в низ 1-го (33.4 с монтажа); первая игра с прямой трансляцией
+ '2026-12-13':dict(ev='/home/claude/g1312/events.json',off=12.8,hold=(33.4,9.25),src=ROOT+r'\Game 13.12.2026\Gilavar Baku vs Bina Warriors - Condensed Game 13.12.2026.mp4'),
 }
 GAMES={k:v for k,v in GAMES.items() if k in (__import__('sys').argv[1:] or GAMES)}
 os.makedirs('/mnt/user-data/outputs/clips',exist_ok=True)

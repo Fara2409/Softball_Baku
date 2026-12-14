@@ -138,7 +138,7 @@ async function load(){
     const TM={},PT={}; g.box.forEach(b=>{TM[b.player]=b.team; b.PTE=0; b.PTI=0; b.PTQ=0; if(String(b.pos||'').split(/[\/,\s]/)[0]==='P') PT[b.team]=b; });
     // ошибка защиты не идёт против питчера: попавший по ошибке защиты не считается, остальные — как обычно;
     // когда «заработанных» аутов набралось 3, следующие отбивающие этого иннинга питчеру тоже не считаются (как незаработанные раны в бейсболе)
-    for(const x of g.plays){ if(!TM[x.b]) continue; const k=x.i+x.h, pb=PT[TM[x.b]==='A'?'B':'A']; const t=g.tempo[k]||(g.tempo[k]={pit:pb?pb.player:null,n:0,o:0,last:0,eo:0,ue:0});
+    for(const x of g.plays){ if(!TM[x.b]) continue; const k=x.i+x.h, pb=(x.pit&&g.box.find(b=>b.player===x.pit))||PT[TM[x.b]==='A'?'B':'A']; /* x.pit — смена питчера по ходу игры (13.12.2026) */ const t=g.tempo[k]||(g.tempo[k]={pit:pb?pb.player:null,n:0,o:0,last:0,eo:0,ue:0});
       if(x.r==='ROE') t.ue++; else t.n++; // попавший по ошибке защиты питчеру просто не считается (пример: 2 отбивающих, третий — ROE → на счету питчера по-прежнему 2)
       t.o=Math.max(t.o,x.o||0); t.last=x.n; }
     for(const k in g.tempo){ const t=g.tempo[k]; let v=t.n<W.TNORM?(W.TNORM-t.n)*W.TUP:-(t.n-W.TNORM)*-W.TDN; if(t.o+t.eo<3) v=Math.min(0,v); v=Math.max(W.TMIN,v); t.pts=Math.round(v*100)/100;

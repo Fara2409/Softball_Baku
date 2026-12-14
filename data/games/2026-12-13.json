@@ -1,0 +1,2568 @@
+{
+ "id": "2026-12-13",
+ "date": "2026-12-13",
+ "venue": "Amirajan, Baku",
+ "video": "https://youtu.be/geYmof2aMVE",
+ "teams": {
+  "A": {
+   "name": "Gilavar Baku",
+   "color": "#1f6fc0"
+  },
+  "B": {
+   "name": "Bina Warriors",
+   "color": "#D85A30"
+  }
+ },
+ "linescore": {
+  "A": [
+   0,
+   0,
+   3,
+   4,
+   6,
+   3,
+   3
+  ],
+  "B": [
+   1,
+   0,
+   0,
+   1,
+   3,
+   3,
+   0
+  ]
+ },
+ "score": {
+  "A": 19,
+  "B": 8
+ },
+ "box": [
+  {
+   "player": "rasul-4",
+   "team": "A",
+   "pos": "CF",
+   "AV": 2,
+   "PA": 6,
+   "AB": 5,
+   "H": 3,
+   "1B": 3,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 1,
+   "K": 0,
+   "R": 4,
+   "RBI": 0,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 2,
+   "FPO": 2,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 1,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "fakhri-eyvazov",
+   "team": "A",
+   "pos": "2B",
+   "AV": 2,
+   "PA": 6,
+   "AB": 5,
+   "H": 2,
+   "1B": 2,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 1,
+   "K": 0,
+   "R": 3,
+   "RBI": 2,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 2,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 2,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "sergey-antipov",
+   "team": "A",
+   "pos": "P",
+   "AV": 2,
+   "PA": 6,
+   "AB": 6,
+   "H": 3,
+   "1B": 3,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 3,
+   "RBI": 3,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 0,
+   "FPO": 0,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 1,
+   "A": 6,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "rasul-21",
+   "team": "A",
+   "pos": "RF",
+   "AV": 2,
+   "PA": 6,
+   "AB": 5,
+   "H": 4,
+   "1B": 3,
+   "2B": 1,
+   "3B": 0,
+   "HR": 0,
+   "BB": 1,
+   "K": 0,
+   "R": 4,
+   "RBI": 3,
+   "ROE": 1,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 0,
+   "FPO": 0,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 1,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "alim",
+   "team": "A",
+   "pos": "3B",
+   "AV": 2,
+   "PA": 6,
+   "AB": 6,
+   "H": 4,
+   "1B": 3,
+   "2B": 1,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 1,
+   "RBI": 4,
+   "ROE": 2,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 4,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "isgandar-talibov",
+   "team": "A",
+   "pos": "C",
+   "AV": 2,
+   "PA": 6,
+   "AB": 4,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 2,
+   "K": 0,
+   "R": 0,
+   "RBI": 2,
+   "ROE": 1,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 1,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 1,
+   "PBB": 0,
+   "A": 0,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "sergey-molchanov",
+   "team": "A",
+   "pos": "SS",
+   "AV": 2,
+   "PA": 6,
+   "AB": 6,
+   "H": 2,
+   "1B": 2,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 0,
+   "RBI": 1,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 2,
+   "FPO": 2,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 3,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "farhad-eyvazov",
+   "team": "A",
+   "pos": "LF",
+   "AV": 2,
+   "PA": 6,
+   "AB": 4,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 2,
+   "K": 0,
+   "R": 2,
+   "RBI": 2,
+   "ROE": 0,
+   "FC": 2,
+   "SAC": 0,
+   "PO": 1,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 1,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "hikmat",
+   "team": "A",
+   "pos": "1B",
+   "AV": 2,
+   "PA": 5,
+   "AB": 5,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 2,
+   "RBI": 0,
+   "ROE": 1,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 8,
+   "FPO": 0,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 3,
+   "E2": 2,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "danylo-shapovalov",
+   "team": "B",
+   "pos": "RF",
+   "AV": 2,
+   "PA": 5,
+   "AB": 5,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 0,
+   "RBI": 1,
+   "ROE": 0,
+   "FC": 1,
+   "SAC": 0,
+   "PO": 1,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 1,
+   "E2": 1,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "sabir-talibov",
+   "team": "B",
+   "pos": "P",
+   "AV": 2,
+   "PA": 5,
+   "AB": 5,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 2,
+   "RBI": 0,
+   "ROE": 2,
+   "FC": 1,
+   "SAC": 0,
+   "PO": 1,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 7,
+   "A": 1,
+   "E": 2,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "ilgar",
+   "team": "B",
+   "pos": "LF",
+   "AV": 2,
+   "PA": 4,
+   "AB": 4,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 1,
+   "RBI": 0,
+   "ROE": 1,
+   "FC": 1,
+   "SAC": 0,
+   "PO": 1,
+   "FPO": 1,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "rashid",
+   "team": "B",
+   "pos": "CF",
+   "AV": 2,
+   "PA": 4,
+   "AB": 4,
+   "H": 1,
+   "1B": 1,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 1,
+   "RBI": 0,
+   "ROE": 2,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 2,
+   "FPO": 2,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "ramiz-ismayilov",
+   "team": "B",
+   "pos": "3B",
+   "AV": 2,
+   "PA": 4,
+   "AB": 3,
+   "H": 0,
+   "1B": 0,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 2,
+   "RBI": 3,
+   "ROE": 1,
+   "FC": 1,
+   "SAC": 1,
+   "PO": 4,
+   "FPO": 4,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 1,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "vidadi",
+   "team": "B",
+   "pos": "SS",
+   "AV": 2,
+   "PA": 4,
+   "AB": 4,
+   "H": 2,
+   "1B": 1,
+   "2B": 1,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 1,
+   "RBI": 2,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 6,
+   "FPO": 4,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 1,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "parviz-ismayilov",
+   "team": "B",
+   "pos": "2B",
+   "AV": 2,
+   "PA": 4,
+   "AB": 4,
+   "H": 2,
+   "1B": 2,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 0,
+   "RBI": 1,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 0,
+   "FPO": 0,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 1,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "mushfig-ibrahimov",
+   "team": "B",
+   "pos": "1B",
+   "AV": 2,
+   "PA": 4,
+   "AB": 4,
+   "H": 2,
+   "1B": 2,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 0,
+   "K": 0,
+   "R": 1,
+   "RBI": 1,
+   "ROE": 0,
+   "FC": 0,
+   "SAC": 0,
+   "PO": 6,
+   "FPO": 4,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 1,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  },
+  {
+   "player": "nariman",
+   "team": "B",
+   "pos": "C",
+   "AV": 2,
+   "PA": 4,
+   "AB": 3,
+   "H": 0,
+   "1B": 0,
+   "2B": 0,
+   "3B": 0,
+   "HR": 0,
+   "BB": 1,
+   "K": 1,
+   "R": 0,
+   "RBI": 0,
+   "ROE": 0,
+   "FC": 2,
+   "SAC": 0,
+   "PO": 0,
+   "FPO": 0,
+   "KPO": 0,
+   "PK": 0,
+   "PBB": 0,
+   "A": 0,
+   "E": 0,
+   "E2": 0,
+   "E3": 0,
+   "OFF2": 0,
+   "OFF3": 0,
+   "BRE": 0,
+   "HPO": 0,
+   "RA": 0,
+   "HA": 0
+  }
+ ],
+ "note": "Протокол по видео (диктовка 14.12.2026). Gilavar 19:8, 7 иннингов. Gilavar бьёт первым. Первая игра с прямой трансляцией.",
+ "highlights": [
+  {
+   "player": "rasul-21",
+   "t": 123,
+   "type": "2B"
+  },
+  {
+   "player": "sabir-talibov",
+   "t": 144,
+   "type": "DP"
+  },
+  {
+   "player": "sergey-antipov",
+   "t": 582,
+   "type": "1B"
+  },
+  {
+   "player": "vidadi",
+   "t": 935,
+   "type": "2B"
+  },
+  {
+   "player": "alim",
+   "t": 1012,
+   "type": "2B"
+  }
+ ],
+ "plays": [
+  {
+   "n": 1,
+   "i": 1,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    0,
+    0
+   ],
+   "t": 13,
+   "d": "1B",
+   "bt": "f",
+   "f": [
+    "mushfig-ibrahimov"
+   ],
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "fpo": "mushfig-ibrahimov"
+  },
+  {
+   "n": 2,
+   "i": 1,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    0,
+    0
+   ],
+   "t": 28,
+   "d": "LF",
+   "bt": "f",
+   "f": [
+    "ilgar"
+   ],
+   "po": [
+    "ilgar"
+   ],
+   "fpo": "ilgar"
+  },
+  {
+   "n": 3,
+   "i": 1,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "GO",
+   "o": 3,
+   "s": [
+    0,
+    0
+   ],
+   "t": 36,
+   "d": "3B",
+   "bt": "g",
+   "f": [
+    "ramiz-ismayilov",
+    "mushfig-ibrahimov"
+   ],
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "a": [
+    "ramiz-ismayilov"
+   ]
+  },
+  {
+   "n": 4,
+   "i": 1,
+   "h": "B",
+   "b": "danylo-shapovalov",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    0,
+    0
+   ],
+   "t": 55,
+   "d": "CF",
+   "bt": "f",
+   "f": [
+    "rasul-4"
+   ],
+   "po": [
+    "rasul-4"
+   ],
+   "fpo": "rasul-4"
+  },
+  {
+   "n": 5,
+   "i": 1,
+   "h": "B",
+   "b": "sabir-talibov",
+   "r": "ROE",
+   "o": 1,
+   "s": [
+    0,
+    0
+   ],
+   "t": 67,
+   "d": "SS",
+   "bt": "g",
+   "e": [
+    "hikmat"
+   ],
+   "eb": [
+    2
+   ],
+   "note": "Молчанов точно бросил, Хикмят не поймал — Сабир на 2-й"
+  },
+  {
+   "n": 6,
+   "i": 1,
+   "h": "B",
+   "b": "ilgar",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    0,
+    0
+   ],
+   "t": 78,
+   "d": "SS",
+   "bt": "g"
+  },
+  {
+   "n": 7,
+   "i": 1,
+   "h": "B",
+   "b": "rashid",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    0,
+    0
+   ],
+   "t": 88,
+   "d": "RCF",
+   "bt": "l"
+  },
+  {
+   "n": 8,
+   "i": 1,
+   "h": "B",
+   "b": "ramiz-ismayilov",
+   "r": "SAC",
+   "o": 2,
+   "s": [
+    0,
+    1
+   ],
+   "t": 101,
+   "d": "CF",
+   "bt": "f",
+   "f": [
+    "rasul-4"
+   ],
+   "sc": [
+    "sabir-talibov"
+   ],
+   "note": "жертвенный флай",
+   "po": [
+    "rasul-4"
+   ],
+   "fpo": "rasul-4",
+   "rbi": 1,
+   "ofb": {
+    "rasul-4": 3
+   }
+  },
+  {
+   "n": 9,
+   "i": 1,
+   "h": "B",
+   "b": "vidadi",
+   "r": "GO",
+   "o": 3,
+   "s": [
+    0,
+    1
+   ],
+   "t": 114,
+   "d": "P",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 10,
+   "i": 2,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "2B",
+   "o": 0,
+   "s": [
+    0,
+    1
+   ],
+   "t": 123,
+   "d": "LCF",
+   "bt": "f"
+  },
+  {
+   "n": 11,
+   "i": 2,
+   "h": "T",
+   "b": "alim",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    0,
+    1
+   ],
+   "t": 136,
+   "d": "P",
+   "bt": "g"
+  },
+  {
+   "n": 12,
+   "i": 2,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    0,
+    1
+   ],
+   "t": 144,
+   "d": "P",
+   "bt": "f",
+   "f": [
+    "sabir-talibov",
+    "vidadi"
+   ],
+   "dp": 1,
+   "note": "двойная игра: Сабир поймал флай и бросил на 2-ю — Расул Алиев не вернулся (ошибка бегуна)",
+   "po": [
+    "vidadi",
+    "sabir-talibov"
+   ],
+   "a": [
+    "sabir-talibov"
+   ],
+   "fpo": "sabir-talibov",
+   "bre": "rasul-21"
+  },
+  {
+   "n": 13,
+   "i": 2,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    0,
+    1
+   ],
+   "t": 157,
+   "d": "RF",
+   "bt": "f",
+   "f": [
+    "danylo-shapovalov"
+   ],
+   "po": [
+    "danylo-shapovalov"
+   ],
+   "fpo": "danylo-shapovalov"
+  },
+  {
+   "n": 14,
+   "i": 2,
+   "h": "B",
+   "b": "parviz-ismayilov",
+   "r": "GO",
+   "o": 1,
+   "s": [
+    0,
+    1
+   ],
+   "t": 166,
+   "d": "P",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 15,
+   "i": 2,
+   "h": "B",
+   "b": "mushfig-ibrahimov",
+   "r": "GO",
+   "o": 2,
+   "s": [
+    0,
+    1
+   ],
+   "t": 175,
+   "d": "P",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "hikmat"
+   ],
+   "note": "бант",
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 16,
+   "i": 2,
+   "h": "B",
+   "b": "nariman",
+   "r": "BB",
+   "o": 2,
+   "s": [
+    0,
+    1
+   ],
+   "t": 185,
+   "pbb": "sergey-antipov"
+  },
+  {
+   "n": 17,
+   "i": 2,
+   "h": "B",
+   "b": "danylo-shapovalov",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    0,
+    1
+   ],
+   "t": 193,
+   "d": "SS",
+   "bt": "f",
+   "f": [
+    "sergey-molchanov"
+   ],
+   "po": [
+    "sergey-molchanov"
+   ],
+   "fpo": "sergey-molchanov"
+  },
+  {
+   "n": 18,
+   "i": 3,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    0,
+    1
+   ],
+   "t": 200,
+   "d": "3B",
+   "bt": "g"
+  },
+  {
+   "n": 19,
+   "i": 3,
+   "h": "T",
+   "b": "hikmat",
+   "r": "GO",
+   "o": 1,
+   "s": [
+    0,
+    1
+   ],
+   "t": 210,
+   "d": "2B",
+   "bt": "g",
+   "f": [
+    "vidadi",
+    "mushfig-ibrahimov"
+   ],
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "a": [
+    "vidadi"
+   ]
+  },
+  {
+   "n": 20,
+   "i": 3,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "BB",
+   "o": 1,
+   "s": [
+    0,
+    1
+   ],
+   "t": 219,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 21,
+   "i": 3,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    1,
+    1
+   ],
+   "t": 226,
+   "d": "RCF",
+   "bt": "f",
+   "sc": [
+    "farhad-eyvazov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 22,
+   "i": 3,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    1,
+    1
+   ],
+   "t": 248,
+   "d": "SS",
+   "bt": "f",
+   "f": [
+    "vidadi"
+   ],
+   "po": [
+    "vidadi"
+   ],
+   "fpo": "vidadi"
+  },
+  {
+   "n": 23,
+   "i": 3,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "1B",
+   "o": 2,
+   "s": [
+    2,
+    1
+   ],
+   "t": 256,
+   "d": "RCF",
+   "bt": "f",
+   "sc": [
+    "rasul-4"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 24,
+   "i": 3,
+   "h": "T",
+   "b": "alim",
+   "r": "1B",
+   "o": 2,
+   "s": [
+    2,
+    1
+   ],
+   "t": 272,
+   "d": "2B",
+   "bt": "g"
+  },
+  {
+   "n": 25,
+   "i": 3,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "BB",
+   "o": 2,
+   "s": [
+    3,
+    1
+   ],
+   "t": 283,
+   "sc": [
+    "fakhri-eyvazov"
+   ],
+   "rbi": 1,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 26,
+   "i": 3,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    3,
+    1
+   ],
+   "t": 289,
+   "d": "SS",
+   "bt": "f",
+   "f": [
+    "vidadi"
+   ],
+   "po": [
+    "vidadi"
+   ],
+   "fpo": "vidadi"
+  },
+  {
+   "n": 27,
+   "i": 3,
+   "h": "B",
+   "b": "sabir-talibov",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    3,
+    1
+   ],
+   "t": 299,
+   "d": "3B",
+   "bt": "g"
+  },
+  {
+   "n": 28,
+   "i": 3,
+   "h": "B",
+   "b": "ilgar",
+   "r": "FC",
+   "o": 1,
+   "s": [
+    3,
+    1
+   ],
+   "t": 310,
+   "d": "LCF",
+   "bt": "f",
+   "f": [
+    "farhad-eyvazov",
+    "fakhri-eyvazov"
+   ],
+   "note": "Фархад не поймал с лёту (трудный мяч, без ошибки) и бросил на 2-ю — форс-аут Сабиру",
+   "po": [
+    "fakhri-eyvazov"
+   ],
+   "a": [
+    "farhad-eyvazov"
+   ]
+  },
+  {
+   "n": 29,
+   "i": 3,
+   "h": "B",
+   "b": "rashid",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    3,
+    1
+   ],
+   "t": 333,
+   "d": "LF",
+   "bt": "f",
+   "f": [
+    "farhad-eyvazov"
+   ],
+   "po": [
+    "farhad-eyvazov"
+   ],
+   "fpo": "farhad-eyvazov"
+  },
+  {
+   "n": 30,
+   "i": 3,
+   "h": "B",
+   "b": "ramiz-ismayilov",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    3,
+    1
+   ],
+   "t": 344,
+   "d": "C",
+   "bt": "f",
+   "f": [
+    "isgandar-talibov"
+   ],
+   "po": [
+    "isgandar-talibov"
+   ],
+   "fpo": "isgandar-talibov"
+  },
+  {
+   "n": 31,
+   "i": 4,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    3,
+    1
+   ],
+   "t": 353,
+   "d": "1B",
+   "bt": "f",
+   "f": [
+    "mushfig-ibrahimov"
+   ],
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "fpo": "mushfig-ibrahimov"
+  },
+  {
+   "n": 32,
+   "i": 4,
+   "h": "T",
+   "b": "hikmat",
+   "r": "ROE",
+   "o": 1,
+   "s": [
+    3,
+    1
+   ],
+   "t": 371,
+   "d": "P",
+   "bt": "g",
+   "e": [
+    "sabir-talibov"
+   ],
+   "note": "ошибка Сабира на броске; за Хикмята бегает Фархад"
+  },
+  {
+   "n": 33,
+   "i": 4,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    3,
+    1
+   ],
+   "t": 385,
+   "d": "2B",
+   "bt": "l"
+  },
+  {
+   "n": 34,
+   "i": 4,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "GO",
+   "o": 2,
+   "s": [
+    3,
+    1
+   ],
+   "t": 396,
+   "d": "1B",
+   "bt": "g",
+   "f": [
+    "mushfig-ibrahimov"
+   ],
+   "note": "бегуны продвинулись",
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "fpo": "mushfig-ibrahimov"
+  },
+  {
+   "n": 35,
+   "i": 4,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "1B",
+   "o": 2,
+   "s": [
+    4,
+    1
+   ],
+   "t": 406,
+   "d": "2B",
+   "bt": "l",
+   "sc": [
+    "hikmat"
+   ],
+   "note": "забежал Фархад (бегун за Хикмята) — ран Хикмяту",
+   "rbi": 1
+  },
+  {
+   "n": 36,
+   "i": 4,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "1B",
+   "o": 2,
+   "s": [
+    5,
+    1
+   ],
+   "t": 417,
+   "d": "3B",
+   "bt": "g",
+   "sc": [
+    "rasul-4"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 37,
+   "i": 4,
+   "h": "T",
+   "b": "alim",
+   "r": "ROE",
+   "o": 2,
+   "s": [
+    5,
+    1
+   ],
+   "t": 430,
+   "d": "2B",
+   "bt": "g",
+   "e": [
+    "parviz-ismayilov"
+   ],
+   "note": "ошибка Пярвиза; за Алима бегает Расул Шукюров"
+  },
+  {
+   "n": 38,
+   "i": 4,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "ROE",
+   "o": 2,
+   "s": [
+    7,
+    1
+   ],
+   "t": 441,
+   "d": "3B",
+   "bt": "g",
+   "e": [
+    "ramiz-ismayilov"
+   ],
+   "sc": [
+    "sergey-antipov",
+    "rasul-21"
+   ],
+   "note": "Рамиз замешкался и поздно бросил на 1-ю; раны на ошибке при 2 аутах — без RBI; за Искендера бегает Хикмят"
+  },
+  {
+   "n": 39,
+   "i": 4,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    7,
+    1
+   ],
+   "t": 455,
+   "d": "3B",
+   "bt": "l",
+   "f": [
+    "ramiz-ismayilov"
+   ],
+   "note": "лайн-драйв",
+   "po": [
+    "ramiz-ismayilov"
+   ],
+   "fpo": "ramiz-ismayilov"
+  },
+  {
+   "n": 40,
+   "i": 4,
+   "h": "B",
+   "b": "vidadi",
+   "r": "GO",
+   "o": 1,
+   "s": [
+    7,
+    1
+   ],
+   "t": 465,
+   "d": "2B",
+   "bt": "g",
+   "f": [
+    "fakhri-eyvazov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "fakhri-eyvazov"
+   ]
+  },
+  {
+   "n": 41,
+   "i": 4,
+   "h": "B",
+   "b": "parviz-ismayilov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    7,
+    1
+   ],
+   "t": 475,
+   "d": "3B",
+   "bt": "f"
+  },
+  {
+   "n": 42,
+   "i": 4,
+   "h": "B",
+   "b": "mushfig-ibrahimov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    7,
+    1
+   ],
+   "t": 486,
+   "d": "P",
+   "bt": "g",
+   "note": "бант"
+  },
+  {
+   "n": 43,
+   "i": 4,
+   "h": "B",
+   "b": "nariman",
+   "r": "FC",
+   "o": 2,
+   "s": [
+    7,
+    1
+   ],
+   "t": 497,
+   "d": "SS",
+   "bt": "g",
+   "f": [
+    "sergey-molchanov",
+    "alim"
+   ],
+   "note": "форс-аут Пярвизу на 3-й",
+   "po": [
+    "alim"
+   ],
+   "a": [
+    "sergey-molchanov"
+   ]
+  },
+  {
+   "n": 44,
+   "i": 4,
+   "h": "B",
+   "b": "danylo-shapovalov",
+   "r": "1B",
+   "o": 2,
+   "s": [
+    7,
+    2
+   ],
+   "t": 507,
+   "d": "CF",
+   "bt": "f",
+   "sc": [
+    "mushfig-ibrahimov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 45,
+   "i": 4,
+   "h": "B",
+   "b": "sabir-talibov",
+   "r": "FC",
+   "o": 3,
+   "s": [
+    7,
+    2
+   ],
+   "t": 525,
+   "d": "3B",
+   "bt": "g",
+   "f": [
+    "alim"
+   ],
+   "note": "Алим сам наступил на 3-ю — форс-аут Нариману",
+   "po": [
+    "alim"
+   ],
+   "fpo": "alim"
+  },
+  {
+   "n": 46,
+   "i": 5,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "BB",
+   "o": 0,
+   "s": [
+    7,
+    2
+   ],
+   "t": 536,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 47,
+   "i": 5,
+   "h": "T",
+   "b": "hikmat",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    7,
+    2
+   ],
+   "t": 543,
+   "d": "RCF",
+   "bt": "f"
+  },
+  {
+   "n": 48,
+   "i": 5,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    7,
+    2
+   ],
+   "t": 556,
+   "d": "RF",
+   "bt": "l"
+  },
+  {
+   "n": 49,
+   "i": 5,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "BB",
+   "o": 0,
+   "s": [
+    8,
+    2
+   ],
+   "t": 572,
+   "sc": [
+    "farhad-eyvazov"
+   ],
+   "rbi": 1,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 50,
+   "i": 5,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    10,
+    2
+   ],
+   "t": 582,
+   "d": "SS",
+   "bt": "g",
+   "e": [
+    "ilgar"
+   ],
+   "sc": [
+    "hikmat",
+    "rasul-4"
+   ],
+   "note": "неточный бросок Ильгара: Фахри на 3-ю, Антипов на 2-ю",
+   "rbi": 2
+  },
+  {
+   "n": 51,
+   "i": 5,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    11,
+    2
+   ],
+   "t": 598,
+   "d": "3B",
+   "bt": "g",
+   "sc": [
+    "fakhri-eyvazov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 52,
+   "i": 5,
+   "h": "T",
+   "b": "alim",
+   "r": "ROE",
+   "o": 0,
+   "s": [
+    11,
+    2
+   ],
+   "t": 609,
+   "d": "P",
+   "bt": "f",
+   "e": [
+    "sabir-talibov"
+   ],
+   "note": "свеча над питчером, Сабир не поймал; за Алима бегает Расул Шукюров"
+  },
+  {
+   "n": 53,
+   "i": 5,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    11,
+    2
+   ],
+   "t": 621,
+   "d": "SS",
+   "bt": "f",
+   "f": [
+    "vidadi"
+   ],
+   "po": [
+    "vidadi"
+   ],
+   "fpo": "vidadi"
+  },
+  {
+   "n": 54,
+   "i": 5,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    12,
+    2
+   ],
+   "t": 629,
+   "d": "LF",
+   "bt": "f",
+   "sc": [
+    "sergey-antipov"
+   ],
+   "note": "Ильгар не дотянулся — без ошибки",
+   "rbi": 1
+  },
+  {
+   "n": 55,
+   "i": 5,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "BB",
+   "o": 1,
+   "s": [
+    13,
+    2
+   ],
+   "t": 643,
+   "sc": [
+    "rasul-21"
+   ],
+   "rbi": 1,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 56,
+   "i": 5,
+   "h": "T",
+   "b": "hikmat",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    13,
+    2
+   ],
+   "t": 650,
+   "d": "3B",
+   "bt": "f",
+   "f": [
+    "ramiz-ismayilov"
+   ],
+   "po": [
+    "ramiz-ismayilov"
+   ],
+   "fpo": "ramiz-ismayilov"
+  },
+  {
+   "n": 57,
+   "i": 5,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "FO",
+   "o": 3,
+   "s": [
+    13,
+    2
+   ],
+   "t": 658,
+   "d": "1B",
+   "bt": "f",
+   "f": [
+    "mushfig-ibrahimov"
+   ],
+   "po": [
+    "mushfig-ibrahimov"
+   ],
+   "fpo": "mushfig-ibrahimov"
+  },
+  {
+   "n": 58,
+   "i": 5,
+   "h": "B",
+   "b": "ilgar",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    13,
+    2
+   ],
+   "t": 666,
+   "d": "3B",
+   "bt": "f",
+   "f": [
+    "sergey-molchanov"
+   ],
+   "note": "поймал Молчанов, подстраховав",
+   "po": [
+    "sergey-molchanov"
+   ],
+   "fpo": "sergey-molchanov"
+  },
+  {
+   "n": 59,
+   "i": 5,
+   "h": "B",
+   "b": "rashid",
+   "r": "ROE",
+   "o": 1,
+   "s": [
+    13,
+    2
+   ],
+   "t": 676,
+   "d": "3B",
+   "bt": "g",
+   "e": [
+    "hikmat"
+   ],
+   "eb": [
+    2
+   ],
+   "note": "Алим точно бросил, Хикмят не поймал — Рашид на 2-й"
+  },
+  {
+   "n": 60,
+   "i": 5,
+   "h": "B",
+   "b": "ramiz-ismayilov",
+   "r": "ROE",
+   "o": 1,
+   "s": [
+    13,
+    2
+   ],
+   "t": 695,
+   "d": "3B",
+   "bt": "g",
+   "e": [
+    "hikmat"
+   ],
+   "note": "Алим бросил, Хикмят не поймал; Рашид на 3-ю"
+  },
+  {
+   "n": 61,
+   "i": 5,
+   "h": "B",
+   "b": "vidadi",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    13,
+    3
+   ],
+   "t": 710,
+   "d": "RCF",
+   "bt": "f",
+   "sc": [
+    "rashid"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 62,
+   "i": 5,
+   "h": "B",
+   "b": "parviz-ismayilov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    13,
+    4
+   ],
+   "t": 726,
+   "d": "2B",
+   "bt": "l",
+   "sc": [
+    "ramiz-ismayilov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 63,
+   "i": 5,
+   "h": "B",
+   "b": "mushfig-ibrahimov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    13,
+    5
+   ],
+   "t": 740,
+   "d": "2B",
+   "bt": "g",
+   "sc": [
+    "vidadi"
+   ],
+   "note": "Фахри бросил на 1-ю — не успели; бросок Хикмята трудный, без ошибки",
+   "rbi": 1
+  },
+  {
+   "n": 64,
+   "i": 5,
+   "h": "B",
+   "b": "nariman",
+   "r": "FC",
+   "o": 2,
+   "s": [
+    13,
+    5
+   ],
+   "t": 760,
+   "d": "P",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "alim"
+   ],
+   "note": "форс-аут Пярвизу на 3-й",
+   "po": [
+    "alim"
+   ],
+   "a": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 65,
+   "i": 5,
+   "h": "B",
+   "b": "danylo-shapovalov",
+   "r": "FC",
+   "o": 3,
+   "s": [
+    13,
+    5
+   ],
+   "t": 769,
+   "d": "SS",
+   "bt": "g",
+   "f": [
+    "sergey-molchanov",
+    "alim"
+   ],
+   "note": "форс-аут Мушфигу на 3-й",
+   "po": [
+    "alim"
+   ],
+   "a": [
+    "sergey-molchanov"
+   ]
+  },
+  {
+   "n": 66,
+   "i": 6,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    13,
+    5
+   ],
+   "t": 780,
+   "d": "RCF",
+   "bt": "l"
+  },
+  {
+   "n": 67,
+   "i": 6,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    13,
+    5
+   ],
+   "t": 793,
+   "d": "SS",
+   "bt": "l",
+   "f": [
+    "vidadi"
+   ],
+   "e": [
+    "vidadi"
+   ],
+   "note": "Видади поймал лайн-драйв, затем неточно бросил на 1-ю — Фахри на 2-ю",
+   "po": [
+    "vidadi"
+   ],
+   "fpo": "vidadi"
+  },
+  {
+   "n": 68,
+   "i": 6,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "ROE",
+   "o": 1,
+   "s": [
+    13,
+    5
+   ],
+   "t": 807,
+   "d": "2B",
+   "bt": "f",
+   "e": [
+    "danylo-shapovalov"
+   ],
+   "eb": [
+    2
+   ],
+   "note": "свеча, Данил не поймал — Расул Алиев на 2-й"
+  },
+  {
+   "n": 69,
+   "i": 6,
+   "h": "T",
+   "b": "alim",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    14,
+    5
+   ],
+   "t": 823,
+   "d": "SS",
+   "bt": "g",
+   "sc": [
+    "fakhri-eyvazov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 70,
+   "i": 6,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    15,
+    5
+   ],
+   "t": 836,
+   "d": "LF",
+   "bt": "l",
+   "sc": [
+    "rasul-21"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 71,
+   "i": 6,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    15,
+    5
+   ],
+   "t": 847,
+   "d": "SS",
+   "bt": "g"
+  },
+  {
+   "n": 72,
+   "i": 6,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "FC",
+   "o": 2,
+   "s": [
+    16,
+    5
+   ],
+   "t": 859,
+   "d": "3B",
+   "bt": "g",
+   "f": [
+    "rashid"
+   ],
+   "sc": [
+    "alim"
+   ],
+   "note": "Рашид сам наступил на 3-ю — форс-аут Искендеру",
+   "po": [
+    "rashid"
+   ],
+   "fpo": "rashid",
+   "rbi": 1
+  },
+  {
+   "n": 73,
+   "i": 6,
+   "h": "T",
+   "b": "hikmat",
+   "r": "GO",
+   "o": 3,
+   "s": [
+    16,
+    5
+   ],
+   "t": 869,
+   "d": "1B",
+   "bt": "g",
+   "f": [
+    "mushfig-ibrahimov",
+    "vidadi"
+   ],
+   "note": "Видади накрыл 1-ю",
+   "po": [
+    "vidadi"
+   ],
+   "a": [
+    "mushfig-ibrahimov"
+   ]
+  },
+  {
+   "n": 74,
+   "i": 6,
+   "h": "B",
+   "b": "sabir-talibov",
+   "r": "ROE",
+   "o": 0,
+   "s": [
+    16,
+    5
+   ],
+   "t": 879,
+   "d": "3B",
+   "bt": "g",
+   "e": [
+    "alim"
+   ]
+  },
+  {
+   "n": 75,
+   "i": 6,
+   "h": "B",
+   "b": "ilgar",
+   "r": "ROE",
+   "o": 0,
+   "s": [
+    16,
+    5
+   ],
+   "t": 895,
+   "d": "P",
+   "bt": "g",
+   "e": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 76,
+   "i": 6,
+   "h": "B",
+   "b": "rashid",
+   "r": "ROE",
+   "o": 0,
+   "s": [
+    16,
+    5
+   ],
+   "t": 904,
+   "d": "CF",
+   "bt": "f",
+   "e": [
+    "rasul-21"
+   ],
+   "note": "Расул Алиев в этом иннинге в CF"
+  },
+  {
+   "n": 77,
+   "i": 6,
+   "h": "B",
+   "b": "ramiz-ismayilov",
+   "r": "FC",
+   "o": 1,
+   "s": [
+    16,
+    7
+   ],
+   "t": 918,
+   "d": "2B",
+   "bt": "g",
+   "f": [
+    "fakhri-eyvazov"
+   ],
+   "sc": [
+    "sabir-talibov",
+    "ilgar"
+   ],
+   "note": "Фахри сам наступил на 2-ю — форс-аут Рашиду; Рамиз дошёл до 2-й на продолжении",
+   "po": [
+    "fakhri-eyvazov"
+   ],
+   "fpo": "fakhri-eyvazov",
+   "rbi": 2
+  },
+  {
+   "n": 78,
+   "i": 6,
+   "h": "B",
+   "b": "vidadi",
+   "r": "2B",
+   "o": 1,
+   "s": [
+    16,
+    8
+   ],
+   "t": 935,
+   "d": "LCF",
+   "bt": "f",
+   "sc": [
+    "ramiz-ismayilov"
+   ],
+   "rbi": 1
+  },
+  {
+   "n": 79,
+   "i": 6,
+   "h": "B",
+   "b": "parviz-ismayilov",
+   "r": "GO",
+   "o": 2,
+   "s": [
+    16,
+    8
+   ],
+   "t": 952,
+   "d": "P",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-antipov"
+   ]
+  },
+  {
+   "n": 80,
+   "i": 6,
+   "h": "B",
+   "b": "mushfig-ibrahimov",
+   "r": "GO",
+   "o": 3,
+   "s": [
+    16,
+    8
+   ],
+   "t": 962,
+   "d": "2B",
+   "bt": "g",
+   "f": [
+    "fakhri-eyvazov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "fakhri-eyvazov"
+   ]
+  },
+  {
+   "n": 81,
+   "i": 7,
+   "h": "T",
+   "b": "rasul-4",
+   "r": "1B",
+   "o": 0,
+   "s": [
+    16,
+    8
+   ],
+   "t": 972,
+   "d": "1B",
+   "bt": "f"
+  },
+  {
+   "n": 82,
+   "i": 7,
+   "h": "T",
+   "b": "fakhri-eyvazov",
+   "r": "FO",
+   "o": 1,
+   "s": [
+    16,
+    8
+   ],
+   "t": 986,
+   "d": "RCF",
+   "bt": "f",
+   "f": [
+    "ramiz-ismayilov"
+   ],
+   "po": [
+    "ramiz-ismayilov"
+   ],
+   "fpo": "ramiz-ismayilov"
+  },
+  {
+   "n": 83,
+   "i": 7,
+   "h": "T",
+   "b": "sergey-antipov",
+   "r": "1B",
+   "o": 1,
+   "s": [
+    16,
+    8
+   ],
+   "t": 996,
+   "d": "P",
+   "bt": "g"
+  },
+  {
+   "n": 84,
+   "i": 7,
+   "h": "T",
+   "b": "rasul-21",
+   "r": "BB",
+   "o": 1,
+   "s": [
+    16,
+    8
+   ],
+   "t": 1006,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 85,
+   "i": 7,
+   "h": "T",
+   "b": "alim",
+   "r": "2B",
+   "o": 1,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1012,
+   "d": "LF",
+   "bt": "f",
+   "sc": [
+    "rasul-4",
+    "sergey-antipov",
+    "rasul-21"
+   ],
+   "note": "за Алима бегает Фархад",
+   "rbi": 3
+  },
+  {
+   "n": 86,
+   "i": 7,
+   "h": "T",
+   "b": "isgandar-talibov",
+   "r": "BB",
+   "o": 1,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1030,
+   "pbb": "sabir-talibov"
+  },
+  {
+   "n": 87,
+   "i": 7,
+   "h": "T",
+   "b": "sergey-molchanov",
+   "r": "FO",
+   "o": 2,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1033,
+   "d": "CF",
+   "bt": "f",
+   "f": [
+    "ramiz-ismayilov"
+   ],
+   "po": [
+    "ramiz-ismayilov"
+   ],
+   "fpo": "ramiz-ismayilov"
+  },
+  {
+   "n": 88,
+   "i": 7,
+   "h": "T",
+   "b": "farhad-eyvazov",
+   "r": "FC",
+   "o": 3,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1042,
+   "d": "3B",
+   "bt": "g",
+   "f": [
+    "rashid"
+   ],
+   "note": "Рашид сам наступил на 3-ю — форс-аут бегуну за Алима",
+   "po": [
+    "rashid"
+   ],
+   "fpo": "rashid"
+  },
+  {
+   "n": 89,
+   "i": 7,
+   "h": "B",
+   "b": "nariman",
+   "r": "K",
+   "o": 1,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1052,
+   "pk": "isgandar-talibov",
+   "pit": "isgandar-talibov"
+  },
+  {
+   "n": 90,
+   "i": 7,
+   "h": "B",
+   "b": "danylo-shapovalov",
+   "r": "GO",
+   "o": 2,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1061,
+   "d": "SS",
+   "bt": "g",
+   "f": [
+    "sergey-antipov",
+    "hikmat"
+   ],
+   "note": "Антипов на SS",
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-antipov"
+   ],
+   "pit": "isgandar-talibov"
+  },
+  {
+   "n": 91,
+   "i": 7,
+   "h": "B",
+   "b": "sabir-talibov",
+   "r": "GO",
+   "o": 3,
+   "s": [
+    19,
+    8
+   ],
+   "t": 1072,
+   "d": "3B",
+   "bt": "g",
+   "f": [
+    "sergey-molchanov",
+    "hikmat"
+   ],
+   "po": [
+    "hikmat"
+   ],
+   "a": [
+    "sergey-molchanov"
+   ],
+   "pit": "isgandar-talibov"
+  }
+ ]
+}
