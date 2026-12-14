@@ -18,6 +18,7 @@
   "rbreak.css",
   "trend.css",
   "gallery.css",
+  "media.css",
   "theme.css",
   "light.css",
   "dark.css",
@@ -47,6 +48,7 @@
   "trend.js",
   "compare.js",
   "gallery.js",
+  "media.js",
   "scoresheet.js",
   "dues.js",
   "tips.js"

@@ -725,3 +725,19 @@ alter table public.dues add column if not exists day date;
 alter table public.dues drop constraint if exists dues_day_in_month;
 alter table public.dues add constraint dues_day_in_month check (day is null or date_trunc('month', day)::date = month);
 create index if not exists dues_day on public.dues(day);
+
+-- ---------- 6t. Видео игр: запись эфира и хайлайты (14.12.2026) ----------
+-- Блок «Прошлая игра» на главной. Видят все, меняет админ.
+create table if not exists public.game_media (
+  day            date primary key,
+  stream_url     text check (char_length(stream_url) <= 300),
+  highlights_url text check (char_length(highlights_url) <= 300),
+  updated_at     timestamptz not null default now()
+);
+alter table public.game_media enable row level security;
+drop policy if exists "game_media: читать всем" on public.game_media;
+create policy "game_media: читать всем" on public.game_media for select using (true);
+drop policy if exists "game_media: меняет админ" on public.game_media;
+create policy "game_media: меняет админ" on public.game_media for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.game_media to anon, authenticated;
+grant insert, update, delete on public.game_media to authenticated;

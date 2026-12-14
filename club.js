@@ -998,6 +998,7 @@ function drawAdminEvents(){
         <button class="btn sm danger" onclick="CL.delEvent(${+e.id})">${T('cDelete')}</button></div></div>`; }).join('')+'</div>';
 }
 function drawAdminLive(){
+  setTimeout(()=>window.MEDIA&&MEDIA.adm(),0);
   const el=$id('adm-live'); if(!el) return; const r=C.live, d=(r&&r.data)||{}, s=d.score||{};
   const off=S.scorer===false;
   el.innerHTML=`<div class="card adm-live"><p class="cl-p">${T(off?'cBoardHow':'cLiveHow')}</p><div class="cl-btns"><a class="btn pri" href="board/">📟 ${T('cOpenBoard')}</a>${off?'':`<a class="btn" href="scorer/" target="_blank" rel="noopener">📱 ${T('cOpenScorer')}</a>`}
