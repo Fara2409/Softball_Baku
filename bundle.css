@@ -1672,6 +1672,11 @@ html.theme-dark .bd-kicker{color:#E3C35A}
   .md-foot{padding:10px 14px}
 }
 @media (prefers-reduced-motion:reduce){.md-play::after,.md-tab.on .md-dot{animation:none}}
+.md-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;text-decoration:none;padding:20px}
+.md-wait .md-play{position:relative;left:auto;top:auto;margin:0 0 10px;background:rgba(255,255,255,.14)}
+.md-wait .md-play::after{border-color:rgba(255,255,255,.25)}
+.md-wait b{font-size:clamp(16px,2.2vw,22px)}.md-wait small{font-size:13.5px;color:rgba(255,255,255,.75)}
+.md-wait:hover small{color:#fff;text-decoration:underline}
 /* ==== theme.css ==== */
 /* Оформление «Ночной матч · снаряжение» (вариант A3) — поверх styles.css */
 :root{

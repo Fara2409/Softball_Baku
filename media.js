@@ -7,17 +7,18 @@
   'use strict';
   const L={
     ru:{mdKick:'Прошлая игра',mdStream:'Лайв-стрим',mdHl:'Хайлайты',mdSoon:'скоро',mdSoonT:'Хайлайты этой игры скоро появятся',mdFull:'Полная запись эфира',mdHlD:'Лучшие моменты',mdYT:'Открыть на YouTube',mdBox:'Протокол',
-      mdAdm:'🎬 Видео игр',mdAdmHow:'После игры вставьте ссылку на запись эфира (YouTube Studio → Контент → Трансляции → ссылка), а позже — на хайлайты. Видео появится на главной под фото команды.',mdDay:'День игры',mdStreamU:'Запись эфира (ссылка YouTube)',mdHlU:'Хайлайты (ссылка YouTube)',mdSave:'Сохранить',mdSaved:'Сохранено',mdBad:'Не похоже на ссылку YouTube',mdOff:'Сначала выполните SQL «6t. Видео игр» в Supabase',mdDel:'Удалить'},
+      mdAdm:'🎬 Видео игр',mdAdmHow:'После игры вставьте ссылку на запись эфира (YouTube Studio → Контент → Трансляции → ссылка), а позже — на хайлайты. Видео появится на главной под фото команды.',mdDay:'День игры',mdStreamU:'Запись эфира (ссылка YouTube)',mdHlU:'Хайлайты (ссылка YouTube)',mdSave:'Сохранить',mdSaved:'Сохранено',mdBad:'Не похоже на ссылку YouTube',mdOff:'Сначала выполните SQL «6t. Видео игр» в Supabase',mdDel:'Удалить',mdWait:'Запись эфира скоро появится здесь',mdWaitS:'А пока её можно посмотреть на нашем YouTube-канале →'},
     az:{mdKick:'Keçən oyun',mdStream:'Canlı yayım',mdHl:'Ən yaxşı anlar',mdSoon:'tezliklə',mdSoonT:'Bu oyunun ən yaxşı anları tezliklə',mdFull:'Yayımın tam yazısı',mdHlD:'Ən yaxşı anlar',mdYT:'YouTube-da aç',mdBox:'Protokol',
-      mdAdm:'🎬 Oyun videoları',mdAdmHow:'Oyundan sonra yayımın yazısının linkini, sonra isə ən yaxşı anların linkini yapışdırın. Video ana səhifədə komanda şəklinin altında görünəcək.',mdDay:'Oyun günü',mdStreamU:'Yayımın yazısı (YouTube linki)',mdHlU:'Ən yaxşı anlar (YouTube linki)',mdSave:'Yadda saxla',mdSaved:'Saxlanıldı',mdBad:'Bu YouTube linkinə oxşamır',mdOff:'Əvvəlcə Supabase-də «6t» SQL-ni icra edin',mdDel:'Sil'},
+      mdAdm:'🎬 Oyun videoları',mdAdmHow:'Oyundan sonra yayımın yazısının linkini, sonra isə ən yaxşı anların linkini yapışdırın. Video ana səhifədə komanda şəklinin altında görünəcək.',mdDay:'Oyun günü',mdStreamU:'Yayımın yazısı (YouTube linki)',mdHlU:'Ən yaxşı anlar (YouTube linki)',mdSave:'Yadda saxla',mdSaved:'Saxlanıldı',mdBad:'Bu YouTube linkinə oxşamır',mdOff:'Əvvəlcə Supabase-də «6t» SQL-ni icra edin',mdDel:'Sil',mdWait:'Yayımın yazısı tezliklə burada olacaq',mdWaitS:'Hələlik onu YouTube kanalımızda izləyə bilərsiniz →'},
     en:{mdKick:'Last game',mdStream:'Live stream',mdHl:'Highlights',mdSoon:'soon',mdSoonT:'Highlights of this game are coming soon',mdFull:'Full stream recording',mdHlD:'Best moments',mdYT:'Open on YouTube',mdBox:'Box score',
-      mdAdm:'🎬 Game videos',mdAdmHow:'After the game paste the stream recording link (YouTube Studio → Content → Live → link), and later the highlights link. The video appears on the home page under the team photo.',mdDay:'Game day',mdStreamU:'Stream recording (YouTube link)',mdHlU:'Highlights (YouTube link)',mdSave:'Save',mdSaved:'Saved',mdBad:'This doesn’t look like a YouTube link',mdOff:'Run the SQL “6t. Game videos” in Supabase first',mdDel:'Delete'}};
+      mdAdm:'🎬 Game videos',mdAdmHow:'After the game paste the stream recording link (YouTube Studio → Content → Live → link), and later the highlights link. The video appears on the home page under the team photo.',mdDay:'Game day',mdStreamU:'Stream recording (YouTube link)',mdHlU:'Highlights (YouTube link)',mdSave:'Save',mdSaved:'Saved',mdBad:'This doesn’t look like a YouTube link',mdOff:'Run the SQL “6t. Game videos” in Supabase first',mdDel:'Delete',mdWait:'The stream recording will appear here soon',mdWaitS:'Meanwhile, watch it on our YouTube channel →'}};
   for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
 
   const M={rows:null,off:false,tab:null,play:false,busy:false};
   const ytId=u=>{ u=String(u||'').trim(); const m=u.match(/(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:''); };
   const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
-  const fmtD=d=>new Date(d+'T12:00').toLocaleDateString(LANG==='az'?'az-Latn-AZ':LANG==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',weekday:'long'});
+  const AZ_W=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
+  const fmtD=d=>LANG==='az'?`${fmtDate(d,{day:'numeric',month:'long'})}, ${AZ_W[new Date(d+'T12:00').getDay()]}`:new Date(d+'T12:00').toLocaleDateString(LANG==='en'?'en-GB':'ru-RU',{day:'numeric',month:'long',weekday:'long'});
 
   async function load(){
     const c=ctx(); if(!c||!c.C.sb||M.busy) return false; M.busy=true;
@@ -32,19 +33,24 @@
     const by={};
     for(const g of S.games||[]) if(g.video) by[g.date]={day:g.date,hl:g.video};
     for(const r of M.rows||[]){ const x=by[r.day]=by[r.day]||{day:r.day}; if(r.stream_url) x.st=r.stream_url; if(r.highlights_url) x.hl=r.highlights_url; }
-    const k=Object.keys(by).filter(d=>by[d].st||by[d].hl).sort().pop(); return k?by[k]:null;
+    let k=Object.keys(by).filter(d=>by[d].st||by[d].hl).sort().pop();
+    // последний эфир (из «Видеоэфира») новее — показываем его день, даже если ссылки ещё не вставлены
+    const v=ctx()&&ctx().C.video, vd=v&&v.updated_at?new Date(v.updated_at).toLocaleDateString('en-CA',{timeZone:'Asia/Baku'}):null;
+    if(vd&&(!k||vd>k)){ by[vd]=by[vd]||{day:vd}; by[vd].pending=true; k=vd; }
+    return k?by[k]:null;
   }
   function html(){
     const x=latest(); if(!x) return '';
     const g=(S.games||[]).find(z=>z.date===x.day);
-    const tab=M.tab&&x[M.tab==='st'?'st':'hl']?M.tab:(x.st?'st':'hl'), url=tab==='st'?x.st:x.hl, id=ytId(url);
+    const tab=M.tab&&x[M.tab]?M.tab:(x.st||x.pending?'st':'hl'), url=tab==='st'?x.st:x.hl, id=ytId(url);
     const score=g&&g.teams&&g.score?`<span class="md-sc"><i style="--c:${g.teams.A.color}"></i>${esc(g.teams.A.name)} <b>${g.score.A}:${g.score.B}</b> ${esc(g.teams.B.name)}<i style="--c:${g.teams.B.color}"></i></span>`:'';
+    const has=k=>k==='st'?!!(x.st||x.pending):!!x.hl;
     const tb=(k,ic,label,ok)=>`<button type="button" class="md-tab${tab===k?' on':''}${ok?'':' dis'}" ${ok?`onclick="mdTab('${k}')"`:`disabled title="${T('mdSoonT')}"`}>${ic} ${label}${ok?'':` <small>${T('mdSoon')}</small>`}</button>`;
-    const player=!id?'':M.play===id
+    const player=!id?`<a class="md-wait" href="https://www.youtube.com/channel/UCFOyaVkJQDyZHFOzL22C1GA/streams" target="_blank" rel="noopener"><span class="md-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>${T('mdWait')}</b><small>${T('mdWaitS')}</small></a>`:M.play===id
       ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
       :`<button type="button" class="md-poster" onclick="mdPlay('${id}')" aria-label="▶"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<200)this.style.display='none'" onerror="this.style.display='none'"><span class="md-shade"></span><span class="md-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="md-cap">${tab==='st'?`<i class="md-live"></i>${T('mdFull')}`:`⚡ ${T('mdHlD')}`}</span></button>`;
     return `<section class="card md-sec"><div class="md-head"><div><span class="md-kick">${T('mdKick')}</span><h2>${esc(fmtD(x.day))}</h2>${score}</div>
-        <div class="md-tabs">${x.st?tb('st','<i class="md-dot"></i>',T('mdStream'),true):''}${tb('hl','⚡',T('mdHl'),!!x.hl)}</div></div>
+        <div class="md-tabs">${x.st||x.pending?tb('st','<i class="md-dot"></i>',T('mdStream'),true):''}${tb('hl','⚡',T('mdHl'),!!x.hl)}</div></div>
       <div class="md-frame">${player}</div>
       <div class="md-foot">${g?`<a href="#game-${esc(g.id)}">📋 ${T('mdBox')} →</a>`:'<span></span>'}${id?`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ ${T('mdYT')}</a>`:''}</div></section>`;
   }
@@ -85,7 +91,7 @@
   };
   window.mdDel=async()=>{ const c=ctx(); if(!c) return; const day=document.getElementById('md-day').value; if(!confirm(T('mdDel')+'?')) return;
     const {error}=await c.C.sb.from('game_media').delete().eq('day',day); if(error){ c.toast(error.message); return; } load(); };
-  window.MEDIA={adm,load};
+  window.MEDIA={adm,load,draw};
 
   // загрузка, как только готов вход в Supabase; перерисовка при переходах
   (function wait(n){ const c=ctx(); if(c&&c.C.sb) load(); else if(n<60) setTimeout(()=>wait(n+1),500); })(0);

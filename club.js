@@ -241,7 +241,7 @@ async function loadVideo(){
   if(error){ C.videoErr=true; return; } C.videoErr=false; setVideo(data||null);
 }
 function setVideo(row){
-  C.video=row; renderPill(); drawVideo();
+  C.video=row; renderPill(); drawVideo(); if(window.MEDIA) MEDIA.draw();
   const lc=$id('cl-livecard'); if(lc) lc.innerHTML=liveCard();
   if(C.page==='admin') drawAdminLive();
   if(C.page==='live') drawLive();
