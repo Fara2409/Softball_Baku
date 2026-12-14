@@ -5173,7 +5173,9 @@ const _route=route; route=function(){
       mdAdm:'🎬 Game videos',mdAdmHow:'After the game paste the stream recording link (YouTube Studio → Content → Live → link), and later the highlights link. The video appears on the home page under the team photo.',mdDay:'Game day',mdStreamU:'Stream recording (YouTube link)',mdHlU:'Highlights (YouTube link)',mdSave:'Save',mdSaved:'Saved',mdBad:'This doesn’t look like a YouTube link',mdOff:'Run the SQL “6t. Game videos” in Supabase first',mdDel:'Delete',mdWait:'The stream recording will appear here soon',mdWaitS:'Meanwhile, watch it on our YouTube channel →'}};
   for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
 
-  const M={rows:null,off:false,tab:null,play:false,busy:false};
+  const M={rows:null,off:false,tab:null,play:false,busy:false,file:{}};
+  // ссылки из файла data/media.json — работают и без таблицы в Supabase
+  fetch('data/media.json?t='+Math.floor(Date.now()/600e3),{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{ M.file=d||{}; draw(); }).catch(()=>{});
   const ytId=u=>{ u=String(u||'').trim(); const m=u.match(/(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:''); };
   const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
   const AZ_W=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
@@ -5191,6 +5193,7 @@ const _route=route; route=function(){
   function latest(){
     const by={};
     for(const g of S.games||[]) if(g.video) by[g.date]={day:g.date,hl:g.video};
+    for(const [d,f] of Object.entries(M.file||{})){ if(!/^\d{4}-\d\d-\d\d$/.test(d)||!f) continue; const x=by[d]=by[d]||{day:d}; if(f.stream) x.st=f.stream; if(f.highlights) x.hl=f.highlights; }
     for(const r of M.rows||[]){ const x=by[r.day]=by[r.day]||{day:r.day}; if(r.stream_url) x.st=r.stream_url; if(r.highlights_url) x.hl=r.highlights_url; }
     let k=Object.keys(by).filter(d=>by[d].st||by[d].hl).sort().pop();
     // последний эфир (из «Видеоэфира») новее — показываем его день, даже если ссылки ещё не вставлены
