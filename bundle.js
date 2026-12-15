@@ -287,6 +287,7 @@ async function load(){
   calibrateErr(S.games,S.start); // цены ошибок по позициям — по играм межсезонья
   for(const g of S.games){
     g.winner=g.score.A>g.score.B?'A':g.score.B>g.score.A?'B':null;
+    for(const b of g.box) b.OW=g.plays?g.plays.filter(x=>x.b===b.player&&x.r==='HR'&&x.ow).length:0; // хоум-раны за забор (play.ow, 15.12.2026)
     for(const b of g.box){ b.rating=rating(b,g.winner===b.team); const rp=ratingParts(b); b.rOff=rp.off; b.rDef=rp.def; S.players[b.player]?.log.push({game:g,b}); }
     g.stats=g.box.length>0; g.mvp=g.stats?[...g.box].sort((x,y)=>y.rating-x.rating)[0]:null;
   }
@@ -310,7 +311,7 @@ function applyPeriod(per){
   S.qual=QUAL_GAMES; // в таблицу рейтинга — от 3 сыгранных игр за период (решение пользователя 23.11.2026; раньше 40% игр)
   for(const p of Object.values(S.players)){
     p.log=p.logAll.filter(x=>inPer(x.game));
-    const t={G:0,PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,BB:0,K:0,R:0,RBI:0,ROE:0,SAC:0,PO:0,A:0,E:0,W:0,L:0}, pos={};
+    const t={G:0,PA:0,AB:0,H:0,'1B':0,'2B':0,'3B':0,HR:0,OW:0,BB:0,K:0,R:0,RBI:0,ROE:0,SAC:0,PO:0,A:0,E:0,W:0,L:0}, pos={};
     for(const {game,b} of p.log){ t.G++; for(const k in t) if(k in b) t[k]+=b[k];
       if(game.winner===b.team) t.W++; else if(game.winner) t.L++; pos[b.pos]=(pos[b.pos]||0)+1; }
     const TB=t['1B']+2*t['2B']+3*t['3B']+4*t.HR;
@@ -439,7 +440,7 @@ function player(id){
     <div class="posname">${POS_NAMES[LANG][p.pos[0]?.[0]]||''}${!has&&p.pos.length?` · <span class="muted">${T('mainPos')}</span>`:''}</div>
     <div class="chips">${p.pos.map(posChip).join('')}</div>${isRookie(p)?`<div class="rk-line">${rkBadge(p,1)}<span>${T('rookieHint')(p.logAll.length,ROOKIE_GAMES).split(': ')[1]||''}</span><i style="--k:${p.logAll.length/ROOKIE_GAMES}"></i></div>`:''}</div>
     <div class="rbox">${rt(t.RAT==null?null:Math.round(t.RAT*100)/100,'xl')}<div class="lbl">${has?T('avgRating'):T('noRating')}</div>${has?rsplit(t):''}</div></div>
-    <div class="kpis">${[[T('G'),t.G],[T('W'),d(`${t.W}-${t.L}`)],['AVG',d(avg3(t.AVG))],['OBP',d(avg3(t.OBP))],['SLG',d(avg3(t.SLG))],['OPS',d(avg3(t.OPS))],['HR',d(t.HR)],['RBI',d(t.RBI)],[T('R'),d(t.R)],[T('PO'),d(t.PO)]]
+    <div class="kpis">${[[T('G'),t.G],[T('W'),d(`${t.W}-${t.L}`)],['AVG',d(avg3(t.AVG))],['OBP',d(avg3(t.OBP))],['SLG',d(avg3(t.SLG))],['OPS',d(avg3(t.OPS))],['HR',d(t.HR)+(t.OW?`<span class="kpi-ow" title="${T('owHint')}">💥 ${t.OW} ${T('owShort')}</span>`:'')],['RBI',d(t.RBI)],[T('R'),d(t.R)],[T('PO'),d(t.PO)]]
       .map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`;
   const X=window.playerExtras||(()=>({top:'',bottom:''})), ex=X(p);
   h+=ex.top;
@@ -885,6 +886,7 @@ Object.assign(I18N.ru,{
   hlTitle:'Моменты на видео',hlGame:'Моменты игры',
   shGame:'Итоги игры картинкой',shGameT:'Итоги игры',shFinal:'Итог игры',shBest:'Лучшие игроки',shBtn:'Поделиться карточкой',shTitle:'Карточка для WhatsApp',shShare:'Отправить',shDownload:'Скачать картинку',shClose:'Закрыть',shSeason:d=>`Сезон ${d.season} стартует ${d.start}`,
   pbT:'Протокол игры',pbAll:'Развернуть всё',pbNone:'Свернуть',pbTop:'верх',pbBot:'низ',pbInn:'иннинг',pbRuns:n=>`${n} ${n===1?'ран':n>=2&&n<=4?'рана':'ранов'}`,pbHits:n=>`${n} ${n===1?'хит':n>=2&&n<=4?'хита':'хитов'}`,pbScored:'забили',pbOut:'аут',pbOuts:'аута',pbDP:'двойной аут',pbErr:'ошибка',pbBases:'базы',pbOutBases:'потом аут на базах',pbSelf:'сам',
+  owShort:'за забор',owHint:'из них хоум-раны за забор',pbOW:'хоум-ран за забор',pbIP:'хоум-ран в поле',recOW:'Больше всего HR за забор',
   pbR:{'1B':'сингл','2B':'дабл','3B':'трипл',HR:'хоум-ран',BB:'BB',K:'страйк-аут',GO:'аут по земле',FO:'аут в воздухе',SAC:'сакрифайс',FC:'выбор полевого',RUN:'аут бегуна',ADV:'продвижение бегуна',ROE:'на базе по ошибке',E:'на базе по ошибке'},
   hlPrev:'Предыдущий',hlNext:'Следующий',hlOpen:'Открыть на YouTube',hlDl:'Скачать момент',
   hlTypes:{HR:'Хоум-ран','3B':'Трипл','2B':'Дабл','1B':'Сингл',K:'Страйк-аут',catch:'Поймал флай',DP:'Дабл-плей',SB:'Кража базы',play:'Момент'},
@@ -907,6 +909,7 @@ Object.assign(I18N.az,{
   hlTitle:'Videoda anlar',hlGame:'Oyunun anları',
   shGame:'Oyunun yekunu şəkil kimi',shGameT:'Oyunun yekunu',shFinal:'Oyunun yekunu',shBest:'Ən yaxşı oyunçular',shBtn:'Kartı paylaş',shTitle:'WhatsApp üçün kart',shShare:'Göndər',shDownload:'Şəkli yüklə',shClose:'Bağla',shSeason:d=>`${d.season} mövsümü ${d.start} başlayır`,
   pbT:'Oyunun protokolu',pbAll:'Hamısını aç',pbNone:'Bağla',pbTop:'yuxarı',pbBot:'aşağı',pbInn:'inninq',pbRuns:n=>`${n} ran`,pbHits:n=>`${n} hit`,pbScored:'evə gəldi',pbOut:'aut',pbOuts:'aut',pbDP:'ikiqat aut',pbErr:'səhv',pbBases:'baza',pbOutBases:'sonra bazalarda aut',pbSelf:'özü',
+  owShort:'hasardan',owHint:'onlardan hasardan aşan homeranlar',pbOW:'hasardan aşan homeran',pbIP:'meydanda homeran',recOW:'Ən çox hasardan aşan HR',
   pbR:{'1B':'sinql','2B':'dabl','3B':'tripl',HR:'homeran',BB:'BB',K:'strayk-aut',GO:'yerdən aut',FO:'havadan aut',SAC:'sakrifays',FC:'müdafiəçinin seçimi',RUN:'qaçışçı aut',ADV:'qaçışçı irəlilədi',ROE:'səhvlə bazada',E:'səhvlə bazada'},
   hlPrev:'Əvvəlki',hlNext:'Növbəti',hlOpen:'YouTube-da aç',hlDl:'Anı yüklə',
   hlTypes:{HR:'Homeran','3B':'Tripl','2B':'Dabl','1B':'Sinql',K:'Strayk-aut',catch:'Flayı tutdu',DP:'Dabl-pley',SB:'Baza oğurluğu',play:'An'},
@@ -929,6 +932,7 @@ Object.assign(I18N.en,{
   hlTitle:'Video moments',hlGame:'Game moments',
   shGame:'Game recap image',shGameT:'Game recap',shFinal:'Final',shBest:'Top players',shBtn:'Share card',shTitle:'Card for WhatsApp',shShare:'Share',shDownload:'Download image',shClose:'Close',shSeason:d=>`Season ${d.season} starts ${d.start}`,
   pbT:'Play-by-play',pbAll:'Expand all',pbNone:'Collapse',pbTop:'top',pbBot:'bottom',pbInn:'inning',pbRuns:n=>`${n} run${n===1?'':'s'}`,pbHits:n=>`${n} hit${n===1?'':'s'}`,pbScored:'scored',pbOut:'out',pbOuts:'outs',pbDP:'double play',pbErr:'error',pbBases:'bases',pbOutBases:'then out on the bases',pbSelf:'unassisted',
+  owShort:'over the fence',owHint:'of them over the fence',pbOW:'home run over the fence',pbIP:'inside-the-park home run',recOW:'Most HR over the fence',
   pbR:{'1B':'single','2B':'double','3B':'triple',HR:'home run',BB:'walk',K:'strikeout',GO:'groundout',FO:'flyout',SAC:'sacrifice',FC:'fielder\'s choice',RUN:'runner out',ADV:'runner advanced',ROE:'reached on error',E:'reached on error'},
   hlPrev:'Previous',hlNext:'Next',hlOpen:'Open on YouTube',hlDl:'Download clip',
   hlTypes:{HR:'Home run','3B':'Triple','2B':'Double','1B':'Single',K:'Strikeout',catch:'Fly catch',DP:'Double play',SB:'Stolen base',play:'Moment'},
@@ -1175,7 +1179,7 @@ function recordsData(){
   const single=(key,label,fmt=v=>v)=>{ let best=null;
     for(const g of statGames()) for(const b of g.box){ const v=b[key]; if(v>0&&(!best||v>best.v)) best={v,b,g}; }
     if(best) recs.push({label:T(label),v:fmt(best.v),p:S.players[best.b.player],g:best.g}); };
-  single('H','recH'); single('HR','recHR'); single('RBI','recRBI'); single('R','recR'); single('rating','recRat',v=>v.toFixed(2)); single('PO','recPO');
+  single('H','recH'); single('HR','recHR'); single('RBI','recRBI'); single('R','recR'); single('rating','recRat',v=>v.toFixed(2)); single('PO','recPO'); single('OW','recOW');
   const season=[];
   const st=ps.map(p=>({p,v:maxStreak(p)})).sort((a,b)=>b.v-a.v)[0]; if(st&&st.v>=2) season.push({label:T('recStreak'),v:T('games_')(st.v),p:st.p});
   const mh=ps.map(p=>({p,v:p.log.filter(x=>x.b.H>=2).length})).sort((a,b)=>b.v-a.v)[0]; if(mh&&mh.v) season.push({label:T('recMulti'),v:mh.v,p:mh.p});
@@ -1471,7 +1475,7 @@ window.gamePlays=function(g){
     h+=`<details class="pb-half"><summary><i style="background:${col}"></i><b>${hf.i} ${T('pbInn')} · ${hf.h==='T'?T('pbTop'):T('pbBot')}</b><span class="pb-tm">${esc(g.teams[team].name)}</span><span class="pb-sum">${T('pbRuns')(runs)} · ${T('pbHits')(hits)}</span></summary>`;
     for(const x of hf.list){
       const hit=['1B','2B','3B','HR'].includes(x.r), bad=['GO','FO','K','FC','RUN','SAC'].includes(x.r);
-      let d=`<b>${nm(x.b)}</b> — <span class="pb-r ${hit?'hit':bad?'out':'on'}">${R[x.r]||x.r}</span>`;
+      let d=`<b>${nm(x.b)}</b> — ${x.r==='HR'?(x.ow?`<span class="pb-r hit pb-ow">💥 ${T('pbOW')}</span>`:`<span class="pb-r hit pb-ip">🏃 ${T('pbIP')}</span>`):`<span class="pb-r ${hit?'hit':bad?'out':'on'}">${R[x.r]||x.r}</span>`}`;
       if(x.f&&x.f.length) d+=` <span class="muted">(${x.f.length===1&&x.r!=='1B'?`${nm(x.f[0])}, ${T('pbSelf')}`:x.f.map(nm).join(' → ')})</span>`;
       if(x.note==='out') d+=` · ${T('pbOutBases')}`;
       if(x.e&&x.e.length) d+=` · <span class="pb-e">${T('pbErr')}: ${x.e.map((id,k)=>nm(id)+(x.eb&&x.eb[k]>1?` (${x.eb[k]>=3?'3+':x.eb[k]} ${T('pbBases')})`:'')).join(', ')}</span>`;
@@ -1536,6 +1540,7 @@ const ACH_G={
   check:`<circle class="s" cx="50" cy="54" r="18" stroke-width="4"/><path class="s" d="M41 54.5 L47.5 61 L60 47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
   cycle:`<path class="s" d="M66 47 A17 17 0 1 0 67 59" stroke-width="5" stroke-linecap="round"/><polygon points="61,40 72,43 68,54"/>`,
   up:`<path d="M50 31 L67 50 H57 V77 H43 V50 H33 Z"/>`,
+  fence:`<path class="s" d="M28 78 V62 M38 78 V62 M48 78 V62 M58 78 V62 M68 78 V62 M72 78 V62" stroke-width="3.2" stroke-linecap="round"/><path class="s" d="M26 66 H74 M26 74 H74" stroke-width="2.6"/><path class="s" d="M30 58 Q46 22 66 36" stroke-width="2.6" stroke-dasharray="3 3"/><circle cx="68" cy="38" r="6.5"/>`,
   t3h:achTxt('3H',24),t100:achTxt('100',22),t2hr:achTxt('2HR',20),t5:achTxt('5',34),tk:achTxt('K',32),tops:achTxt('OPS',21),
 };
 
@@ -1545,6 +1550,7 @@ const ACH_G={
 const ACH_DEFS=[
   {id:'hits',g:'bat',lv:[1,10,25,50],v:s=>s.H,t:{ru:'Мастер биты',az:'Vuruş ustası',en:'Hit machine'},m:{ru:'Хиты',az:'Hitlər',en:'Hits'}},
   {id:'hr',g:'ball',lv:[1,3,7,15],v:s=>s.HR,t:{ru:'Дальнобойщик',az:'Uzaq vuruşçu',en:'Slugger'},m:{ru:'Хоум-раны',az:'Homeranlar',en:'Home runs'}},
+  {id:'fence',g:'fence',lv:[1,3,7,15],v:s=>s.OW,t:{ru:'Через забор',az:'Hasardan o yana',en:'Over the fence'},m:{ru:'HR за забор',az:'Hasardan aşan HR',en:'HR over the fence'}},
   {id:'xbh',g:'bolt',lv:[3,10,20,40],v:s=>s.XBH,t:{ru:'Экстра-базы',az:'Ekstra bazalar',en:'Extra bases'},m:{ru:'Даблы, триплы и HR',az:'Dabl, tripl və HR',en:'Doubles, triples and HR'}},
   {id:'rbi',g:'target',lv:[5,15,35,70],v:s=>s.RBI,t:{ru:'Добытчик ранов',az:'Ran gətirən',en:'Run producer'},m:{ru:'RBI',az:'RBI',en:'RBI'}},
   {id:'runs',g:'home',lv:[5,15,35,70],v:s=>s.R,t:{ru:'Домой!',az:'Evə!',en:'Coming home'},m:{ru:'Раны',az:'Ranlar',en:'Runs scored'}},
@@ -1573,11 +1579,11 @@ function achOf(p){
   const log=[...(p.logAll||p.log||[])].sort((a,b)=>a.game.date<b.game.date?-1:a.game.date>b.game.date?1:0);
   const key=log.length+'|'+(log.length?log[log.length-1].game.id:'');
   if(p._ach&&p._ach.key===key) return p._ach;
-  const s={G:0,H:0,HR:0,XBH:0,RBI:0,R:0,BB:0,W:0,DEF:0,MULTI:0,MVP:0,STRK:0,cur:0};
+  const s={G:0,H:0,HR:0,OW:0,XBH:0,RBI:0,R:0,BB:0,W:0,DEF:0,MULTI:0,MVP:0,STRK:0,cur:0};
   const st={}, ev=[];
   for(const d of ACH_DEFS) st[d.id]={level:0,value:0,count:0,dates:[]};
   for(const {game:g,b} of log){
-    s.G++; s.H+=b.H||0; s.HR+=b.HR||0; s.XBH+=(b['2B']||0)+(b['3B']||0)+(b.HR||0); s.RBI+=b.RBI||0; s.R+=b.R||0; s.BB+=b.BB||0;
+    s.G++; s.H+=b.H||0; s.HR+=b.HR||0; s.OW+=b.OW||0; s.XBH+=(b['2B']||0)+(b['3B']||0)+(b.HR||0); s.RBI+=b.RBI||0; s.R+=b.R||0; s.BB+=b.BB||0;
     s.DEF+=(b.PO||0)+(b.A||0); if(g.winner&&g.winner===b.team) s.W++; if((b.H||0)>=2) s.MULTI++; if(g.mvp===b) s.MVP++;
     s.cur=(b.H||0)>0?s.cur+1:0; s.STRK=Math.max(s.STRK,s.cur);
     for(const d of ACH_DEFS){ const x=st[d.id];
@@ -3684,7 +3690,7 @@ function ballsOf(p){
       if(HITS.includes(x.r)){ kind='h'; pos=x.d||(x.f&&x.f[0]?posOf(g,x.f[0]):null); if(!pos){ hitsNoDir++; continue; } }
       else if(['GO','FO','FC','SAC'].includes(x.r)&&(x.d||x.f&&x.f[0])){ kind='o'; pos=x.d||posOf(g,x.f[0]); }
       else if(x.r==='ROE'&&(x.d||x.e&&x.e[0])){ kind='e'; pos=x.d||posOf(g,x.e[0]); }   // d — куда ушёл мяч (ошибиться мог принимающий, напр. 1B)
-      if(pos&&XY[pos]) out.push({pos,kind,r:x.r,tr:trajOf(x.r,pos,x.bt)});
+      if(pos&&XY[pos]) out.push({pos,kind,r:x.r,ow:x.r==='HR'&&!!x.ow,tr:trajOf(x.r,pos,x.bt)});
     } }
   return {balls:out,hitsNoDir};
 }
@@ -3715,7 +3721,7 @@ function spray(p){
     L.sort((a,b)=>'hoe'.indexOf(a.kind)-'hoe'.indexOf(b.kind)).forEach((b,i)=>{ // точки по спирали вокруг зоны
       const a=i*2.4, r=i?5+3.2*Math.sqrt(i):0;
       let x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
-      if(b.r==='HR'){ const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1; x=HX+dx/d*Math.max(d,200); y=HY+dy/d*Math.max(d,200); } // хоум-ран — за забор
+      if(b.ow){ const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1; x=HX+dx/d*Math.max(d,224); y=HY+dy/d*Math.max(d,224); } // хоум-ран за забор — мяч за дугой (15.12.2026); хоум-ран в поле остаётся в поле
       const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1;
       // дуга: контрольная точка сдвинута перпендикулярно (вид сверху, как на трансляциях)
       const bend=b.tr==='f'?0.32:b.tr==='l'?0.12:0, side=dx>=0?-1:1;
@@ -3724,16 +3730,21 @@ function spray(p){
       const del=(k*0.12).toFixed(2); k++;
       paths+=`<path class="sp-tr sp-${b.tr}" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"><title>${pos} · ${R_[b.r]||b.r}</title></path>`;
       if(b.tr==='g') paths+=`<path class="sp-hop" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"/>`;
+      if(b.ow){ paths=paths.replace(/class="sp-tr sp-f"([^>]*)stroke="[^"]*"([^>]*)><title>([^<]*)<\/title><\/path>$/,`class="sp-tr sp-f sp-owtr"$1stroke="url(#spOW)"$2><title>$3</title></path>`);
+        dots+=`<g class="sp-ow" style="animation-delay:${(+del+0.55).toFixed(2)}s;transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px"><polygon points="${(()=>{let s='';for(let q=0;q<16;q++){const a=Math.PI/8*q, r=q%2?5.5:11;s+=`${(x+r*Math.cos(a)).toFixed(1)},${(y+r*Math.sin(a)).toFixed(1)} `;}return s;})()}" class="sp-ow-st" fill="#FFD23F" stroke="#E8590C" stroke-width="1.2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#fff" stroke="#E8590C" stroke-width="1"/><title>${pos} · ${T('pbOW')}</title></g>`; return; }
+      if(b.r==='HR') { dots+=`<circle class="sp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${COL.h}" stroke="#FFD23F" stroke-width="2.4" style="animation-delay:${(+del+0.55).toFixed(2)}s"><title>${pos} · ${T('pbIP')}</title></circle>`; return; }
       dots+=`<circle class="sp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${COL[b.kind]}" stroke="#FFFFFF" stroke-width="1.2" style="animation-delay:${(+del+0.55).toFixed(2)}s"><title>${pos} · ${R_[b.r]||b.r}</title></circle>`; });
     labels+=`<text x="${cx}" y="${cy-12-Math.min(14,3.2*Math.sqrt(n))}" text-anchor="middle" font-size="10" font-weight="800" fill="#2C3F5C">${pos} · ${n}</text>`;
   }
+  const nOW=balls.filter(b=>b.ow).length, nIP=balls.filter(b=>b.r==='HR'&&!b.ow).length;
+  if(nOW) svg+=`<defs><linearGradient id="spOW" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB703"/><stop offset="1" stop-color="#E8590C"/></linearGradient></defs><path class="sp-fence" d="M14 100 A190 190 0 0 1 286 100" fill="none" stroke="#E8590C" stroke-width="2.5" stroke-dasharray="5 4"/>`;
   svg+=`<g fill="none">${paths}</g>${dots}${labels}`;
   svg+='</svg>';
   const side={L:0,C:0,R:0}; balls.forEach(b=>side[SIDE[b.pos]]++); const tot=balls.length, pct=k=>Math.round(side[k]/tot*100);
   const cnt=k=>balls.filter(b=>b.kind===k).length;
   h+=`<div class="sp-wrap">${svg}<div class="sp-side">
       <div class="sp-bars">${[['L','spLeft'],['C','spCenter'],['R','spRight']].map(([k,l])=>`<div class="sp-bar"><span>${T(l)}</span><i><b style="width:${pct(k)}%"></b></i><em>${pct(k)}%</em></div>`).join('')}</div>
-      <div class="sp-leg"><span><i style="background:var(--r-good)"></i>${T('spHit')} · ${cnt('h')}</span><span><i style="background:var(--r-low)"></i>${T('spOut')} · ${cnt('o')}</span>${cnt('e')?`<span><i style="background:var(--amber)"></i>${T('spErr')} · ${cnt('e')}</span>`:''}</div>
+      <div class="sp-leg"><span><i style="background:var(--r-good)"></i>${T('spHit')} · ${cnt('h')}</span><span><i style="background:var(--r-low)"></i>${T('spOut')} · ${cnt('o')}</span>${cnt('e')?`<span><i style="background:var(--amber)"></i>${T('spErr')} · ${cnt('e')}</span>`:''}${nOW?`<span class="sp-lg-ow"><b>💥</b>${T('pbOW')} · ${nOW}</span>`:''}${nIP?`<span><i style="background:var(--r-good);box-shadow:0 0 0 2px #FFD23F"></i>${T('pbIP')} · ${nIP}</span>`:''}</div>
       <div class="sp-leg sp-leg2"><span><svg width="26" height="10" aria-hidden="true"><path d="M1 8 L25 2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 6.5 L19 3.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 6" fill="none" opacity=".6"/></svg>${T('spGround')}</span><span><svg width="26" height="12" aria-hidden="true"><path d="M1 10 Q10 -2 25 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>${T('spFly')}</span><button type="button" class="cl-link sp-replay" onclick="spReplay(this)">↻ ${T('spReplay')}</button></div>
       <div class="muted sp-note">${T('spBalls')(tot)}${hitsNoDir?` · ${T('spNoDir')}`:''}</div></div></div></div>`;
   return h;

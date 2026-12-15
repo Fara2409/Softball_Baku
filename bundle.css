@@ -1071,6 +1071,19 @@ table.lb.lv-bx{min-width:0}
 .sp-leg2 svg{flex:none}
 .sp-replay{margin-left:auto;font-size:13px}
 @media (prefers-reduced-motion:reduce){ .sp-svg .sp-tr,.sp-svg .sp-hop,.sp-svg .sp-dot{animation:none!important;opacity:.75} .sp-svg .sp-dot{opacity:1} }
+/* хоум-ран за забор / в поле (15.12.2026) */
+.pb-r.pb-ow{background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff!important;padding:2px 9px;border-radius:99px;font-weight:800;box-shadow:0 2px 8px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
+.pb-r.pb-ip{box-shadow:inset 0 -2px 0 #FFD23F}
+@keyframes owGlow{50%{box-shadow:0 2px 14px rgba(255,183,3,.75)}}
+.sp-ow{opacity:0}
+.sp-svg.go .sp-ow{animation:owPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.sp-ow-st{transform-box:fill-box;transform-origin:center;animation:owSpin 8s linear infinite}
+@keyframes owPop{0%{opacity:0;transform:scale(0) rotate(-90deg)}100%{opacity:1;transform:none}}
+@keyframes owSpin{to{transform:rotate(360deg)}}
+.sp-owtr{stroke-width:2.6!important}
+.sp-lg-ow b{margin-right:4px}
+.kpi-ow{display:block;font-size:11.5px;font-weight:800;color:#E8590C;margin-top:2px;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.pb-r.pb-ow{animation:none}.sp-svg.go .sp-ow{animation:none;opacity:1}.sp-ow-st{animation:none}}
 /* ==== news.css ==== */
 /* «Новости бейсбола» вверху главной */
 .news-sec{margin:0 0 8px}

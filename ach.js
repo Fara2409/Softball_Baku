@@ -39,6 +39,7 @@ const ACH_G={
   check:`<circle class="s" cx="50" cy="54" r="18" stroke-width="4"/><path class="s" d="M41 54.5 L47.5 61 L60 47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
   cycle:`<path class="s" d="M66 47 A17 17 0 1 0 67 59" stroke-width="5" stroke-linecap="round"/><polygon points="61,40 72,43 68,54"/>`,
   up:`<path d="M50 31 L67 50 H57 V77 H43 V50 H33 Z"/>`,
+  fence:`<path class="s" d="M28 78 V62 M38 78 V62 M48 78 V62 M58 78 V62 M68 78 V62 M72 78 V62" stroke-width="3.2" stroke-linecap="round"/><path class="s" d="M26 66 H74 M26 74 H74" stroke-width="2.6"/><path class="s" d="M30 58 Q46 22 66 36" stroke-width="2.6" stroke-dasharray="3 3"/><circle cx="68" cy="38" r="6.5"/>`,
   t3h:achTxt('3H',24),t100:achTxt('100',22),t2hr:achTxt('2HR',20),t5:achTxt('5',34),tk:achTxt('K',32),tops:achTxt('OPS',21),
 };
 
@@ -48,6 +49,7 @@ const ACH_G={
 const ACH_DEFS=[
   {id:'hits',g:'bat',lv:[1,10,25,50],v:s=>s.H,t:{ru:'Мастер биты',az:'Vuruş ustası',en:'Hit machine'},m:{ru:'Хиты',az:'Hitlər',en:'Hits'}},
   {id:'hr',g:'ball',lv:[1,3,7,15],v:s=>s.HR,t:{ru:'Дальнобойщик',az:'Uzaq vuruşçu',en:'Slugger'},m:{ru:'Хоум-раны',az:'Homeranlar',en:'Home runs'}},
+  {id:'fence',g:'fence',lv:[1,3,7,15],v:s=>s.OW,t:{ru:'Через забор',az:'Hasardan o yana',en:'Over the fence'},m:{ru:'HR за забор',az:'Hasardan aşan HR',en:'HR over the fence'}},
   {id:'xbh',g:'bolt',lv:[3,10,20,40],v:s=>s.XBH,t:{ru:'Экстра-базы',az:'Ekstra bazalar',en:'Extra bases'},m:{ru:'Даблы, триплы и HR',az:'Dabl, tripl və HR',en:'Doubles, triples and HR'}},
   {id:'rbi',g:'target',lv:[5,15,35,70],v:s=>s.RBI,t:{ru:'Добытчик ранов',az:'Ran gətirən',en:'Run producer'},m:{ru:'RBI',az:'RBI',en:'RBI'}},
   {id:'runs',g:'home',lv:[5,15,35,70],v:s=>s.R,t:{ru:'Домой!',az:'Evə!',en:'Coming home'},m:{ru:'Раны',az:'Ranlar',en:'Runs scored'}},
@@ -76,11 +78,11 @@ function achOf(p){
   const log=[...(p.logAll||p.log||[])].sort((a,b)=>a.game.date<b.game.date?-1:a.game.date>b.game.date?1:0);
   const key=log.length+'|'+(log.length?log[log.length-1].game.id:'');
   if(p._ach&&p._ach.key===key) return p._ach;
-  const s={G:0,H:0,HR:0,XBH:0,RBI:0,R:0,BB:0,W:0,DEF:0,MULTI:0,MVP:0,STRK:0,cur:0};
+  const s={G:0,H:0,HR:0,OW:0,XBH:0,RBI:0,R:0,BB:0,W:0,DEF:0,MULTI:0,MVP:0,STRK:0,cur:0};
   const st={}, ev=[];
   for(const d of ACH_DEFS) st[d.id]={level:0,value:0,count:0,dates:[]};
   for(const {game:g,b} of log){
-    s.G++; s.H+=b.H||0; s.HR+=b.HR||0; s.XBH+=(b['2B']||0)+(b['3B']||0)+(b.HR||0); s.RBI+=b.RBI||0; s.R+=b.R||0; s.BB+=b.BB||0;
+    s.G++; s.H+=b.H||0; s.HR+=b.HR||0; s.OW+=b.OW||0; s.XBH+=(b['2B']||0)+(b['3B']||0)+(b.HR||0); s.RBI+=b.RBI||0; s.R+=b.R||0; s.BB+=b.BB||0;
     s.DEF+=(b.PO||0)+(b.A||0); if(g.winner&&g.winner===b.team) s.W++; if((b.H||0)>=2) s.MULTI++; if(g.mvp===b) s.MVP++;
     s.cur=(b.H||0)>0?s.cur+1:0; s.STRK=Math.max(s.STRK,s.cur);
     for(const d of ACH_DEFS){ const x=st[d.id];

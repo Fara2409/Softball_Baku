@@ -140,7 +140,7 @@ function ballsOf(p){
       if(HITS.includes(x.r)){ kind='h'; pos=x.d||(x.f&&x.f[0]?posOf(g,x.f[0]):null); if(!pos){ hitsNoDir++; continue; } }
       else if(['GO','FO','FC','SAC'].includes(x.r)&&(x.d||x.f&&x.f[0])){ kind='o'; pos=x.d||posOf(g,x.f[0]); }
       else if(x.r==='ROE'&&(x.d||x.e&&x.e[0])){ kind='e'; pos=x.d||posOf(g,x.e[0]); }   // d — куда ушёл мяч (ошибиться мог принимающий, напр. 1B)
-      if(pos&&XY[pos]) out.push({pos,kind,r:x.r,tr:trajOf(x.r,pos,x.bt)});
+      if(pos&&XY[pos]) out.push({pos,kind,r:x.r,ow:x.r==='HR'&&!!x.ow,tr:trajOf(x.r,pos,x.bt)});
     } }
   return {balls:out,hitsNoDir};
 }
@@ -171,7 +171,7 @@ function spray(p){
     L.sort((a,b)=>'hoe'.indexOf(a.kind)-'hoe'.indexOf(b.kind)).forEach((b,i)=>{ // точки по спирали вокруг зоны
       const a=i*2.4, r=i?5+3.2*Math.sqrt(i):0;
       let x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
-      if(b.r==='HR'){ const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1; x=HX+dx/d*Math.max(d,200); y=HY+dy/d*Math.max(d,200); } // хоум-ран — за забор
+      if(b.ow){ const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1; x=HX+dx/d*Math.max(d,224); y=HY+dy/d*Math.max(d,224); } // хоум-ран за забор — мяч за дугой (15.12.2026); хоум-ран в поле остаётся в поле
       const dx=x-HX, dy=y-HY, d=Math.hypot(dx,dy)||1;
       // дуга: контрольная точка сдвинута перпендикулярно (вид сверху, как на трансляциях)
       const bend=b.tr==='f'?0.32:b.tr==='l'?0.12:0, side=dx>=0?-1:1;
@@ -180,16 +180,21 @@ function spray(p){
       const del=(k*0.12).toFixed(2); k++;
       paths+=`<path class="sp-tr sp-${b.tr}" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"><title>${pos} · ${R_[b.r]||b.r}</title></path>`;
       if(b.tr==='g') paths+=`<path class="sp-hop" d="${dpath}" pathLength="1" stroke="${COL[b.kind]}" style="animation-delay:${del}s"/>`;
+      if(b.ow){ paths=paths.replace(/class="sp-tr sp-f"([^>]*)stroke="[^"]*"([^>]*)><title>([^<]*)<\/title><\/path>$/,`class="sp-tr sp-f sp-owtr"$1stroke="url(#spOW)"$2><title>$3</title></path>`);
+        dots+=`<g class="sp-ow" style="animation-delay:${(+del+0.55).toFixed(2)}s;transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px"><polygon points="${(()=>{let s='';for(let q=0;q<16;q++){const a=Math.PI/8*q, r=q%2?5.5:11;s+=`${(x+r*Math.cos(a)).toFixed(1)},${(y+r*Math.sin(a)).toFixed(1)} `;}return s;})()}" class="sp-ow-st" fill="#FFD23F" stroke="#E8590C" stroke-width="1.2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#fff" stroke="#E8590C" stroke-width="1"/><title>${pos} · ${T('pbOW')}</title></g>`; return; }
+      if(b.r==='HR') { dots+=`<circle class="sp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${COL.h}" stroke="#FFD23F" stroke-width="2.4" style="animation-delay:${(+del+0.55).toFixed(2)}s"><title>${pos} · ${T('pbIP')}</title></circle>`; return; }
       dots+=`<circle class="sp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${COL[b.kind]}" stroke="#FFFFFF" stroke-width="1.2" style="animation-delay:${(+del+0.55).toFixed(2)}s"><title>${pos} · ${R_[b.r]||b.r}</title></circle>`; });
     labels+=`<text x="${cx}" y="${cy-12-Math.min(14,3.2*Math.sqrt(n))}" text-anchor="middle" font-size="10" font-weight="800" fill="#2C3F5C">${pos} · ${n}</text>`;
   }
+  const nOW=balls.filter(b=>b.ow).length, nIP=balls.filter(b=>b.r==='HR'&&!b.ow).length;
+  if(nOW) svg+=`<defs><linearGradient id="spOW" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB703"/><stop offset="1" stop-color="#E8590C"/></linearGradient></defs><path class="sp-fence" d="M14 100 A190 190 0 0 1 286 100" fill="none" stroke="#E8590C" stroke-width="2.5" stroke-dasharray="5 4"/>`;
   svg+=`<g fill="none">${paths}</g>${dots}${labels}`;
   svg+='</svg>';
   const side={L:0,C:0,R:0}; balls.forEach(b=>side[SIDE[b.pos]]++); const tot=balls.length, pct=k=>Math.round(side[k]/tot*100);
   const cnt=k=>balls.filter(b=>b.kind===k).length;
   h+=`<div class="sp-wrap">${svg}<div class="sp-side">
       <div class="sp-bars">${[['L','spLeft'],['C','spCenter'],['R','spRight']].map(([k,l])=>`<div class="sp-bar"><span>${T(l)}</span><i><b style="width:${pct(k)}%"></b></i><em>${pct(k)}%</em></div>`).join('')}</div>
-      <div class="sp-leg"><span><i style="background:var(--r-good)"></i>${T('spHit')} · ${cnt('h')}</span><span><i style="background:var(--r-low)"></i>${T('spOut')} · ${cnt('o')}</span>${cnt('e')?`<span><i style="background:var(--amber)"></i>${T('spErr')} · ${cnt('e')}</span>`:''}</div>
+      <div class="sp-leg"><span><i style="background:var(--r-good)"></i>${T('spHit')} · ${cnt('h')}</span><span><i style="background:var(--r-low)"></i>${T('spOut')} · ${cnt('o')}</span>${cnt('e')?`<span><i style="background:var(--amber)"></i>${T('spErr')} · ${cnt('e')}</span>`:''}${nOW?`<span class="sp-lg-ow"><b>💥</b>${T('pbOW')} · ${nOW}</span>`:''}${nIP?`<span><i style="background:var(--r-good);box-shadow:0 0 0 2px #FFD23F"></i>${T('pbIP')} · ${nIP}</span>`:''}</div>
       <div class="sp-leg sp-leg2"><span><svg width="26" height="10" aria-hidden="true"><path d="M1 8 L25 2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 6.5 L19 3.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 6" fill="none" opacity=".6"/></svg>${T('spGround')}</span><span><svg width="26" height="12" aria-hidden="true"><path d="M1 10 Q10 -2 25 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>${T('spFly')}</span><button type="button" class="cl-link sp-replay" onclick="spReplay(this)">↻ ${T('spReplay')}</button></div>
       <div class="muted sp-note">${T('spBalls')(tot)}${hitsNoDir?` · ${T('spNoDir')}`:''}</div></div></div></div>`;
   return h;
