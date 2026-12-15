@@ -104,9 +104,11 @@ const AZ_ABL=['yanvardan','fevraldan','martdan','apreldən','maydan','iyundan','
 // HR с хоум-ранами за забор — особая карточка: мяч улетает за забор, вспышка, счётчик (15.12.2026)
 function owKpi(v,n,ow){
   return `<div class="card kpi kpi-ow-card" title="${T('owHint')}"><svg class="ow-scene" viewBox="0 0 120 70" aria-hidden="true">
-    <path class="ow-trail" d="M8 64 Q52 -14 104 30" pathLength="1"/><g class="ow-fence">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${70+i*6}" y="44" width="3.2" height="22" rx="1.4"/>`).join('')}<rect x="68" y="50" width="52" height="2.6" rx="1"/><rect x="68" y="58" width="52" height="2.6" rx="1"/></g>
+    <path class="ow-trail" d="M8 64 Q60 -18 128 24" pathLength="1"/><g class="ow-wall"><g class="ow-rail">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<rect x="${71.5+i*3.7}" y="41" width=".9" height="9"/>`).join('')}<rect x="68" y="41" width="52" height="1"/></g>
+      <rect class="ow-w" x="66" y="49" width="56" height="17" rx="1"/><path class="ow-stain" d="M74 57 q4 -2 8 1 t9 0 M96 62 q5 -3 10 0 M108 54 q4 2 8 0"/>
+      ${[66,84,102,118].map(x=>`<rect class="ow-pil" x="${x-1}" y="38" width="6" height="28" rx=".8"/><rect class="ow-cap" x="${x-2}" y="36.5" width="8" height="2.6" rx=".8"/>`).join('')}</g>
     <g class="ow-ball"><circle r="5.2"/><path d="M-3 -3.6 Q-.6 0 -3 3.6 M3 -3.6 Q.6 0 3 3.6"/></g>
-    <g class="ow-boom" transform="translate(104 30)">${[0,1,2,3,4,5,6,7].map(i=>`<line x1="0" y1="-7" x2="0" y2="-14" transform="rotate(${i*45})"/>`).join('')}</g></svg>
+    <g class="ow-boom" transform="translate(128 24)">${[0,1,2,3,4,5,6,7].map(i=>`<line x1="0" y1="-7" x2="0" y2="-14" transform="rotate(${i*45})"/>`).join('')}</g></svg>
     <div class="v">${v}</div><div class="k">${n}</div><span class="kpi-ow"><b>💥 ${ow}</b> ${T('owShort')}</span></div>`;
 }
 function fmtDate(d,opt={day:'numeric',month:'long',year:'numeric'}){

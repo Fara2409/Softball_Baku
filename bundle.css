@@ -1090,9 +1090,13 @@ table.lb.lv-bx{min-width:0}
 .kpi-ow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 10px;border-radius:99px;background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;box-shadow:0 3px 10px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
 .kpi-ow b{font-weight:900}
 .ow-scene{position:absolute;right:4px;bottom:4px;width:150px;height:88px;overflow:visible}
-.ow-fence{fill:#c96a1b;opacity:.55}
+.ow-rail rect{fill:#3b4656;opacity:.75}
+.ow-w{fill:#EFE7CF;stroke:#d8cba6;stroke-width:.6}
+.ow-stain{fill:none;stroke:#c9bb93;stroke-width:1.1;stroke-linecap:round;opacity:.7}
+.ow-pil{fill:#F7F3E6;stroke:#d3c6a0;stroke-width:.6}
+.ow-cap{fill:#e6dcbc;stroke:#cdbf96;stroke-width:.5}
 .ow-trail{fill:none;stroke:#FFB703;stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;opacity:.85;animation:owTrail 3.2s ease-in-out infinite}
-.ow-ball{offset-path:path('M8 64 Q52 -14 104 30');offset-rotate:auto;animation:owFly 3.2s ease-in-out infinite}
+.ow-ball{offset-path:path('M8 64 Q60 -18 128 24');offset-rotate:auto;animation:owFly 3.2s ease-in-out infinite}
 .ow-ball circle{fill:#fff;stroke:#E8590C;stroke-width:1.2}.ow-ball path{fill:none;stroke:#e5484d;stroke-width:.9}
 .ow-boom line{stroke:#FFB703;stroke-width:2.4;stroke-linecap:round}
 .ow-boom{opacity:0;transform-box:fill-box;transform-origin:center;animation:owBoom 3.2s ease-out infinite}
