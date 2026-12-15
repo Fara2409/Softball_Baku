@@ -129,3 +129,12 @@
 .ach-tp.ow .ach-tp-t b::before{content:"💥 "}
 .ach-tp.ow .ach-tp-t i{color:#E8590C}
 @keyframes achOwPulse{50%{box-shadow:0 0 0 5px rgba(255,183,3,.18),0 4px 14px rgba(232,89,12,.25)}}
+/* шапка профиля не должна растягиваться из-за ряда достижений (15.12.2026, телефон) */
+.phead>*{min-width:0}
+.ach-top{max-width:100%;min-width:0}
+.ach-top-r{min-width:0;max-width:100%}
+@media (max-width:560px){
+  .ach-top-r{margin:0 -4px;padding:2px 4px 8px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .ach-tp{scroll-snap-align:start}
+}
+@media (max-width:700px){.phead{grid-template-columns:minmax(0,1fr)!important}.phead>div:not(.av):not(.bignum){justify-self:stretch;max-width:100%}}
