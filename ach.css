@@ -105,3 +105,27 @@
   .ash-g,.ash-shine,.ash-st.on,.ash.t4 .ash-in,.ach.new .ach-sh svg,.ach.new .ach-sh::before{animation:none!important}
   .ach.pend .ach-sh svg{opacity:1;transform:none}.ach.new .ach-new{transform:translateX(-50%) scale(1)}
 }
+/* главные достижения в шапке профиля (15.12.2026) */
+.ach-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ach-top-l{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);flex:none}
+.ach-top-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ach-tp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);
+  animation:achTpIn .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.09s + .15s);transition:transform .2s,box-shadow .2s}
+.ach-tp:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,25,45,.14)}
+.ach-tp .ach-sh{width:32px;height:38px;margin:0}
+.ach-tp-t{display:flex;flex-direction:column;line-height:1.15}
+.ach-tp-t b{font-size:12.5px;font-weight:800;white-space:nowrap}.ach-tp-t i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.ach-tp.t3{border-color:#f0c35a;background:linear-gradient(135deg,rgba(255,215,94,.22),var(--panel2) 70%)}
+.ach-tp.t4{border-color:#a98cff;background:linear-gradient(135deg,rgba(154,123,255,.22),rgba(142,234,214,.14) 50%,var(--panel2))}
+.ach-tp.t3 .ach-tp-t i{color:#b57905}.ach-tp.t4 .ach-tp-t i{color:#6b4fd8}
+.ach-more{font-size:12.5px;font-weight:800;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:99px;border:1px dashed var(--line)}
+.ach-more:hover{color:var(--amber);border-color:var(--amber)}
+@keyframes achTpIn{0%{opacity:0;transform:translateY(8px) scale(.9)}100%{opacity:1;transform:none}}
+@media (max-width:560px){.ach-top{gap:6px}.ach-top-l{width:100%}.ach-tp-t b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ach-tp{animation:none}}
+.ach-tp[data-f]{}
+@media (max-width:560px){.ach-top{justify-content:center}.ach-top-l{text-align:center}.ach-top-r{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ach-top-r::-webkit-scrollbar{display:none}.ach-tp{flex:none}}
+.ach-tp.ow{border-color:#FFB703;background:linear-gradient(135deg,rgba(255,183,3,.3),rgba(232,89,12,.14) 60%,var(--panel2));box-shadow:0 0 0 0 rgba(255,183,3,.6);animation:achTpIn .6s cubic-bezier(.2,1.5,.4,1) both,achOwPulse 2.4s 1s ease-in-out infinite}
+.ach-tp.ow .ach-tp-t b::before{content:"💥 "}
+.ach-tp.ow .ach-tp-t i{color:#E8590C}
+@keyframes achOwPulse{50%{box-shadow:0 0 0 5px rgba(255,183,3,.18),0 4px 14px rgba(232,89,12,.25)}}

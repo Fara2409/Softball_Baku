@@ -242,6 +242,14 @@ function rt(r,size=''){const c=rclass(r);return `<span class="rt ${size} ${c==='
 const avg3=x=>isFinite(x)?x.toFixed(3).replace(/^0/,''):'–';
 const AZ_M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
 const AZ_ABL=['yanvardan','fevraldan','martdan','apreldən','maydan','iyundan','iyuldan','avqustdan','sentyabrdan','oktyabrdan','noyabrdan','dekabrdan'];
+// HR с хоум-ранами за забор — особая карточка: мяч улетает за забор, вспышка, счётчик (15.12.2026)
+function owKpi(v,n,ow){
+  return `<div class="card kpi kpi-ow-card" title="${T('owHint')}"><svg class="ow-scene" viewBox="0 0 120 70" aria-hidden="true">
+    <path class="ow-trail" d="M8 64 Q52 -14 104 30" pathLength="1"/><g class="ow-fence">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${70+i*6}" y="44" width="3.2" height="22" rx="1.4"/>`).join('')}<rect x="68" y="50" width="52" height="2.6" rx="1"/><rect x="68" y="58" width="52" height="2.6" rx="1"/></g>
+    <g class="ow-ball"><circle r="5.2"/><path d="M-3 -3.6 Q-.6 0 -3 3.6 M3 -3.6 Q.6 0 3 3.6"/></g>
+    <g class="ow-boom" transform="translate(104 30)">${[0,1,2,3,4,5,6,7].map(i=>`<line x1="0" y1="-7" x2="0" y2="-14" transform="rotate(${i*45})"/>`).join('')}</g></svg>
+    <div class="v">${v}</div><div class="k">${n}</div><span class="kpi-ow"><b>💥 ${ow}</b> ${T('owShort')}</span></div>`;
+}
 function fmtDate(d,opt={day:'numeric',month:'long',year:'numeric'}){
   const dt=new Date(d+'T12:00:00');
   if(LANG==='az'){ const m=AZ_M[dt.getMonth()]; return `${dt.getDate()} ${opt.month==='short'?m.slice(0,3):m}${opt.year?' '+dt.getFullYear():''}`; }
@@ -438,10 +446,10 @@ function player(id){
   let h=periodTabs()+`<div class="card phead"><span class="bignum">${p.number}</span>${av(p,'xl')}
     <div><span class="eyebrow">#${p.number} · ${periodName()}</span><h1>${first(p)}<span>${last(p).toUpperCase()}</span></h1>
     <div class="posname">${POS_NAMES[LANG][p.pos[0]?.[0]]||''}${!has&&p.pos.length?` · <span class="muted">${T('mainPos')}</span>`:''}</div>
-    <div class="chips">${p.pos.map(posChip).join('')}</div>${isRookie(p)?`<div class="rk-line">${rkBadge(p,1)}<span>${T('rookieHint')(p.logAll.length,ROOKIE_GAMES).split(': ')[1]||''}</span><i style="--k:${p.logAll.length/ROOKIE_GAMES}"></i></div>`:''}</div>
+    <div class="chips">${p.pos.map(posChip).join('')}</div>${window.achTop?achTop(p):''}${isRookie(p)?`<div class="rk-line">${rkBadge(p,1)}<span>${T('rookieHint')(p.logAll.length,ROOKIE_GAMES).split(': ')[1]||''}</span><i style="--k:${p.logAll.length/ROOKIE_GAMES}"></i></div>`:''}</div>
     <div class="rbox">${rt(t.RAT==null?null:Math.round(t.RAT*100)/100,'xl')}<div class="lbl">${has?T('avgRating'):T('noRating')}</div>${has?rsplit(t):''}</div></div>
-    <div class="kpis">${[[T('G'),t.G],[T('W'),d(`${t.W}-${t.L}`)],['AVG',d(avg3(t.AVG))],['OBP',d(avg3(t.OBP))],['SLG',d(avg3(t.SLG))],['OPS',d(avg3(t.OPS))],['HR',d(t.HR)+(t.OW?`<span class="kpi-ow" title="${T('owHint')}">💥 ${t.OW} ${T('owShort')}</span>`:'')],['RBI',d(t.RBI)],[T('R'),d(t.R)],[T('PO'),d(t.PO)]]
-      .map(([n,v])=>`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`;
+    <div class="kpis">${[[T('G'),t.G],[T('W'),d(`${t.W}-${t.L}`)],['AVG',d(avg3(t.AVG))],['OBP',d(avg3(t.OBP))],['SLG',d(avg3(t.SLG))],['OPS',d(avg3(t.OPS))],['HR',d(t.HR),t.OW],['RBI',d(t.RBI)],[T('R'),d(t.R)],[T('PO'),d(t.PO)]]
+      .map(([n,v,ow])=>ow?owKpi(v,n,ow):`<div class="card kpi"><div class="v">${v}</div><div class="k">${n}</div></div>`).join('')}</div>`;
   const X=window.playerExtras||(()=>({top:'',bottom:''})), ex=X(p);
   h+=ex.top;
   if(!has){ app().innerHTML=h+`<div class="card empty">${T('noStats')}</div>`+ex.bottom; return; }
@@ -1507,15 +1515,15 @@ function rFillCanvas(x,v,X,Y,w,h){
 // Что уже видел посетитель — localStorage sb.ach.seen: {игрок: {достижение: уровень}}.
 'use strict';
 
-Object.assign(I18N.ru,{achT:'Достижения',achAll:'за всё время',achOf:(a,b)=>`${a} из ${b}`,achLv:['Закрыто','Бронза','Серебро','Золото','Платина'],
+Object.assign(I18N.ru,{achTopT:'Главные достижения',achT:'Достижения',achAll:'за всё время',achOf:(a,b)=>`${a} из ${b}`,achLv:['Закрыто','Бронза','Серебро','Золото','Платина'],
   achNew:'Новое достижение!',achNewTag:'НОВОЕ',achNext:(v,n,t)=>`${v} / ${n} до уровня «${t}»`,achMax:'Максимальный уровень',achGot:'получено',
   achOwners:n=>`получили: ${n}`,achNobody:'пока ни у кого',achTop:'Лидеры',achFeat:'за одну игру',achLevels:'Уровни',achLocked:'ещё не получено',
   achTimes:n=>`раз: ${n}`,achFd:(n,a,l)=>`${n} — достижение «${a}»${l?`, уровень «${l}»`:''}`,achGallery:'Все достижения',achGalHint:'нажмите на щит — подробности и лидеры'});
-Object.assign(I18N.az,{achT:'Nailiyyətlər',achAll:'bütün dövr',achOf:(a,b)=>`${b}-dən ${a}`,achLv:['Bağlı','Bürünc','Gümüş','Qızıl','Platin'],
+Object.assign(I18N.az,{achTopT:'Əsas nailiyyətlər',achT:'Nailiyyətlər',achAll:'bütün dövr',achOf:(a,b)=>`${b}-dən ${a}`,achLv:['Bağlı','Bürünc','Gümüş','Qızıl','Platin'],
   achNew:'Yeni nailiyyət!',achNewTag:'YENİ',achNext:(v,n,t)=>`${v} / ${n} — «${t}» səviyyəsinə qədər`,achMax:'Ən yüksək səviyyə',achGot:'alınıb',
   achOwners:n=>`alanlar: ${n}`,achNobody:'hələ heç kim',achTop:'Liderlər',achFeat:'bir oyunda',achLevels:'Səviyyələr',achLocked:'hələ alınmayıb',
   achTimes:n=>`dəfə: ${n}`,achFd:(n,a,l)=>`${n} — «${a}» nailiyyəti${l?`, «${l}» səviyyəsi`:''}`,achGallery:'Bütün nailiyyətlər',achGalHint:'qalxana basın — təfərrüatlar və liderlər'});
-Object.assign(I18N.en,{achT:'Achievements',achAll:'all time',achOf:(a,b)=>`${a} of ${b}`,achLv:['Locked','Bronze','Silver','Gold','Platinum'],
+Object.assign(I18N.en,{achTopT:'Top achievements',achT:'Achievements',achAll:'all time',achOf:(a,b)=>`${a} of ${b}`,achLv:['Locked','Bronze','Silver','Gold','Platinum'],
   achNew:'New achievement!',achNewTag:'NEW',achNext:(v,n,t)=>`${v} / ${n} to ${t}`,achMax:'Max level',achGot:'earned',
   achOwners:n=>`earned by ${n}`,achNobody:'nobody yet',achTop:'Leaders',achFeat:'in one game',achLevels:'Levels',achLocked:'not earned yet',
   achTimes:n=>`times: ${n}`,achFd:(n,a,l)=>`${n} — achievement “${a}”${l?`, ${l} level`:''}`,achGallery:'All achievements',achGalHint:'tap a shield for details and leaders'});
@@ -1742,6 +1750,18 @@ window.achFeed=function(){
   return out;
 };
 window.achBlock=achBlock; window.achGallery=achGallery;
+/* ---------- главные достижения — в шапке профиля (15.12.2026) ---------- */
+window.achTop=function(p){
+  if(!p||!(p.logAll||[]).length) return '';
+  const A=achOf(p), L=ACH_DEFS.map(d=>({d,x:A.st[d.id],t:achTier(d,A.st[d.id])})).filter(o=>o.t);
+  if(!L.length) return '';
+  const score=o=>o.t*10+(o.d.lv?0:3)+(o.d.id==='fence'?25:0)+(o.d.id==='cycle'?20:0); // «Через забор» и «Сайкл» — всегда первыми
+  const top=L.sort((a,b)=>score(b)-score(a)).slice(0,5);
+  setTimeout(()=>achTilt(document),0);
+  return `<div class="ach-top"><span class="ach-top-l">★ ${T('achTopT')}</span><div class="ach-top-r">${top.map((o,i)=>`<button type="button" class="ach-tp t${o.t}${o.d.id==='fence'?' ow':''}" style="--i:${i}" onclick="achOpen('${p.id}','${o.d.id}')" title="${esc(achL(o.d.t))}">
+    <span class="ach-sh">${achSvg(o.d.g,o.t,o.d.lv?o.x.level:0)}</span><span class="ach-tp-t"><b>${esc(achL(o.d.t))}</b><i>${o.d.lv?achLvName(o.x.level):(o.x.count>1?'×'+o.x.count:achLvName(o.t))}</i></span></button>`).join('')}
+    ${L.length>top.length?`<a class="ach-more" href="javascript:void 0" onclick="const g=document.querySelector('.ach-grid');g&&g.scrollIntoView({behavior:'smooth',block:'center'})">+${L.length-top.length}</a>`:''}</div></div>`;
+};
 ;
 /* ==== rules.js ==== */
 // Softball Baku — страница «Правила»: основы софтбола, позиции, термины статистики, как считается рейтинг.
