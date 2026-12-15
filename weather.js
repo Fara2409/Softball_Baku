@@ -98,7 +98,7 @@ function evalDay(ymd,startHM){
   const C=W.data.current||{}, nowRain=days===0&&bakuHour()<sh+hours&&((C.precipitation||0)>0||((C.weather_code||0)>=51&&(C.weather_code||0)<=99));
   const pRisk=near?30:40, pBad=near?60:80, rRisk=near?0.1:0.2, rBad=near?0.5:1;
   const bad=storm||rain>=rBad||(prob!=null&&prob>=pBad)||before>=6||gust>=75||(nowRain&&bakuHour()>=sh-2);
-  const risk=!bad&&(rain>=rRisk||(prob!=null&&prob>=pRisk)||before>=(near?1:2)||gust>=55||(tmin!=null&&tmin<3)||nowRain);
+  const risk=!bad&&(rain>=rRisk||(prob!=null&&prob>=pRisk)||before>=(near?1:2)||gust>=55||nowRain); // холод не в счёт: играем и в мороз (решение пользователя 15.12.2026)
   const why=[], note=[];
   if(nowRain){ why.push(T('wxNow')); note.push(T('wxNow')); }
   if(storm){ why.push(T('wxStorm')); note.push(T('wxStorm')); }
@@ -106,9 +106,9 @@ function evalDay(ymd,startHM){
   if(prob!=null&&prob>=pRisk) why.push(T('wxProb')(prob));
   if(before>=(near?1:2)){ why.push(T('wxWet')(before)); note.push(T('wxWet')(before)); }
   if(gust>=55) why.push(T('wxWind')(gust));
-  if(tmin!=null&&tmin<3){ why.push(T('wxCold')(tmin)); note.push(T('wxCold')(tmin)); }
+  if(tmin!=null&&tmin<3) note.push(T('wxCold')(tmin)); // только подсказка «холодно», на вердикт не влияет
   // при равной погоде предпочитаем воскресенье — обычный игровой день
-  const score=rain*3+(prob||0)/20+(storm?10:0)+Math.max(0,gust-40)/10+before*0.5+(tmin!=null&&tmin<3?2:0)+(wday(ymd)===0?0:0.3);
+  const score=rain*3+(prob||0)/20+(storm?10:0)+Math.max(0,gust-40)/10+before*0.5+(wday(ymd)===0?0:0.3);
   const di=(W.data.daily&&W.data.daily.time||[]).indexOf(ymd), D=W.data.daily||{};
   return {ymd,start,end:`${pad(Math.min(24,sh+hours))}:00`,rain,prob,gust,tmin,tmax,before,storm,code,why,note,score,
     v:bad?'bad':risk?'risk':'good',ev:!!ev,
