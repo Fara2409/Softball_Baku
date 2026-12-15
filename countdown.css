@@ -8,8 +8,8 @@
 .cd-sec h2{margin:4px 0 6px;font:normal 900 clamp(26px,3.6vw,40px)/1 'Roboto Condensed','Onest',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#fff}
 .cd-sec p{margin:0;font-size:14px;color:rgba(255,255,255,.78)}
 .cd-tiles{display:flex;align-items:flex-start;gap:8px}
-.cd-t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px}
-.cd-t b{display:block;min-width:74px;text-align:center;padding:12px 8px;border-radius:14px;font:normal 900 40px/1 'Roboto Condensed','Onest',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;
+.cd-t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px}
+.cd-t b{display:block;min-width:84px;text-align:center;padding:12px 8px;border-radius:14px;font:normal 900 40px/1 'Roboto Condensed','Onest',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 -18px 0 rgba(0,0,0,.08)}
 .cd-t:first-child b{background:linear-gradient(180deg,#FFC24B,#E8890C);border-color:transparent;color:#1b1203}
 .cd-t span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}

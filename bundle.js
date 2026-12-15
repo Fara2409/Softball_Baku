@@ -5339,14 +5339,14 @@ const _route=route; route=function(){
   const pad=n=>String(n).padStart(2,'0');
   let timer=0;
 
-  function parts(ms){ const s=Math.max(0,Math.floor(ms/1000)); return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]; }
+  function parts(ms){ const s=Math.max(0,Math.floor(ms/1000)); return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60]; } // без секунд (15.12.2026)
   function html(){
     const t=startTs(); if(!isFinite(t)) return '';
     const left=t-Date.now();
     if(left<=-3*86400e3) return '';
     const kick=`<span class="cd-kick">${T('cdKick')(S.season||'')}</span>`;
     if(left<=0) return `<section class="cd-sec cd-go">${kick}<h2>${T('cdGo')}</h2><p>${T('cdGoS')}</p><a class="cd-btn" href="#rating" onclick="const n=document.getElementById('cl-next');if(n){n.scrollIntoView({behavior:'smooth',block:'center'});return false}">${T('cdJoin')} →</a></section>`;
-    const p=parts(left), lab=['cdD','cdH','cdM','cdS'];
+    const p=parts(left), lab=['cdD','cdH','cdM'];
     return `<section class="cd-sec"><div class="cd-l">${kick}<h2>${T('cdTitle')}</h2><p>${T('cdFirst')(fmtDate(firstSunday(),{day:'numeric',month:'long'}))}</p></div>
       <div class="cd-tiles">${p.map((v,i)=>`<div class="cd-t"><b data-k="${i}">${i?pad(v):v}</b><span>${T(lab[i])}</span></div>`).join('<i class="cd-colon">:</i>')}</div></section>`;
   }
@@ -5364,7 +5364,7 @@ const _route=route; route=function(){
     if(!box){ box=document.createElement('div'); box.className='cd-box'; }
     const hb=a.querySelector('.gl-hero-box'); if(hb) hb.after(box); else a.prepend(box);
     if(force||!box.firstChild){ box.innerHTML=h; }
-    if(!timer&&startTs()>Date.now()) timer=setInterval(tick,1000);
+    if(!timer&&startTs()>Date.now()) timer=setInterval(tick,5000);
   }
   const _route=route; route=function(){ _route(); if(isHome()) draw(true); };
   setTimeout(()=>draw(true),0);
