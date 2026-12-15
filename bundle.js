@@ -5259,7 +5259,7 @@ const _route=route; route=function(){
     let k=Object.keys(by).filter(d=>by[d].st||by[d].hl).sort().pop();
     // последний эфир (из «Видеоэфира») новее — показываем его день, даже если ссылки ещё не вставлены
     const v=ctx()&&ctx().C.video, vd=v&&v.updated_at?new Date(v.updated_at).toLocaleDateString('en-CA',{timeZone:'Asia/Baku'}):null;
-    if(vd&&(!k||vd>k)){ by[vd]=by[vd]||{day:vd}; by[vd].pending=true; k=vd; }
+    if(vd&&new Date(vd+'T12:00').getDay()===0&&(!k||vd>k)){ /* только воскресенье — день игры */ by[vd]=by[vd]||{day:vd}; by[vd].pending=true; k=vd; }
     return k?by[k]:null;
   }
   function html(){
