@@ -3,9 +3,9 @@
    После старта 3 дня показывает «Сезон начался!», потом блок исчезает. */
 (function(){
   'use strict';
-  Object.assign(I18N.ru,{cdKick:s=>`Сезон ${s}`,cdTitle:'До старта сезона',cdD:'дней',cdH:'часов',cdM:'минут',cdS:'секунд',cdFirst:d=>`Первая игра сезона — ${d}`,cdGo:'Сезон начался! ⚾',cdGoS:'Все рейтинги — с нуля. Удачи всем!',cdJoin:'Записаться на игру'});
-  Object.assign(I18N.az,{cdKick:s=>`${s} mövsümü`,cdTitle:'Mövsümün başlanmasına',cdD:'gün',cdH:'saat',cdM:'dəqiqə',cdS:'saniyə',cdFirst:d=>`Mövsümün ilk oyunu — ${d}`,cdGo:'Mövsüm başladı! ⚾',cdGoS:'Bütün reytinqlər sıfırdan. Hamıya uğurlar!',cdJoin:'Oyuna yazıl'});
-  Object.assign(I18N.en,{cdKick:s=>`Season ${s}`,cdTitle:'Season starts in',cdD:'days',cdH:'hours',cdM:'minutes',cdS:'seconds',cdFirst:d=>`First game of the season — ${d}`,cdGo:'The season has started! ⚾',cdGoS:'All ratings start from zero. Good luck everyone!',cdJoin:'Sign up for a game'});
+  Object.assign(I18N.ru,{cdKick:s=>`Сезон ${s}`,cdTitle:'До старта сезона',cdD:'дней',cdH:'часов',cdM:'минут',cdS:'секунд',cdFirst:d=>`Первая игра сезона — ${d}`,cdNY:'Новый год — новый сезон! 🎄 1 января все рейтинги начнутся с нуля',cdGo:'Сезон начался! ⚾',cdGoS:'Все рейтинги — с нуля. Удачи всем!',cdJoin:'Записаться на игру'});
+  Object.assign(I18N.az,{cdKick:s=>`${s} mövsümü`,cdTitle:'Mövsümün başlanmasına',cdD:'gün',cdH:'saat',cdM:'dəqiqə',cdS:'saniyə',cdFirst:d=>`Mövsümün ilk oyunu — ${d}`,cdNY:'Yeni il — yeni mövsüm! 🎄 1 yanvarda bütün reytinqlər sıfırdan başlayacaq',cdGo:'Mövsüm başladı! ⚾',cdGoS:'Bütün reytinqlər sıfırdan. Hamıya uğurlar!',cdJoin:'Oyuna yazıl'});
+  Object.assign(I18N.en,{cdKick:s=>`Season ${s}`,cdTitle:'Season starts in',cdD:'days',cdH:'hours',cdM:'minutes',cdS:'seconds',cdFirst:d=>`First game of the season — ${d}`,cdNY:'New year — new season! 🎄 On January 1 all ratings start from zero',cdGo:'The season has started! ⚾',cdGoS:'All ratings start from zero. Good luck everyone!',cdJoin:'Sign up for a game'});
 
   const startTs=()=>S.start?Date.parse(S.start+'T00:00:00+04:00'):NaN;   // полночь по Баку
   function firstSunday(){ const d=new Date(S.start+'T12:00:00'); while(d.getDay()!==0) d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); }
@@ -21,7 +21,7 @@
     const kick=`<span class="cd-kick">${T('cdKick')(S.season||'')}</span>`;
     if(left<=0) return `<section class="cd-sec cd-go">${kick}<h2>${T('cdGo')}</h2><p>${T('cdGoS')}</p><a class="cd-btn" href="#rating" onclick="const n=document.getElementById('cl-next');if(n){n.scrollIntoView({behavior:'smooth',block:'center'});return false}">${T('cdJoin')} →</a></section>`;
     const p=parts(left), lab=['cdD','cdH','cdM'];
-    return `<section class="cd-sec"><div class="cd-l">${kick}<h2>${T('cdTitle')}</h2><p>${T('cdFirst')(fmtDate(firstSunday(),{day:'numeric',month:'long'}))}</p></div>
+    return `<section class="cd-sec cd-ny"><i class="cd-snow" aria-hidden="true">${'<b>❄</b>'.repeat(14)}</i><div class="cd-l">${kick}<h2>${T('cdTitle')}</h2><p>${T('cdNY')}</p></div>
       <div class="cd-tiles">${p.map((v,i)=>`<div class="cd-t"><b data-k="${i}">${i?pad(v):v}</b><span>${T(lab[i])}</span></div>`).join('<i class="cd-colon">:</i>')}</div></section>`;
   }
   function tick(){

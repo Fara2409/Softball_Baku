@@ -24,3 +24,14 @@
   .cd-colon{font-size:22px;padding-top:12px}.cd-t span{font-size:9.5px;letter-spacing:.06em}
 }
 @media (prefers-reduced-motion:reduce){.cd-t b.flip{animation:none}}
+/* новогодний вид: медленный снег (15.12.2026) */
+.cd-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-style:normal}
+.cd-snow b{position:absolute;top:-14px;color:rgba(255,255,255,.55);font-size:12px;animation:cdSnow 9s linear infinite}
+.cd-snow b:nth-child(1){left:4%;animation-delay:0s}.cd-snow b:nth-child(2){left:11%;animation-delay:-3s;font-size:9px}.cd-snow b:nth-child(3){left:19%;animation-delay:-6s}
+.cd-snow b:nth-child(4){left:27%;animation-delay:-1.5s;font-size:10px}.cd-snow b:nth-child(5){left:35%;animation-delay:-4.5s}.cd-snow b:nth-child(6){left:43%;animation-delay:-7.5s;font-size:9px}
+.cd-snow b:nth-child(7){left:51%;animation-delay:-2s}.cd-snow b:nth-child(8){left:59%;animation-delay:-5s;font-size:11px}.cd-snow b:nth-child(9){left:66%;animation-delay:-8s}
+.cd-snow b:nth-child(10){left:73%;animation-delay:-.8s;font-size:9px}.cd-snow b:nth-child(11){left:80%;animation-delay:-3.8s}.cd-snow b:nth-child(12){left:87%;animation-delay:-6.8s;font-size:10px}
+.cd-snow b:nth-child(13){left:93%;animation-delay:-2.6s}.cd-snow b:nth-child(14){left:97%;animation-delay:-5.6s;font-size:9px}
+@keyframes cdSnow{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,90px) rotate(180deg)}100%{transform:translate(-6px,200px) rotate(360deg);opacity:.2}}
+.cd-l,.cd-tiles{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.cd-snow{display:none}}
