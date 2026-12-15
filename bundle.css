@@ -2596,8 +2596,19 @@ html .np-c .np-clip,html:not(.theme-dark) .np-clip{background:none;clip-path:non
 .fn-wait b{font-size:14px}
 .foot-qr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px dashed var(--line);text-decoration:none;color:inherit;transition:border-color .2s}
 .foot-qr:hover{border-color:var(--amber)}
-.foot-qr svg{width:92px;height:92px;flex:none;border-radius:8px;box-shadow:0 2px 10px rgba(16,35,63,.12)}
-.foot-qr span{display:flex;flex-direction:column;gap:3px}.foot-qr b{font-size:14px}.foot-qr i{font-style:normal;font-size:12px;color:var(--muted)}
+.fq-code{all:unset;cursor:zoom-in;flex:none;line-height:0}
+.foot-qr .fq-code svg{width:92px;height:92px;border-radius:8px;box-shadow:0 2px 10px rgba(16,35,63,.12);transition:transform .2s}
+.fq-code:hover svg{transform:scale(1.05)}
+.fq-txt{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.foot-qr b{font-size:14px}.foot-qr i{font-style:normal;font-size:12px;color:var(--muted)}
 @media (min-width:821px) and (max-width:1100px){.foot-inner{grid-template-columns:1.4fr 1fr 1.2fr 230px}}
-@media (max-width:820px){.foot-side{grid-column:1/-1;grid-row:auto}.foot-side>*{min-width:0}.foot-qr svg{width:80px;height:80px}}
-@media (hover:none) and (pointer:coarse){.foot-qr{display:none}} /* на телефоне QR не нужен — сайт уже открыт */
+@media (max-width:820px){.foot-side{grid-column:1/-1;grid-row:auto}.foot-side>*{min-width:0}.foot-qr .fq-code svg{width:84px;height:84px}}
+
+.fq-ph{display:none}
+@media (hover:none) and (pointer:coarse){.fq-pc{display:none}.fq-ph{display:block}}
+.fq-share{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border-radius:10px;background:var(--amber);color:#fff;font-weight:800;font-size:13px}
+.fq-share:hover{filter:brightness(1.08)}
+.qr-big{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(8,16,30,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:qrIn .25s ease}
+.qr-big-in{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px;border-radius:22px;background:#fff;color:#0B1626;box-shadow:0 20px 60px rgba(0,0,0,.4);max-width:92vw}
+.qr-big-in b{font-size:18px}.qr-big-in svg{width:min(72vw,320px);height:min(72vw,320px)}
+.qr-big-in span{font-weight:800;letter-spacing:.06em;color:#5b6e8c}
+@keyframes qrIn{from{opacity:0;transform:scale(.96)}}
