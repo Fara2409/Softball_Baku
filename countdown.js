@@ -3,9 +3,9 @@
    После старта 3 дня показывает «Сезон начался!», потом блок исчезает. */
 (function(){
   'use strict';
-  Object.assign(I18N.ru,{cdKick:s=>`Сезон ${s}`,cdTitle:'До старта сезона',cdD:'дней',cdH:'часов',cdM:'минут',cdS:'секунд',cdFirst:d=>`Первая игра сезона — ${d}`,cdNY:'Новый год — новый сезон! 🎄 1 января все рейтинги начнутся с нуля',cdGo:'Сезон начался! ⚾',cdGoS:'Все рейтинги — с нуля. Удачи всем!',cdJoin:'Записаться на игру'});
-  Object.assign(I18N.az,{cdKick:s=>`${s} mövsümü`,cdTitle:'Mövsümün başlanmasına',cdD:'gün',cdH:'saat',cdM:'dəqiqə',cdS:'saniyə',cdFirst:d=>`Mövsümün ilk oyunu — ${d}`,cdNY:'Yeni il — yeni mövsüm! 🎄 1 yanvarda bütün reytinqlər sıfırdan başlayacaq',cdGo:'Mövsüm başladı! ⚾',cdGoS:'Bütün reytinqlər sıfırdan. Hamıya uğurlar!',cdJoin:'Oyuna yazıl'});
-  Object.assign(I18N.en,{cdKick:s=>`Season ${s}`,cdTitle:'Season starts in',cdD:'days',cdH:'hours',cdM:'minutes',cdS:'seconds',cdFirst:d=>`First game of the season — ${d}`,cdNY:'New year — new season! 🎄 On January 1 all ratings start from zero',cdGo:'The season has started! ⚾',cdGoS:'All ratings start from zero. Good luck everyone!',cdJoin:'Sign up for a game'});
+  Object.assign(I18N.ru,{cdKick:s=>`🎄 ${s} · новый сезон`,cdTitle:'До Нового года',cdD:'дней',cdH:'часов',cdM:'минут',cdS:'секунд',cdFirst:d=>`Первая игра сезона — ${d}`,cdNY:'Новый год — новый сезон! 🎄 1 января все рейтинги начнутся с нуля',cdGo:'С Новым годом! Сезон начался ⚾',cdGoS:'Все рейтинги — с нуля. Удачи всем!',cdJoin:'Записаться на игру'});
+  Object.assign(I18N.az,{cdKick:s=>`🎄 ${s} · yeni mövsüm`,cdTitle:'Yeni ilə qədər',cdD:'gün',cdH:'saat',cdM:'dəqiqə',cdS:'saniyə',cdFirst:d=>`Mövsümün ilk oyunu — ${d}`,cdNY:'Yeni il — yeni mövsüm! 🎄 1 yanvarda bütün reytinqlər sıfırdan başlayacaq',cdGo:'Yeni iliniz mübarək! Mövsüm başladı ⚾',cdGoS:'Bütün reytinqlər sıfırdan. Hamıya uğurlar!',cdJoin:'Oyuna yazıl'});
+  Object.assign(I18N.en,{cdKick:s=>`🎄 ${s} · new season`,cdTitle:'Until New Year',cdD:'days',cdH:'hours',cdM:'minutes',cdS:'seconds',cdFirst:d=>`First game of the season — ${d}`,cdNY:'New year — new season! 🎄 On January 1 all ratings start from zero',cdGo:'Happy New Year! The season has started ⚾',cdGoS:'All ratings start from zero. Good luck everyone!',cdJoin:'Sign up for a game'});
 
   const startTs=()=>S.start?Date.parse(S.start+'T00:00:00+04:00'):NaN;   // полночь по Баку
   function firstSunday(){ const d=new Date(S.start+'T12:00:00'); while(d.getDay()!==0) d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); }
