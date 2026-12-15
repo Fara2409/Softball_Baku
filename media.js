@@ -65,7 +65,7 @@
     let box=a.querySelector('.md-box'); const h=html();
     if(!h){ if(box) box.remove(); return; }
     if(!box){ box=document.createElement('div'); box.className='md-box'; }
-    const hb=a.querySelector('.gl-hero-box'), gs=a.querySelector('.gallery-sec');
+    const hb=a.querySelector('.cd-box')||a.querySelector('.gl-hero-box'), gs=a.querySelector('.gallery-sec'); // под отсчётом до сезона, если он есть
     if(hb) hb.after(box); else if(gs) gs.before(box); else a.prepend(box);
     if(box.dataset.h!==h){ box.innerHTML=h; box.dataset.h=h; }
   }
