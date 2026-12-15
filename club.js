@@ -721,7 +721,22 @@ function liveCard(){
     <span class="lv-t">${teamSpan(d,'A')}<b>${s.A??0}</b><em>:</em><b>${s.B??0}</b>${teamSpan(d,'B')}</span>
     ${live?`<span class="lv-inn">${d.top==null?T('cInnL'):d.top?'▲':'▼'} ${d.inning||1} ${d.outs==null?'':outsDots(d.outs)}</span>`:''}<span class="lv-go">${T('cWatchLive')} →</span></a>`;
 }
+// мини-карточка «Следующая игра» в футере (15.12.2026): дата, погода, сколько идут, кнопка «Буду»
+function drawFootNext(){
+  const el=$id('foot-next'); if(!el) return;
+  if(C.events==null){ el.innerHTML=''; return; }
+  const e=(C.events||[]).find(x=>x.status!=='cancelled');
+  if(!e){ el.innerHTML=`<div class="fn-card fn-wait"><span class="fn-k">${T('cNextOne')}</span><b>⏳ ${T('cAwait')}</b></div>`; return; }
+  const R=C.rsvps.filter(r=>r.event_id===e.id), sitePids=new Set(R.map(r=>(C.profiles[r.user_id]||{}).player_id).filter(Boolean));
+  const yes=R.filter(r=>r.status==='yes').length+(C.wa||[]).filter(w=>w.event_id===e.id&&!sitePids.has(w.player_id)&&S.players[w.player_id]).length;
+  const mine=C.user?(R.find(r=>r.user_id===C.user.id)||{}).status:null, can=canRsvp();
+  el.innerHTML=`<div class="fn-card"><span class="fn-k">⚾ ${T('cNextOne')}</span><b class="fn-when">${evWhen(e.starts_at)}</b>
+    <div class="fn-row">${window.WX?WX.chip(e.starts_at):''}<span class="fn-cnt"><b>${yes}</b> ${T('cComing')}</span></div>
+    ${can?(mine==='yes'?`<span class="fn-on">✓ ${T('cYes')}</span>`:`<button class="fn-btn" onclick="CL.rsvp(${+e.id},'yes')">✓ ${T('cYes')}</button>`)
+      :`<a class="fn-btn ghost" href="#rating" onclick="setTimeout(()=>{const n=document.getElementById('cl-next');n&&n.scrollIntoView({behavior:'smooth',block:'center'})},300)">${T('cNextOne')} →</a>`}</div>`;
+}
 function drawWidgets(){
+  drawFootNext();
   const top=$id('cl-next'); if(top){ const e=(C.events||[]).find(x=>x.status!=='cancelled')||(C.events||[])[0];
     // игры пока нет — так и пишем: ждём подтверждения
     top.innerHTML=e?evCard(e,true):C.events==null?'':`<div class="card ev compact ev-wait"><div class="ev-when"><span class="eyebrow">${T('cNextOne')}</span><b>⏳ ${T('cAwait')}</b></div>${isAdmin()?`<a class="btn sm" href="#admin">+ ${T('cAwaitAdm')}</a>`:''}</div>`; }
@@ -742,6 +757,7 @@ function afterRoute(){
   if(isHome){ A.insertAdjacentHTML('afterbegin',`<div id="cl-livecard">${liveCard()}</div><div id="cl-next"></div>`); }
   if(page==='games'){ A.insertAdjacentHTML('afterbegin',`<div id="cl-sched" class="cl-sched"></div>`); }
   if(isHome||page==='games'){ drawWidgets(); loadEvents().then(drawWidgets); }
+  else if(C.events==null) loadEvents().then(drawFootNext); else drawFootNext(); // «Следующая игра» в футере — на любой странице
   // кнопка «Назад» на страницах игрока и игры
   if(['player','game'].includes(page)) A.insertAdjacentHTML('afterbegin',`<button class="back-btn" onclick="CL.back('${page==='game'?'#games':'#rating'}')">← ${T('cBack')}</button>`);
   if(page==='game'&&id&&S.games.some(g=>g.id===id)) A.insertAdjacentHTML('beforeend',commentsBlock('game:'+id));
