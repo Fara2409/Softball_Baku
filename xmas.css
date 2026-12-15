@@ -1,0 +1,26 @@
+/* Новогоднее настроение (15.12.2026 — 7.01) — см. xmas.js */
+.xmas .top .brand-mark{position:relative}
+.xm-hat{position:absolute;width:24px;height:20px;left:-4px;top:-11px;transform:rotate(-14deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));pointer-events:none}
+@media (max-width:700px){.xm-hat{width:21px;height:18px;top:-10px}}
+
+/* гирлянда под шапкой */
+.xm-gar{position:absolute;left:0;right:0;bottom:-13px;height:16px;display:flex;justify-content:space-around;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse 30px 9px at 50% 0,transparent 8px,rgba(60,70,90,.55) 8.5px,rgba(60,70,90,.55) 9.6px,transparent 10px) 0 -2px/58px 18px repeat-x}
+.xm-gar i{position:relative;top:4px;width:7px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 2px var(--c);animation:xmBlink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.xm-gar i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#5d6b80}
+@keyframes xmBlink{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;box-shadow:none;filter:none}}
+.xmas .eq-strip{margin-top:4px}
+
+/* ёлочные шары на фото команды */
+.xm-bb{position:absolute;left:18px;top:0;z-index:3;pointer-events:none}
+.xm-bb span{position:absolute;top:0;transform-origin:50% 0;animation:xmSwing 3.4s ease-in-out infinite;animation-delay:var(--d)}
+.xm-bb i{display:block;width:1.5px;height:var(--len);margin-left:8px;background:rgba(255,255,255,.75)}
+.xm-bb b{display:block;width:18px;height:18px;margin-top:-1px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0 2.5px,transparent 3.5px),radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.xm-bb b::before{content:"";position:absolute;left:6px;top:-4px;width:6px;height:5px;border-radius:1.5px;background:linear-gradient(#e8d9a8,#b89a4e)}
+@keyframes xmSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* снег */
+.xm-snow{position:fixed;inset:0;z-index:30;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.xm-gar i,.xm-bb span{animation:none}}
+@media print{.xm-snow,.xm-gar,.xm-bb,.xm-hat{display:none}}

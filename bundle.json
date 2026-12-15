@@ -25,7 +25,8 @@
   "dark.css",
   "paper.css",
   "ach.css",
-  "polish.css"
+  "polish.css",
+  "xmas.css"
  ],
  "js": [
   "install.js",
@@ -53,6 +54,7 @@
   "countdown.js",
   "scoresheet.js",
   "dues.js",
-  "tips.js"
+  "tips.js",
+  "xmas.js"
  ]
 }
