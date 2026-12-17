@@ -2,6 +2,30 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Dodger Stadium transforms into winter wonderland for morning of fun, giving",
+   "link": "https://www.mlb.com/news/dodgers-host-holiday-party-for-los-angeles-students",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pi4xmoelzzj1jtxinljx",
+   "date": "2026-12-17T03:10:51Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The Man: Chase Utley's top 10 moments",
+   "link": "https://www.mlb.com/news/chase-utley-top-career-moments",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/sxhex3miknuhzu8qqgwp",
+   "date": "2026-12-17T02:32:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The youngest ranked pitching prospect in each farm system",
+   "link": "https://www.mlb.com/news/youngest-ranked-pitching-prospect-on-each-team-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/r4c5x3dxzfbovcd4jzj8",
+   "date": "2026-12-17T00:23:15Z"
+  },
+  {
+   "source": "MLB",
    "title": "Blue Jays' 9 international signings span 3 continents",
    "link": "https://www.mlb.com/news/blue-jays-2026-international-signings",
    "summary": "",
@@ -26,27 +50,19 @@
   },
   {
    "source": "MLB",
+   "title": "Onion shares 3 key reasons for decision to join White Sox booth",
+   "link": "https://www.mlb.com/news/connor-onion-on-joining-white-sox-broadcast",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/z2h6weifgfqnwa52egmq",
+   "date": "2026-12-16T19:51:48Z"
+  },
+  {
+   "source": "MLB",
    "title": "Pullovers, polyester and pennants: Boston's bold '70s look",
    "link": "https://www.mlb.com/news/red-sox-1970s-pullover-uniforms-history",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/z0whtjepo01jtxeropxt",
    "date": "2026-12-16T19:30:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Beltrán had uphill climb -- literally -- to make career-defining catch",
-   "link": "https://www.mlb.com/news/carlos-beltran-makes-over-the-shoulder-catch-on-tal-s-hill",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/rlctagj5pgg7s9njeh9f",
-   "date": "2026-12-16T18:31:55Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The José Bautista trade: How a minor deal created a major star",
-   "link": "https://www.mlb.com/news/impact-of-jose-bautista-trade-to-blue-jays",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/nwta36d9m7gcjo5qc8xb",
-   "date": "2026-12-16T17:21:23Z"
   },
   {
    "source": "CBS",
@@ -65,22 +81,6 @@
    "date": "2026-12-16T15:05:56Z"
   },
   {
-   "source": "MLB",
-   "title": "D.C. Council approves $410M in bonds for Nationals Park upgrades",
-   "link": "https://www.mlb.com/news/nationals-park-renovations-approved-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pakgmbuvmsfymnleqznl",
-   "date": "2026-12-16T02:54:53Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Familiar face returns as Mariners set '27 coaching staff",
-   "link": "https://www.mlb.com/news/mariners-2027-coaching-staff",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/qbovxxzqkjecbscxiik7",
-   "date": "2026-12-16T02:11:53Z"
-  },
-  {
    "source": "CBS",
    "title": "What rules would you institute as MLB commissioner? Full ABS, roster expansion and more changes we want to see",
    "link": "https://www.cbssports.com/mlb/news/playing-mlb-commissioner-new-rules-we-want-to-see/",
@@ -97,5 +97,5 @@
    "date": "2026-12-14T15:28:18Z"
   }
  ],
- "updated": "2026-12-17T00:06:31Z"
+ "updated": "2026-12-17T05:54:06Z"
 }
