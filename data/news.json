@@ -2,11 +2,11 @@
  "items": [
   {
    "source": "MLB",
-   "title": "MLB, MLBPA hold second meeting since lockout",
-   "link": "https://www.mlb.com/news/mlb-mlbpa-hold-second-meeting-since-lockout",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wpf4w3s0bm8lh0t6ylwe",
-   "date": "2026-12-17T18:39:26Z"
+   "title": "Each franchise's best homegrown Draft pick",
+   "link": "https://www.mlb.com/news/best-draft-pick-for-every-major-league-team-c182546864",
+   "summary": "A look at the most valuable drafted player for all 30 clubs",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/k7yez37alhxcdligxxto",
+   "date": "2026-12-17T21:15:00Z"
   },
   {
    "source": "CBS",
@@ -14,7 +14,7 @@
    "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
    "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
    "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
-   "date": "2026-12-17T18:19:25Z"
+   "date": "2026-12-17T20:14:35Z"
   },
   {
    "source": "CBS",
@@ -22,7 +22,15 @@
    "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-cba-negotiations-salary-cap-transactions-sports-betting/",
    "summary": "This was the second meeting of the lockout and likely final one of the year for the two sides",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/17/ba8b037e-9916-46fe-9401-5bcf7950ff17/mlb-getty.png",
-   "date": "2026-12-17T18:17:33Z"
+   "date": "2026-12-17T20:14:12Z"
+  },
+  {
+   "source": "MLB",
+   "title": "MLB, MLBPA hold second meeting since lockout",
+   "link": "https://www.mlb.com/news/mlb-mlbpa-hold-second-meeting-since-lockout",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/wpf4w3s0bm8lh0t6ylwe",
+   "date": "2026-12-17T18:39:26Z"
   },
   {
    "source": "CBS",
@@ -58,14 +66,6 @@
   },
   {
    "source": "MLB",
-   "title": "Each franchise's best homegrown Draft pick",
-   "link": "https://www.mlb.com/news/best-draft-pick-for-every-major-league-team-c182546864",
-   "summary": "A look at the most valuable drafted player for all 30 clubs",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/k7yez37alhxcdligxxto",
-   "date": "2026-12-17T13:43:00Z"
-  },
-  {
-   "source": "MLB",
    "title": "Dodger Stadium transforms into winter wonderland for morning of fun, giving",
    "link": "https://www.mlb.com/news/dodgers-host-holiday-party-for-los-angeles-students",
    "summary": "",
@@ -97,5 +97,5 @@
    "date": "2026-12-16T22:18:00Z"
   }
  ],
- "updated": "2026-12-17T19:01:23Z"
+ "updated": "2026-12-17T23:38:43Z"
 }
