@@ -276,7 +276,7 @@ async function load(){
   const get=u=>{ const p=window.PRE&&PRE[u]; if(p){ delete PRE[u]; return p.catch(()=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();})); } return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(u); return r.json();}); }; // PRE — ранняя загрузка из index.html
   const [idx,pl]=await Promise.all([get('data/index.json'),get('data/players.json')]);
   Object.assign(S,{clips:idx.clips_base||null,analytics:idx.analytics||{},links:idx.links||{},league:idx.league,season:idx.season,start:idx.season_start,demo:!!(idx.demo||pl.demo),scorer:idx.scorer!==false}); // scorer:false в index.json — счётчик временно отключён, кнопки на сайте скрыты
-  pl.players.forEach(p=>S.players[p.id]={...p,log:[]});
+  pl.players.forEach(p=>S.players[p.id]={...p,number:p.number??'—',log:[]}); // номера ещё нет — показываем «—»
   if(window.DEMO_MODE&&window.makeDemoGames){ S.demo=true; S.games=makeDemoGames(Object.values(S.players)); }
   else S.games=await Promise.all((idx.games||[]).map(id=>get(`data/games/${id}.json`)));
   S.games.sort((a,b)=>a.date.localeCompare(b.date));

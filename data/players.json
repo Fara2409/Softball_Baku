@@ -364,6 +364,19 @@
    ],
    "photo": null,
    "rookie": true
+  },
+  {
+   "id": "imamali-khalilov",
+   "first": "Imamali",
+   "last": "Khalilov",
+   "first_ru": "Имамали",
+   "last_ru": "Халилов",
+   "first_az": "İmaməli",
+   "last_az": "Xəlilov",
+   "number": null,
+   "positions": [],
+   "photo": null,
+   "rookie": true
   }
  ]
 }
