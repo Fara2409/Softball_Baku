@@ -17,7 +17,7 @@
 .ss-g th,.ss-g td,.ss-s th,.ss-s td{border:1px solid var(--line);padding:0;text-align:center}
 .ss-g th{padding:6px 4px;background:var(--panel2);font-weight:700;min-width:46px}
 .ss-g .ss-n,.ss-g .ss-x{position:sticky;background:var(--panel);z-index:1;text-align:left}
-.ss-g .ss-n{left:0;min-width:118px}.ss-g .ss-x{left:118px;min-width:130px}
+.ss-g .ss-n{left:0;min-width:170px}.ss-g .ss-x{left:170px;min-width:130px}
 .ss-g th.ss-n,.ss-g th.ss-x{background:var(--panel2);padding:6px 8px}
 .ss-g td.ss-n{display:flex;align-items:center}
 .ss-g input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;padding:8px;min-width:0}

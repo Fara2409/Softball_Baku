@@ -88,9 +88,10 @@
     return `<button class="ss-c ${cls}${c&&c.unsure?' uns':''}" onclick="SHEET.edit(${pi},${i})" title="${esc(c&&c.txt||'')}">${k?`<b>${esc(k)}</b>${c.run?'<i class="ss-run">●</i>':''}${c.rbi?`<i class="ss-rbi">${'|'.repeat(Math.min(4,c.rbi))}</i>`:''}`:''}</button>`;
   }
   function grid(){
-    let h=`<table class="ss-g"><thead><tr><th class="ss-n">${T('ssPlayer')}</th><th class="ss-x">${T('ssXl')}</th>${Array.from({length:D.innings},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>`;
-    D.players.forEach((p,pi)=>{ h+=`<tr><td class="ss-n"><input value="${esc(p.name)}" onchange="SHEET.pn(${pi},this.value)"><button class="ss-del" onclick="SHEET.delP(${pi})" aria-label="×">×</button></td>
-      <td class="ss-x"><input list="ss-names" value="${esc(p.xl||'')}" onchange="SHEET.px(${pi},this.value)"></td>${Array.from({length:D.innings},(_,i)=>`<td>${cellHTML(p,pi,i+1)}</td>`).join('')}</tr>`; });
+    // одна колонка: имя как в Excel (подсказки из вкладки Total), можно исправить; имя с бланка — во всплывающей подсказке (17.12.2026)
+    let h=`<table class="ss-g"><thead><tr><th class="ss-n">${T('ssXl')}</th>${Array.from({length:D.innings},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>`;
+    D.players.forEach((p,pi)=>{ h+=`<tr><td class="ss-n" title="${esc(T('ssPlayer')+': '+p.name)}"><input list="ss-names" value="${esc(p.xl||p.name)}" onchange="SHEET.px(${pi},this.value)"><button class="ss-del" onclick="SHEET.delP(${pi})" aria-label="×">×</button></td>
+      ${Array.from({length:D.innings},(_,i)=>`<td>${cellHTML(p,pi,i+1)}</td>`).join('')}</tr>`; });
     return h+'</tbody></table><datalist id="ss-names"></datalist>';
   }
   function summary(){
@@ -267,7 +268,7 @@
     const name=sheetName(D.date);
     try{
       const out=await build(b64ToBuf(b.b64),rows,name);
-      D.players.forEach(p=>{ if(p.xl) NAMES[p.name.trim().toLowerCase()]=p.xl.trim(); }); ls.set('sb.sheet.names',NAMES);
+      D.players.forEach(p=>{ if(p.xl&&p.name.trim()) NAMES[p.name.trim().toLowerCase()]=p.xl.trim(); }); ls.set('sb.sheet.names',NAMES);
       ls.set('sb.sheet.xlsx.prev',b); ls.set('sb.sheet.xlsx',{name:b.name,at:Date.now(),b64:bufToB64(out)}); totalNames.cache=null;
       const url=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
       const a=document.createElement('a'); a.href=url; a.download=b.name||'Stat.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -277,7 +278,7 @@
 
   window.SHEET={photo,edit,put,base,make,
     date:v=>{ D.date=v||lastSunday(); save(); },
-    pn:(i,v)=>{ D.players[i].name=v; save(); }, px:(i,v)=>{ D.players[i].xl=v; redraw(); },
+    pn:(i,v)=>{ D.players[i].name=v; save(); }, px:(i,v)=>{ const q=D.players[i]; q.xl=v; if(!q.name.trim()) q.name=v; redraw(); },
     addP:()=>{ D.players.push({name:'',xl:'',cells:{}}); redraw(); }, addI:()=>{ D.innings=Math.min(15,D.innings+1); redraw(); },
     delP:i=>{ if(confirm(T('ssDelP'))){ D.players.splice(i,1); redraw(); } },
     clear:()=>{ if(confirm(T('ssClearQ'))){ D={date:lastSunday(),innings:9,players:[]}; save(); page(); } },
