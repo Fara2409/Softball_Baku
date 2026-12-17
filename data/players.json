@@ -373,9 +373,11 @@
    "last_ru": "Халилов",
    "first_az": "İmaməli",
    "last_az": "Xəlilov",
-   "number": null,
-   "positions": [],
-   "photo": null,
+   "number": 55,
+   "positions": [
+    "RF"
+   ],
+   "photo": "players/imamali-khalilov.jpg?v=1",
    "rookie": true
   }
  ]
