@@ -379,6 +379,19 @@
    ],
    "photo": "players/imamali-khalilov.jpg?v=1",
    "rookie": true
+  },
+  {
+   "id": "dima",
+   "first": "Dima",
+   "last": "",
+   "first_ru": "Дима",
+   "last_ru": "",
+   "first_az": "Dima",
+   "last_az": "",
+   "number": null,
+   "positions": [],
+   "photo": null,
+   "rookie": true
   }
  ]
 }
