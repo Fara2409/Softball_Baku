@@ -2,6 +2,14 @@
  "items": [
   {
    "source": "MLB",
+   "title": "NFL legend Marv Levy has unique place in Cubs history with WS attendance feat",
+   "link": "https://www.mlb.com/news/marv-levy-cubs-fandom-world-series-attendance",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zniznitceefilm5onkwl",
+   "date": "2026-12-18T05:25:24Z"
+  },
+  {
+   "source": "MLB",
    "title": "Jocko Maxwell, the forgotten sports broadcasting great",
    "link": "https://www.mlb.com/news/jocko-maxwell-first-black-radio-sports-broadcaster",
    "summary": "",
@@ -87,15 +95,7 @@
    "summary": "Your CBS Sports MLB experts are back weekly to discuss, well, whatever they want",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/16/d7a14945-dd43-41ba-95a2-81ca3f7d41f2/padres-getty.png",
    "date": "2026-12-17T15:10:29Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Ranking the best MLB trade deadline moves of the century: Yoenis Cespedes, CC Sabathia and an August surprise",
-   "link": "https://www.cbssports.com/mlb/news/best-mlb-trade-deadline-moves-of-the-century/",
-   "summary": "We're focused on the buying teams who went all in during the season with their eye on a postseason run (and then some)",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/13/dbadf7e1-63bc-48a3-ab09-e322ddf14998/mlbtradedeadlinemovesofthecent-editorial.png",
-   "date": "2026-12-17T14:04:34Z"
   }
  ],
- "updated": "2026-12-18T05:25:38Z"
+ "updated": "2026-12-18T12:48:15Z"
 }
