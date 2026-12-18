@@ -2,11 +2,35 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Inbox: How valuable is Bucs top prospect Hernandez?",
+   "link": "https://www.mlb.com/news/pipeline-inbox-pirates-seth-hernandez-twins-breakouts-and-more",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gsz9qkcir6g0zu76syhu",
+   "date": "2026-12-18T19:19:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Looking back on the day Chris Davis crushed it from the mound",
+   "link": "https://www.mlb.com/news/chris-davis-pitches-in-relief-vs-red-sox",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/vsnobyov1b4usuvbxkzn",
+   "date": "2026-12-18T17:42:49Z"
+  },
+  {
+   "source": "MLB",
    "title": "Murphy discusses all things Springsteen on E Street Radio",
    "link": "https://www.mlb.com/news/brewers-manager-pat-murphy-on-e-street-radio",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pm6jjke50enia7ahglbd",
    "date": "2026-12-18T17:20:59Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Choo's wild, and victorious, flock of seagulls moment",
+   "link": "https://www.mlb.com/news/shin-soo-choo-2009-walk-off-single-seagulls",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/huq8wzst2mrxixcvvjry",
+   "date": "2026-12-18T17:15:52Z"
   },
   {
    "source": "MLB",
@@ -49,30 +73,6 @@
    "date": "2026-12-18T05:25:24Z"
   },
   {
-   "source": "MLB",
-   "title": "Jocko Maxwell, the forgotten sports broadcasting great",
-   "link": "https://www.mlb.com/news/jocko-maxwell-first-black-radio-sports-broadcaster",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/qztome3xgsmslkm1dezz",
-   "date": "2026-12-18T05:03:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "15 Ty Cobb facts baseball fans should know",
-   "link": "https://www.mlb.com/news/ty-cobb-amazing-facts-and-stats",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/muwjx1eyahqdnxi3fnnx",
-   "date": "2026-12-18T05:01:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Each team's rep(s) on the 2027 Hall of Fame ballot",
-   "link": "https://www.mlb.com/news/2027-hall-of-fame-candidates-for-each-team",
-   "summary": "At least one Hall candidate suited up for each of the 30 clubs",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/j3lo5ds79phwnzviihfp",
-   "date": "2026-12-18T05:00:00Z"
-  },
-  {
    "source": "CBS",
    "title": "MLB CBA negotiations timeline: Where everything stands as the lockout drags on",
    "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
@@ -97,5 +97,5 @@
    "date": "2026-12-17T15:29:46Z"
   }
  ],
- "updated": "2026-12-18T18:56:21Z"
+ "updated": "2026-12-18T23:42:55Z"
 }
