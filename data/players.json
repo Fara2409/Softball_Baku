@@ -405,6 +405,19 @@
    "positions": [],
    "photo": null,
    "rookie": true
+  },
+  {
+   "id": "ramil",
+   "first": "Ramil",
+   "last": "",
+   "first_ru": "Рамиль",
+   "last_ru": "",
+   "first_az": "Ramil",
+   "last_az": "",
+   "number": null,
+   "positions": [],
+   "photo": null,
+   "rookie": true
   }
  ]
 }
