@@ -1,8 +1,24 @@
 {
  "items": [
   {
+   "source": "CBS",
+   "title": "MLB CBA negotiations timeline: Where everything stands as the lockout drags on",
+   "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
+   "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
+   "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
+   "date": "2026-12-19T16:25:01Z"
+  },
+  {
+   "source": "CBS",
+   "title": "MLB says teams can no longer wear Pride Night uniforms, citing 'needless, counterproductive controversy'",
+   "link": "https://www.cbssports.com/mlb/news/mlb-prohibits-pride-night-uniforms-controversy/",
+   "summary": "Teams can continue hosting Pride Night events, but without uniform alterations",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/19/a3affd03-6d18-4ed7-99da-a98a97afbeec/sf-giants-pride-getty.png",
+   "date": "2026-12-19T15:35:49Z"
+  },
+  {
    "source": "MLB",
-   "title": "10 top moments from Al Kaline's career",
+   "title": "The moments that helped carry Kaline to the Hall of Fame",
    "link": "https://www.mlb.com/news/al-kaline-top-moments",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/e6spspnq0lpgko8o2ian",
@@ -74,28 +90,12 @@
   },
   {
    "source": "CBS",
-   "title": "MLB CBA negotiations timeline: Where everything stands as the lockout drags on",
-   "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
-   "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
-   "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
-   "date": "2026-12-17T20:14:35Z"
-  },
-  {
-   "source": "CBS",
    "title": "MLB, MLBPA meet again for CBA negotiations, but no movement on salary cap",
    "link": "https://www.cbssports.com/mlb/news/mlb-mlbpa-cba-negotiations-salary-cap-transactions-sports-betting/",
    "summary": "This was the second meeting of the lockout and likely final one of the year for the two sides",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/17/ba8b037e-9916-46fe-9401-5bcf7950ff17/mlb-getty.png",
    "date": "2026-12-17T20:14:12Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Paul Skenes walks back comments about free agency, says long-term Pirates extension is not 'off the table'",
-   "link": "https://www.cbssports.com/mlb/news/paul-skenes-free-agency-pirates-extension-off-the-table/",
-   "summary": "The 24-year-old Cy Young winner is currently scheduled to hit free agency after the 2029 season",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/17/4c5e622f-0224-413d-9842-ec516dfb57e5/skenes-getty-2.png",
-   "date": "2026-12-17T15:29:46Z"
   }
  ],
- "updated": "2026-12-19T12:11:02Z"
+ "updated": "2026-12-19T17:07:13Z"
 }
