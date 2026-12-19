@@ -2,6 +2,38 @@
  "items": [
   {
    "source": "MLB",
+   "title": "10 top moments from Al Kaline's career",
+   "link": "https://www.mlb.com/news/al-kaline-top-moments",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/e6spspnq0lpgko8o2ian",
+   "date": "2026-12-19T05:05:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The best baseball players born on Dec. 19",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-19",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/oecmmccif6yxbvx295u1",
+   "date": "2026-12-19T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Pujols, Yadi, Magglio, Encarnación, Baerga inducted into Latin Baseball HOF",
+   "link": "https://www.mlb.com/news/latin-baseball-hall-of-fame-inducts-five-new-members",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zmksbg4k6nqnbiyowrbn",
+   "date": "2026-12-19T04:34:29Z"
+  },
+  {
+   "source": "MLB",
+   "title": "MLB changing uniform policy for teams' local promotions",
+   "link": "https://www.mlb.com/news/mlb-uniforms-promotions",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xbdsmk8xvr35kpeipz5j",
+   "date": "2026-12-18T23:56:43Z"
+  },
+  {
+   "source": "MLB",
    "title": "Inbox: How valuable is Bucs top prospect Hernandez?",
    "link": "https://www.mlb.com/news/pipeline-inbox-pirates-seth-hernandez-twins-breakouts-and-more",
    "summary": "",
@@ -33,44 +65,12 @@
    "date": "2026-12-18T17:15:52Z"
   },
   {
-   "source": "MLB",
-   "title": "The night Pedro outdueled the Rocket in a Yankee Stadium classic",
-   "link": "https://www.mlb.com/news/pedro-martinez-roger-clemens-2000-pitching-duel",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/yo1fheuct96mm9mwbreo",
-   "date": "2026-12-18T15:05:06Z"
-  },
-  {
-   "source": "MLB",
-   "title": "These are the 9 weirdest stats, games and plays from the 2026 Minor League season",
-   "link": "https://www.mlb.com/news/crooked-numbers-weirdest-moments-from-2026-minor-league-season",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xhpv0vxjktssezpizg9g",
-   "date": "2026-12-18T15:02:25Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Broglio-for-Brock will always hold a special place in Cards lore",
-   "link": "https://www.mlb.com/news/lou-brock-for-ernie-broglio-historic-deal",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/mphxu4yhor7bhxnrta6q",
-   "date": "2026-12-18T14:16:02Z"
-  },
-  {
    "source": "CBS",
    "title": "Baseball Hall of Fame: Why this could be Chase Utley's best chance to secure his plaque in Cooperstown",
    "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-chase-utley-case/",
    "summary": "Utley has seen significant gains to 59.1% and this isn't a crowded ballot",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/13/5b604f98-0ef6-4e3d-b66a-74ad0ec448a9/utley-getty.png",
    "date": "2026-12-18T13:35:35Z"
-  },
-  {
-   "source": "MLB",
-   "title": "NFL legend Marv Levy has unique place in Cubs history with WS attendance feat",
-   "link": "https://www.mlb.com/news/marv-levy-cubs-fandom-world-series-attendance",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zniznitceefilm5onkwl",
-   "date": "2026-12-18T05:25:24Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-17T15:29:46Z"
   }
  ],
- "updated": "2026-12-18T23:42:55Z"
+ "updated": "2026-12-19T05:14:50Z"
 }
