@@ -2,6 +2,14 @@
  "items": [
   {
    "source": "MLB",
+   "title": "When the great Ted Williams managed Rangers in their inaugural season",
+   "link": "https://www.mlb.com/news/ted-williams-washington-senators-texas-rangers-manager",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/evksifyhweormsqmjdrb",
+   "date": "2026-12-19T22:22:32Z"
+  },
+  {
+   "source": "MLB",
    "title": "Every holiday season, the Racing Presidents don their ballet shoes",
    "link": "https://www.mlb.com/news/nationals-racing-presidents-dance-in-the-nutcracker",
    "summary": "",
@@ -81,14 +89,6 @@
    "date": "2026-12-18T23:56:43Z"
   },
   {
-   "source": "MLB",
-   "title": "Inbox: How valuable is Bucs top prospect Hernandez?",
-   "link": "https://www.mlb.com/news/pipeline-inbox-pirates-seth-hernandez-twins-breakouts-and-more",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gsz9qkcir6g0zu76syhu",
-   "date": "2026-12-18T19:19:00Z"
-  },
-  {
    "source": "CBS",
    "title": "Baseball Hall of Fame: Why this could be Chase Utley's best chance to secure his plaque in Cooperstown",
    "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-chase-utley-case/",
@@ -97,5 +97,5 @@
    "date": "2026-12-18T13:35:35Z"
   }
  ],
- "updated": "2026-12-19T21:20:16Z"
+ "updated": "2026-12-20T00:58:56Z"
 }
