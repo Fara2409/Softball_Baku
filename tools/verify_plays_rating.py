@@ -33,7 +33,7 @@ def plays_parts(g,pid):
         if x.get('pk')==pid: s+=W['PK']
         if x.get('pbb')==pid: s+=W['PBB']
     return s
-for gid in ['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026-12-13']:
+for gid in ['2026-11-01','2026-11-15','2026-11-22','2026-11-29','2026-12-13','2026-12-20']:
     g=json.load(open(f'data/games/{gid}.json'))
     bad=[(b['player'],round(boxparts(b),2),round(plays_parts(g,b['player']),2)) for b in g['box'] if abs(boxparts(b)-plays_parts(g,b['player']))>0.001]
     print(gid,'mismatch',bad)

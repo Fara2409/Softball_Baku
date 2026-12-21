@@ -11,6 +11,8 @@ GAMES={
  '2026-11-29':dict(ev='/home/claude/g2911/events.json',off=12.8,hold=(78.4,9.25),ver=2,src=ROOT+r'\Game 29.11.2026\Gilavar Baku vs Bina Warriors - Condensed Game 29.11.2026.mp4'),
   # 13.12: интро 12.8 с + пауза 9.25 с на смене в низ 1-го (33.4 с монтажа); первая игра с прямой трансляцией
  '2026-12-13':dict(ev='/home/claude/g1312/events.json',off=12.8,hold=(33.4,9.25),src=ROOT+r'\Game 13.12.2026\Gilavar Baku vs Bina Warriors - Condensed Game 13.12.2026.mp4'),
+  # 20.12: тайминги из CapCut; эп. 35 (фол-свеча) слит с эп. 36 → 86 розыгрышей
+ '2026-12-20':dict(ev='/home/claude/g2012/events_site.json',off=12.8,hold=(78.067,9.25),src=ROOT+r'\Game 20.12.2026\Gilavar Baku vs Bina Warriors - Condensed Game 20.12.2026.mp4'),
 }
 GAMES={k:v for k,v in GAMES.items() if k in (__import__('sys').argv[1:] or GAMES)}
 os.makedirs('/mnt/user-data/outputs/clips',exist_ok=True)
