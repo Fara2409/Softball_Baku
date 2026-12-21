@@ -2,19 +2,51 @@
  "items": [
   {
    "source": "MLB",
-   "title": "The best baseball players born on Dec. 20",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-20",
+   "title": "Former players open up about mental health in MLB Network special",
+   "link": "https://www.mlb.com/news/mlb-network-in-the-open-mental-health-special",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/jb4bgi7uifex3sguvk9l",
-   "date": "2026-12-20T05:05:00Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ygtbvczli7zqo3pmq1ec",
+   "date": "2026-12-21T02:49:20Z"
   },
   {
    "source": "MLB",
-   "title": "The best moments of Hall candidate Wright's career",
-   "link": "https://www.mlb.com/news/david-wright-top-moments",
+   "title": "Ranking the top playoff heroes on the 2027 Hall of Fame ballot",
+   "link": "https://www.mlb.com/news/top-playoff-performers-on-2027-mlb-hall-of-fame-ballot",
    "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/c3z3m3gjiguxixr2rtk2",
-   "date": "2026-12-20T04:17:00Z"
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/druka4dx9qi4woyoanex",
+   "date": "2026-12-21T02:46:25Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The best second baseman in every team's history",
+   "link": "https://www.mlb.com/news/best-all-time-second-baseman-for-every-mlb-team",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/lodt1gg5ngnvfaumxmey",
+   "date": "2026-12-21T02:45:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "250 for 250: Top 10 rivalries",
+   "link": "https://www.mlb.com/news/top-rivalries-in-baseball-history",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hjyxgirc98ctw3yyx8fe",
+   "date": "2026-12-21T02:45:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Walter Johnson's greatest game brought Washington its first title",
+   "link": "https://www.mlb.com/news/walter-johnson-on-the-best-game-of-his-career",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/bnwquyuvzug5vwzjgdkp",
+   "date": "2026-12-21T02:42:35Z"
+  },
+  {
+   "source": "MLB",
+   "title": "2026 by the numbers: The Year in Prospects",
+   "link": "https://www.mlb.com/news/mlb-pipeline-2026-by-the-numbers",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/m2hluggtpqzzvilzwruh",
+   "date": "2026-12-20T23:55:00Z"
   },
   {
    "source": "MLB",
@@ -31,38 +63,6 @@
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/omkdiafzsjcygek2m7rx",
    "date": "2026-12-20T04:15:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Why Bobby Abreu has Hall of Fame credentials",
-   "link": "https://www.mlb.com/news/bobby-abreu-hall-of-fame-case",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hmtv3eyozb6uar3skmgz",
-   "date": "2026-12-20T04:12:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "This trade for a Double-A righty changed the Braves' organization forever",
-   "link": "https://www.mlb.com/news/john-smoltz-trade-to-braves-from-tigers",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/p0lt6cyruqvnc7wcnj2n",
-   "date": "2026-12-20T03:56:41Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best Minor League promos of 2026 -- one from every organization",
-   "link": "https://www.mlb.com/news/best-minor-league-promos-from-every-farm-system-in-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ivw9fs9uhbaaxxqykwnz",
-   "date": "2026-12-20T00:45:17Z"
-  },
-  {
-   "source": "MLB",
-   "title": "When the great Ted Williams managed Rangers in their inaugural season",
-   "link": "https://www.mlb.com/news/ted-williams-washington-senators-texas-rangers-manager",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/evksifyhweormsqmjdrb",
-   "date": "2026-12-19T22:22:32Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-18T13:35:35Z"
   }
  ],
- "updated": "2026-12-20T08:12:27Z"
+ "updated": "2026-12-21T05:42:29Z"
 }
