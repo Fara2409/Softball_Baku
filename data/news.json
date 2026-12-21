@@ -1,6 +1,46 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Retired players talk post-playing transition during mental health panel",
+   "link": "https://www.mlb.com/news/j-p-arencibia-kevin-pillar-travis-snider-mental-health-panel",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ehtbqay3lceykflhsa27",
+   "date": "2026-12-21T22:14:28Z"
+  },
+  {
+   "source": "MLB",
+   "title": "These 7 farm systems improved the most in 2026",
+   "link": "https://www.mlb.com/news/mlb-most-improved-farm-systems-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gqsqqeutbb8tzn9jnkuu",
+   "date": "2026-12-21T20:24:00Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Why Shohei Ohtani isn't chasing a Cy Young anymore: 'Not the top priority'",
+   "link": "https://www.cbssports.com/mlb/news/shohei-ohtani-cy-young-priority-dodgers/",
+   "summary": "Ohtani is prioritizing his overall 'balance' and health, rather than hunting for awards, after an injury-riddled 2026 season",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/21/703b6ed7-62b3-4aee-a726-030ba4b10f58/ohtani-imagn.png",
+   "date": "2026-12-21T19:00:39Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The best second baseman in every team's history",
+   "link": "https://www.mlb.com/news/best-all-time-second-baseman-for-every-mlb-team",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/lodt1gg5ngnvfaumxmey",
+   "date": "2026-12-21T15:51:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "How an alternate reality Ebbets Field came to life in 'Avengers: Doomsday' with help from MLB",
+   "link": "https://www.mlb.com/news/mlb-and-marvel-bring-ebbets-field-to-life-in-avengers-doomsday",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/toqrm0g0nfhuenr8emm9",
+   "date": "2026-12-21T14:57:16Z"
+  },
+  {
    "source": "CBS",
    "title": "Baseball Hall of Fame: The holdover starting pitchers, from Félix Hernández to Mark Buehrle",
    "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-starting-pitchers-felix-hernandez-mark-buehrle-cole-hamels-andy-pettitte/",
@@ -34,43 +74,11 @@
   },
   {
    "source": "MLB",
-   "title": "The best second baseman in every team's history",
-   "link": "https://www.mlb.com/news/best-all-time-second-baseman-for-every-mlb-team",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/lodt1gg5ngnvfaumxmey",
-   "date": "2026-12-21T02:45:00Z"
-  },
-  {
-   "source": "MLB",
    "title": "250 for 250: Top 10 rivalries",
    "link": "https://www.mlb.com/news/top-rivalries-in-baseball-history",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hjyxgirc98ctw3yyx8fe",
    "date": "2026-12-21T02:45:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Walter Johnson's greatest game brought Washington its first title",
-   "link": "https://www.mlb.com/news/walter-johnson-on-the-best-game-of-his-career",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/bnwquyuvzug5vwzjgdkp",
-   "date": "2026-12-21T02:42:35Z"
-  },
-  {
-   "source": "MLB",
-   "title": "2026 by the numbers: The Year in Prospects",
-   "link": "https://www.mlb.com/news/mlb-pipeline-2026-by-the-numbers",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/m2hluggtpqzzvilzwruh",
-   "date": "2026-12-20T23:55:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "This is the story of Wrigley Field ... in California?",
-   "link": "https://www.mlb.com/news/history-of-wrigley-field-in-los-angeles",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/djdikry3zhqqtjomgoyh",
-   "date": "2026-12-20T04:16:00Z"
   },
   {
    "source": "CBS",
@@ -87,15 +95,7 @@
    "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
    "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
    "date": "2026-12-19T16:25:01Z"
-  },
-  {
-   "source": "CBS",
-   "title": "MLB says teams can no longer wear Pride Night uniforms, citing 'needless, counterproductive controversy'",
-   "link": "https://www.cbssports.com/mlb/news/mlb-prohibits-pride-night-uniforms-controversy/",
-   "summary": "Teams can continue hosting Pride Night events, but without uniform alterations",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/19/a3affd03-6d18-4ed7-99da-a98a97afbeec/sf-giants-pride-getty.png",
-   "date": "2026-12-19T15:35:49Z"
   }
  ],
- "updated": "2026-12-21T15:26:07Z"
+ "updated": "2026-12-21T23:02:03Z"
 }
