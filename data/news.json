@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "source": "CBS",
+   "title": "Baseball Hall of Fame: The holdover starting pitchers, from Félix Hernández to Mark Buehrle",
+   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-starting-pitchers-felix-hernandez-mark-buehrle-cole-hamels-andy-pettitte/",
+   "summary": "Let's break down four cases that say more about the state of modern pitching than anything else",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/16/22ba1414-a653-4a53-bbee-0cd68f2c5b5a/felix-getty.png",
+   "date": "2026-12-21T14:00:38Z"
+  },
+  {
+   "source": "MLB",
+   "title": "The best baseball players born on Dec. 21",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-21",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/ycdwvw8lnd4izwnyswa0",
+   "date": "2026-12-21T05:00:00Z"
+  },
+  {
    "source": "MLB",
    "title": "Former players open up about mental health in MLB Network special",
    "link": "https://www.mlb.com/news/mlb-network-in-the-open-mental-health-special",
@@ -57,14 +73,6 @@
    "date": "2026-12-20T04:16:00Z"
   },
   {
-   "source": "MLB",
-   "title": "The Top 10 records that define baseball",
-   "link": "https://www.mlb.com/news/top-records-that-define-baseball",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/omkdiafzsjcygek2m7rx",
-   "date": "2026-12-20T04:15:00Z"
-  },
-  {
    "source": "CBS",
    "title": "Japanese pitching sensation Shoki Oda signs with NPB's Yomiuri Giants despite strong interest from MLB teams",
    "link": "https://www.cbssports.com/mlb/news/shoki-oda-mlb-japanese-pitching-phenom-npb-yomiuri-giants/",
@@ -87,15 +95,7 @@
    "summary": "Teams can continue hosting Pride Night events, but without uniform alterations",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/19/a3affd03-6d18-4ed7-99da-a98a97afbeec/sf-giants-pride-getty.png",
    "date": "2026-12-19T15:35:49Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Baseball Hall of Fame: Why this could be Chase Utley's best chance to secure his plaque in Cooperstown",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-chase-utley-case/",
-   "summary": "Utley has seen significant gains to 59.1% and this isn't a crowded ballot",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/13/5b604f98-0ef6-4e3d-b66a-74ad0ec448a9/utley-getty.png",
-   "date": "2026-12-18T13:35:35Z"
   }
  ],
- "updated": "2026-12-21T05:42:29Z"
+ "updated": "2026-12-21T15:26:07Z"
 }
