@@ -13,8 +13,8 @@ TEAM={**{p:'A' for p in A_ord},**{p:'B' for p in B_ord}}
 PIT={'A':AN,'B':IS}
 PIT_FROM={}
 OF={'LF','CF','RF','LCF','RCF','SF'}
-def p(b,r,d=None,bt=None,f=(),fpo=None,po=(),a=(),e=(),eb=None,sc=(),rbi=0,o=None,dp=0,note=None,hl=None,bre=None,ofb=None,fpo2=None):
-    return dict(b=b,r=r,d=d,bt=bt,f=list(f),fpo=fpo,po=list(po),a=list(a),e=list(e),eb=eb,sc=list(sc),rbi=rbi,o=o,dp=dp,note=note,hl=hl,bre=bre,ofb=ofb,fpo2=fpo2)
+def p(b,r,d=None,bt=None,epos=None,f=(),fpo=None,po=(),a=(),e=(),eb=None,sc=(),rbi=0,o=None,dp=0,note=None,hl=None,bre=None,ofb=None,fpo2=None):
+    return dict(b=b,r=r,d=d,bt=bt,epos=epos,f=list(f),fpo=fpo,po=list(po),a=list(a),e=list(e),eb=eb,sc=list(sc),rbi=rbi,o=o,dp=dp,note=note,hl=hl,bre=bre,ofb=ofb,fpo2=fpo2)
 H=[
  ('A',[
   p(DA,'BB'),
@@ -109,9 +109,9 @@ H=[
  ]),
  ('A',[
   p(DA,'ROE','3B','g',e=[RZ],note='ошибка Рамиза Исмайлова на броске — Данил на 2-й'),
-  p(IG,'ROE','SS','g',e=[RA],note='Расул Алиев бросил на 3-ю на Данила неточно — аута нет, Ильгар на 1-й'),
+  p(IG,'ROE','SS','g',epos={RA:'SS'},e=[RA],note='Расул Алиев бросил на 3-ю на Данила неточно — аута нет, Ильгар на 1-й'),
   p(AL,'BB'),
-  p(AN,'1B','SS','g',sc=[DA,IG],rbi=1,e=[RA],note='ошибка Расула Алиева в ловле на 2-й — второй ран без RBI'),
+  p(AN,'1B','SS','g',epos={RA:'SS'},sc=[DA,IG],rbi=1,e=[RA],note='ошибка Расула Алиева в ловле на 2-й — второй ран без RBI'),
   p(MO,'FC','3B','g',f=[RZ,RA],po=[RA],a=[RZ],note='форс-аут Алиму на 3-й'),
   p(PA,'1B','3B','g',sc=[AN],e=[SB,RZ],note='Фархад точно бросил домой, Сабир не поймал — ран без RBI; Молчанов на 3-й по ошибке Рамиза Исмайлова на броске'),
   p(MU,'FO','1B','f',fpo=RD),
@@ -161,6 +161,8 @@ for t,plays in H:
                 if POS[q]=='C' and q!=x['fpo']: box[q]['HPO']+=1
         eb=x['eb'] or [1]*len(x['e'])
         for q,v in zip(x['e'],eb):
+            if x['epos'] and q in x['epos']:
+                ea=box[q].setdefault('EALT',{}); pz=x['epos'][q]; ea[pz]=ea.get(pz,0)+(1.5 if v>=3 else 1.25 if v==2 else 1)
             box[q]['E']+=1
             if v==2: box[q]['E2']+=1
             if v>=3: box[q]['E3']+=1
@@ -184,6 +186,7 @@ for t,plays in H:
         fl=list(dict.fromkeys(([x['fpo']] if x['fpo'] else [])+x['f']))
         if fl: y['f']=fl
         if x['e']: y['e']=x['e']
+        if x['epos']: y['epos']=x['epos']
         if x['eb'] and any(v>1 for v in x['eb']): y['eb']=x['eb']
         if x['sc']: y['sc']=x['sc']
         if x['dp']: y['dp']=1

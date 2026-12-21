@@ -31,7 +31,7 @@
       const npo=(x.po||[]).filter(q=>q===pid).length-(x.fpo===pid?(x.fpo2?2:1):0); for(let k=0;k<npo;k++) L.push(b.AV>=2&&pos==='C'&&new Set(x.f||[]).size>1?[T('rbHPO'),W.HPO]:[T('rbPO'),W.RPO]);
       { const ch=[...new Set(x.f||[])]; // цепочка из 3+: первый помог (HA), средние получили и бросили (RA)
         for(const q of x.a||[]) if(q===pid){ const i=ch.indexOf(pid), nw=b.AV>=2; L.push(nw&&ch.length>=3&&i===0?[T('rbHA'),W.HA]:nw&&ch.length>=3&&i>0?[T('rbRA'),W.RA]:[T('rbA'),of?W.OFA:W.A]); } }
-      (x.e||[]).forEach((q,k)=>{ if(q!==pid) return; const eb=x.eb?x.eb[k]:1, u=errUnit(b.pos); L.push(eb>=3?[T('rbE3'),-u*1.5]:eb===2?[T('rbE2'),-u*1.25]:[T('rbE'),-u]); });
+      (x.e||[]).forEach((q,k)=>{ if(q!==pid) return; const eb=x.eb?x.eb[k]:1, u=errUnit((x.epos&&x.epos[pid])||b.pos); /* x.epos — позиция, на которой сделана ошибка (21.12.2026) */ L.push(eb>=3?[T('rbE3'),-u*1.5]:eb===2?[T('rbE2'),-u*1.25]:[T('rbE'),-u]); });
       if(W.PFO&&x.r==='FO'&&pos==='P'&&(b.PFO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPFO'),W.PFO]); // флай-аут после подачи
       if(W.PGO&&x.r==='GO'&&pos==='P'&&(b.PGO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPGO'),W.PGO]); // граунд-аут после подачи
       { const tk=g.tempo&&g.tempo[x.i+x.h]; if(tk&&tk.last===x.n&&tk.pit===pid&&tk.pts) L.push([T('rbTempo')(tk.n)+(tk.ue?T('rbTempoE')(tk.ue):''),tk.pts]); } // темп иннинга — в конце полуиннинга

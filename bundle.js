@@ -222,13 +222,15 @@ function calibrateErr(games,start){
   EPOS._k=Math.round(EK*100)/100; return EPOS;
 }
 const errUnit=pos=>EPOS[posGrp(pos)]??-W.E; // цена ошибки на 1 базу (положительное число)
+/* b.EALT {позиция: единицы ошибок} — ошибки, сделанные не на основной позиции (play.epos), считаются по цене той позиции (21.12.2026) */
+function errCost(b){ const u=((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0); let a=0,c=0; for(const [p,v] of Object.entries(b.EALT||{})){a+=v;c+=errUnit(p)*v;} return errUnit(b.pos)*(u-a)+c; }
 // Вклад в нападение и защиту (очки сверх BASE), без округления
 function ratingParts(b){
   const roe=b.ROE||0, fc=b.FC||0, outs=Math.max(0,b.AB-b.H-b.K-roe-fc);  /* FC (выбор полевого): −0.1 (с 03.12.2026; было +0.1, затем +0.05) — бегун выбит, отбивающий на базе: хуже хита, мягче аута (−0.25); SAC (жертвенный) +0.05 + RBI, не аут (29.11.2026); в AVG/OBP — AB без хита, как в MLB */
   const off=W['1B']*b['1B']+W['2B']*b['2B']+W['3B']*b['3B']+W.HR*b.HR+W.BB*b.BB+W.ROE*roe+W.FC*fc+W.SAC*(b.SAC||0)+W.R*b.R+W.RBI*b.RBI+W.OUT*outs+W.K*b.K+W.BRE*(b.BRE||0);
   const fpo=b.FPO||0,kpo=b.KPO||0,rpo=Math.max(0,(b.PO||0)-fpo-kpo); // в старых протоколах без FPO/KPO все PO считаются принятыми бросками
   const of=OF_POS.has(String(b.pos||'').split(/[\/,\s]/)[0]); // аутфилд: реже получает мяч → ловля и передача дороже + бонус за позицию (16.11.2026)
-  const def=(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)+((of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0))+(of?W.OFPOS:0)+(String(b.pos||'').split(/[\/,\s]/)[0]==='C'?W.CPOS:0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)); // ошибка — по цене своей позиции (26.11.2026)
+  const def=(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)+((of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0))+(of?W.OFPOS:0)+(String(b.pos||'').split(/[\/,\s]/)[0]==='C'?W.CPOS:0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)-errCost(b); // ошибка — по цене своей позиции (26.11.2026); EALT — ошибки на другой позиции (21.12.2026)
   return {off,def};
 }
 function rating(b,won){
@@ -4733,7 +4735,7 @@ const _route=route; route=function(){
       const npo=(x.po||[]).filter(q=>q===pid).length-(x.fpo===pid?(x.fpo2?2:1):0); for(let k=0;k<npo;k++) L.push(b.AV>=2&&pos==='C'&&new Set(x.f||[]).size>1?[T('rbHPO'),W.HPO]:[T('rbPO'),W.RPO]);
       { const ch=[...new Set(x.f||[])]; // цепочка из 3+: первый помог (HA), средние получили и бросили (RA)
         for(const q of x.a||[]) if(q===pid){ const i=ch.indexOf(pid), nw=b.AV>=2; L.push(nw&&ch.length>=3&&i===0?[T('rbHA'),W.HA]:nw&&ch.length>=3&&i>0?[T('rbRA'),W.RA]:[T('rbA'),of?W.OFA:W.A]); } }
-      (x.e||[]).forEach((q,k)=>{ if(q!==pid) return; const eb=x.eb?x.eb[k]:1, u=errUnit(b.pos); L.push(eb>=3?[T('rbE3'),-u*1.5]:eb===2?[T('rbE2'),-u*1.25]:[T('rbE'),-u]); });
+      (x.e||[]).forEach((q,k)=>{ if(q!==pid) return; const eb=x.eb?x.eb[k]:1, u=errUnit((x.epos&&x.epos[pid])||b.pos); /* x.epos — позиция, на которой сделана ошибка (21.12.2026) */ L.push(eb>=3?[T('rbE3'),-u*1.5]:eb===2?[T('rbE2'),-u*1.25]:[T('rbE'),-u]); });
       if(W.PFO&&x.r==='FO'&&pos==='P'&&(b.PFO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPFO'),W.PFO]); // флай-аут после подачи
       if(W.PGO&&x.r==='GO'&&pos==='P'&&(b.PGO||0)>0&&TM[x.b]&&TM[x.b]!==b.team) L.push([T('rbPGO'),W.PGO]); // граунд-аут после подачи
       { const tk=g.tempo&&g.tempo[x.i+x.h]; if(tk&&tk.last===x.n&&tk.pit===pid&&tk.pts) L.push([T('rbTempo')(tk.n)+(tk.ue?T('rbTempoE')(tk.ue):''),tk.pts]); } // темп иннинга — в конце полуиннинга

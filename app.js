@@ -81,13 +81,15 @@ function calibrateErr(games,start){
   EPOS._k=Math.round(EK*100)/100; return EPOS;
 }
 const errUnit=pos=>EPOS[posGrp(pos)]??-W.E; // цена ошибки на 1 базу (положительное число)
+/* b.EALT {позиция: единицы ошибок} — ошибки, сделанные не на основной позиции (play.epos), считаются по цене той позиции (21.12.2026) */
+function errCost(b){ const u=((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0); let a=0,c=0; for(const [p,v] of Object.entries(b.EALT||{})){a+=v;c+=errUnit(p)*v;} return errUnit(b.pos)*(u-a)+c; }
 // Вклад в нападение и защиту (очки сверх BASE), без округления
 function ratingParts(b){
   const roe=b.ROE||0, fc=b.FC||0, outs=Math.max(0,b.AB-b.H-b.K-roe-fc);  /* FC (выбор полевого): −0.1 (с 03.12.2026; было +0.1, затем +0.05) — бегун выбит, отбивающий на базе: хуже хита, мягче аута (−0.25); SAC (жертвенный) +0.05 + RBI, не аут (29.11.2026); в AVG/OBP — AB без хита, как в MLB */
   const off=W['1B']*b['1B']+W['2B']*b['2B']+W['3B']*b['3B']+W.HR*b.HR+W.BB*b.BB+W.ROE*roe+W.FC*fc+W.SAC*(b.SAC||0)+W.R*b.R+W.RBI*b.RBI+W.OUT*outs+W.K*b.K+W.BRE*(b.BRE||0);
   const fpo=b.FPO||0,kpo=b.KPO||0,rpo=Math.max(0,(b.PO||0)-fpo-kpo); // в старых протоколах без FPO/KPO все PO считаются принятыми бросками
   const of=OF_POS.has(String(b.pos||'').split(/[\/,\s]/)[0]); // аутфилд: реже получает мяч → ловля и передача дороже + бонус за позицию (16.11.2026)
-  const def=(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)+((of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0))+(of?W.OFPOS:0)+(String(b.pos||'').split(/[\/,\s]/)[0]==='C'?W.CPOS:0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)-errUnit(b.pos)*(((b.E||0)-(b.E2||0)-(b.E3||0))+1.25*(b.E2||0)+1.5*(b.E3||0)); // ошибка — по цене своей позиции (26.11.2026)
+  const def=(of?W.OFPO*(fpo-(b.OFF2||0)-(b.OFF3||0))+W.OFF2*(b.OFF2||0)+W.OFF3*(b.OFF3||0):W.FPO*fpo)+W.RPO*Math.max(0,rpo-(b.HPO||0))+W.HPO*(b.HPO||0)+((of?W.OFA:W.A)*Math.max(0,(b.A||0)-(b.RA||0)-(b.HA||0))+W.RA*(b.RA||0)+W.HA*(b.HA||0))+(of?W.OFPOS:0)+(String(b.pos||'').split(/[\/,\s]/)[0]==='C'?W.CPOS:0)+W.PFO*(b.PFO||0)+W.PGO*(b.PGO||0)+(b.PTE||0)+W.PK*(b.PK||0)+W.PBB*(b.PBB||0)-errCost(b); // ошибка — по цене своей позиции (26.11.2026); EALT — ошибки на другой позиции (21.12.2026)
   return {off,def};
 }
 function rating(b,won){
