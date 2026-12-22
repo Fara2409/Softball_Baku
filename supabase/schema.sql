@@ -752,7 +752,7 @@ create table if not exists public.push_subs (
   endpoint   text primary key,
   p256dh     text not null,
   auth       text not null,
-  prefs      jsonb not null default '{"game":true,"lineup":true,"live":true,"ach":true}'::jsonb,
+  prefs      jsonb not null default '{"game":true,"lineup":true,"live":true,"fresh":true}'::jsonb,
   lang       text not null default 'ru',
   user_id    uuid references public.profiles(id) on delete set null,
   player_id  text,
@@ -778,7 +778,7 @@ revoke all on public.push_subs, public.push_config, public.push_log from anon, a
 -- права для Edge Function push: в этом проекте новые таблицы сами service_role не выдаются (22.12.2026)
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.push_subs, public.push_config, public.push_log to service_role;
-grant select on public.profiles, public.events, public.rsvps, public.lineup_polls to service_role;
+grant select on public.profiles, public.events, public.rsvps, public.lineup_polls, public.game_media to service_role;
 
 -- вызов функции push из базы (триггеры и расписание); пока функция ни разу не запускалась — молчит
 create or replace function public.push_notify(payload jsonb) returns void
@@ -832,3 +832,8 @@ create trigger push_live after insert or update on public.live_games for each ro
 
 -- «Завтра игра — ты идёшь?»: каждый день в 18:00 по Баку (14:00 UTC); тем, кто ещё не ответил
 select cron.schedule('push-tomorrow-game', '0 14 * * *', $$select public.push_notify('{"action":"cron"}'::jsonb)$$);
+
+-- «Новый рейтинг и хайлайты»: каждые 15 минут функция смотрит, вышла ли на сайте новая игра (шлёт с 9:00 до 22:00)
+alter table public.push_subs alter column prefs set default '{"game":true,"lineup":true,"live":true,"fresh":true}'::jsonb;
+insert into public.push_log(key) values ('rating:2026-12-20'),('hl:2026-12-20') on conflict do nothing;  -- про игру 20 декабря не шлём
+select cron.schedule('push-fresh', '*/15 * * * *', $$select public.push_notify('{"action":"fresh"}'::jsonb)$$);

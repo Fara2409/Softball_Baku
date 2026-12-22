@@ -9,7 +9,7 @@
 //   prefs {endpoint,prefs,lang} / unsubscribe {endpoint} / status {endpoint} / test {endpoint}
 //   event {type:'lineup'|'live', key, ...}   ← триггеры базы, заголовок x-push-secret
 //   cron                                     ← pg_cron каждый день в 18:00 Баку: «Завтра игра»
-//   ach {game, items:[{player_id,text}]}     ← админ с сайта: новые достижения после игры
+//   fresh                                    ← pg_cron каждые 15 минут: вышел новый рейтинг / хайлайты последней игры
 //   broadcast {title,body,url}               ← админ: своё сообщение всем (тип «игра»)
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
@@ -17,7 +17,7 @@ import webpush from "npm:web-push@3.6.7";
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const sb = createClient(URL_, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const SITE = "https://softball.az/";
-const TYPES = ["game", "lineup", "live", "ach"] as const;
+const TYPES = ["game", "lineup", "live", "fresh"] as const;
 type Lang = "ru" | "az" | "en";
 
 const cors = {
@@ -51,10 +51,10 @@ const TX = {
     az: () => ({ title: "Canlı yayım başladı 🔴", body: "Oyun canlı yayımdadır — hesab və video softball.az-da" }),
     en: () => ({ title: "We're live 🔴", body: "The game is streaming now — score and video on softball.az" }),
   },
-  ach: {
-    ru: (t: string) => ({ title: "Новое достижение! 🏅", body: t }),
-    az: (t: string) => ({ title: "Yeni nailiyyət! 🏅", body: t }),
-    en: (t: string) => ({ title: "New achievement! 🏅", body: t }),
+  fresh: {
+    ru: (r: boolean, h: boolean, sc: string) => ({ title: r && h ? "Новый рейтинг и хайлайты 📊🎬" : r ? "Вышел новый рейтинг 📊" : "Вышли хайлайты 🎬", body: `${sc}. ` + (r && h ? "Смотри свою оценку и лучшие моменты игры" : r ? "Смотри свою оценку за игру" : "Смотри лучшие моменты игры") }),
+    az: (r: boolean, h: boolean, sc: string) => ({ title: r && h ? "Yeni reytinq və ən yaxşı anlar 📊🎬" : r ? "Yeni reytinq çıxdı 📊" : "Oyunun ən yaxşı anları çıxdı 🎬", body: `${sc}. ` + (r && h ? "Qiymətinə və oyunun ən yaxşı anlarına bax" : r ? "Oyun üçün qiymətinə bax" : "Oyunun ən yaxşı anlarına bax") }),
+    en: (r: boolean, h: boolean, sc: string) => ({ title: r && h ? "New ratings and highlights 📊🎬" : r ? "New ratings are out 📊" : "Highlights are out 🎬", body: `${sc}. ` + (r && h ? "See your rating and the best plays of the game" : r ? "See your rating for the game" : "Watch the best plays of the game") }),
   },
   test: {
     ru: () => ({ title: "Уведомления работают ✅", body: "Так будут выглядеть уведомления Softball Baku" }),
@@ -157,6 +157,24 @@ async function tomorrow() {
   });
 }
 
+// рейтинг и хайлайты выходят вместе с файлом игры на сайте (GitHub), поэтому смотрим сам сайт
+async function fresh() {
+  const now = new Date(Date.now() + 4 * 3600e3), hr = now.getUTCHours();
+  if (hr < 9 || hr >= 22) return { skipped: "night" };
+  const get = async (f: string) => { const r = await fetch(`${SITE}data/${f}?t=${Date.now()}`); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
+  const id = String(((await get("index.json")).games || []).slice().sort().pop() || "");
+  const age = (Date.parse(now.toISOString().slice(0, 10)) - Date.parse(id.slice(0, 10))) / 864e5;
+  if (!(age >= 0 && age <= 10)) return { skipped: "no recent game" };
+  const g = await get(`games/${id}.json`);
+  let hl = !!g.video;
+  if (!hl) { const { data } = await sb.from("game_media").select("highlights_url").eq("day", id.slice(0, 10)).maybeSingle(); hl = !!data?.highlights_url; }
+  const r = (g.box || []).length > 0 && (await once("rating:" + id));
+  const h = hl && (await once("hl:" + id));
+  if (!r && !h) return { skipped: "nothing new" };
+  const sc = `${g.teams.A.name} ${g.score.A}:${g.score.B} ${g.teams.B.name}`;
+  return sendTo(await subsFor("fresh"), (s) => ({ ...TX.fresh[lg(s.lang)](r, h, sc), url: `${SITE}#game-${id}`, tag: "fresh-" + id }));
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
@@ -189,29 +207,21 @@ Deno.serve(async (req) => {
       return json({ ok: true, prefs });
     }
 
-    if (a === "event" || a === "cron") {
+    if (a === "event" || a === "cron" || a === "fresh") {
       if (!fromDb) return json({ error: "forbidden" }, 403);
       if (a === "cron") return json(await tomorrow());
+      if (a === "fresh") return json(await fresh());
       if (b.type === "lineup") return json((await once("lineup:" + b.poll)) ? await lineup(+b.poll) : { skipped: "already sent" });
       if (b.type === "live") return json((await once("live:" + (b.day || new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10)))) ? await live() : { skipped: "already sent" });
       return json({ error: "type" }, 400);
     }
 
-    if (a === "ach" || a === "broadcast") {
+    if (a === "broadcast") {
       const me = await who(req);
       if (me?.role !== "admin") return json({ error: "admin only" }, 403);
-      if (a === "broadcast") {
-        const title = String(b.title || "").slice(0, 80), body = String(b.body || "").slice(0, 240);
-        if (!title) return json({ error: "title" }, 400);
-        return json(await sendTo(await subsFor("game"), () => ({ title, body, url: typeof b.url === "string" && b.url.startsWith(SITE) ? b.url : SITE, tag: "news" })));
-      }
-      if (!b.game || !Array.isArray(b.items)) return json({ error: "game/items" }, 400);
-      if (!b.force && !(await once("ach:" + b.game))) return json({ skipped: "already sent" });
-      // text — строка или {ru, az, en}: каждый получает на своём языке
-      const by: Record<string, unknown[]> = {};
-      for (const it of b.items) if (it?.player_id && it?.text) (by[it.player_id] ||= []).push(it.text);
-      const txt = (t: unknown, l: Lang) => String(typeof t === "object" && t ? (t as Record<string, string>)[l] || (t as Record<string, string>).ru || "" : t).slice(0, 120);
-      return json(await sendTo((await subsFor("ach")).filter((s) => s.player_id && by[s.player_id]), (s) => ({ ...TX.ach[lg(s.lang)](by[s.player_id!].map((t) => txt(t, lg(s.lang))).join(" · ")), url: `${SITE}#player-${s.player_id}`, tag: "ach-" + b.game })));
+      const title = String(b.title || "").slice(0, 80), body = String(b.body || "").slice(0, 240);
+      if (!title) return json({ error: "title" }, 400);
+      return json(await sendTo(await subsFor("game"), () => ({ title, body, url: typeof b.url === "string" && b.url.startsWith(SITE) ? b.url : SITE, tag: "news" })));
     }
     return json({ error: "unknown action" }, 400);
   } catch (e) {
