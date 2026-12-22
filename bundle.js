@@ -5110,7 +5110,7 @@ const _route=route; route=function(){
       <div class="hr-shade"></div>${socPills()}
       <div class="hr-txt"><span class="hr-kick">${T('hrKick')}</span><h1>${T('hrTitle')}</h1><p>${T('hrSub')}</p>
         <div class="hr-stats"><span><b>${np}</b> ${pl(np,'pl')}</span><span><b>${ng}</b> ${pl(ng,'gm')}</span><span><b>2</b> ${LANG==='ru'?'команды':LANG==='az'?'komanda':'teams'}</span></div>
-        <div class="hr-btns"><a class="hr-btn pri" href="#rating" onclick="return glToRating()">${T('hrRt')} ↓</a></div></div><button type="button" class="hr-full" onclick="glOpen(${Math.max(0,i)})" aria-label="${T('hrPh')}" title="${T('hrPh')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></section>`;
+        <div class="hr-btns"><a class="hr-btn pri" href="#rating" onclick="return glToRating()">${T('hrRt')} ↓</a>${window.GUIDE?`<a class="hr-btn gd" href="#guide">🧭 ${T('guBtn')}</a>`:''}</div></div><button type="button" class="hr-full" onclick="glOpen(${Math.max(0,i)})" aria-label="${T('hrPh')}" title="${T('hrPh')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></section>`;
   }
   function block(){
     if(!G.items||!G.items.length) return '';
@@ -6649,11 +6649,11 @@ addEventListener('scroll',hide,{passive:true,capture:true});
 (function(){
   'use strict';
   const L={
-    ru:{guNav:'Как пользоваться сайтом',guNavD:'путеводитель по всем функциям',guT:'Путеводитель',guSub:'Всё, что умеет сайт, и где это найти. Нажми на карточку, и она откроет нужное место.',guN:(a,b)=>`Открыто ${a} из ${b}`,guAll:'🎉 Ты посмотрел всё!',guGo:'Открыть',guPl:'для игроков',guBar:'Впервые на сайте? Покажем, что здесь есть',guBarGo:'Показать',
+    ru:{guNav:'Как пользоваться сайтом',guNavD:'путеводитель по всем функциям',guT:'Путеводитель',guBtn:'Путеводитель по сайту',guSub:'Всё, что умеет сайт, и где это найти. Нажми на карточку, и она откроет нужное место.',guN:(a,b)=>`Открыто ${a} из ${b}`,guAll:'🎉 Ты посмотрел всё!',guGo:'Открыть',guPl:'для игроков',
       guS:{start:'Начни с этого',before:'Перед игрой',day:'В день игры',after:'После игры',me:'Твой профиль',club:'Клуб',admin:'Для админа'}},
-    az:{guNav:'Saytdan necə istifadə etməli',guNavD:'bütün funksiyalar üzrə bələdçi',guT:'Bələdçi',guSub:'Saytın bütün imkanları və onların yeri. Kartı seç, lazım olan yer açılacaq.',guN:(a,b)=>`${b}-dən ${a} açılıb`,guAll:'🎉 Hamısına baxdın!',guGo:'Aç',guPl:'oyunçular üçün',guBar:'Saytda ilk dəfəsən? Nə olduğunu göstərək',guBarGo:'Göstər',
+    az:{guNav:'Saytdan necə istifadə etməli',guNavD:'bütün funksiyalar üzrə bələdçi',guT:'Bələdçi',guBtn:'Sayt bələdçisi',guSub:'Saytın bütün imkanları və onların yeri. Kartı seç, lazım olan yer açılacaq.',guN:(a,b)=>`${b}-dən ${a} açılıb`,guAll:'🎉 Hamısına baxdın!',guGo:'Aç',guPl:'oyunçular üçün',
       guS:{start:'Buradan başla',before:'Oyundan əvvəl',day:'Oyun günü',after:'Oyundan sonra',me:'Sənin profilin',club:'Klub',admin:'Admin üçün'}},
-    en:{guNav:'How to use the site',guNavD:'a guide to everything here',guT:'Site guide',guSub:'Everything the site can do and where to find it. Tap a card and it takes you there.',guN:(a,b)=>`${a} of ${b} opened`,guAll:'🎉 You’ve seen it all!',guGo:'Open',guPl:'for players',guBar:'New here? Let us show you around',guBarGo:'Show me',
+    en:{guNav:'How to use the site',guNavD:'a guide to everything here',guT:'Site guide',guBtn:'Site guide',guSub:'Everything the site can do and where to find it. Tap a card and it takes you there.',guN:(a,b)=>`${a} of ${b} opened`,guAll:'🎉 You’ve seen it all!',guGo:'Open',guPl:'for players',
       guS:{start:'Start here',before:'Before the game',day:'Game day',after:'After the game',me:'Your profile',club:'The club',admin:'For admins'}}};
   for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
   const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
@@ -6690,7 +6690,7 @@ addEventListener('scroll',hide,{passive:true,capture:true});
   const seen=()=>{ try{ return JSON.parse(localStorage.getItem('sb.guide')||'[]'); }catch(e){ return []; } };
   const list=()=>{ const c=ctx(), adm=!!(c&&c.isAdmin()); return G.filter(x=>x[5]!==2||adm); };
   function page(){
-    const sn=seen(), gs=list(), n=gs.filter(x=>sn.includes(x[1])).length; try{ localStorage.setItem('sb.guide.seen','1'); }catch(e){}
+    const sn=seen(), gs=list(), n=gs.filter(x=>sn.includes(x[1])).length; 
     app().innerHTML=`<div class="pagehead"><span class="eyebrow">Softball Baku</span><h1>${T('guT')}</h1><p>${T('guSub')}</p></div>
       <div class="gu-pr"><b>${n===gs.length?T('guAll'):T('guN')(n,gs.length)}</b><div><i style="width:${Math.round(100*n/gs.length)}%"></i></div></div>
       ${['start','before','day','after','me','club','admin'].map(s=>{ const a=gs.filter(x=>x[0]===s); return a.length?`<div class="section-title"><h2>${T('guS')[s]}</h2></div><div class="gu-g">${a.map(x=>{ const t=x[6][LANG]||x[6].ru; return `<button type="button" class="card gu-c${sn.includes(x[1])?' done':''}" onclick="GUIDE.go('${x[1]}')"><span class="gu-ic" aria-hidden="true">${x[2]}</span><span class="gu-t"><b>${t[0]}</b><i>${t[1]}</i>${x[5]===1?`<em>${T('guPl')}</em>`:''}</span><span class="gu-ok" aria-hidden="true">${sn.includes(x[1])?'✓':'›'}</span></button>`; }).join('')}</div>`:''; }).join('')}`;
@@ -6700,10 +6700,7 @@ addEventListener('scroll',hide,{passive:true,capture:true});
     location.hash=r; if(x[4]){ let n=0; const iv=setInterval(()=>{ n++; const el=[...document.querySelectorAll('#app '+x[4].split(',').join(',#app '))].find(e=>e.offsetHeight); if(el||n>25){ clearInterval(iv); if(!el) return;
       const off=()=>(document.querySelector('.top')?.offsetHeight||60)+76, f=b=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off()),behavior:b}); setTimeout(()=>f('smooth'),150); setTimeout(()=>{ el.classList.add('gu-hi'); setTimeout(()=>el.classList.remove('gu-hi'),2200); },500); } },150); } }
   (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).guide=page; window.GUIDE={go};
-  // полоска «Впервые на сайте?» — только пока путеводитель ни разу не открыт
-  function bar(){ const a=document.getElementById('app'); if(!a||!S.league) return; const h=(location.hash||'').slice(1).split('-')[0]; if(h&&h!=='home'&&h!=='rating') return; let hide; try{ hide=localStorage.getItem('sb.guide.seen'); }catch(e){} if(hide||a.querySelector('.gu-bar')) return;
-    const an=a.querySelector('.gl-hero-box')||a.querySelector('.cd-box'); if(!an) return; an.insertAdjacentHTML('afterend',`<div class="gu-bar"><span aria-hidden="true">🧭</span><a href="#guide">${T('guBar')}</a><a class="btn sm pri" href="#guide">${T('guBarGo')}</a><button aria-label="✕" onclick="try{localStorage.setItem('sb.guide.seen','1')}catch(e){};this.parentNode.remove()">✕</button></div>`); }
-  const _route=route; route=function(){ _route(); try{ bar(); }catch(e){ console.warn('[guide]',e); } };
+  // вход — белая кнопка на главном фото (gallery.js), меню, футер, меню аккаунта
 })();
 ;
 /* ==== navbar.js ==== */

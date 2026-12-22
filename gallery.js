@@ -67,7 +67,7 @@
       <div class="hr-shade"></div>${socPills()}
       <div class="hr-txt"><span class="hr-kick">${T('hrKick')}</span><h1>${T('hrTitle')}</h1><p>${T('hrSub')}</p>
         <div class="hr-stats"><span><b>${np}</b> ${pl(np,'pl')}</span><span><b>${ng}</b> ${pl(ng,'gm')}</span><span><b>2</b> ${LANG==='ru'?'команды':LANG==='az'?'komanda':'teams'}</span></div>
-        <div class="hr-btns"><a class="hr-btn pri" href="#rating" onclick="return glToRating()">${T('hrRt')} ↓</a></div></div><button type="button" class="hr-full" onclick="glOpen(${Math.max(0,i)})" aria-label="${T('hrPh')}" title="${T('hrPh')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></section>`;
+        <div class="hr-btns"><a class="hr-btn pri" href="#rating" onclick="return glToRating()">${T('hrRt')} ↓</a>${window.GUIDE?`<a class="hr-btn gd" href="#guide">🧭 ${T('guBtn')}</a>`:''}</div></div><button type="button" class="hr-full" onclick="glOpen(${Math.max(0,i)})" aria-label="${T('hrPh')}" title="${T('hrPh')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></section>`;
   }
   function block(){
     if(!G.items||!G.items.length) return '';
