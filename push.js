@@ -53,7 +53,7 @@
   if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.nav){ const u=new URL(e.data.nav); location.hash=u.hash; } });
 
   async function call(body){ const s=sb(); if(!s) throw new Error('no supabase');
-    const {data,error}=await s.functions.invoke('push',{body}); if(error) throw error; if(data&&data.error) throw new Error(data.error); return data; }
+    const {data,error}=await s.functions.invoke('push',{body}); if(error){ let m=''; try{ m=(await error.context.json()).error||''; }catch(e){} throw new Error(m||error.message); } if(data&&data.error) throw new Error(data.error); return data; }
   const b64=s=>{ const p='='.repeat((4-s.length%4)%4), r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r,c=>c.charCodeAt(0)); };
   async function current(){ const r=await ready; if(!r||!ok()) return null; try{ return await r.pushManager.getSubscription(); }catch(e){ return null; } }
 
@@ -86,7 +86,7 @@
     P.sub=await current();
     c.openModal(c.sheetHead(T('puT'))+`<div id="pu-body" class="pu">${body()}</div>`);
     if(P.sub) try{ const r=await call({action:'status',endpoint:P.sub.endpoint}); if(r&&r.found&&r.prefs){ P.prefs=r.prefs; ls('sb.push.prefs',P.prefs); } else if(r&&r.found===false) await call({action:'subscribe',sub:P.sub.toJSON(),prefs:P.prefs,lang:LANG}); draw(); }catch(e){} }
-  const busy=async f=>{ if(P.busy) return; P.busy=true; try{ await f(); }catch(e){ console.warn('[push]',e); toast((/push_config|not found|404|Failed to send/i.test(String(e&&e.message))?T('puNoFn'):T('puErr'))); } P.busy=false; draw(); };
+  const busy=async f=>{ if(P.busy) return; P.busy=true; try{ await f(); }catch(e){ console.warn('[push]',e); toast((/push_config|not found|404|Failed to send/i.test(String(e&&e.message))?T('puNoFn'):T('puErr')+(e&&e.message?': '+String(e.message).slice(0,120):''))); } P.busy=false; draw(); };
   window.PUSH={ok:()=>ok()||ios(),ico:ICO,open,
     on:()=>busy(async()=>{ await subscribe(); if(P.sub) toast(T('puIsOn')); }),
     off:()=>busy(async()=>{ await unsubscribe(); toast(T('puIsOff')); }),

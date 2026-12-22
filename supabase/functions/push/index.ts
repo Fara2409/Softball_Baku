@@ -69,14 +69,14 @@ type Cfg = { public_key: string; private_key: string; secret: string; fn_url: st
 let CFG: Cfg | null = null;
 async function cfg(): Promise<Cfg> {
   if (CFG) return CFG;
-  let { data } = await sb.from("push_config").select("*").eq("id", 1).maybeSingle();
+  let { data, error } = await sb.from("push_config").select("*").eq("id", 1).maybeSingle();
   if (!data) {
     const k = webpush.generateVAPIDKeys();
     const row = { id: 1, public_key: k.publicKey, private_key: k.privateKey, secret: crypto.randomUUID() + crypto.randomUUID(), fn_url: `${URL_}/functions/v1/push` };
     await sb.from("push_config").insert(row); // если параллельно уже создали — вставка не пройдёт, перечитаем
-    ({ data } = await sb.from("push_config").select("*").eq("id", 1).maybeSingle());
+    ({ data, error } = await sb.from("push_config").select("*").eq("id", 1).maybeSingle());
   }
-  if (!data) throw new Error("push_config: таблица не создана — запусти SQL 6u");
+  if (!data) throw new Error("push_config: " + (error?.message || "таблица пуста") + " — проверь SQL 6u");
   if (!data.fn_url) await sb.from("push_config").update({ fn_url: `${URL_}/functions/v1/push` }).eq("id", 1);
   webpush.setVapidDetails("mailto:admin@softball.az", data.public_key, data.private_key);
   return (CFG = data as Cfg);

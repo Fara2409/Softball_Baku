@@ -775,6 +775,10 @@ alter table public.push_subs   enable row level security;
 alter table public.push_config enable row level security;
 alter table public.push_log    enable row level security;
 revoke all on public.push_subs, public.push_config, public.push_log from anon, authenticated;
+-- права для Edge Function push: в этом проекте новые таблицы сами service_role не выдаются (22.12.2026)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.push_subs, public.push_config, public.push_log to service_role;
+grant select on public.profiles, public.events, public.rsvps, public.lineup_polls to service_role;
 
 -- вызов функции push из базы (триггеры и расписание); пока функция ни разу не запускалась — молчит
 create or replace function public.push_notify(payload jsonb) returns void
