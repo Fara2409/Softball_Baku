@@ -98,8 +98,9 @@
   let W=null;
   function open(pid){
     const p=S.players[pid]; if(!p) return;
+    if(W&&W.p.id===pid) return; // страница перерисовалась (вход, данные) — уже открыто, не сбрасываем
     const s=stats(p); if(!s.G){ toast(T('wrNone')); return; }
-    close(); const sl=slides(p,s);
+    close(true); const sl=slides(p,s);
     const el=document.createElement('div'); el.className='wr'; el.setAttribute('role','dialog');
     el.innerHTML=`<div class="wr-bars">${sl.map(()=>'<i><b></b></i>').join('')}</div><button class="wr-x" aria-label="×" onclick="wrClose()">✕</button><div class="wr-stage"></div>`;
     document.body.appendChild(el); document.documentElement.classList.add('wr-on');
@@ -173,7 +174,7 @@
   window.wrClose=close; window.wrOpen=open;
 
   /* ---------- точки входа ---------- */
-  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).wrapped=id=>{ if(!S.players[id]){ home(); return; } player(id); setTimeout(()=>open(id),60); };
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).wrapped=id=>{ if(!S.players[id]){ home(); return; } player(id); setTimeout(()=>{ if(location.hash==='#wrapped-'+id) open(id); },60); };
   const hasYear=p=>(p.logAll||[]).some(x=>inYear(x.game));
   const _pe=window.playerExtras;
   window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''}; if(!hasYear(p)) return r;

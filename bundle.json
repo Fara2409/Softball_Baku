@@ -29,7 +29,8 @@
   "wrapped.css",
   "push.css",
   "polish.css",
-  "xmas.css"
+  "xmas.css",
+  "layout.css"
  ],
  "js": [
   "install.js",
