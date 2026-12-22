@@ -2,6 +2,38 @@
  "items": [
   {
    "source": "MLB",
+   "title": "The best baseball players born on Dec. 22",
+   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-22",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/tfgf92canx8pogmjevom",
+   "date": "2026-12-22T05:00:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "How Chicago's 'Take Me Out to the Ballgame' tradition has stood the test of time",
+   "link": "https://www.mlb.com/news/why-cubs-fans-sing-take-me-out-to-the-ballgame",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ervafvzktmkfdzuuuznu",
+   "date": "2026-12-22T03:05:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "250 for 250: Top 10 bigger-than-sports moments",
+   "link": "https://www.mlb.com/news/top-bigger-than-sports-moments-in-baseball-history",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hs0yd1s1axsetot36vmk",
+   "date": "2026-12-22T03:04:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "For a short time, these Hall of Fame ballot newcomers were among the best ever",
+   "link": "https://www.mlb.com/news/2027-hall-of-fame-ballot-jake-arrieta-and-wade-davis-historic-peaks",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/odt1dlwmaglu5p4pusq5",
+   "date": "2026-12-22T03:00:49Z"
+  },
+  {
+   "source": "MLB",
    "title": "Retired players talk post-playing transition during mental health panel",
    "link": "https://www.mlb.com/news/j-p-arencibia-kevin-pillar-travis-snider-mental-health-panel",
    "summary": "",
@@ -10,7 +42,7 @@
   },
   {
    "source": "MLB",
-   "title": "These 7 farm systems improved the most in 2026",
+   "title": "7 farm systems that made the biggest strides in 2026",
    "link": "https://www.mlb.com/news/mlb-most-improved-farm-systems-2026",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gqsqqeutbb8tzn9jnkuu",
@@ -34,7 +66,7 @@
   },
   {
    "source": "MLB",
-   "title": "How an alternate reality Ebbets Field came to life in 'Avengers: Doomsday' with help from MLB",
+   "title": "Wonder what Ebbets Field would look like today? Here’s one take",
    "link": "https://www.mlb.com/news/mlb-and-marvel-bring-ebbets-field-to-life-in-avengers-doomsday",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/toqrm0g0nfhuenr8emm9",
@@ -47,38 +79,6 @@
    "summary": "Let's break down four cases that say more about the state of modern pitching than anything else",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/16/22ba1414-a653-4a53-bbee-0cd68f2c5b5a/felix-getty.png",
    "date": "2026-12-21T14:00:38Z"
-  },
-  {
-   "source": "MLB",
-   "title": "The best baseball players born on Dec. 21",
-   "link": "https://www.mlb.com/news/baseball-birthdays-for-december-21",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/ycdwvw8lnd4izwnyswa0",
-   "date": "2026-12-21T05:00:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Former players open up about mental health in MLB Network special",
-   "link": "https://www.mlb.com/news/mlb-network-in-the-open-mental-health-special",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ygtbvczli7zqo3pmq1ec",
-   "date": "2026-12-21T02:49:20Z"
-  },
-  {
-   "source": "MLB",
-   "title": "Ranking the top playoff heroes on the 2027 Hall of Fame ballot",
-   "link": "https://www.mlb.com/news/top-playoff-performers-on-2027-mlb-hall-of-fame-ballot",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/druka4dx9qi4woyoanex",
-   "date": "2026-12-21T02:46:25Z"
-  },
-  {
-   "source": "MLB",
-   "title": "250 for 250: Top 10 rivalries",
-   "link": "https://www.mlb.com/news/top-rivalries-in-baseball-history",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/hjyxgirc98ctw3yyx8fe",
-   "date": "2026-12-21T02:45:00Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-19T16:25:01Z"
   }
  ],
- "updated": "2026-12-21T23:02:03Z"
+ "updated": "2026-12-22T06:45:07Z"
 }
