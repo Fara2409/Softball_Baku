@@ -317,6 +317,7 @@ function menu(ev){
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
     ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
     ${window.DUES_OK&&DUES_OK()?`<a href="#dues" onclick="CL.closeMenu()">💰 ${T('duNav')}</a>`:''}
+    <a href="#predict" onclick="CL.closeMenu()">🔮 ${T('prNav')}</a><a href="#hall" onclick="CL.closeMenu()">🏆 ${T('haNav')}</a><a href="#guide" onclick="CL.closeMenu()">🧭 ${T('guNav')}</a>
     ${window.PUSH&&PUSH.ok()?`<a href="javascript:void 0" onclick="CL.closeMenu();PUSH.open()">🔔 ${T('puNav')}</a>`:''}
     <button onclick="CL.logout()">${T('cLogout')}</button>`;
   $id('acct').appendChild(m);

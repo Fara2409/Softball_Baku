@@ -161,14 +161,14 @@
     const it=(k,href,t,d,on)=>`<a class="mn-it${on?' on':''}" href="${href}" onclick="sbMenu(false)"><span class="mn-ic">${tico(k)}</span><span class="mn-tx"><b>${T(t)}</b><small>${T(d)}</small></span></a>`;
     const rows=[it('home','#rating','mnHome','mnHomeD',cur==='home'),it('games','#games','mnGames','mnGamesD',cur==='games'),
       player?it('teams','#teams','mnTeams','mnTeamsD',cur==='teams'):'',it('records','#records','mnRecords','mnRecordsD',cur==='records'),
-      it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
+      ...[['predict',window.PRED,'pr'],['hall',window.HALL,'ha']].map(([k,m,t])=>m?`<a class="mn-it${location.hash==='#'+k?' on':''}" href="#${k}" onclick="sbMenu(false)"><span class="mn-ic">${m.ico}</span><span class="mn-tx"><b>${T(t+'Nav')}</b><small>${T(t+'NavD')}</small></span></a>`:''),it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
       logged?it('me','#me','mnMe','mnMeD',/^#me/.test(location.hash)):`<button class="mn-it" type="button" onclick="sbMenu(false);${failed?'CL.oldBrowser()':"CL.auth('login')"}"><span class="mn-ic">${tico('me')}</span><span class="mn-tx"><b>${T('mnIn')}</b><small>${T('mnInD')}</small></span></button>`,
       window.PUSH&&PUSH.ok()?`<button class="mn-it" type="button" onclick="sbMenu(false);PUSH.open()"><span class="mn-ic">${PUSH.ico}</span><span class="mn-tx"><b>${T('puNav')}</b><small>${T('puNavD')}</small></span></button>`:'',
       adm?it('admin','#admin','mnAdmin','mnAdminD',/^#admin/.test(location.hash)):''].join('');
     const dk=document.documentElement.classList.contains('theme-dark');
     m.innerHTML=`<div class="mn-back" onclick="sbMenu(false)"></div><div class="mn-sheet" role="dialog" aria-modal="true" aria-label="${T('mnTitle')}">
       <div class="mn-grab"></div><div class="mn-head"><b>${T('mnTitle')}</b><button type="button" class="mn-x" onclick="sbMenu(false)" aria-label="✕">${tico('close')}</button></div>
-      <div class="mn-list">${rows}</div>
+      ${window.GUIDE?`<a class="mn-guide" href="#guide" onclick="sbMenu(false)"><span>🧭</span><b>${T('guNav')}</b><small>${T('guNavD')}</small><em>›</em></a>`:''}<div class="mn-list">${rows}</div>
       <div class="mn-foot"><div class="mn-lang"><span>${T('mnLang')}</span>${['az','ru','en'].map(l=>`<button type="button" class="${LANG===l?'on':''}" onclick="setLang('${l}');sbMenu(true)">${l.toUpperCase()}</button>`).join('')}</div>
         <button type="button" class="mn-thm" onclick="sbTheme();sbMenu(true)">${dk?'☀️':'🌙'} ${T(dk?'thmToLight':'thmToDark')}</button></div></div>`;
   }

@@ -837,3 +837,72 @@ select cron.schedule('push-tomorrow-game', '0 14 * * *', $$select public.push_no
 alter table public.push_subs alter column prefs set default '{"game":true,"lineup":true,"live":true,"fresh":true}'::jsonb;
 insert into public.push_log(key) values ('rating:2026-12-20'),('hl:2026-12-20') on conflict do nothing;  -- про игру 20 декабря не шлём
 select cron.schedule('push-fresh', '*/15 * * * *', $$select public.push_notify('{"action":"fresh"}'::jsonb)$$);
+
+-- ---------- 6v. Прогнозы на игру и цели игроков (22.12.2026) ----------
+-- Прогноз: счёт обеих команд и игрок матча. Один на человека на игровой день, менять можно до начала игры.
+-- Чужие прогнозы до начала игры не видны никому (видно только сколько их).
+create table if not exists public.predictions (
+  day        date not null,
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  bina       int  not null check (bina between 0 and 99),
+  gilavar    int  not null check (gilavar between 0 and 99),
+  mvp        text check (char_length(mvp) <= 60),
+  lock_at    timestamptz not null,
+  updated_at timestamptz not null default now(),
+  primary key (day, user_id)
+);
+alter table public.predictions enable row level security;   -- напрямую таблица закрыта, только функции ниже
+revoke all on public.predictions from anon, authenticated;
+
+create or replace function public.pred_save(p_event bigint, p_bina int, p_gilavar int, p_mvp text) returns void
+language plpgsql security definer set search_path = public as $$
+declare e record;
+begin
+  if auth.uid() is null then raise exception 'login'; end if;
+  select starts_at, status into e from public.events where id = p_event;
+  if not found or e.status <> 'planned' then raise exception 'no event'; end if;
+  if now() >= e.starts_at then raise exception 'closed'; end if;
+  insert into public.predictions(day, user_id, bina, gilavar, mvp, lock_at)
+  values ((e.starts_at at time zone 'Asia/Baku')::date, auth.uid(), p_bina, p_gilavar, nullif(p_mvp,''), e.starts_at)
+  on conflict (day, user_id) do update set bina = excluded.bina, gilavar = excluded.gilavar, mvp = excluded.mvp, lock_at = excluded.lock_at, updated_at = now();
+end $$;
+
+-- свои прогнозы всегда, чужие — только когда игра началась
+create or replace function public.pred_list() returns table(day date, who text, name text, player_id text, bina int, gilavar int, mvp text, mine boolean)
+language sql stable security definer set search_path = public as $$
+  select p.day, md5(p.user_id::text), pr.display_name, pr.player_id, p.bina, p.gilavar, p.mvp, p.user_id is not distinct from auth.uid()
+  from public.predictions p join public.profiles pr on pr.id = p.user_id
+  where p.lock_at <= now() or p.user_id = auth.uid()
+  order by p.day desc, p.updated_at
+$$;
+create or replace function public.pred_count(p_day date) returns int
+language sql stable security definer set search_path = public as $$
+  select count(*)::int from public.predictions where day = p_day
+$$;
+revoke all on function public.pred_save(bigint,int,int,text) from public, anon;
+grant execute on function public.pred_save(bigint,int,int,text) to authenticated;
+grant execute on function public.pred_list(), public.pred_count(date) to anon, authenticated;
+
+-- Цели игрока на сезон: видят все, меняет сам игрок или админ
+create table if not exists public.goals (
+  player_id  text not null check (char_length(player_id) <= 60),
+  season     int  not null check (season between 2026 and 2100),
+  metric     text not null check (metric in ('H','HR','RBI','R','XBH','G','W','PO','AVG','OPS','RAT')),
+  target     numeric(7,3) not null check (target > 0 and target < 1000),
+  updated_at timestamptz not null default now(),
+  primary key (player_id, season, metric)
+);
+alter table public.goals enable row level security;
+create or replace function public.my_player() returns text
+language sql stable security definer set search_path = public as $$
+  select player_id from public.profiles where id = auth.uid()
+$$;
+grant execute on function public.my_player() to anon, authenticated;
+drop policy if exists "goals: читать всем" on public.goals;
+create policy "goals: читать всем" on public.goals for select using (true);
+drop policy if exists "goals: меняет игрок или админ" on public.goals;
+create policy "goals: меняет игрок или админ" on public.goals for all to authenticated
+  using (player_id = public.my_player() or public.is_admin())
+  with check (player_id = public.my_player() or public.is_admin());
+grant select on public.goals to anon, authenticated;
+grant insert, update, delete on public.goals to authenticated;

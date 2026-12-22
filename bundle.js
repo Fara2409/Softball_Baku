@@ -609,7 +609,7 @@ function footer(){
       ${S.season?`<span class="foot-pill">${T('seasonPill')({season:S.season,start:startTxt})}</span>`:''}
     </div>
     <div class="foot-col"><h4>${T('watch')}</h4>${L.youtube?`<a href="${L.youtube}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.youtube}</span>${T('channel')}</a>`:''}${L.tiktok?`<a href="${L.tiktok}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.tiktok}</span>${T('tiktok')}</a>`:''}${vid?`<a href="${vid}" target="_blank" rel="noopener"><span class="ft-ic">${SOC_ICON.youtube}</span>${T('lastVideo')}</a>`:(L.youtube?'':`<span class="muted">${T('videoSoon')}</span>`)}</div>
-    <div class="foot-col"><h4>${T('where')}</h4>${I18N[LANG].jnNav?`<a class="foot-join" href="#join">⚾ ${T('jnNav')}</a>`:''}<a class="foot-loc" href="https://maps.google.com/?q=40.4306275,49.9843899" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${T('place')}</span></a></div>
+    <div class="foot-col"><h4>${T('where')}</h4>${I18N[LANG].jnNav?`<a class="foot-join" href="#join">⚾ ${T('jnNav')}</a>`:''}${I18N[LANG].guNav?`<a class="foot-join" href="#guide">🧭 ${T('guNav')}</a>`:''}<a class="foot-loc" href="https://maps.google.com/?q=40.4306275,49.9843899" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${T('place')}</span></a></div>
     <div class="foot-map"><iframe data-src="https://maps.google.com/maps?q=40.4306275,49.9843899&t=k&z=17&hl=${LANG}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${T('where')}" tabindex="-1"></iframe>
       <a class="foot-map-open" href="https://www.google.com/maps?q=40.4306275,49.9843899&z=17" target="_blank" rel="noopener">${T('mapOpen')} ↗</a></div>
     <div class="foot-side"><div id="foot-next"></div>
@@ -806,14 +806,14 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     const it=(k,href,t,d,on)=>`<a class="mn-it${on?' on':''}" href="${href}" onclick="sbMenu(false)"><span class="mn-ic">${tico(k)}</span><span class="mn-tx"><b>${T(t)}</b><small>${T(d)}</small></span></a>`;
     const rows=[it('home','#rating','mnHome','mnHomeD',cur==='home'),it('games','#games','mnGames','mnGamesD',cur==='games'),
       player?it('teams','#teams','mnTeams','mnTeamsD',cur==='teams'):'',it('records','#records','mnRecords','mnRecordsD',cur==='records'),
-      it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
+      ...[['predict',window.PRED,'pr'],['hall',window.HALL,'ha']].map(([k,m,t])=>m?`<a class="mn-it${location.hash==='#'+k?' on':''}" href="#${k}" onclick="sbMenu(false)"><span class="mn-ic">${m.ico}</span><span class="mn-tx"><b>${T(t+'Nav')}</b><small>${T(t+'NavD')}</small></span></a>`:''),it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
       logged?it('me','#me','mnMe','mnMeD',/^#me/.test(location.hash)):`<button class="mn-it" type="button" onclick="sbMenu(false);${failed?'CL.oldBrowser()':"CL.auth('login')"}"><span class="mn-ic">${tico('me')}</span><span class="mn-tx"><b>${T('mnIn')}</b><small>${T('mnInD')}</small></span></button>`,
       window.PUSH&&PUSH.ok()?`<button class="mn-it" type="button" onclick="sbMenu(false);PUSH.open()"><span class="mn-ic">${PUSH.ico}</span><span class="mn-tx"><b>${T('puNav')}</b><small>${T('puNavD')}</small></span></button>`:'',
       adm?it('admin','#admin','mnAdmin','mnAdminD',/^#admin/.test(location.hash)):''].join('');
     const dk=document.documentElement.classList.contains('theme-dark');
     m.innerHTML=`<div class="mn-back" onclick="sbMenu(false)"></div><div class="mn-sheet" role="dialog" aria-modal="true" aria-label="${T('mnTitle')}">
       <div class="mn-grab"></div><div class="mn-head"><b>${T('mnTitle')}</b><button type="button" class="mn-x" onclick="sbMenu(false)" aria-label="✕">${tico('close')}</button></div>
-      <div class="mn-list">${rows}</div>
+      ${window.GUIDE?`<a class="mn-guide" href="#guide" onclick="sbMenu(false)"><span>🧭</span><b>${T('guNav')}</b><small>${T('guNavD')}</small><em>›</em></a>`:''}<div class="mn-list">${rows}</div>
       <div class="mn-foot"><div class="mn-lang"><span>${T('mnLang')}</span>${['az','ru','en'].map(l=>`<button type="button" class="${LANG===l?'on':''}" onclick="setLang('${l}');sbMenu(true)">${l.toUpperCase()}</button>`).join('')}</div>
         <button type="button" class="mn-thm" onclick="sbTheme();sbMenu(true)">${dk?'☀️':'🌙'} ${T(dk?'thmToLight':'thmToDark')}</button></div></div>`;
   }
@@ -2400,6 +2400,7 @@ function menu(ev){
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
     ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
     ${window.DUES_OK&&DUES_OK()?`<a href="#dues" onclick="CL.closeMenu()">💰 ${T('duNav')}</a>`:''}
+    <a href="#predict" onclick="CL.closeMenu()">🔮 ${T('prNav')}</a><a href="#hall" onclick="CL.closeMenu()">🏆 ${T('haNav')}</a><a href="#guide" onclick="CL.closeMenu()">🧭 ${T('guNav')}</a>
     ${window.PUSH&&PUSH.ok()?`<a href="javascript:void 0" onclick="CL.closeMenu();PUSH.open()">🔔 ${T('puNav')}</a>`:''}
     <button onclick="CL.logout()">${T('cLogout')}</button>`;
   $id('acct').appendChild(m);
@@ -6415,6 +6416,294 @@ addEventListener('scroll',hide,{passive:true,capture:true});
   // при входе на сайт привязываем уже существующую подписку к игроку (чтобы приходили личные составы)
   let linked=false; setInterval(async()=>{ if(linked) return; const c=ctx(); if(!c||!c.C||!c.C.profile||!c.C.profile.player_id) return; linked=true;
     const s=await current(); if(s) try{ await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); }catch(e){} drawBar(); },3000);
+})();
+;
+/* ==== hall.js ==== */
+/* Зал славы #hall (22.12.2026): итоги каждого года (чемпион, MVP, награды, рекорды) и рекорды клуба за всё время.
+   Всё считается из протоколов само. Год = календарный: 2026 — «Межсезонье», с 2027 — «Сезон». Текущий год помечен «идёт». */
+(function(){
+  'use strict';
+  const L={
+    ru:{haNav:'Зал славы',haNavD:'чемпионы, MVP, рекорды',haT:'Зал славы',haSub:'Чемпионы, лучшие игроки и рекорды клуба. Страница пополняется каждый год.',haOff:y=>`Межсезонье ${y}`,haSea:y=>`Сезон ${y}`,haLive:'идёт · итоги предварительные',haDone:'завершён',
+      haChamp:'Чемпион',haLead:'Лидирует',haTie:'Ничья по победам',haTies:n=>`${n} вничью`,haRuns:'ранов',haMvp:'MVP · лучшие по рейтингу',haAll:'За всё время',haAllS:'сумма по всем играм клуба',haRec:'Рекорды одной игры',haRecS:'за всю историю',
+      haBat:'Лучший бьющий',haHR:'Король хоум-ранов',haRBI:'Король RBI',haGl:'Золотая перчатка',haIron:'Железный человек',haH:'Больше всех хитов',haG:n=>`${n} ${n%10===1&&n%100!==11?'игра':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'игры':'игр'}`,
+      haLg:'Игры',haLh:'Хиты',haLhr:'Хоум-раны',haLrbi:'RBI',haLr:'Раны',haLpo:'Ауты в защите',haRt:'Рейтинг за игру',haNew:y=>`Сезон ${y} ещё не начался. Первое имя здесь может быть твоим.`,haTot:'Год в цифрах',haOpen:'Открыть Зал славы',haMin:'от 3 игр'},
+    az:{haNav:'Şöhrət zalı',haNavD:'çempionlar, MVP, rekordlar',haT:'Şöhrət zalı',haSub:'Klubun çempionları, ən yaxşı oyunçuları və rekordları. Səhifə hər il yenilənir.',haOff:y=>`Mövsümlərarası ${y}`,haSea:y=>`${y} mövsümü`,haLive:'davam edir · ilkin yekun',haDone:'başa çatıb',
+      haChamp:'Çempion',haLead:'Liderdir',haTie:'Qələbələr bərabərdir',haTies:n=>`${n} heç-heçə`,haRuns:'ran',haMvp:'MVP · reytinqə görə ən yaxşılar',haAll:'Bütün dövr üzrə',haAllS:'klubun bütün oyunları üzrə cəm',haRec:'Bir oyunun rekordları',haRecS:'bütün tarix üzrə',
+      haBat:'Ən yaxşı vuruşçu',haHR:'Homeran kralı',haRBI:'RBI kralı',haGl:'Qızıl əlcək',haIron:'Dəmir adam',haH:'Ən çox hit',haG:n=>`${n} oyun`,
+      haLg:'Oyunlar',haLh:'Hitlər',haLhr:'Homeranlar',haLrbi:'RBI',haLr:'Ranlar',haLpo:'Müdafiədə autlar',haRt:'Bir oyunda reytinq',haNew:y=>`${y} mövsümü hələ başlamayıb. Buradakı ilk ad səninki ola bilər.`,haTot:'İl rəqəmlərdə',haOpen:'Şöhrət zalını aç',haMin:'ən azı 3 oyun'},
+    en:{haNav:'Hall of Fame',haNavD:'champions, MVPs, records',haT:'Hall of Fame',haSub:'Champions, top players and club records. A new page every year.',haOff:y=>`Off-season ${y}`,haSea:y=>`Season ${y}`,haLive:'in progress · not final yet',haDone:'final',
+      haChamp:'Champion',haLead:'Leading',haTie:'Level on wins',haTies:n=>`${n} tied`,haRuns:'runs',haMvp:'MVP · best average rating',haAll:'All time',haAllS:'totals across every club game',haRec:'Single-game records',haRecS:'all time',
+      haBat:'Best hitter',haHR:'Home run king',haRBI:'RBI king',haGl:'Golden glove',haIron:'Iron man',haH:'Most hits',haG:n=>`${n} ${n===1?'game':'games'}`,
+      haLg:'Games',haLh:'Hits',haLhr:'Home runs',haLrbi:'RBI',haLr:'Runs',haLpo:'Defensive outs',haRt:'Game rating',haNew:y=>`Season ${y} hasn’t started yet. The first name here could be yours.`,haTot:'The year in numbers',haOpen:'Open the Hall of Fame',haMin:'3+ games'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+  const yr=g=>+String(g.date).slice(0,4), KEYS=['G','AB','H','2B','3B','HR','BB','ROE','SAC','R','RBI','PO','A','E'];
+  function agg(ok){
+    return Object.values(S.players).map(p=>{ const t={G:0,rt:0,def:0}; for(const k of KEYS) t[k]=0;
+      for(const {game,b} of p.logAll||[]) if(ok(game)){ t.G++; for(const k of KEYS) if(k!=='G') t[k]+=b[k]||0; t.rt+=b.rating||0; t.def+=(b.FPO??b.PO??0)+(b.A||0)*.8+(b.PK||0)*.5-(b.E||0)*1.5; }
+      if(!t.G) return null; const tb=t.H+t['2B']+2*t['3B']+3*t.HR, d=t.AB+t.BB+t.ROE+t.SAC;
+      t.RAT=t.rt/t.G; t.OPS=t.AB&&d?(t.H+t.BB+t.ROE)/d+tb/t.AB:0; t.DEF=t.def/t.G; return {p,t}; }).filter(Boolean); }
+  const best=(a,f,n=1)=>a.filter(x=>f(x.t)>0).sort((x,y)=>f(y.t)-f(x.t)||x.t.G-y.t.G).slice(0,n);
+  // при равенстве показываем всех, у кого столько же (до 3)
+  const leaders=(a,f)=>{ const s=a.filter(x=>f(x.t)>0).sort((x,y)=>f(y.t)-f(x.t)); return s.filter(x=>Math.abs(f(x.t)-f(s[0].t))<1e-9); };
+  const who=x=>`<a class="ha-who" href="#player-${x.p.id}">${av(x.p)}<b>${esc(pname(x.p))}</b></a>`;
+  function teams(gs){ const m={}; let tie=0; for(const g of gs){ for(const k of ['A','B']){ const o=k==='A'?'B':'A', r=m[g.teams[k].name]=m[g.teams[k].name]||{n:g.teams[k].name,c:g.teams[k].color,w:0,r:0}; r.r+=g.score[k]; if(g.score[k]>g.score[o]) r.w++; } if(g.score.A===g.score.B) tie++; }
+    return {t:Object.values(m).sort((a,b)=>b.w-a.w||b.r-a.r),tie}; }
+  function year(y){
+    const gs=S.games.filter(g=>g.stats&&yr(g)===y), live=y>=new Date().getFullYear(), a=agg(g=>yr(g)===y), q=a.filter(x=>x.t.G>=3), {t,tie}=teams(gs), even=t[1]&&t[0].w===t[1].w;
+    const nm=y<2027?T('haOff')(y):T('haSea')(y), top=best(q,t=>t.RAT,3), sum=k=>a.reduce((s,x)=>s+x.t[k],0);
+    const aw=[['🏏',T('haBat'),leaders(q,t=>t.OPS),v=>'OPS '+avg3(v),t=>t.OPS],['🚀',T('haHR'),leaders(a,t=>t.HR),v=>v+' HR',t=>t.HR],['🎯',T('haRBI'),leaders(a,t=>t.RBI),v=>v+' RBI',t=>t.RBI],['✋',T('haGl'),leaders(q,t=>t.DEF),(v,x)=>'PO+A '+(x.t.PO+x.t.A),t=>t.DEF],['💪',T('haH'),leaders(a,t=>t.H),v=>v+' H',t=>t.H]];
+    return `<section class="ha-y"><div class="ha-yh"><h2>${nm}</h2><span class="ha-st${live?' live':''}">${live?T('haLive'):T('haDone')}</span></div>
+      <div class="ha-top"><div class="ha-champ" style="--c:${even?'#1F5FBF':t[0].c}"><span class="ha-cup" aria-hidden="true">🏆</span><div class="ha-ct"><span>${even?T('haTie'):live?T('haLead'):T('haChamp')}</span><b>${even?t.map(x=>esc(x.n)).join(' · '):esc(t[0].n)}</b></div>
+        <div class="ha-sc">${t.map(x=>`<div><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${x.w}</b><em>${x.r} ${T('haRuns')}</em></div>`).join('')}${tie?`<small>🤝 ${T('haTies')(tie)}</small>`:''}</div></div>
+      <div class="card ha-mvp"><span class="eyebrow">${T('haMvp')}</span><div class="ha-pod">${[1,0,2].filter(i=>top[i]).map(i=>`<a class="ha-p p${i+1}" href="#player-${top[i].p.id}">${av(top[i].p,'m')}<b>${esc(first(top[i].p))}<br>${esc(last(top[i].p))}</b>${rt(Math.round(top[i].t.RAT*100)/100,'')}<span class="ha-step">${i+1}</span></a>`).join('')}</div></div></div>
+      <div class="ha-aw">${aw.filter(x=>x[2].length).map(([ic,l,w,f,k])=>`<div class="card ha-a"><span class="ha-ic">${ic}</span><div class="ha-al"><span>${l}</span>${w.slice(0,3).map(who).join('')}</div><b class="ha-v">${f(k(w[0].t),w[0])}</b></div>`).join('')}</div>
+      <div class="ha-tot"><span>${T('haTot')}</span>${[[gs.length,T('haLg')],[sum('R'),T('haLr')],[sum('H'),T('haLh')],[sum('HR'),T('haLhr')],[a.length,T('haPl')]].map(([v,l])=>`<div><b>${v}</b><i>${l}</i></div>`).join('')}</div></section>`;
+  }
+  Object.assign(I18N.ru,{haPl:'Игроков',haMore:n=>`и ещё ${n} с таким же результатом`}); Object.assign(I18N.az,{haPl:'Oyunçu',haMore:n=>`eyni nəticə ilə daha ${n} nəfər`}); Object.assign(I18N.en,{haPl:'Players',haMore:n=>`and ${n} more with the same total`});
+  function allTime(){
+    const a=agg(()=>true), lists=[['haLhr','HR'],['haLh','H'],['haLrbi','RBI'],['haLr','R'],['haLpo','PO'],['haLg','G']];
+    const rec=[]; for(const [k,l,f] of [['H','haLh'],['HR','haLhr'],['RBI','haLrbi'],['R','haLr'],['PO','haLpo'],['rating','haRt',v=>v.toFixed(2)]]){ let m=null;
+      for(const g of S.games) if(g.stats) for(const b of g.box){ const v=b[k]||0; if(v>0&&S.players[b.player]&&(!m||v>m.v)) m={v,g,p:S.players[b.player]}; }
+      if(m) rec.push(`<a class="rec" href="#game-${m.g.id}"><span class="rl">${T(l)}</span><b class="rv">${f?f(m.v):m.v}</b>${av(m.p)}<span class="rp">${esc(pname(m.p))}<i>${fmtDate(m.g.date,{day:'numeric',month:'short',year:'numeric'})}</i></span></a>`); }
+    return `<div class="section-title"><h2>${T('haAll')}</h2><span class="hint">${T('haAllS')}</span></div><div class="ha-lists">${lists.map(([l,k])=>{ const r=best(a,t=>t[k],5), mx=r[0]?r[0].t[k]:1, more=r[4]?a.filter(x=>x.t[k]===r[4].t[k]).length-r.filter(x=>x.t[k]===r[4].t[k]).length:0; return `<div class="card ha-l"><h3>${T(l)}</h3>${r.map((x,i)=>`<a href="#player-${x.p.id}"><em>${i&&x.t[k]===r[i-1].t[k]?'':r.findIndex(z=>z.t[k]===x.t[k])+1}</em>${av(x.p)}<span><b>${esc(pname(x.p))}</b><i style="width:${Math.round(100*x.t[k]/mx)}%"></i></span><strong>${x.t[k]}</strong></a>`).join('')}${more?`<small class="muted">${T('haMore')(more)}</small>`:''}</div>`; }).join('')}</div>
+      <div class="section-title"><h2>${T('haRec')}</h2><span class="hint">${T('haRecS')}</span></div><div class="card reclist">${rec.join('')}</div>`;
+  }
+  function page(){
+    const ys=[...new Set(S.games.filter(g=>g.stats).map(yr))].sort((a,b)=>b-a), nxt=S.start?+S.start.slice(0,4):0;
+    app().innerHTML=`<div class="ha-hero"><span aria-hidden="true">🏆</span><div><h1>${T('haT')}</h1><p>${T('haSub')}</p></div></div>
+      ${nxt&&!ys.includes(nxt)?`<div class="ha-new">✨ ${T('haNew')(nxt)}</div>`:''}${ys.map(year).join('')}${ys.length?allTime():''}`;
+  }
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).hall=page;
+  window.HALL={ico:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>'};
+  // вход со страницы «Рекорды»
+  const _r=recordsPage; FEATURE_ROUTES.records=recordsPage=function(id){ _r(id); const h=app().querySelector('.pagehead'); if(h) h.insertAdjacentHTML('afterend',`<a class="ha-link" href="#hall"><span>🏆</span><b>${T('haT')}</b><i>${T('haNavD')}</i><em>›</em></a>`); };
+})();
+;
+/* ==== goals.js ==== */
+/* Цели игрока на сезон (22.12.2026): до 3 целей, прогресс в профиле и в «Моём профиле», салют при выполнении.
+   Таблица goals (schema.sql 6v): видят все, меняет сам игрок (или админ). Прогресс считается из протоколов этого года. */
+(function(){
+  'use strict';
+  const L={
+    ru:{goT:y=>`Цели на ${y}`,goAdd:'Поставить цель',goEdit:'Изменить',goHint:'видно всем · до 3 целей',goEmpty:y=>`Чего хочешь добиться в ${y}? Поставь цель — сайт сам будет считать прогресс после каждой игры.`,goSave:'Сохранить',goMore:'+ Ещё цель',goDel:'Убрать',goSaved:'Цели сохранены',goErr:'Не получилось сохранить цели',goNoT:'Цели ещё не настроены на сервере',
+      goDone:'Выполнено!',goLeft:n=>`осталось ${n}`,goPace:(n,u)=>`такими темпами к концу года: ~${n}`,goNow:'сейчас',goOk:'держишь планку',goBelow:v=>`не хватает ${v}`,goWait:'засчитывается от 3 игр',goStart:y=>`отсчёт с 1 января ${y}`,goPrev:(v,g,m)=>`В 2026: ${v} (${g})`,goBad:'Проверь числа',
+      goM:{H:'Хиты',HR:'Хоум-раны',RBI:'RBI',R:'Раны',G:'Игры',W:'Победы',PO:'Ауты в защите',XBH:'Дабл + трипл + HR',AVG:'AVG',OPS:'OPS',RAT:'Средний рейтинг'}},
+    az:{goT:y=>`${y} hədəfləri`,goAdd:'Hədəf qoy',goEdit:'Dəyiş',goHint:'hamı görür · ən çoxu 3 hədəf',goEmpty:y=>`${y}-də nəyə nail olmaq istəyirsən? Hədəf qoy — sayt hər oyundan sonra irəliləyişi özü hesablayacaq.`,goSave:'Yadda saxla',goMore:'+ Daha bir hədəf',goDel:'Sil',goSaved:'Hədəflər yadda saxlandı',goErr:'Hədəfləri saxlamaq alınmadı',goNoT:'Hədəflər serverdə hələ qurulmayıb',
+      goDone:'Yerinə yetirildi!',goLeft:n=>`${n} qalıb`,goPace:n=>`bu templə ilin sonunda: ~${n}`,goNow:'indi',goOk:'səviyyəni saxlayırsan',goBelow:v=>`${v} çatmır`,goWait:'ən azı 3 oyundan sonra sayılır',goStart:y=>`hesablama 1 yanvar ${y}-dən`,goPrev:(v,g)=>`2026-da: ${v} (${g})`,goBad:'Rəqəmləri yoxla',
+      goM:{H:'Hitlər',HR:'Homeranlar',RBI:'RBI',R:'Ranlar',G:'Oyunlar',W:'Qələbələr',PO:'Müdafiədə autlar',XBH:'Dabl + tripl + HR',AVG:'AVG',OPS:'OPS',RAT:'Orta reytinq'}},
+    en:{goT:y=>`${y} goals`,goAdd:'Set a goal',goEdit:'Edit',goHint:'visible to everyone · up to 3',goEmpty:y=>`What do you want to achieve in ${y}? Set a goal and the site will track it after every game.`,goSave:'Save',goMore:'+ Another goal',goDel:'Remove',goSaved:'Goals saved',goErr:'Couldn’t save goals',goNoT:'Goals aren’t set up on the server yet',
+      goDone:'Done!',goLeft:n=>`${n} to go`,goPace:n=>`on pace for ~${n} by year end`,goNow:'now',goOk:'on target',goBelow:v=>`${v} short`,goWait:'counts from 3 games',goStart:y=>`starts January 1, ${y}`,goPrev:(v,g)=>`In 2026: ${v} (${g})`,goBad:'Check the numbers',
+      goM:{H:'Hits',HR:'Home runs',RBI:'RBI',R:'Runs',G:'Games',W:'Wins',PO:'Defensive outs',XBH:'Extra-base hits',AVG:'AVG',OPS:'OPS',RAT:'Average rating'}}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+  const RATE={AVG:[.01,1,3],OPS:[.01,5,3],RAT:[1,10,2]}, KEYS=['H','HR','RBI','R','XBH','G','W','PO','AVG','OPS','RAT'];
+  const year=()=>S.start?+S.start.slice(0,4):new Date().getFullYear();
+  const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
+  const mine=()=>{ const c=ctx(); return c&&c.C&&c.C.profile&&c.C.profile.player_id||null; };
+  const can=id=>{ const c=ctx(); return !!c&&(mine()===id||c.isAdmin()); };
+  function val(p,k,y){
+    const log=(p.logAll||[]).filter(x=>+String(x.game.date).slice(0,4)===y), s=f=>log.reduce((a,x)=>a+(f(x.b,x.game)||0),0), G=log.length;
+    if(k==='G') return {v:G,G}; if(k==='W') return {v:s((b,g)=>g.winner===b.team?1:0),G}; if(k==='XBH') return {v:s(b=>(b['2B']||0)+(b['3B']||0)+(b.HR||0)),G};
+    if(k==='RAT') return {v:G?s(b=>b.rating)/G:0,G}; const AB=s(b=>b.AB), H=s(b=>b.H);
+    if(k==='AVG') return {v:AB?H/AB:0,G};
+    if(k==='OPS'){ const on=H+s(b=>b.BB)+s(b=>b.ROE), d=AB+s(b=>b.BB)+s(b=>b.ROE)+s(b=>b.SAC), tb=H+s(b=>b['2B'])+2*s(b=>b['3B'])+3*s(b=>b.HR); return {v:(d?on/d:0)+(AB?tb/AB:0),G}; }
+    return {v:s(b=>b[k]),G};
+  }
+  const fmt=(k,v)=>RATE[k]?Number(v).toFixed(RATE[k][2]).replace(/^0\./,'.'):String(Math.round(v));
+  const D={rows:null,at:0,busy:null,err:false};
+  function load(force){ const c=ctx(); if(!c||!c.C||!c.C.sb) return Promise.resolve(); if(D.busy) return D.busy; if(!force&&D.rows&&Date.now()-D.at<60000) return Promise.resolve();
+    return D.busy=(async()=>{ const {data,error}=await c.C.sb.from('goals').select('player_id,season,metric,target').eq('season',year()); if(error){ D.err=true; throw error; } D.err=false; D.rows=data||[]; D.at=Date.now(); })().catch(e=>console.warn('[goals]',e)).finally(()=>{ D.busy=null; }); }
+  const of=id=>(D.rows||[]).filter(r=>r.player_id===id&&r.season===year()&&KEYS.includes(r.metric)).sort((a,b)=>KEYS.indexOf(a.metric)-KEYS.indexOf(b.metric));
+  function goal(p,r){
+    const y=year(), k=r.metric, tg=+r.target, {v,G}=val(p,k,y), rate=!!RATE[k], ok=rate?G>=3&&v+1e-9>=tg:v>=tg, pc=Math.max(0,Math.min(100,100*v/tg)), now=new Date(), st=new Date(y,0,1), days=(now-st)/864e5; let sub;
+    if(now<st) sub=T('goStart')(y); else if(rate) sub=G<3?T('goWait'):ok?T('goOk'):T('goBelow')(fmt(k,tg-v)); else if(ok) sub='🎉 '+T('goDone'); else { sub=T('goLeft')(Math.ceil(tg-v)); if(G>=3&&days>=20) sub+=' · '+T('goPace')(Math.round(v/days*365)); }
+    return `<div class="go-g${ok?' ok':''}" data-k="${k}"><div class="go-h"><b>${T('goM')[k]}</b><span><strong>${G||!rate?fmt(k,v):'–'}</strong> / ${fmt(k,tg)}</span></div><div class="go-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc)}"><i style="width:${pc}%"></i></div><small>${sub}</small></div>`;
+  }
+  function html(p){
+    if(!D.rows) return ''; const rs=of(p.id), ed=can(p.id), y=year(); if(!rs.length&&mine()!==p.id) return '';
+    return `<div class="section-title"><h2>🎯 ${T('goT')(y)}</h2>${rs.length&&ed?`<button class="btn sm" onclick="GOALS.edit('${p.id}')">${T('goEdit')}</button>`:''}</div>
+      <div class="card go-c">${rs.length?`<div class="go-l">${rs.map(r=>goal(p,r)).join('')}</div>`:`<div class="go-e"><p>${T('goEmpty')(y)}</p><button class="btn pri" onclick="GOALS.edit('${p.id}')">${T('goAdd')}</button></div>`}</div>`;
+  }
+  function party(el,p){ // салют один раз на устройство
+    el.querySelectorAll('.go-g.ok').forEach(g=>{ if(RATE[g.dataset.k]||mine()!==p.id) return; const r=of(p.id).find(x=>x.metric===g.dataset.k), key=`sb.goal.${p.id}.${year()}.${g.dataset.k}.${r&&r.target}`; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){ return; }
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; g.insertAdjacentHTML('beforeend',`<div class="go-cf">${Array.from({length:26},(_,i)=>`<i style="--x:${Math.round(Math.cos(i*2.4)*(60+i*5))}px;--y:${Math.round(-40-Math.abs(Math.sin(i*1.7))*90)}px;--h:${i*47%360};--d:${i%6*40}ms"></i>`).join('')}</div>`); setTimeout(()=>{ const c=g.querySelector('.go-cf'); c&&c.remove(); },2200); }); }
+  function draw(){ document.querySelectorAll('.goals-box').forEach(el=>{ const p=S.players[el.dataset.p]; if(!p) return; const h=html(p); if(el._h!==h){ el._h=h; el.innerHTML=h; party(el,p); } }); }
+
+  /* ---------- окно ---------- */
+  let E=null;
+  const row=(r,i)=>{ const p=S.players[E.id], v=val(p,r.metric,2026), rt=RATE[r.metric]; return `<div class="go-r"><select aria-label="${T('goT')(year())}" onchange="GOALS.set(${i},'metric',this.value)">${KEYS.map(k=>`<option value="${k}" ${k===r.metric?'selected':''} ${k!==r.metric&&E.rows.some(x=>x.metric===k)?'disabled':''}>${T('goM')[k]}</option>`).join('')}</select>
+    <input type="number" inputmode="decimal" min="${rt?rt[0]:1}" max="${rt?rt[1]:999}" step="${rt?'any':1}" value="${r.target??''}" aria-label="${T('goM')[r.metric]}" oninput="GOALS.set(${i},'target',this.value)"><button type="button" class="go-x" aria-label="${T('goDel')}" onclick="GOALS.del(${i})">✕</button>${v.G?`<small>${T('goPrev')(fmt(r.metric,v.v),T('haG')(v.G))}</small>`:''}</div>`; };
+  function form(){ return `<div class="go-f">${E.rows.map(row).join('')}${E.rows.length<3?`<button type="button" class="btn sm" onclick="GOALS.add()">${T('goMore')}</button>`:''}<button type="button" class="btn pri go-s" onclick="GOALS.save()">${T('goSave')}</button><p class="cl-p muted">${T('goHint')}</p></div>`; }
+  const redraw=()=>{ const el=document.getElementById('go-form'); if(el) el.innerHTML=form(); };
+  function edit(id){ const c=ctx(); if(!c||!can(id)) return; const rs=of(id).map(r=>({metric:r.metric,target:RATE[r.metric]?Number(r.target).toFixed(RATE[r.metric][2]):+r.target})); E={id,rows:rs.length?rs:[{metric:'H',target:''}]}; c.openModal(c.sheetHead('🎯 '+T('goT')(year()))+`<div id="go-form">${form()}</div>`); }
+  async function save(){ const c=ctx(); if(!c||!E||E.busy) return; const rows=E.rows.filter(r=>String(r.target).trim()!=='').map(r=>({metric:r.metric,target:parseFloat(String(r.target).replace(',','.'))}));
+    if(rows.some(r=>{ const t=RATE[r.metric]; return !isFinite(r.target)||r.target<(t?t[0]:1)||r.target>(t?t[1]:999)||(!t&&r.target%1); })){ toast(T('goBad')); return; }
+    E.busy=true; const y=year(), sb=c.C.sb, id=E.id;
+    try{ const gone=of(id).map(r=>r.metric).filter(m=>!rows.some(r=>r.metric===m));
+      for(const m of gone){ const {error}=await sb.from('goals').delete().eq('player_id',id).eq('season',y).eq('metric',m); if(error) throw error; }
+      if(rows.length){ const {error}=await sb.from('goals').upsert(rows.map(r=>({player_id:id,season:y,...r})),{onConflict:'player_id,season,metric'}); if(error) throw error; }
+      D.rows=(D.rows||[]).filter(r=>!(r.player_id===id&&r.season===y)).concat(rows.map(r=>({player_id:id,season:y,...r}))); D.at=Date.now(); c.closeModal(); toast(T('goSaved')); draw();
+    }catch(e){ console.warn('[goals]',e); toast(/PGRST205|42P01|schema cache/.test(e.code+' '+e.message)?T('goNoT'):T('goErr')); if(E) E.busy=false; } }
+  window.GOALS={edit,save,draw,load,add:()=>{ const k=KEYS.find(k=>!E.rows.some(r=>r.metric===k)); E.rows.push({metric:k,target:''}); redraw(); },del:i=>{ E.rows.splice(i,1); redraw(); },set:(i,f,v)=>{ E.rows[i][f]=v; if(f==='metric'){ E.rows[i].target=''; redraw(); } }};
+
+  /* ---------- где показываем ---------- */
+  const _pe=window.playerExtras; window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''}; return {top:r.top+`<div class="goals-box" data-p="${p.id}">${html(p)}</div>`,bottom:r.bottom}; };
+  function sync(){ const h=(location.hash||'').slice(1).split('-')[0]; if(h!=='player'&&h!=='me') return;
+    if(h==='me'){ const g=document.querySelector('#app .me-grid'), id=mine(); if(g&&id&&S.players[id]&&!document.querySelector('.goals-box')) g.insertAdjacentHTML('beforebegin',`<div class="goals-box" data-p="${id}"></div>`); }
+    load().then(draw); }
+  const _route=route; route=function(){ _route(); try{ sync(); }catch(e){ console.warn('[goals]',e); } };
+  let n=0; const iv=setInterval(()=>{ n++; const c=ctx(); if((c&&c.C&&c.C.ready)||n>25){ clearInterval(iv); try{ sync(); }catch(e){} } },600);
+})();
+;
+/* ==== predict.js ==== */
+/* Прогнозы на игру #predict (22.12.2026): до начала игры каждый вошедший угадывает счёт и игрока матча.
+   Очки (макс. 10): победитель 3 · игрок матча 3 · раны каждой команды: точно 2, ошибка до 2 ранов — 1.
+   Таблица predictions и функции pred_* — schema.sql 6v. Чужие прогнозы сервер отдаёт только после начала игры. */
+(function(){
+  'use strict';
+  const L={
+    ru:{prNav:'Прогнозы',prNavD:'угадай счёт и игрока матча',prT:'Прогнозы на игру',prSub:'Угадай счёт и игрока матча до начала игры. За точность — очки, лучший прогнозист — в таблице.',prGo:'Сделать прогноз',prEdit:'Изменить',prCard:'Кто победит?',prMy:'Твой прогноз',prN:n=>`прогнозов: ${n}`,prFirst:'пока никто не угадывал — будь первым',
+      prWho:'Кто победит?',prScore:'Счёт',prMvp:'Игрок матча',prMvpAny:'— выбери игрока —',prGoing:'Идут на игру',prAll:'Все игроки',prSave:'Сохранить прогноз',prSaved:'Прогноз принят',prErr:'Не получилось сохранить прогноз',prClosed:'Игра уже началась, прогнозы закрыты',prNoT:'Прогнозы ещё не настроены на сервере',prPick:'Сначала выбери победителя',prTie:'Ничья',
+      prLogin:'Войди на сайт, чтобы сделать прогноз. Можно и болельщикам.',prNoEv:'Следующая игра ещё не назначена. Как только она появится в расписании, здесь откроются прогнозы.',prUntil:d=>`принимаем до ${d}`,prHid:'Прогнозы других откроются, когда начнётся игра.',prOpen:'Прогнозы на эту игру',prWait:'Очки появятся, когда выйдет протокол.',
+      prLast:'Прошлая игра',prTop:y=>`Лучшие прогнозисты ${y}`,prPts:'очки',prAvg:'в среднем',prNone:'Таблица появится после первой игры с прогнозами.',prHow:'Как считаются очки',prR:[['Угадал победителя (или ничью)','+3'],['Угадал игрока матча','+3'],['Раны команды точно','+2'],['Раны команды с ошибкой 1–2','+1']],prRm:'Раны считаются отдельно для каждой команды. Максимум за игру — 10 очков. Игрок матча — у кого лучший рейтинг в протоколе.'},
+    az:{prNav:'Proqnozlar',prNavD:'hesabı və oyunun ən yaxşısını tap',prT:'Oyun proqnozları',prSub:'Oyun başlayana qədər hesabı və oyunun ən yaxşısını tap. Dəqiqliyə görə xal, ən yaxşı proqnozçu cədvəldə.',prGo:'Proqnoz ver',prEdit:'Dəyiş',prCard:'Kim qalib gələcək?',prMy:'Sənin proqnozun',prN:n=>`proqnoz: ${n}`,prFirst:'hələ heç kim proqnoz verməyib — birinci ol',
+      prWho:'Kim qalib gələcək?',prScore:'Hesab',prMvp:'Oyunun ən yaxşısı',prMvpAny:'— oyunçu seç —',prGoing:'Oyuna gələnlər',prAll:'Bütün oyunçular',prSave:'Proqnozu saxla',prSaved:'Proqnoz qəbul olundu',prErr:'Proqnozu saxlamaq alınmadı',prClosed:'Oyun artıq başlayıb, proqnozlar bağlıdır',prNoT:'Proqnozlar serverdə hələ qurulmayıb',prPick:'Əvvəlcə qalibi seç',prTie:'Heç-heçə',
+      prLogin:'Proqnoz vermək üçün sayta daxil ol. Azarkeşlər də verə bilər.',prNoEv:'Növbəti oyun hələ təyin olunmayıb. Cədvələ əlavə olunan kimi proqnozlar burada açılacaq.',prUntil:d=>`${d}-dək qəbul edirik`,prHid:'Başqalarının proqnozları oyun başlayanda açılacaq.',prOpen:'Bu oyuna proqnozlar',prWait:'Xallar protokol çıxandan sonra görünəcək.',
+      prLast:'Keçən oyun',prTop:y=>`${y}: ən yaxşı proqnozçular`,prPts:'xal',prAvg:'orta',prNone:'Cədvəl proqnozlu ilk oyundan sonra görünəcək.',prHow:'Xallar necə hesablanır',prR:[['Qalibi (və ya heç-heçəni) tapdın','+3'],['Oyunun ən yaxşısını tapdın','+3'],['Komandanın ranları dəqiq','+2'],['Komandanın ranlarında 1–2 səhv','+1']],prRm:'Ranlar hər komanda üçün ayrıca sayılır. Bir oyunda ən çoxu 10 xal. Oyunun ən yaxşısı — protokolda reytinqi ən yüksək olan oyunçu.'},
+    en:{prNav:'Predictions',prNavD:'call the score and the MVP',prT:'Game predictions',prSub:'Call the score and the player of the game before first pitch. Earn points and climb the table.',prGo:'Make a prediction',prEdit:'Edit',prCard:'Who will win?',prMy:'Your prediction',prN:n=>`predictions: ${n}`,prFirst:'nobody has predicted yet — be the first',
+      prWho:'Who will win?',prScore:'Score',prMvp:'Player of the game',prMvpAny:'— pick a player —',prGoing:'Coming to the game',prAll:'All players',prSave:'Save prediction',prSaved:'Prediction saved',prErr:'Couldn’t save your prediction',prClosed:'The game has started, predictions are closed',prNoT:'Predictions aren’t set up on the server yet',prPick:'Pick a winner first',prTie:'Tie',
+      prLogin:'Sign in to make a prediction. Fans are welcome too.',prNoEv:'The next game isn’t scheduled yet. Predictions open here as soon as it is.',prUntil:d=>`open until ${d}`,prHid:'Other predictions are revealed when the game starts.',prOpen:'Predictions for this game',prWait:'Points appear once the box score is out.',
+      prLast:'Last game',prTop:y=>`Best predictors ${y}`,prPts:'points',prAvg:'average',prNone:'The table appears after the first game with predictions.',prHow:'How points work',prR:[['Correct winner (or tie)','+3'],['Correct player of the game','+3'],['A team’s runs exactly','+2'],['A team’s runs within 1–2','+1']],prRm:'Runs are scored separately for each team. Max 10 points a game. The player of the game is whoever has the best rating in the box score.'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+  const TM=[{k:'bina',n:'Bina Warriors',c:'#D85A30'},{k:'gilavar',n:'Gilavar Baku',c:'#1f6fc0'}];
+  const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } }, page=()=>(location.hash||'').slice(1).split('-')[0];
+  const dayOf=iso=>new Date(new Date(iso).getTime()+4*3600e3).toISOString().slice(0,10);
+  const nextEv=()=>{ const c=ctx(); return c&&c.C&&(c.C.events||[]).filter(e=>e.status==='planned').sort((a,b)=>a.starts_at<b.starts_at?-1:1)[0]||null; };
+  const D={rows:null,cnt:{},at:0,busy:null,F:null};
+  function load(force){ const c=ctx(); if(!c||!c.C||!c.C.sb) return Promise.resolve(); if(D.busy) return D.busy; if(!force&&D.rows&&Date.now()-D.at<45000) return Promise.resolve();
+    return D.busy=(async()=>{ const sb=c.C.sb, {data,error}=await sb.rpc('pred_list'); if(error) throw error; D.rows=data||[]; const e=nextEv(); if(e){ const d=dayOf(e.starts_at), r=await sb.rpc('pred_count',{p_day:d}); if(!r.error&&typeof r.data==='number') D.cnt[d]=r.data; } D.at=Date.now(); })().catch(e=>{ console.warn('[predict]',e); }).finally(()=>{ D.busy=null; }); }
+  const nameOf=r=>{ const p=r.player_id&&S.players[r.player_id]; return p?pname(p):(r.name||'—'); };
+  function result(day){ const g=S.games.find(g=>g.date===day&&g.stats); if(!g) return null; const o={g,mvp:g.mvp&&g.mvp.player}; for(const k of ['A','B']) o[/bina/i.test(g.teams[k].name)?'bina':'gilavar']=g.score[k]; return o; }
+  function pts(r,o){ const s=x=>Math.sign(x.bina-x.gilavar), run=k=>{ const d=Math.abs(r[k]-o[k]); return d===0?2:d<=2?1:0; }; return (s(r)===s(o)?3:0)+(r.mvp&&r.mvp===o.mvp?3:0)+run('bina')+run('gilavar'); }
+  const scr=r=>`<span class="pr-s"><i style="background:${TM[0].c}"></i>${TM[0].n.split(' ')[0]} <b>${r.bina}:${r.gilavar}</b> ${TM[1].n.split(' ')[0]}<i style="background:${TM[1].c}"></i></span>`;
+  const mv=id=>id&&S.players[id]?`<span class="pr-m">⭐ ${esc(pname(S.players[id]))}</span>`:'';
+  const when=e=>new Date(e.starts_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Baku'});
+  const evDate=e=>fmtDate(dayOf(e.starts_at),{day:'numeric',month:'long'})+' · '+when(e);
+
+  /* ---------- форма ---------- */
+  function formHTML(){
+    const e=nextEv(), c=ctx(); if(!e) return `<div class="card empty">${T('prNoEv')}</div>`;
+    const day=dayOf(e.starts_at), me=(D.rows||[]).find(r=>r.mine&&r.day===day), open=Date.now()<new Date(e.starts_at), n=D.cnt[day]||0;
+    const head=`<div class="pr-h"><div><span class="eyebrow">${T('cNextOne')}</span><b>${evDate(e)}</b></div><span class="pr-n">🔮 ${T('prN')(n)}</span></div>`;
+    if(!open){ const rs=(D.rows||[]).filter(r=>r.day===day); return `<div class="card pr-c">${head}<p class="muted">${T('prClosed')}. ${T('prWait')}</p>${list(rs,null)}</div>`; }
+    if(!c.C.user) return `<div class="card pr-c">${head}<p>${T('prLogin')}</p><button class="btn pri" onclick="CL.auth('login')">${T('cLogin')}</button></div>`;
+    if(!D.F||D.F.ev!==e.id) D.F={ev:e.id,bina:me?me.bina:null,gilavar:me?me.gilavar:null,mvp:me?me.mvp||'':'',edit:!me,had:!!me}; else if(me&&!D.F.had){ Object.assign(D.F,{had:true}); if(D.F.bina==null) Object.assign(D.F,{bina:me.bina,gilavar:me.gilavar,mvp:me.mvp||'',edit:false}); }
+    const F=D.F; if(!F.edit&&me) return `<div class="card pr-c">${head}<div class="pr-mine"><span class="eyebrow">${T('prMy')}</span>${scr(me)}${mv(me.mvp)}</div><div class="pr-b"><button class="btn" onclick="PRED.edit()">${T('prEdit')}</button><small>${T('prUntil')(when(e))}</small></div><p class="cl-p muted">${T('prHid')}</p></div>`;
+    const yes=new Set([...(c.C.rsvps||[]).filter(r=>r.event_id===e.id&&r.status==='yes').map(r=>{ const pr=(c.C.profiles||{})[r.user_id]; return pr&&pr.player_id; }),...(c.C.wa||[]).filter(w=>w.event_id===e.id).map(w=>w.player_id)].filter(Boolean));
+    const ps=playersArr().slice().sort((a,b)=>pname(a).localeCompare(pname(b))), op=p=>`<option value="${p.id}" ${F.mvp===p.id?'selected':''}>${esc(pname(p))}${p.number!=null&&p.number!==''?' · #'+esc(String(p.number)):''}</option>`, going=ps.filter(p=>yes.has(p.id));
+    const st=t=>`<div class="pr-t${F.bina!=null&&(t.k==='bina'?F.bina>F.gilavar:F.gilavar>F.bina)?' on':''}" style="--c:${t.c}"><button type="button" class="pr-w" onclick="PRED.win('${t.k}')">${t.n}</button><div class="pr-st"><button type="button" aria-label="−1" onclick="PRED.step('${t.k}',-1)">−</button><output>${F[t.k]??'–'}</output><button type="button" aria-label="+1" onclick="PRED.step('${t.k}',1)">+</button></div></div>`;
+    return `<div class="card pr-c">${head}<h3>${T('prWho')}</h3><div class="pr-ts">${st(TM[0])}<span class="pr-v">${F.bina!=null&&F.bina===F.gilavar?T('prTie'):':'}</span>${st(TM[1])}</div>
+      <label class="pr-l">${T('prMvp')}<select onchange="PRED.mvp(this.value)"><option value="">${T('prMvpAny')}</option>${going.length?`<optgroup label="${T('prGoing')}">${going.map(op).join('')}</optgroup><optgroup label="${T('prAll')}">${ps.filter(p=>!yes.has(p.id)).map(op).join('')}</optgroup>`:ps.map(op).join('')}</select></label>
+      <div class="pr-b"><button class="btn pri" onclick="PRED.save()">🔮 ${T('prSave')}</button><small>${T('prUntil')(when(e))}</small></div></div>`;
+  }
+  function list(rs,o){ const a=rs.map(r=>({r,p:o?pts(r,o):null})).sort((x,y)=>(y.p||0)-(x.p||0)); if(!a.length) return '';
+    return `<div class="pr-list">${a.map(({r,p})=>`<div class="pr-r${r.mine?' me':''}">${r.player_id&&S.players[r.player_id]?av(S.players[r.player_id]):`<span class="av s">${esc((r.name||'?').slice(0,1).toUpperCase())}</span>`}<div><b>${esc(nameOf(r))}</b><span>${scr(r)}${mv(r.mvp)}</span></div>${p!=null?`<strong>+${p}</strong>`:''}</div>`).join('')}</div>`; }
+  function table(){
+    const rows=(D.rows||[]).map(r=>({r,o:result(r.day)})).filter(x=>x.o); if(!rows.length) return `<div class="card empty">${T('prNone')}</div>`;
+    const days=[...new Set(rows.map(x=>x.r.day))].sort(), last=days[days.length-1], y=last.slice(0,4), m={};
+    for(const {r,o} of rows) if(r.day.slice(0,4)===y){ const k=r.who, t=m[k]=m[k]||{r,p:0,g:0}; t.p+=pts(r,o); t.g++; if(r.mine) t.r=r; }
+    const o=result(last), a=Object.values(m).sort((x,z)=>z.p-x.p||x.g-z.g);
+    return `<div class="section-title"><h2>${T('prTop')(y)}</h2></div><div class="card pr-top">${a.map((t,i)=>`<div class="pr-r${t.r.mine?' me':''}"><em>${['🥇','🥈','🥉'][i]||i+1}</em>${t.r.player_id&&S.players[t.r.player_id]?av(S.players[t.r.player_id]):`<span class="av s">${esc((t.r.name||'?').slice(0,1).toUpperCase())}</span>`}<div><b>${esc(nameOf(t.r))}</b><span>${T('haG')(t.g)} · ${T('prAvg')} ${(t.p/t.g).toFixed(1)}</span></div><strong>${t.p}</strong></div>`).join('')}</div>
+      <div class="section-title"><h2>${T('prLast')}</h2><a class="hint" href="#game-${o.g.id}">${fmtDate(last,{day:'numeric',month:'long'})} · ${scr(o)} ›</a></div><div class="card">${list(rows.filter(x=>x.r.day===last).map(x=>x.r),o)}</div>`;
+  }
+  const html=()=>`<div class="pagehead"><span class="eyebrow">Softball Baku</span><h1>${T('prT')}</h1><p>${T('prSub')}</p></div><div id="pr-form">${formHTML()}</div><div id="pr-table">${table()}</div>
+      <div class="section-title"><h2>${T('prHow')}</h2></div><div class="card pr-how">${T('prR').map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}<p class="muted">${T('prRm')}</p></div>`;
+  function predPage(){ app().innerHTML=html(); wait(); }
+  function drawForm(){ const f=document.getElementById('pr-form'); if(f) f.innerHTML=formHTML(); }
+  function draw(){ if(page()==='predict'){ drawForm(); const t=document.getElementById('pr-table'); if(t) t.innerHTML=table(); } card(); }
+
+  /* ---------- карточка на главной ---------- */
+  function card(){
+    const a=document.getElementById('cl-next'); let el=document.getElementById('pr-card'); const e=nextEv(), c=ctx();
+    if(!a||!e||!D.rows||Date.now()>new Date(e.starts_at).getTime()+3*3600e3){ if(el) el.remove(); return; }
+    const day=dayOf(e.starts_at), me=D.rows.find(r=>r.mine&&r.day===day), open=Date.now()<new Date(e.starts_at), n=D.cnt[day]||0; if(!open&&!n){ if(el) el.remove(); return; }
+    if(!el){ el=document.createElement('a'); el.id='pr-card'; el.className='card pr-card'; el.href='#predict'; } if(el.previousElementSibling!==a) a.after(el);
+    el.innerHTML=`<span class="pr-ball" aria-hidden="true">🔮</span><div><b>${me?T('prMy'):open?T('prCard'):T('prOpen')}</b><span>${me?scr(me)+mv(me.mvp):n?T('prN')(n):T('prFirst')}</span></div><em>${me||!open?'›':T('prGo')+' ›'}</em>`;
+  }
+  window.PRED={load,draw,ico:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M7 20h10l-1.5-3.6h-7zM9 8.5A3.4 3.4 0 0 1 12 6.4"/></svg>',
+    edit:()=>{ D.F.edit=true; drawForm(); },mvp:v=>{ D.F.mvp=v; },
+    win:k=>{ const F=D.F, o=k==='bina'?'gilavar':'bina'; if(F.bina==null){ F[k]=15; F[o]=10; } else if(F[k]<=F[o]){ if(F[k]===F[o]) F[k]++; else [F[k],F[o]]=[F[o],F[k]]; } drawForm(); },
+    step:(k,d)=>{ const F=D.F; if(F.bina==null){ F.bina=F.gilavar=10; } F[k]=Math.max(0,Math.min(60,F[k]+d)); drawForm(); },
+    save:async()=>{ const F=D.F, c=ctx(); if(!c||F.busy) return; if(F.bina==null){ toast(T('prPick')); return; } F.busy=true;
+      try{ const {error}=await c.C.sb.rpc('pred_save',{p_event:F.ev,p_bina:F.bina,p_gilavar:F.gilavar,p_mvp:F.mvp||''}); if(error) throw error; await load(true); F.edit=false; F.had=true; toast(T('prSaved')); draw(); }
+      catch(e){ console.warn('[predict]',e); const m=e.code+' '+e.message; toast(/PGRST202|42883|schema cache/.test(m)?T('prNoT'):/closed/.test(m)?T('prClosed'):T('prErr')); } F.busy=false; }};
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).predict=predPage;
+  const _route=route; route=function(){ _route(); if(document.getElementById('cl-next')){ card(); wait(); } };
+  let wt=0; function wait(){ clearInterval(wt); let n=0; wt=setInterval(()=>{ n++; const c=ctx(); if(!c||!c.C||c.C.events==null||!c.C.ready){ if(n>30) clearInterval(wt); return; } clearInterval(wt); load().then(draw); },400); }
+  wait();
+})();
+;
+/* ==== guide.js ==== */
+/* Путеводитель по сайту #guide (22.12.2026): что где лежит и как этим пользоваться. Каждая карточка открывает нужное место.
+   Открытое отмечается галочкой (на этом устройстве). Новая функция сайта → добавь карточку в G и запись в текстах. */
+(function(){
+  'use strict';
+  const L={
+    ru:{guNav:'Как пользоваться сайтом',guNavD:'путеводитель по всем функциям',guT:'Путеводитель',guSub:'Всё, что умеет сайт, и где это найти. Нажми на карточку, и она откроет нужное место.',guN:(a,b)=>`Открыто ${a} из ${b}`,guAll:'🎉 Ты посмотрел всё!',guGo:'Открыть',guPl:'для игроков',guBar:'Впервые на сайте? Покажем, что здесь есть',guBarGo:'Показать',
+      guS:{start:'Начни с этого',before:'Перед игрой',day:'В день игры',after:'После игры',me:'Твой профиль',club:'Клуб',admin:'Для админа'}},
+    az:{guNav:'Saytdan necə istifadə etməli',guNavD:'bütün funksiyalar üzrə bələdçi',guT:'Bələdçi',guSub:'Saytın bütün imkanları və onların yeri. Kartı seç, lazım olan yer açılacaq.',guN:(a,b)=>`${b}-dən ${a} açılıb`,guAll:'🎉 Hamısına baxdın!',guGo:'Aç',guPl:'oyunçular üçün',guBar:'Saytda ilk dəfəsən? Nə olduğunu göstərək',guBarGo:'Göstər',
+      guS:{start:'Buradan başla',before:'Oyundan əvvəl',day:'Oyun günü',after:'Oyundan sonra',me:'Sənin profilin',club:'Klub',admin:'Admin üçün'}},
+    en:{guNav:'How to use the site',guNavD:'a guide to everything here',guT:'Site guide',guSub:'Everything the site can do and where to find it. Tap a card and it takes you there.',guN:(a,b)=>`${a} of ${b} opened`,guAll:'🎉 You’ve seen it all!',guGo:'Open',guPl:'for players',guBar:'New here? Let us show you around',guBarGo:'Show me',
+      guS:{start:'Start here',before:'Before the game',day:'Game day',after:'After the game',me:'Your profile',club:'The club',admin:'For admins'}}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+  const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
+  const mine=()=>{ const c=ctx(); return c&&c.C&&c.C.profile&&c.C.profile.player_id||null; };
+  // чей профиль показать: свой, иначе лидера рейтинга
+  const pid=()=>{ const m=mine(); if(m&&S.players[m]) return m; const a=playersArr().filter(p=>p.logAll&&p.logAll.length>=3).sort((x,y)=>avgR(y)-avgR(x)); return a[0]?a[0].id:''; };
+  const avgR=p=>p.logAll.reduce((s,x)=>s+(x.b.rating||0),0)/p.logAll.length;
+  const lastG=()=>{ const g=S.games.filter(g=>g.stats).sort((a,b)=>a.date<b.date?1:-1)[0]; return g?g.id:''; };
+  // [раздел, ключ, значок, куда (хэш или функция), куда прокрутить, p — только игрокам, тексты]
+  const pl=sel=>[()=>'#player-'+pid(),sel], G=[
+    ['start','app','📲',()=>window.openInstall&&openInstall(),0,0,{ru:['Поставь сайт на телефон','Иконка на экране «Домой», как у приложения. На iPhone без неё не работают уведомления.'],az:['Saytı telefona quraşdır','Tətbiq kimi «Əsas ekran»da ikon. iPhone-da onsuz bildirişlər işləmir.'],en:['Add it to your phone','An icon on your Home Screen, like an app. iPhones need it for notifications.']}],
+    ['start','login','👤','#me',0,0,{ru:['Войди и выбери себя','Зарегистрируйся и отметь, какой ты игрок. Админ подтвердит, и откроются отметки «Буду», составы и цели.'],az:['Daxil ol və özünü seç','Qeydiyyatdan keç və hansı oyunçu olduğunu göstər. Admin təsdiqləyəndən sonra «Gələcəyəm», heyətlər və hədəflər açılacaq.'],en:['Sign in and claim your player','Register and pick which player you are. Once the admin confirms, you get RSVPs, lineups and goals.']}],
+    ['start','push','🔔',()=>window.PUSH&&PUSH.open(),0,0,{ru:['Включи уведомления','Напомним об игре, пришлём составы, начало эфира и новый рейтинг. Лишнее можно выключить.'],az:['Bildirişləri aç','Oyunu xatırladacağıq, heyətləri, yayımın başlanmasını və yeni reytinqi göndərəcəyik. Lazımsızını söndürmək olar.'],en:['Turn on notifications','Game reminders, lineups, live streams and new ratings. Switch off what you don’t need.']}],
+    ['before','rsvp','✅','#games',0,1,{ru:['Отметься: буду или нет','Одно нажатие под ближайшей игрой. Все сразу видят, сколько людей придёт.'],az:['Qeyd et: gəlirsən ya yox','Yaxın oyunun altında bir toxunuş. Neçə nəfərin gələcəyini hamı görür.'],en:['Say if you’re coming','One tap under the next game. Everyone sees how many are in.']}],
+    ['before','wx','🌤️','#games','.wx-sec',1,{ru:['Погода на игру','Прогноз по часам игры и вердикт: игровая погода или нет.'],az:['Oyun üçün hava','Oyun saatları üzrə proqnoz və nəticə: hava uyğundur ya yox.'],en:['Game weather','A forecast for game hours, with a verdict on whether it’s playable.']}],
+    ['before','teams','⚖️','#teams',0,1,{ru:['Составы и голосование','Сайт делит пришедших на равные команды. Варианты выносят на голосование, а под утверждёнными составами есть разбор соперника.'],az:['Heyətlər və səsvermə','Sayt gələnləri bərabər komandalara bölür. Variantlar səsverməyə çıxır, təsdiqlənmiş heyətlərin altında rəqibin təhlili var.'],en:['Lineups and voting','The site splits whoever is coming into even teams. Vote on the options, then read the scouting report.']}],
+    ['before','pred','🔮','#predict',0,0,{ru:['Сделай прогноз','Угадай счёт и игрока матча до начала игры. За точность дают очки.'],az:['Proqnoz ver','Oyun başlayana qədər hesabı və oyunun ən yaxşısını tap. Dəqiqliyə görə xal verilir.'],en:['Make a prediction','Call the score and the player of the game. The closer you get, the more points.']}],
+    ['day','live','🔴','#live',0,0,{ru:['Смотри игру в прямом эфире','Видео с поля и счёт. Когда идёт эфир, в шапке горит красный значок «Онлайн».'],az:['Oyuna canlı bax','Meydandan video və hesab. Yayım gedəndə yuxarıda qırmızı «Canlı» nişanı yanır.'],en:['Watch the game live','Video from the field and the score. A red “Live” badge lights up when we’re on.']}],
+    ['after','rate','📊','#rating','#lb',0,{ru:['Рейтинг игроков','Нажми на столбец, чтобы отсортировать. Стрелка у фото показывает, как изменился рейтинг после последней игры, и объясняет почему.'],az:['Oyunçuların reytinqi','Sıralamaq üçün sütuna bas. Şəklin yanındakı ox son oyundan sonra reytinqin necə dəyişdiyini və səbəbini göstərir.'],en:['Player ratings','Tap a column to sort. The arrow by a photo shows how the rating moved after the last game, and why.']}],
+    ['after','proto','📋',()=>'#game-'+lastG(),0,0,{ru:['Протокол с видео','Каждый розыгрыш игры по иннингам. Нажми ▶, и видео откроется на этом моменте.'],az:['Videolu protokol','Oyunun hər epizodu inninqlər üzrə. ▶ bas, video həmin andan açılacaq.'],en:['Play-by-play with video','Every play, inning by inning. Tap ▶ and the video opens at that moment.']}],
+    ['after','break','🔍',...pl('.pg-log'),0,{ru:['Почему такой рейтинг','В таблице «Все игры» нажми на оценку: увидишь, за что начислены и сняты баллы.'],az:['Reytinq niyə belədir','«Bütün oyunlar» cədvəlində qiymətə bas: xalların nəyə görə verildiyini və çıxıldığını görəcəksən.'],en:['Why that rating?','In the “All games” table, tap a score to see what earned and cost points.']}],
+    ['me','hl','🎬',...pl('#my-hl'),0,{ru:['Мои хайлайты','Все удары и сыгранные ауты игрока на видео. Листай кнопкой «Следующий».'],az:['Mənim anlarım','Oyunçunun bütün vuruşları və müdafiədəki autları videoda. «Növbəti» ilə keç.'],en:['My highlights','Every hit and defensive play on video. Use “Next” to flip through.']}],
+    ['me','goal','🎯',()=>mine()?'#me':'#player-'+pid(),'.goals-box',1,{ru:['Цели на сезон','Поставь до трёх целей: хиты, хоум-раны, рейтинг. Сайт сам считает прогресс.'],az:['Mövsüm hədəfləri','Üçə qədər hədəf qoy: hitlər, homeranlar, reytinq. İrəliləyişi sayt özü hesablayır.'],en:['Season goals','Set up to three: hits, home runs, rating. The site tracks progress for you.']}],
+    ['me','wrap','🎁',()=>'#wrapped-'+pid(),0,0,{ru:['Мой 2026','Итоги года в формате сторис и картинка, которой можно поделиться.'],az:['Mənim 2026','İlin yekunu story formatında və paylaşmaq üçün şəkil.'],en:['My 2026','Your year as stories, plus a picture to share.']}],
+    ['me','ach','🏅',...pl('button.ach'),0,{ru:['Достижения','Щиты за хиты, серии и хоум-раны. Нажми на щит, чтобы увидеть уровни и лидеров.'],az:['Nailiyyətlər','Hitlər, seriyalar və homeranlar üçün qalxanlar. Səviyyələri və liderləri görmək üçün qalxana bas.'],en:['Achievements','Shields for hits, streaks and homers. Tap one to see levels and leaders.']}],
+    ['me','duel','⚔️',...pl('.du-card2'),0,{ru:['Дуэли','Как игрок отбивает против каждого питчера, а если подавал — как били против него.'],az:['Duellər','Oyunçu hər pitçerə qarşı necə vurur, pitçer olubsa — ona qarşı necə vurublar.'],en:['Matchups','How a player hits against each pitcher, and how others hit against them.']}],
+    ['club','cmp','⇄','#compare',0,0,{ru:['Сравни игроков','До пяти игроков рядом, лучшее значение выделено.'],az:['Oyunçuları müqayisə et','Beşə qədər oyunçu yan-yana, ən yaxşı göstərici seçilir.'],en:['Compare players','Up to five side by side, with the best value highlighted.']}],
+    ['club','rec','⭐','#records',0,0,{ru:['Рекорды и награды','Лидеры сезона, рекорды одной игры и все достижения.'],az:['Rekordlar və mükafatlar','Mövsümün liderləri, bir oyunun rekordları və bütün nailiyyətlər.'],en:['Records and awards','Season leaders, single-game records and every achievement.']}],
+    ['club','hall','🏆','#hall',0,0,{ru:['Зал славы','Чемпионы и MVP каждого года, рекорды клуба за всё время.'],az:['Şöhrət zalı','Hər ilin çempionları və MVP-ləri, klubun bütün dövr rekordları.'],en:['Hall of Fame','Champions and MVPs of every year, plus all-time club records.']}],
+    ['club','rules','📖','#rules',0,0,{ru:['Правила софтбола','Коротко и с анимацией: для новичков и зрителей. Там же — как считается рейтинг.'],az:['Softbol qaydaları','Qısa və animasiyalı: yeni başlayanlar və tamaşaçılar üçün. Reytinqin hesablanması da oradadır.'],en:['Softball rules','Short and animated, for newcomers and fans. Also explains how ratings work.']}],
+    ['club','join','⚾','#join',0,0,{ru:['Хочу играть','Где и когда играем, что взять с собой. Заявку можно оставить прямо там.'],az:['Oynamaq istəyirəm','Harada və nə vaxt oynayırıq, nə götürməli. Müraciəti elə orada göndərmək olar.'],en:['Want to play?','Where and when we play, what to bring, and a form to join us.']}],
+    ['admin','adm','🛠️','#admin',0,2,{ru:['Панель админа','Расписание, заявки, голосование «Игрок матча», эфир, видео игр и сообщение всем подписчикам.'],az:['Admin paneli','Cədvəl, müraciətlər, «Oyunun ən yaxşısı» səsverməsi, yayım, oyun videoları və bütün abunəçilərə mesaj.'],en:['Admin panel','Schedule, requests, player-of-the-game vote, live stream, game videos and messages to all subscribers.']}],
+    ['admin','sheet','📷','#sheet',0,2,{ru:['Бланк → Excel','Сфотографируй бланк, проверь клетки и скачай готовый Excel.'],az:['Blank → Excel','Blankın şəklini çək, xanaları yoxla və hazır Excel-i yüklə.'],en:['Scoresheet → Excel','Photograph the sheet, check the cells and download the Excel file.']}]];
+  const seen=()=>{ try{ return JSON.parse(localStorage.getItem('sb.guide')||'[]'); }catch(e){ return []; } };
+  const list=()=>{ const c=ctx(), adm=!!(c&&c.isAdmin()); return G.filter(x=>x[5]!==2||adm); };
+  function page(){
+    const sn=seen(), gs=list(), n=gs.filter(x=>sn.includes(x[1])).length; try{ localStorage.setItem('sb.guide.seen','1'); }catch(e){}
+    app().innerHTML=`<div class="pagehead"><span class="eyebrow">Softball Baku</span><h1>${T('guT')}</h1><p>${T('guSub')}</p></div>
+      <div class="gu-pr"><b>${n===gs.length?T('guAll'):T('guN')(n,gs.length)}</b><div><i style="width:${Math.round(100*n/gs.length)}%"></i></div></div>
+      ${['start','before','day','after','me','club','admin'].map(s=>{ const a=gs.filter(x=>x[0]===s); return a.length?`<div class="section-title"><h2>${T('guS')[s]}</h2></div><div class="gu-g">${a.map(x=>{ const t=x[6][LANG]||x[6].ru; return `<button type="button" class="card gu-c${sn.includes(x[1])?' done':''}" onclick="GUIDE.go('${x[1]}')"><span class="gu-ic" aria-hidden="true">${x[2]}</span><span class="gu-t"><b>${t[0]}</b><i>${t[1]}</i>${x[5]===1?`<em>${T('guPl')}</em>`:''}</span><span class="gu-ok" aria-hidden="true">${sn.includes(x[1])?'✓':'›'}</span></button>`; }).join('')}</div>`:''; }).join('')}`;
+  }
+  function go(k){ const x=G.find(g=>g[1]===k); if(!x) return; const sn=seen(); if(!sn.includes(k)){ sn.push(k); try{ localStorage.setItem('sb.guide',JSON.stringify(sn)); }catch(e){} }
+    const r=typeof x[3]==='function'?x[3]():x[3]; if(typeof r!=='string'){ const y=scrollY; page(); scrollTo(0,y); return; }
+    location.hash=r; if(x[4]){ let n=0; const iv=setInterval(()=>{ n++; const el=[...document.querySelectorAll('#app '+x[4].split(',').join(',#app '))].find(e=>e.offsetHeight); if(el||n>25){ clearInterval(iv); if(!el) return;
+      const off=()=>(document.querySelector('.top')?.offsetHeight||60)+76, f=b=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off()),behavior:b}); setTimeout(()=>f('smooth'),150); setTimeout(()=>{ el.classList.add('gu-hi'); setTimeout(()=>el.classList.remove('gu-hi'),2200); },500); } },150); } }
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).guide=page; window.GUIDE={go};
+  // полоска «Впервые на сайте?» — только пока путеводитель ни разу не открыт
+  function bar(){ const a=document.getElementById('app'); if(!a||!S.league) return; const h=(location.hash||'').slice(1).split('-')[0]; if(h&&h!=='home'&&h!=='rating') return; let hide; try{ hide=localStorage.getItem('sb.guide.seen'); }catch(e){} if(hide||a.querySelector('.gu-bar')) return;
+    const an=a.querySelector('.gl-hero-box')||a.querySelector('.cd-box'); if(!an) return; an.insertAdjacentHTML('afterend',`<div class="gu-bar"><span aria-hidden="true">🧭</span><a href="#guide">${T('guBar')}</a><a class="btn sm pri" href="#guide">${T('guBarGo')}</a><button aria-label="✕" onclick="try{localStorage.setItem('sb.guide.seen','1')}catch(e){};this.parentNode.remove()">✕</button></div>`); }
+  const _route=route; route=function(){ _route(); try{ bar(); }catch(e){ console.warn('[guide]',e); } };
 })();
 ;
 /* ==== navbar.js ==== */
