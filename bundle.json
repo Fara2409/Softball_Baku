@@ -34,7 +34,6 @@
   "layout.css"
  ],
  "js": [
-  "icons.js",
   "install.js",
   "app.js",
   "theme.js",

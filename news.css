@@ -11,7 +11,7 @@
 .nw-arr{position:absolute;top:calc(250px*9/32 - 22px);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #2C4466;background:rgba(10,19,34,.92);color:var(--text);
   display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:background .15s,transform .15s}
 .nw-arr[hidden]{display:none}
-.nw-arr:hover{background:var(--amber);color:#1A1203;border-color:var(--amber);transform:none}
+.nw-arr:hover{background:var(--amber);color:#1A1203;border-color:var(--amber);transform:scale(1.06)}
 .nw-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .nw-prev{left:-14px}.nw-next{right:-14px}
 @media (hover:none){ .nw-arr{display:none} }

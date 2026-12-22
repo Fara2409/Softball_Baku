@@ -38,7 +38,7 @@
   }
   function html(p){
     if(!D.rows) return ''; const rs=of(p.id), ed=can(p.id), y=year(); if(!rs.length&&mine()!==p.id) return '';
-    return `<div class="section-title"><h2>${T('goT')(y)}</h2>${rs.length&&ed?`<button class="btn sm" onclick="GOALS.edit('${p.id}')">${T('goEdit')}</button>`:''}</div>
+    return `<div class="section-title"><h2>🎯 ${T('goT')(y)}</h2>${rs.length&&ed?`<button class="btn sm" onclick="GOALS.edit('${p.id}')">${T('goEdit')}</button>`:''}</div>
       <div class="card go-c">${rs.length?`<div class="go-l">${rs.map(r=>goal(p,r)).join('')}</div>`:`<div class="go-e"><p>${T('goEmpty')(y)}</p><button class="btn pri" onclick="GOALS.edit('${p.id}')">${T('goAdd')}</button></div>`}</div>`;
   }
   function party(el,p){ // салют один раз на устройство

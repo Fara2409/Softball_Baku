@@ -366,7 +366,7 @@ function hlRow(h,g,showPlayer){
 }
 function hlBlock(p){
   const items=[]; for(const g of S.games) for(const x of (g.highlights||[])) if(x.player===p.id&&g.video) items.push({x,g});
-  const own=new Set(window.MYP?MYP.moments(p).map(m=>m.g.id+m.x.t):[]); if(items.every(({x,g})=>own.has(g.id+x.t))) return ''; // всё это уже есть в «Мои хайлайты»
+  if(!items.length) return '';
   return `<div class="section-title"><h2>${T('hlTitle')}</h2><span class="hint">${items.length}</span></div><div class="card hls">${items.reverse().map(({x,g})=>hlRow(x,g,false)).join('')}</div>`;
 }
 window.gameHighlights=function(g){

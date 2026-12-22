@@ -2,7 +2,7 @@
 .md-box{margin:18px 0 6px}
 .md-sec{padding:0;overflow:hidden}
 .md-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px 14px}
-.md-kick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--amber)}
+.md-kick{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
 .md-head h2{margin:4px 0 6px;font:normal 900 clamp(22px,3vw,30px)/1.05 'Roboto Condensed','Onest',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.3px}
 .md-sc{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
 .md-sc b{color:var(--text);font-size:16px;font-variant-numeric:tabular-nums;padding:0 2px}
@@ -19,14 +19,16 @@
 .md-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .md-poster{all:unset;cursor:pointer;position:absolute;inset:0;display:block;overflow:hidden}
 .md-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-
+.md-poster:hover img{transform:scale(1.035)}
 .md-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,34,.05) 40%,rgba(8,18,34,.75))}
-.md-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#1F5FBF;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.md-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(229,72,77,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .md-play svg{width:38px;height:38px;fill:#fff;margin-left:5px}
-.md-poster:hover .md-play{background:#2A6FD6}
+.md-poster:hover .md-play{transform:scale(1.1)}
+.md-play::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:mdRing 2.2s ease-out infinite}
+@keyframes mdRing{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .md-cap{position:absolute;left:20px;bottom:16px;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .md-live{width:9px;height:9px;border-radius:50%;background:#e5484d}
-.md-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font-size:14px;font-weight:700}
+.md-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font-size:13.5px;font-weight:700}
 .md-foot a{color:var(--amber);text-decoration:none}.md-foot a:hover{text-decoration:underline}
 .md-adm{margin-top:12px}
 @media (max-width:600px){
@@ -37,5 +39,6 @@
 @media (prefers-reduced-motion:reduce){.md-play::after,.md-tab.on .md-dot{animation:none}}
 .md-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;text-decoration:none;padding:20px}
 .md-wait .md-play{position:relative;left:auto;top:auto;margin:0 0 10px;background:rgba(255,255,255,.14)}
-.md-wait .md-wait b{font-size:clamp(16px,2.2vw,22px)}.md-wait small{font-size:14px;color:rgba(255,255,255,.75)}
+.md-wait .md-play::after{border-color:rgba(255,255,255,.25)}
+.md-wait b{font-size:clamp(16px,2.2vw,22px)}.md-wait small{font-size:13.5px;color:rgba(255,255,255,.75)}
 .md-wait:hover small{color:#fff;text-decoration:underline}

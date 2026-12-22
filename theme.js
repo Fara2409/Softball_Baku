@@ -100,7 +100,7 @@
       for(const [k,ic] of Object.entries(EYE_IC)){ const v=L[k]; if(typeof v==='string'&&v&&t.startsWith(v)){ el.insertAdjacentHTML('afterbegin',SBI(ic,15,2.3)); el.classList.add('eb-ic'); break; } }
     });
   }
-  decorate=function(){}; // 22.12.2026: значки у заголовков разделов и подзаголовков убраны — они были не у всех и ничего не поясняли
+  const _dec=decorate; decorate=function(){ _dec(); decorateEyebrows(); };
   window.sbDecorate=decorate;
   let decT=0; const decLater=()=>{ cancelAnimationFrame(decT); decT=requestAnimationFrame(decorate); };
 

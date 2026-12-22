@@ -1,13 +1,13 @@
 /* Скаутинг отбивающего (23.11.2026) */
 .sc-card{padding:18px 20px}
 .sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}
-.sc-card h4{margin:0 0 8px;font-size:12px;color:var(--muted)}
-.sc-b{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:8px;font-size:14px;margin:5px 0}
-.sc-b i{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;display:block}
-.sc-b b{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1F5FBF,#3D86E8)}
+.sc-card h4{margin:0 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.sc-b{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:8px;font-size:13.5px;margin:5px 0}
+.sc-b i{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;display:block}
+.sc-b b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1F5FBF,#3D86E8)}
 .sc-b em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .sc-th{margin-top:18px!important}
-.sc-tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+.sc-tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45}
 .sc-team{margin:12px 0 4px;padding:12px 16px}
 .sc-team summary{cursor:pointer;list-style-position:outside}
 .sc-tcs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
@@ -23,7 +23,7 @@
 .scx summary::-webkit-details-marker{display:none}
 .scx summary:hover{background:var(--panel2)}
 .scx-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--tint);flex:none}
-.scx summary b{display:block;font-size:16px}.scx summary small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.scx summary b{display:block;font-size:16px}.scx summary small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
 .scx-ch{margin-left:auto;font-size:14px;color:var(--muted);transition:transform .25s}
 .scx[open] .scx-ch{transform:rotate(180deg)}
 .scx-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 16px 16px}
@@ -34,7 +34,7 @@
 .scx-h em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
 .scx-all{display:flex;align-items:center;gap:14px;margin:4px 6px 8px;padding:12px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 3px 0 0 var(--tc)}
 .scx-all>div{min-width:0;flex:1}
-.scx-k{font-size:11px;color:var(--dim);font-weight:700}
+.scx-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
 .scx-m{font-size:13px;color:var(--muted);margin:3px 0 6px}.scx-m b{color:var(--text)}
 .scx-lg{display:flex;flex-wrap:wrap;gap:4px 12px;white-space:nowrap;margin-top:6px;font-size:11px;color:var(--muted)}
 .scx-lg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
@@ -49,7 +49,7 @@
 .scx-p .scx-m{margin:4px 0 5px}
 .scx-tip{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35;padding-left:18px;position:relative}
 .scx-tip::before{content:"🛡";position:absolute;left:0;top:0;font-size:11px}
-.sct{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px;max-width:240px}
+.sct{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;max-width:240px}
 .sct i{display:block;min-width:2px}.sct .g{background:#c98a3a}.sct .l{background:#e8590c}.sct .f{background:#3d86e8}
 .scf{width:64px;height:40px;flex:none;margin-top:2px}
 .scf.big{width:118px;height:72px;margin:0}
@@ -60,7 +60,7 @@
 .scf-l{stroke:rgba(255,255,255,.7);stroke-width:.8}
 .scf-hp{fill:#fff;stroke:var(--tc,#1f6fc0);stroke-width:.8}
 .scx-few{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 4px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin:4px 6px 0}
-.scx-fp{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 2px;border-radius:999px;background:var(--panel);color:var(--text);font-weight:600}
+.scx-fp{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 2px;border-radius:99px;background:var(--panel);color:var(--text);font-weight:600}
 .scx-fp .av{width:20px;height:20px;font-size:9px}
 .lp-scout{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 @media (max-width:760px){.scx-cols{grid-template-columns:1fr;padding:4px 8px 10px}.scx summary{padding:12px 14px}.scf.big{width:96px;height:58px}}
