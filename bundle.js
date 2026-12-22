@@ -6101,19 +6101,19 @@ addEventListener('scroll',hide,{passive:true,capture:true});
   'use strict';
   const YEAR=2026, DUR=6500;
   const L={
-    ru:{wrBtn:`Мой ${YEAR}`,wrIntro:`Твой ${YEAR} в софтболе`,wrIntroS:'Нажми, чтобы начать →',wrGames:'игр сыграно',wrGamesS:(g,t)=>`${g} из ${t} игр года`,wrWins:'побед',wrWinPct:'процент побед',
+    ru:{wrBtn:`Мой ${YEAR}`,wrIntro:`Твой ${YEAR} в софтболе`,wrIntroS:'Нажми, чтобы начать →',wrGames:'игр сыграно',wrGamesS:(g,t)=>`${g} из ${t} игр года`,wrWins:'побед',wrWinPct:'процент побед',wrTies:n=>`${n} ${n%10===1&&n%100!==11?'ничья':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'ничьи':'ничьих'} — не в счёт процента`,
       wrHits:'хитов',wrAvg:'средний % отбивания',wrRank:(k,n)=>`#${k} в клубе по хитам из ${n}`,wrPower:'Сила',wrHR:'хоум-ранов',wrOW:n=>`из них ${n} за забор 💥`,wrXBH:'экстра-бейс хитов',wrRBI:'RBI',wrNoHR:'Хоум-ран ещё впереди — в 2027 точно!',
       wrBest:'Лучшая игра года',wrRating:'рейтинг',wrDir:'Куда ты бьёшь',wrLeft:'Влево',wrCenter:'Центр',wrRight:'Вправо',wrDirS:k=>({l:'Тянешь мяч влево — классический пулл-хиттер',c:'Бьёшь по центру — прямо в сердце поля',r:'Посылаешь мяч вправо — неудобно для защиты'})[k],wrGround:'по земле',wrFly:'в воздух',
       wrAch:'Достижения года',wrAchN:n=>`${n} открыто`,wrFacts:'Факты',wrPct:(p,w)=>`Лучше <b>${p}%</b> игроков по ${w}`,wrByRt:'среднему рейтингу',wrByH:'хитам',wrByRBI:'RBI',wrFavP:(n,h,ab)=>`Любимый питчер — <b>${n}</b>: ${h} из ${ab}`,wrMaxRBI:n=>`Рекорд за игру — <b>${n} RBI</b>`,wrStreak:n=>`Серия <b>${n}</b> игр подряд с хитом`,wrDef:n=>`<b>${n}</b> аутов в защите (PO+A)`,
       wrShare:'Поделиться',wrSave:'Скачать картинку',wrAgain:'Смотреть заново',wrEnd:'Увидимся в 2027! ⚾',wrNone:`У игрока нет игр в ${YEAR}.`,wrBanner:`🎁 Твой ${YEAR} готов`,wrBannerS:'Итоги года: хиты, лучшая игра, достижения — и карточка для сторис',wrBannerG:`🎁 Итоги ${YEAR} для каждого игрока`,wrBannerGS:'Открой профиль игрока и нажми «Мой 2026»',wrOpen:'Смотреть',
       cG:'Игры',cH:'Хиты',cHR:'HR',cRBI:'RBI',cAVG:'AVG',cRT:'Рейтинг',cBest:'Лучшая игра',cMy:'МОЙ'},
-    az:{wrBtn:`Mənim ${YEAR}`,wrIntro:`Sənin softbol ${YEAR}-in`,wrIntroS:'Başlamaq üçün toxun →',wrGames:'oyun oynadın',wrGamesS:(g,t)=>`ilin ${t} oyunundan ${g}`,wrWins:'qələbə',wrWinPct:'qələbə faizi',
+    az:{wrBtn:`Mənim ${YEAR}`,wrIntro:`Sənin softbol ${YEAR}-in`,wrIntroS:'Başlamaq üçün toxun →',wrGames:'oyun oynadın',wrGamesS:(g,t)=>`ilin ${t} oyunundan ${g}`,wrWins:'qələbə',wrWinPct:'qələbə faizi',wrTies:n=>`${n} heç-heçə — faizə daxil deyil`,
       wrHits:'hit',wrAvg:'vuruş ortalaması',wrRank:(k,n)=>`hitlərə görə klubda #${k} (${n} oyunçu)`,wrPower:'Güc',wrHR:'homeran',wrOW:n=>`${n} hasardan o yana 💥`,wrXBH:'əlavə baza hiti',wrRBI:'RBI',wrNoHR:'Homeran hələ qabaqdadır — 2027-də mütləq!',
       wrBest:'İlin ən yaxşı oyunu',wrRating:'reytinq',wrDir:'Hara vurursan',wrLeft:'Sola',wrCenter:'Mərkəz',wrRight:'Sağa',wrDirS:k=>({l:'Topu sola çəkirsən — klassik pull-hitter',c:'Mərkəzə vurursan — düz meydanın ürəyinə',r:'Topu sağa göndərirsən — müdafiə üçün çətin'})[k],wrGround:'yerdən',wrFly:'havadan',
       wrAch:'İlin nailiyyətləri',wrAchN:n=>`${n} açıldı`,wrFacts:'Faktlar',wrPct:(p,w)=>`${w} oyunçuların <b>${p}%</b>-dən yaxşı`,wrByRt:'Orta reytinqə görə',wrByH:'Hitlərə görə',wrByRBI:'RBI-a görə',wrFavP:(n,h,ab)=>`Sevimli pitçer — <b>${n}</b>: ${ab}-dən ${h}`,wrMaxRBI:n=>`Bir oyunda rekord — <b>${n} RBI</b>`,wrStreak:n=>`Ardıcıl <b>${n}</b> oyunda hit`,wrDef:n=>`Müdafiədə <b>${n}</b> aut (PO+A)`,
       wrShare:'Paylaş',wrSave:'Şəkli yüklə',wrAgain:'Yenidən bax',wrEnd:'2027-də görüşərik! ⚾',wrNone:`Oyunçunun ${YEAR}-də oyunu yoxdur.`,wrBanner:`🎁 Sənin ${YEAR}-in hazırdır`,wrBannerS:'İlin yekunu: hitlər, ən yaxşı oyun, nailiyyətlər — və story üçün kart',wrBannerG:`🎁 Hər oyunçu üçün ${YEAR} yekunu`,wrBannerGS:'Oyunçu profilini aç və «Mənim 2026» bas',wrOpen:'Bax',
       cG:'Oyun',cH:'Hit',cHR:'HR',cRBI:'RBI',cAVG:'AVG',cRT:'Reytinq',cBest:'Ən yaxşı oyun',cMy:'MƏNİM'},
-    en:{wrBtn:`My ${YEAR}`,wrIntro:`Your ${YEAR} in softball`,wrIntroS:'Tap to start →',wrGames:'games played',wrGamesS:(g,t)=>`${g} of ${t} games this year`,wrWins:'wins',wrWinPct:'win rate',
+    en:{wrBtn:`My ${YEAR}`,wrIntro:`Your ${YEAR} in softball`,wrIntroS:'Tap to start →',wrGames:'games played',wrGamesS:(g,t)=>`${g} of ${t} games this year`,wrWins:'wins',wrWinPct:'win rate',wrTies:n=>`${n} ${n===1?'tie':'ties'} — not counted in win rate`,
       wrHits:'hits',wrAvg:'batting average',wrRank:(k,n)=>`#${k} in the club for hits (of ${n})`,wrPower:'Power',wrHR:'home runs',wrOW:n=>`${n} over the fence 💥`,wrXBH:'extra-base hits',wrRBI:'RBI',wrNoHR:'The first homer is coming — 2027 for sure!',
       wrBest:'Best game of the year',wrRating:'rating',wrDir:'Where you hit',wrLeft:'Left',wrCenter:'Center',wrRight:'Right',wrDirS:k=>({l:'You pull the ball — a classic pull hitter',c:'Right up the middle',r:'You go the other way — tough to defend'})[k],wrGround:'on the ground',wrFly:'in the air',
       wrAch:'Achievements of the year',wrAchN:n=>`${n} unlocked`,wrFacts:'Facts',wrPct:(p,w)=>`Better than <b>${p}%</b> of players by ${w}`,wrByRt:'average rating',wrByH:'hits',wrByRBI:'RBI',wrFavP:(n,h,ab)=>`Favourite pitcher — <b>${n}</b>: ${h} for ${ab}`,wrMaxRBI:n=>`Single-game best — <b>${n} RBI</b>`,wrStreak:n=>`<b>${n}</b>-game hitting streak`,wrDef:n=>`<b>${n}</b> defensive outs (PO+A)`,
@@ -6161,7 +6161,7 @@ addEventListener('scroll',hide,{passive:true,capture:true});
     const nm=esc(pname(p)), out=[];
     out.push({bg:'a',h:`<div class="wr-av">${av(p,'xl')}</div><div class="wr-k">SOFTBALL BAKU</div><h1 class="wr-h">${T('wrIntro')}</h1><div class="wr-nm">${nm}${p.number!=null&&p.number!==''?` · #${esc(String(p.number))}`:''}</div><div class="wr-hint">${T('wrIntroS')}</div>`});
     out.push({bg:'b',h:`<div class="wr-ic">📅</div>${big(s.G)}<div class="wr-l">${T('wrGames')}</div><div class="wr-sub">${T('wrGamesS')(s.G,s.total)}</div>
-      <div class="wr-row"><div><b>${s.W}</b><i>${T('wrWins')}</i></div><div><b>${s.G?Math.round(100*s.W/s.G):0}%</b><i>${T('wrWinPct')}</i></div></div>`});
+      <div class="wr-row"><div><b>${s.W}</b><i>${T('wrWins')}</i></div><div><b>${s.W+s.L?Math.round(100*s.W/(s.W+s.L))+'%':'—'}</b><i>${T('wrWinPct')}</i></div></div>${s.G-s.W-s.L>0?`<div class="wr-pill">🤝 ${T('wrTies')(s.G-s.W-s.L)}</div>`:''}`});
     out.push({bg:'c',h:`<div class="wr-ic">🏏</div>${big(s.H)}<div class="wr-l">${T('wrHits')}</div><div class="wr-avg">${avg(s.H,s.AB)}<i>${T('wrAvg')}</i></div>${s.qual?`<div class="wr-pill">${T('wrRank')(s.rankH,s.n)}</div>`:''}`});
     out.push({bg:'d',h:`<div class="wr-k">${T('wrPower')}</div>${s.HR?`<div class="wr-ic">🚀</div>${big(s.HR)}<div class="wr-l">${T('wrHR')}</div>${s.OW?`<div class="wr-pill ow">${T('wrOW')(s.OW)}</div>`:''}`:`<div class="wr-ic">💪</div><div class="wr-sub">${T('wrNoHR')}</div>`}
       <div class="wr-row"><div><b>${s.XBH}</b><i>${T('wrXBH')}</i></div><div><b>${s.RBI}</b><i>${T('wrRBI')}</i></div></div>`});
@@ -6229,7 +6229,7 @@ addEventListener('scroll',hide,{passive:true,capture:true});
     if(bar) bar.firstChild.style.width=(s.end?100:k*100)+'%';
     if(!s.end&&k>=1) go(W.i+1); }
   function close(nav){ if(!W) return; cancelAnimationFrame(W.raf); document.removeEventListener('keydown',key); const pid=W.p.id; W.el.remove(); W=null; document.documentElement.classList.remove('wr-on');
-    if(!nav&&/^#wrapped-/.test(location.hash)) location.hash='#player-'+pid; }
+    if(!nav&&/^#wrapped-/.test(location.hash)) { history.replaceState(history.state,'','#player-'+pid); if(window.NAVB) NAVB.sync(); } }
 
   /* ---------- карточка для сторис ---------- */
   function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
@@ -6415,5 +6415,72 @@ addEventListener('scroll',hide,{passive:true,capture:true});
   // при входе на сайт привязываем уже существующую подписку к игроку (чтобы приходили личные составы)
   let linked=false; setInterval(async()=>{ if(linked) return; const c=ctx(); if(!c||!c.C||!c.C.profile||!c.C.profile.player_id) return; linked=true;
     const s=await current(); if(s) try{ await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); }catch(e){} drawBar(); },3000);
+})();
+;
+/* ==== navbar.js ==== */
+/* Удобная навигация (22.12.2026).
+   1) Липкая строка под шапкой: «← Назад» и переключатель сезона остаются под рукой при прокрутке.
+      «Назад» есть на всех страницах, кроме главной: на iPhone у установленного сайта нет кнопки браузера.
+   2) «Назад» возвращает на то же место страницы (а не в начало), в том числе жестом и кнопкой телефона.
+   3) Переключение сезона не прокручивает страницу наверх. */
+(function(){
+  'use strict';
+  const MAIN=['games','teams','records','rules','compare','live']; // разделы меню: «Назад» — только если есть куда
+  const pageOf=h=>(h||'').replace(/^#/,'').split('-')[0];
+  const isHome=()=>{ const p=pageOf(location.hash), FR=window.FEATURE_ROUTES||{}; return !p||(!['player','game','games'].includes(p)&&!FR[p]); };
+
+  /* ---------- история: номер записи и место прокрутки ---------- */
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  const pos={}, hs={}; let cur=(history.state&&history.state.sbk)||0, hold=0;
+  const mark=()=>{ try{ history.replaceState({...(history.state||{}),sbk:cur},''); }catch(e){} hs[cur]=location.hash; };
+  mark();
+  let timers=[];
+  const stop=()=>{ timers.forEach(clearTimeout); timers=[]; hold=0; };
+  // блоки догружаются (эфир, погода), поэтому возвращаемся на место несколько раз, пока человек сам не тронул экран
+  function goTo(y){ stop(); hold=1; const f=()=>window.scrollTo({top:y,left:0,behavior:'instant'}); f(); timers=[60,200,500,1000].map(t=>setTimeout(f,t)); timers.push(setTimeout(()=>{ hold=0; },1050)); }
+  for(const e of ['touchstart','wheel','keydown','mousedown']) window.addEventListener(e,stop,{passive:true});
+  window.addEventListener('hashchange',()=>{
+    const k=history.state&&history.state.sbk; stop();
+    if(k==null){ cur++; for(const i in hs) if(+i>=cur){ delete hs[i]; delete pos[i]; } mark(); hold=1; setTimeout(()=>{ hold=0; },80); }
+    else { cur=k; hs[cur]=location.hash; const y=pos[cur]||0; hold=1; setTimeout(()=>goTo(y),0); }
+    place();
+  });
+  const canBack=()=>cur>0;
+  function back(fb){
+    if(cur>0){ let j=cur-1; while(j>0&&hs[j]!=null&&(hs[j]===location.hash||/^#wrapped-/.test(hs[j]))) j--;
+      if(hs[j]!==location.hash&&!/^#wrapped-/.test(hs[j]||'')){ history.go(j-cur); return; } }
+    location.hash=fb||'#rating';
+  }
+  if(window.CL) CL.back=back;
+  window.NAVB={back,sync:()=>{ hs[cur]=location.hash; }};
+
+  /* ---------- липкая строка ---------- */
+  function place(){
+    const A=document.getElementById('app'); if(!A) return;
+    const p=pageOf(location.hash), home=isHome();
+    let bar=A.querySelector('.nv-bar'), tabs=[...A.querySelectorAll('.per-tabs')].find(t=>!t.closest('.nv-bar')), bk=[...A.querySelectorAll('.back-btn')].find(t=>!t.closest('.nv-bar'));
+    if(bar&&!tabs&&!bk) return;
+    const need=!home&&(bk||!MAIN.includes(p)||canBack()), solo=need&&!bk&&!tabs;
+    if(!bar&&!tabs&&!need) return;
+    if(!A.children.length||A.querySelector(':scope>.loading')) return;
+    if(!bar){ bar=document.createElement('div'); bar.className='nv-bar'; if(home&&tabs) tabs.before(bar); else A.prepend(bar); }
+    if(need&&!bar.querySelector('.back-btn')){ if(!bk){ bk=document.createElement('button'); bk.className='back-btn'; bk.setAttribute('onclick',`CL.back('${p==='game'?'#games':'#rating'}')`); }
+      bk.innerHTML=`<span aria-hidden="true">←</span><span class="nv-bt">${T('cBack')}</span>`; bk.setAttribute('aria-label',T('cBack')); bar.prepend(bk); }
+    else if(bk) bk.remove();
+    if(tabs) bar.append(tabs);
+    bar.classList.toggle('m-only',solo&&MAIN.includes(p));
+    stuck();
+  }
+  function stuck(){ const b=document.querySelector('.nv-bar'), t=document.querySelector('.top'); if(!b||!t) return;
+    b.classList.toggle('stuck',scrollY>4&&b.getBoundingClientRect().top<=t.getBoundingClientRect().bottom+1); }
+  let raf=0; window.addEventListener('scroll',()=>{ if(!hold) pos[cur]=scrollY; if(!raf) raf=requestAnimationFrame(()=>{ raf=0; stuck(); }); },{passive:true});
+  function hdr(){ const t=document.querySelector('.top'); if(t) document.documentElement.style.setProperty('--hdr',Math.round(t.getBoundingClientRect().height)+'px'); stuck(); }
+  function init(){ hdr(); const t=document.querySelector('.top'), A=document.getElementById('app');
+    if(t&&window.ResizeObserver) new ResizeObserver(hdr).observe(t);
+    if(A) new MutationObserver(place).observe(A,{childList:true}); place(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+
+  /* ---------- сезон: остаёмся на том же месте ---------- */
+  const _sp=setPeriod; setPeriod=function(k){ if(S.period===k) return; const b=document.querySelector('.nv-bar'), st=b&&b.classList.contains('stuck'), y=scrollY; _sp(k); if(st||y>0) goTo(y); };
 })();
 ;

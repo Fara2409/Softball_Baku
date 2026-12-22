@@ -62,6 +62,7 @@
   "xmas.js",
   "myplayer.js",
   "wrapped.js",
-  "push.js"
+  "push.js",
+  "navbar.js"
  ]
 }
