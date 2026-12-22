@@ -808,6 +808,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       player?it('teams','#teams','mnTeams','mnTeamsD',cur==='teams'):'',it('records','#records','mnRecords','mnRecordsD',cur==='records'),
       it('compare','#compare','navCompare','mnCompareD',/^#compare/.test(location.hash)),it('rules','#rules','mnRules','mnRulesD',cur==='rules'),it('live','#live','mnLive','mnLiveD',/^#live/.test(location.hash)),
       logged?it('me','#me','mnMe','mnMeD',/^#me/.test(location.hash)):`<button class="mn-it" type="button" onclick="sbMenu(false);${failed?'CL.oldBrowser()':"CL.auth('login')"}"><span class="mn-ic">${tico('me')}</span><span class="mn-tx"><b>${T('mnIn')}</b><small>${T('mnInD')}</small></span></button>`,
+      window.PUSH&&PUSH.ok()?`<button class="mn-it" type="button" onclick="sbMenu(false);PUSH.open()"><span class="mn-ic">${PUSH.ico}</span><span class="mn-tx"><b>${T('puNav')}</b><small>${T('puNavD')}</small></span></button>`:'',
       adm?it('admin','#admin','mnAdmin','mnAdminD',/^#admin/.test(location.hash)):''].join('');
     const dk=document.documentElement.classList.contains('theme-dark');
     m.innerHTML=`<div class="mn-back" onclick="sbMenu(false)"></div><div class="mn-sheet" role="dialog" aria-modal="true" aria-label="${T('mnTitle')}">
@@ -2399,6 +2400,7 @@ function menu(ev){
     ${isAdmin()?`<a href="board/">📟 ${T('cOpenBoard')}</a>`:''}
     ${window.SHEET_OK&&SHEET_OK()?`<a href="#sheet" onclick="CL.closeMenu()">📝 ${T('ssNav')}</a>`:''}
     ${window.DUES_OK&&DUES_OK()?`<a href="#dues" onclick="CL.closeMenu()">💰 ${T('duNav')}</a>`:''}
+    ${window.PUSH&&PUSH.ok()?`<a href="javascript:void 0" onclick="CL.closeMenu();PUSH.open()">🔔 ${T('puNav')}</a>`:''}
     <button onclick="CL.logout()">${T('cLogout')}</button>`;
   $id('acct').appendChild(m);
   setTimeout(()=>document.addEventListener('click',closeMenuOut),0);
@@ -5984,5 +5986,442 @@ addEventListener('scroll',hide,{passive:true,capture:true});
   const start=()=>{ all(); snow(); new MutationObserver(()=>{ if(!document.querySelector('.gl-hero .xm-bb')) baubles(); }).observe(document.getElementById('app'),{childList:true,subtree:true}); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
   setTimeout(all,1500);
+})();
+;
+/* ==== myplayer.js ==== */
+/* Профиль игрока: «Мои хайлайты» и «Дуэли» (22.12.2026).
+   Хайлайты — все моменты игрока из протоколов (g.plays), у которых есть секунда в видео (t): удары и игра в защите.
+     Открываются встроенным плеером сайта (a.hl[data-yt] — features.js), листаются «Предыдущий / Следующий».
+   Дуэли — как бьющий отбивает против каждого питчера и (если игрок подавал) как против него били.
+     Питчер в розыгрыше: явный pk / pbb / pit, иначе последний известный питчер команды в защите, иначе игрок с позицией P в box. */
+(function(){
+  'use strict';
+  const L={
+    ru:{myHl:'Мои хайлайты',myHlHint:n=>`${n} моментов с видео · нажмите ▶`,myAll:'Все',myBat:'Удары',myDef:'Защита',myMore:n=>`Показать ещё ${n}`,myNone:'Пока нет моментов с видео.',
+      duT:'Дуэли',duHint:'питчер против бьющего — по всем протоколам',duVsP:'Против питчеров',duVsB:'Против бьющих (на подаче)',duPA:'Выходы',duNone:'Пока мало данных для дуэлей.',
+      dCatch:'поймал',dOut:'аут',dDP:'дабл-плей',inn:'ин.'},
+    az:{myHl:'Mənim anlarım',myHlHint:n=>`videolu ${n} an · ▶ basın`,myAll:'Hamısı',myBat:'Vuruşlar',myDef:'Müdafiə',myMore:n=>`Daha ${n} göstər`,myNone:'Hələ videolu an yoxdur.',
+      duT:'Duellər',duHint:'pitçer vuruşçuya qarşı — bütün protokollar üzrə',duVsP:'Pitçerlərə qarşı',duVsB:'Vuruşçulara qarşı (pitçer kimi)',duPA:'Çıxış',duNone:'Duellər üçün hələ məlumat azdır.',
+      dCatch:'tutdu',dOut:'aut',dDP:'dabl-pley',inn:'inn.'},
+    en:{myHl:'My highlights',myHlHint:n=>`${n} moments with video · tap ▶`,myAll:'All',myBat:'Batting',myDef:'Defense',myMore:n=>`Show ${n} more`,myNone:'No video moments yet.',
+      duT:'Matchups',duHint:'pitcher vs batter — from all play-by-plays',duVsP:'Vs pitchers',duVsB:'Vs batters (pitching)',duPA:'PA',duNone:'Not enough data for matchups yet.',
+      dCatch:'caught',dOut:'out',dDP:'double play',inn:'inn.'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+
+  const HIT=['1B','2B','3B','HR'], NOTPA=['RUN','ADV'];
+  const posOf=b=>String(b&&b.pos||'').split(/[\/,\s]/)[0];
+  const ytIdOf=u=>{ const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([\w-]{11})/); return m?m[1]:''; };
+
+  /* ---------- питчер каждого выхода на биту ---------- */
+  function withPitchers(g){
+    if(g._dp) return g._dp;
+    const team={}, cur={}; for(const b of g.box||[]){ team[b.player]=b.team; if(posOf(b)==='P'&&!cur[b.team]) cur[b.team]=b.player; }
+    const out=[];
+    for(const x of g.plays||[]){
+      const bt=team[x.b]; if(!bt) continue; const ft=bt==='A'?'B':'A';
+      const exp=x.pk||x.pbb||x.pit; if(exp&&team[exp]===ft) cur[ft]=exp;
+      out.push({x,bt,ft,p:cur[ft]||null});
+    }
+    return g._dp=out;
+  }
+
+  /* ---------- хайлайты ---------- */
+  function moments(p){
+    const out=[];
+    for(const {game:g} of [...(p.logAll||p.log||[])].reverse()){
+      const yt=ytIdOf(g.video); if(!yt||!g.plays) continue;
+      for(const x of g.plays){ if(x.t==null) continue;
+        const bat=x.b===p.id&&(HIT.includes(x.r)||(x.rbi||0)>=2||(x.sc||[]).length>=2&&x.r!=='BB');
+        const f=x.f||[], def=x.b!==p.id&&(f[0]===p.id&&['FO','GO','FC'].includes(x.r)&&(x.r==='FO'||f.length===1||x.dp)||(x.dp&&f.includes(p.id)));
+        if(!bat&&!def) continue;
+        out.push({g,x,yt,kind:bat?'b':'d'});
+      }
+    }
+    return out;
+  }
+  function label(m){
+    const R=T('pbR')||{}, x=m.x, inn=`${x.i}${x.h==='T'?'▲':'▼'}`, d=fmtDate(m.g.date,{day:'numeric',month:'short'});
+    if(m.kind==='b'){ const ow=x.r==='HR'&&x.ow; return {ic:x.r==='HR'?(ow?'💥':'🚀'):x.r==='3B'?'⚡':x.r==='2B'?'✌️':'🏏', t:ow?T('pbOW'):(R[x.r]||x.r), sub:`${d} · ${inn}${x.rbi?` · ${x.rbi} RBI`:''}`, cls:x.r==='HR'?'hr':''}; }
+    return {ic:x.dp?'🔁':'🧤', t:x.dp?T('dDP'):x.r==='FO'?`${T('dCatch')}`:T('dOut'), sub:`${d} · ${inn} · ${esc(pname(S.players[x.b]||{first:x.b,last:''}))}`, cls:'def'};
+  }
+  let hlState={pid:null,f:'a',n:12};
+  function hlHTML(p){
+    const all=moments(p); if(!all.length) return '';
+    if(hlState.pid!==p.id) hlState={pid:p.id,f:'a',n:12};
+    const list=all.filter(m=>hlState.f==='a'||m.kind===hlState.f), shown=list.slice(0,hlState.n);
+    const cnt=k=>all.filter(m=>m.kind===k).length;
+    return `<div class="section-title" id="my-hl"><h2>${T('myHl')}</h2><span class="hint">${T('myHlHint')(all.length)}</span></div>
+      <div class="card my-hl"><div class="my-tabs">${[['a',T('myAll'),all.length],['b',T('myBat'),cnt('b')],['d',T('myDef'),cnt('d')]].filter(t=>t[2]).map(([k,l,n])=>`<button type="button" class="${hlState.f===k?'on':''}" onclick="myHlF('${k}')">${l} <b>${n}</b></button>`).join('')}</div>
+      <div class="hls my-list">${shown.map(m=>{ const l=label(m), x=m.x, nm=esc(pname(p));
+        return `<a class="hl my-it ${l.cls}" href="https://youtu.be/${m.yt}?t=${Math.floor(x.t)}" target="_blank" rel="noopener" data-yt="${m.yt}" data-t="${Math.floor(x.t)}" data-clip="${window.clipUrl?clipUrl(m.g,x.n):''}" data-lbl="${l.ic} ${esc(l.t)} · ${nm} · ${esc(l.sub)}">
+          <span class="my-ic">${l.ic}</span><span class="my-tx"><b>${esc(l.t)}</b><i>${l.sub}</i></span><span class="my-pl">▶</span></a>`; }).join('')}</div>
+      ${list.length>shown.length?`<button type="button" class="btn my-more" onclick="myHlMore()">${T('myMore')(Math.min(12,list.length-shown.length))}</button>`:''}</div>`;
+  }
+  window.myHlF=k=>{ hlState.f=k; hlState.n=12; redraw(); };
+  window.myHlMore=()=>{ hlState.n+=12; redraw(); };
+  function redraw(){ const p=S.players[hlState.pid]; const el=document.getElementById('my-hl-box'); if(p&&el) el.innerHTML=hlHTML(p); }
+
+  /* ---------- дуэли ---------- */
+  function duels(p){
+    const vsP={}, vsB={};
+    const add=(M,k,x)=>{ const s=M[k]=M[k]||{PA:0,AB:0,H:0,HR:0,BB:0,K:0,RBI:0};
+      s.PA++; if(!['BB','SAC'].includes(x.r)) s.AB++; if(HIT.includes(x.r)) s.H++; if(x.r==='HR') s.HR++; if(x.r==='BB') s.BB++; if(x.r==='K') s.K++; s.RBI+=x.rbi||0; };
+    for(const {game:g} of p.logAll||p.log||[]){ if(!g.plays) continue;
+      for(const {x,p:pit} of withPitchers(g)){ if(NOTPA.includes(x.r)||!pit) continue;
+        if(x.b===p.id) add(vsP,pit,x); if(pit===p.id) add(vsB,x.b,x); } }
+    return {vsP,vsB};
+  }
+  const avg=s=>s.AB?(s.H/s.AB).toFixed(3).replace(/^0/,''):'—';
+  function duTable(M,title){
+    const rows=Object.entries(M).filter(([id])=>S.players[id]).sort((a,b)=>b[1].PA-a[1].PA);
+    if(!rows.length) return '';
+    return `<div class="du-blk"><h3>${title}</h3><div class="tablewrap"><table class="lb du-tb"><thead><tr><th class="l"></th><th>${T('duPA')}</th><th>AVG</th><th>H</th><th>HR</th><th>BB</th><th>K</th><th>RBI</th></tr></thead><tbody>
+      ${rows.map(([id,s])=>{ const q=S.players[id], a=s.AB?s.H/s.AB:0, hot=s.AB>=3&&a>=.5, cold=s.AB>=3&&a<.2;
+        return `<tr onclick="location.hash='#player-${id}'"><td class="l"><div class="pl">${av(q)}<div><div class="nm">${esc(pname(q))}</div></div></div></td><td>${s.PA}</td><td class="${hot?'du-hot':cold?'du-cold':''}"><b>${avg(s)}</b></td><td>${s.H}</td><td>${s.HR}</td><td>${s.BB}</td><td>${s.K}</td><td>${s.RBI}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+  }
+  function duHTML(p){
+    const {vsP,vsB}=duels(p), a=duTable(vsP,T('duVsP')), b=duTable(vsB,T('duVsB'));
+    if(!a&&!b) return '';
+    return `<div class="section-title"><h2>${T('duT')}</h2><span class="hint">${T('duHint')}</span></div><div class="card du-card2">${a}${b}</div>`;
+  }
+
+  const _pe=window.playerExtras;
+  window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''};
+    let add=''; try{ add=`<div id="my-hl-box">${hlHTML(p)}</div>`+duHTML(p); }catch(e){ console.warn('[myplayer]',e); }
+    return {top:r.top,bottom:add+r.bottom}; };
+  window.MYP={moments,duels,withPitchers};
+})();
+;
+/* ==== wrapped.js ==== */
+/* «Мой 2026» — итоги года игрока в формате сторис (22.12.2026).
+   Открывается: #wrapped-<id> (ссылкой можно делиться), кнопкой «🎁 Мой 2026» в профиле, баннером на главной (15.12 — 31.01).
+   Управление: тап справа — дальше, слева — назад, удержание — пауза, ←/→/Esc, свайп вниз — закрыть.
+   Последний экран — карточка 1080×1920 (canvas) для Instagram / WhatsApp-статуса: «Поделиться» (Web Share с файлом) или «Скачать». */
+(function(){
+  'use strict';
+  const YEAR=2026, DUR=6500;
+  const L={
+    ru:{wrBtn:`Мой ${YEAR}`,wrIntro:`Твой ${YEAR} в софтболе`,wrIntroS:'Нажми, чтобы начать →',wrGames:'игр сыграно',wrGamesS:(g,t)=>`${g} из ${t} игр года`,wrWins:'побед',wrWinPct:'процент побед',
+      wrHits:'хитов',wrAvg:'средний % отбивания',wrRank:(k,n)=>`#${k} в клубе по хитам из ${n}`,wrPower:'Сила',wrHR:'хоум-ранов',wrOW:n=>`из них ${n} за забор 💥`,wrXBH:'экстра-бейс хитов',wrRBI:'RBI',wrNoHR:'Хоум-ран ещё впереди — в 2027 точно!',
+      wrBest:'Лучшая игра года',wrRating:'рейтинг',wrDir:'Куда ты бьёшь',wrLeft:'Влево',wrCenter:'Центр',wrRight:'Вправо',wrDirS:k=>({l:'Тянешь мяч влево — классический пулл-хиттер',c:'Бьёшь по центру — прямо в сердце поля',r:'Посылаешь мяч вправо — неудобно для защиты'})[k],wrGround:'по земле',wrFly:'в воздух',
+      wrAch:'Достижения года',wrAchN:n=>`${n} открыто`,wrFacts:'Факты',wrPct:(p,w)=>`Лучше <b>${p}%</b> игроков по ${w}`,wrByRt:'среднему рейтингу',wrByH:'хитам',wrByRBI:'RBI',wrFavP:(n,h,ab)=>`Любимый питчер — <b>${n}</b>: ${h} из ${ab}`,wrMaxRBI:n=>`Рекорд за игру — <b>${n} RBI</b>`,wrStreak:n=>`Серия <b>${n}</b> игр подряд с хитом`,wrDef:n=>`<b>${n}</b> аутов в защите (PO+A)`,
+      wrShare:'Поделиться',wrSave:'Скачать картинку',wrAgain:'Смотреть заново',wrEnd:'Увидимся в 2027! ⚾',wrNone:`У игрока нет игр в ${YEAR}.`,wrBanner:`🎁 Твой ${YEAR} готов`,wrBannerS:'Итоги года: хиты, лучшая игра, достижения — и карточка для сторис',wrBannerG:`🎁 Итоги ${YEAR} для каждого игрока`,wrBannerGS:'Открой профиль игрока и нажми «Мой 2026»',wrOpen:'Смотреть',
+      cG:'Игры',cH:'Хиты',cHR:'HR',cRBI:'RBI',cAVG:'AVG',cRT:'Рейтинг',cBest:'Лучшая игра',cMy:'МОЙ'},
+    az:{wrBtn:`Mənim ${YEAR}`,wrIntro:`Sənin softbol ${YEAR}-in`,wrIntroS:'Başlamaq üçün toxun →',wrGames:'oyun oynadın',wrGamesS:(g,t)=>`ilin ${t} oyunundan ${g}`,wrWins:'qələbə',wrWinPct:'qələbə faizi',
+      wrHits:'hit',wrAvg:'vuruş ortalaması',wrRank:(k,n)=>`hitlərə görə klubda #${k} (${n} oyunçu)`,wrPower:'Güc',wrHR:'homeran',wrOW:n=>`${n} hasardan o yana 💥`,wrXBH:'əlavə baza hiti',wrRBI:'RBI',wrNoHR:'Homeran hələ qabaqdadır — 2027-də mütləq!',
+      wrBest:'İlin ən yaxşı oyunu',wrRating:'reytinq',wrDir:'Hara vurursan',wrLeft:'Sola',wrCenter:'Mərkəz',wrRight:'Sağa',wrDirS:k=>({l:'Topu sola çəkirsən — klassik pull-hitter',c:'Mərkəzə vurursan — düz meydanın ürəyinə',r:'Topu sağa göndərirsən — müdafiə üçün çətin'})[k],wrGround:'yerdən',wrFly:'havadan',
+      wrAch:'İlin nailiyyətləri',wrAchN:n=>`${n} açıldı`,wrFacts:'Faktlar',wrPct:(p,w)=>`${w} oyunçuların <b>${p}%</b>-dən yaxşı`,wrByRt:'Orta reytinqə görə',wrByH:'Hitlərə görə',wrByRBI:'RBI-a görə',wrFavP:(n,h,ab)=>`Sevimli pitçer — <b>${n}</b>: ${ab}-dən ${h}`,wrMaxRBI:n=>`Bir oyunda rekord — <b>${n} RBI</b>`,wrStreak:n=>`Ardıcıl <b>${n}</b> oyunda hit`,wrDef:n=>`Müdafiədə <b>${n}</b> aut (PO+A)`,
+      wrShare:'Paylaş',wrSave:'Şəkli yüklə',wrAgain:'Yenidən bax',wrEnd:'2027-də görüşərik! ⚾',wrNone:`Oyunçunun ${YEAR}-də oyunu yoxdur.`,wrBanner:`🎁 Sənin ${YEAR}-in hazırdır`,wrBannerS:'İlin yekunu: hitlər, ən yaxşı oyun, nailiyyətlər — və story üçün kart',wrBannerG:`🎁 Hər oyunçu üçün ${YEAR} yekunu`,wrBannerGS:'Oyunçu profilini aç və «Mənim 2026» bas',wrOpen:'Bax',
+      cG:'Oyun',cH:'Hit',cHR:'HR',cRBI:'RBI',cAVG:'AVG',cRT:'Reytinq',cBest:'Ən yaxşı oyun',cMy:'MƏNİM'},
+    en:{wrBtn:`My ${YEAR}`,wrIntro:`Your ${YEAR} in softball`,wrIntroS:'Tap to start →',wrGames:'games played',wrGamesS:(g,t)=>`${g} of ${t} games this year`,wrWins:'wins',wrWinPct:'win rate',
+      wrHits:'hits',wrAvg:'batting average',wrRank:(k,n)=>`#${k} in the club for hits (of ${n})`,wrPower:'Power',wrHR:'home runs',wrOW:n=>`${n} over the fence 💥`,wrXBH:'extra-base hits',wrRBI:'RBI',wrNoHR:'The first homer is coming — 2027 for sure!',
+      wrBest:'Best game of the year',wrRating:'rating',wrDir:'Where you hit',wrLeft:'Left',wrCenter:'Center',wrRight:'Right',wrDirS:k=>({l:'You pull the ball — a classic pull hitter',c:'Right up the middle',r:'You go the other way — tough to defend'})[k],wrGround:'on the ground',wrFly:'in the air',
+      wrAch:'Achievements of the year',wrAchN:n=>`${n} unlocked`,wrFacts:'Facts',wrPct:(p,w)=>`Better than <b>${p}%</b> of players by ${w}`,wrByRt:'average rating',wrByH:'hits',wrByRBI:'RBI',wrFavP:(n,h,ab)=>`Favourite pitcher — <b>${n}</b>: ${h} for ${ab}`,wrMaxRBI:n=>`Single-game best — <b>${n} RBI</b>`,wrStreak:n=>`<b>${n}</b>-game hitting streak`,wrDef:n=>`<b>${n}</b> defensive outs (PO+A)`,
+      wrShare:'Share',wrSave:'Download image',wrAgain:'Watch again',wrEnd:'See you in 2027! ⚾',wrNone:`No ${YEAR} games for this player.`,wrBanner:`🎁 Your ${YEAR} is ready`,wrBannerS:'Year recap: hits, best game, achievements — and a story card',wrBannerG:`🎁 ${YEAR} recap for every player`,wrBannerGS:'Open a player profile and tap “My 2026”',wrOpen:'Watch',
+      cG:'Games',cH:'Hits',cHR:'HR',cRBI:'RBI',cAVG:'AVG',cRT:'Rating',cBest:'Best game',cMy:'MY'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+
+  const inYear=g=>String(g.date).slice(0,4)===String(YEAR);
+  const LEFT=['LF','3B','SS','LCF'], RIGHT=['RF','1B','2B','RCF'];
+  const avg=(h,ab)=>ab?(h/ab).toFixed(3).replace(/^0/,''):'.000';
+
+  function base(p){
+    const log=(p.logAll||p.log||[]).filter(x=>inYear(x.game));
+    const s={G:log.length,W:0,L:0,AB:0,H:0,HR:0,OW:0,XBH:0,RBI:0,BB:0,DEF:0,rt:0,maxRBI:0,strk:0};
+    let cur=0, best=null;
+    for(const {game:g,b} of [...log].sort((a,c)=>a.game.date<c.game.date?-1:1)){
+      if(g.winner===b.team) s.W++; else if(g.winner) s.L++;
+      s.AB+=b.AB||0; s.H+=b.H||0; s.HR+=b.HR||0; s.OW+=b.OW||0; s.XBH+=(b['2B']||0)+(b['3B']||0)+(b.HR||0); s.RBI+=b.RBI||0; s.BB+=b.BB||0; s.DEF+=(b.PO||0)+(b.A||0); s.rt+=b.rating||0;
+      s.maxRBI=Math.max(s.maxRBI,b.RBI||0); cur=(b.H||0)>0?cur+1:0; s.strk=Math.max(s.strk,cur);
+      if(!best||(b.rating||0)>(best.b.rating||0)) best={g,b};
+    }
+    s.avgRt=s.G?s.rt/s.G:0; s.best=best; return s;
+  }
+  function stats(p){
+    const s=base(p), total=S.games.filter(inYear).length;
+    const others=Object.values(S.players).map(q=>({q,s:q===p?s:base(q)})).filter(o=>o.s.G>=3);
+    const rankBy=k=>1+others.filter(o=>o.s[k]>s[k]).length;
+    const pct=k=>others.length>1?Math.round(100*others.filter(o=>o.q!==p&&o.s[k]<s[k]).length/(others.length-1)):0;
+    // направление хитов
+    const dir={l:0,c:0,r:0}, bt={g:0,f:0};
+    for(const {game:g} of (p.logAll||[]).filter(x=>inYear(x.game))) for(const x of g.plays||[]) if(x.b===p.id&&['1B','2B','3B','HR'].includes(x.r)){
+      const d=x.d||''; if(d) dir[LEFT.includes(d)?'l':RIGHT.includes(d)?'r':'c']++;
+      if(x.bt==='g') bt.g++; else if(x.bt) bt.f++; }
+    // достижения, открытые в этом году
+    let ach=[]; try{ const A=achOf(p); ach=ACH_DEFS.map(d=>({d,x:A.st[d.id],t:achTier(d,A.st[d.id])})).filter(o=>o.t&&(o.x.dates||[]).some(dt=>dt&&inYear({date:dt})))
+      .sort((a,b)=>b.t-a.t||(b.d.id==='fence')-(a.d.id==='fence')); }catch(e){}
+    // любимый питчер
+    let fav=null; try{ for(const [id,v] of Object.entries(window.MYP?MYP.duels(p).vsP:{})) if(v.AB>=3&&S.players[id]&&(!fav||v.H/v.AB>fav.v.H/fav.v.AB||v.H/v.AB===fav.v.H/fav.v.AB&&v.AB>fav.v.AB)) fav={id,v}; }catch(e){}
+    return {...s,total,n:others.length,rankH:rankBy('H'),pctRt:pct('avgRt'),pctH:pct('H'),pctRBI:pct('RBI'),dir,bt,ach,fav,qual:s.G>=3};
+  }
+
+  /* ---------- экраны ---------- */
+  const big=(v,cls='')=>`<div class="wr-big ${cls}" data-n="${v}">${v}</div>`;
+  function slides(p,s){
+    const nm=esc(pname(p)), out=[];
+    out.push({bg:'a',h:`<div class="wr-av">${av(p,'xl')}</div><div class="wr-k">SOFTBALL BAKU</div><h1 class="wr-h">${T('wrIntro')}</h1><div class="wr-nm">${nm}${p.number!=null&&p.number!==''?` · #${esc(String(p.number))}`:''}</div><div class="wr-hint">${T('wrIntroS')}</div>`});
+    out.push({bg:'b',h:`<div class="wr-ic">📅</div>${big(s.G)}<div class="wr-l">${T('wrGames')}</div><div class="wr-sub">${T('wrGamesS')(s.G,s.total)}</div>
+      <div class="wr-row"><div><b>${s.W}</b><i>${T('wrWins')}</i></div><div><b>${s.G?Math.round(100*s.W/s.G):0}%</b><i>${T('wrWinPct')}</i></div></div>`});
+    out.push({bg:'c',h:`<div class="wr-ic">🏏</div>${big(s.H)}<div class="wr-l">${T('wrHits')}</div><div class="wr-avg">${avg(s.H,s.AB)}<i>${T('wrAvg')}</i></div>${s.qual?`<div class="wr-pill">${T('wrRank')(s.rankH,s.n)}</div>`:''}`});
+    out.push({bg:'d',h:`<div class="wr-k">${T('wrPower')}</div>${s.HR?`<div class="wr-ic">🚀</div>${big(s.HR)}<div class="wr-l">${T('wrHR')}</div>${s.OW?`<div class="wr-pill ow">${T('wrOW')(s.OW)}</div>`:''}`:`<div class="wr-ic">💪</div><div class="wr-sub">${T('wrNoHR')}</div>`}
+      <div class="wr-row"><div><b>${s.XBH}</b><i>${T('wrXBH')}</i></div><div><b>${s.RBI}</b><i>${T('wrRBI')}</i></div></div>`});
+    if(s.best){ const {g,b}=s.best, me=g.teams[b.team], op=g.teams[b.team==='A'?'B':'A'], won=g.winner===b.team;
+      out.push({bg:'e',h:`<div class="wr-k">${T('wrBest')}</div><div class="wr-ic">🔥</div>${big(b.rating.toFixed(2),'dec')}<div class="wr-l">${T('wrRating')}</div>
+        <div class="wr-game"><div class="wr-gd">${fmtDate(g.date)}</div><div class="wr-gs"><span style="--c:${me.color}">${esc(me.name)}</span> <b>${g.score[b.team]}:${g.score[b.team==='A'?'B':'A']}</b> <span style="--c:${op.color}">${esc(op.name)}</span></div>
+        <div class="wr-gl">${b.H}/${b.AB} H${b.HR?` · ${b.HR} HR`:''}${b.RBI?` · ${b.RBI} RBI`:''}${b.R?` · ${b.R} R`:''}${won?' · 🏆':''}</div></div>
+        <a class="wr-btn ghost" href="#game-${g.id}" onclick="wrClose(true)">▶ ${T('wrOpen')}</a>`}); }
+    const dn=s.dir.l+s.dir.c+s.dir.r;
+    if(dn>=3){ const pc=k=>Math.round(100*s.dir[k]/dn), top=['l','c','r'].sort((a,b)=>s.dir[b]-s.dir[a])[0], btn=s.bt.g+s.bt.f;
+      const op=k=>(.18+.82*s.dir[k]/Math.max(s.dir.l,s.dir.c,s.dir.r)).toFixed(2);
+      out.push({bg:'f',h:`<div class="wr-k">${T('wrDir')}</div>
+        <svg class="wr-field" viewBox="0 0 200 150"><path d="M100 140 L14 54 A122 122 0 0 1 58 24 Z" style="opacity:${op('l')}"/><path d="M100 140 L58 24 A122 122 0 0 1 142 24 Z" style="opacity:${op('c')}"/><path d="M100 140 L142 24 A122 122 0 0 1 186 54 Z" style="opacity:${op('r')}"/>
+        <path class="wr-dia" d="M100 140 L78 118 L100 96 L122 118 Z"/><text x="56" y="76">${pc('l')}%</text><text x="100" y="48">${pc('c')}%</text><text x="144" y="76">${pc('r')}%</text></svg>
+        <div class="wr-row three"><div class="${top==='l'?'on':''}"><b>${pc('l')}%</b><i>${T('wrLeft')}</i></div><div class="${top==='c'?'on':''}"><b>${pc('c')}%</b><i>${T('wrCenter')}</i></div><div class="${top==='r'?'on':''}"><b>${pc('r')}%</b><i>${T('wrRight')}</i></div></div>
+        <div class="wr-sub">${T('wrDirS')(top)}</div>${btn>=3?`<div class="wr-pill">${Math.round(100*s.bt.g/btn)}% ${T('wrGround')} · ${Math.round(100*s.bt.f/btn)}% ${T('wrFly')}</div>`:''}`}); }
+    if(s.ach.length) out.push({bg:'g',h:`<div class="wr-k">${T('wrAch')}</div>${big(s.ach.length)}<div class="wr-l">${T('wrAchN')(s.ach.length).replace(/^\d+\s*/,'')}</div>
+      <div class="wr-ach">${s.ach.slice(0,6).map((o,i)=>`<div class="wr-a" style="--i:${i}">${achSvg(o.d.g,o.t,o.d.lv?o.x.level:0)}<span>${esc(achL(o.d.t))}</span></div>`).join('')}</div>`});
+    const facts=[]; if(s.qual){ facts.push(T('wrPct')(s.pctRt,T('wrByRt'))); if(s.pctRBI>s.pctH) facts.push(T('wrPct')(s.pctRBI,T('wrByRBI'))); else facts.push(T('wrPct')(s.pctH,T('wrByH'))); }
+    if(s.fav) facts.push(T('wrFavP')(esc(pname(S.players[s.fav.id])),s.fav.v.H,s.fav.v.AB));
+    if(s.strk>=2) facts.push(T('wrStreak')(s.strk)); if(s.maxRBI>=3) facts.push(T('wrMaxRBI')(s.maxRBI)); if(s.DEF>=10) facts.push(T('wrDef')(s.DEF));
+    if(facts.length) out.push({bg:'h',h:`<div class="wr-k">${T('wrFacts')}</div><div class="wr-facts">${facts.slice(0,4).map((f,i)=>`<div class="wr-f" style="--i:${i}">${f}</div>`).join('')}</div>`});
+    out.push({bg:'z',end:1,h:`<div class="wr-card"><canvas id="wr-cv" width="1080" height="1920"></canvas></div><div class="wr-end">${T('wrEnd')}</div>
+      <div class="wr-acts"><button class="wr-btn" onclick="wrShare()">📤 ${T('wrShare')}</button><button class="wr-btn ghost" onclick="wrSave()">⬇ ${T('wrSave')}</button><button class="wr-btn ghost" onclick="wrGo(0)">↺ ${T('wrAgain')}</button></div>`});
+    return out;
+  }
+
+  /* ---------- проигрыватель ---------- */
+  let W=null;
+  function open(pid){
+    const p=S.players[pid]; if(!p) return;
+    const s=stats(p); if(!s.G){ toast(T('wrNone')); return; }
+    close(); const sl=slides(p,s);
+    const el=document.createElement('div'); el.className='wr'; el.setAttribute('role','dialog');
+    el.innerHTML=`<div class="wr-bars">${sl.map(()=>'<i><b></b></i>').join('')}</div><button class="wr-x" aria-label="×" onclick="wrClose()">✕</button><div class="wr-stage"></div>`;
+    document.body.appendChild(el); document.documentElement.classList.add('wr-on');
+    W={p,s,sl,el,i:-1,t0:0,el0:0,paused:false,raf:0};
+    const st=el.querySelector('.wr-stage'); let sx=0, sy=0, tDown=0, pressT=0;
+    st.addEventListener('pointerdown',e=>{ if(e.target.closest('a,button')) return; sx=e.clientX; sy=e.clientY; tDown=Date.now(); pressT=setTimeout(()=>pause(true),220); });
+    st.addEventListener('pointerup',e=>{ clearTimeout(pressT); if(!tDown) return; const dt=Date.now()-tDown, dy=e.clientY-sy, dx=e.clientX-sx; tDown=0;
+      if(W.paused){ pause(false); if(dt>220) return; }
+      if(dy>90&&Math.abs(dy)>Math.abs(dx)) return close();
+      if(Math.abs(dx)>60) return go(W.i+(dx<0?1:-1));
+      go(W.i+(e.clientX<innerWidth*.33?-1:1)); });
+    st.addEventListener('pointercancel',()=>{ clearTimeout(pressT); tDown=0; if(W&&W.paused) pause(false); });
+    document.addEventListener('keydown',key);
+    go(0); loop();
+  }
+  function key(e){ if(!W) return; if(e.key==='Escape') close(); else if(e.key==='ArrowRight') go(W.i+1); else if(e.key==='ArrowLeft') go(W.i-1); }
+  function go(i){
+    if(!W) return; i=Math.max(0,Math.min(W.sl.length-1,i)); if(i===W.i&&i!==0) return;
+    W.i=i; W.t0=performance.now(); W.el0=0; const s=W.sl[i], st=W.el.querySelector('.wr-stage');
+    st.className=`wr-stage bg-${s.bg}`; st.innerHTML=`<div class="wr-sl">${s.h}</div>`;
+    W.el.querySelectorAll('.wr-bars i').forEach((b,k)=>{ b.className=k<i?'done':''; b.firstChild.style.width=k<i?'100%':'0'; });
+    st.querySelectorAll('.wr-big').forEach(countUp);
+    try{ achTilt&&achTilt(st); }catch(e){}
+    if(s.end) setTimeout(card,30);
+  }
+  function countUp(el){ const raw=el.dataset.n, n=parseFloat(raw), dec=(raw.split('.')[1]||'').length; if(!isFinite(n)||n===0) return;
+    const t0=performance.now(), D=900; const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); el.textContent=(n*e).toFixed(dec); if(k<1&&el.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  function pause(v){ if(!W) return; if(v){ W.paused=true; W.el0+=performance.now()-W.t0; } else { W.paused=false; W.t0=performance.now(); } W.el.classList.toggle('paused',v); }
+  function loop(){ if(!W) return; W.raf=requestAnimationFrame(loop); if(W.paused) return;
+    const s=W.sl[W.i], k=Math.min(1,(W.el0+performance.now()-W.t0)/DUR), bar=W.el.querySelectorAll('.wr-bars i')[W.i];
+    if(bar) bar.firstChild.style.width=(s.end?100:k*100)+'%';
+    if(!s.end&&k>=1) go(W.i+1); }
+  function close(nav){ if(!W) return; cancelAnimationFrame(W.raf); document.removeEventListener('keydown',key); const pid=W.p.id; W.el.remove(); W=null; document.documentElement.classList.remove('wr-on');
+    if(!nav&&/^#wrapped-/.test(location.hash)) location.hash='#player-'+pid; }
+
+  /* ---------- карточка для сторис ---------- */
+  function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  async function card(){
+    const cv=document.getElementById('wr-cv'); if(!cv||!W) return; const c=cv.getContext('2d'), {p,s}=W, F='"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    try{ await document.fonts.ready; }catch(e){}
+    const g=c.createLinearGradient(0,0,1080,1920); g.addColorStop(0,'#0b1f4d'); g.addColorStop(.55,'#1F5FBF'); g.addColorStop(1,'#D85A30'); c.fillStyle=g; c.fillRect(0,0,1080,1920);
+    c.globalAlpha=.08; c.strokeStyle='#fff'; c.lineWidth=3; for(let r=300;r<1900;r+=140){ c.beginPath(); c.arc(540,2150,r,Math.PI*1.15,Math.PI*1.85); c.stroke(); } c.globalAlpha=1;
+    c.fillStyle='#fff'; c.textAlign='center';
+    c.font=`800 44px ${F}`; c.globalAlpha=.85; c.fillText('⚾  SOFTBALL BAKU',540,150); c.globalAlpha=1;
+    c.font=`900 italic 150px ${F}`; c.fillText(`${T('cMy')} ${YEAR}`,540,330);
+    // фото
+    const ph=p.photo; let img=null; if(ph){ img=new Image(); img.src=ph; try{ await img.decode(); }catch(e){ img=null; } }
+    c.save(); c.beginPath(); c.arc(540,560,170,0,Math.PI*2); c.closePath(); c.fillStyle='rgba(255,255,255,.18)'; c.fill(); c.clip();
+    if(img){ const k=Math.max(340/img.width,340/img.height), w=img.width*k, h=img.height*k; c.drawImage(img,540-w/2,560-h/2,w,h); }
+    else { c.fillStyle='#fff'; c.font=`900 150px ${F}`; c.textBaseline='middle'; c.fillText(p.number!=null&&p.number!==''?String(p.number):'⚾',540,566); c.textBaseline='alphabetic'; }
+    c.restore(); c.lineWidth=10; c.strokeStyle='#fff'; c.beginPath(); c.arc(540,560,172,0,Math.PI*2); c.stroke();
+    c.font=`900 78px ${F}`; let nm=pname(p); while(c.measureText(nm).width>960&&nm.length>4) nm=nm.slice(0,-2)+'…'; c.fillText(nm,540,830);
+    c.font=`600 40px ${F}`; c.globalAlpha=.8; c.fillText([p.number!=null&&p.number!==''?'#'+p.number:'',String(p.pos||'').split(/[,\/\s]/)[0]].filter(Boolean).join(' · '),540,895); c.globalAlpha=1;
+    const cells=[[T('cG'),s.G],[T('cH'),s.H],[T('cHR'),s.HR],[T('cRBI'),s.RBI],[T('cAVG'),avg(s.H,s.AB)],[T('cRT'),s.avgRt.toFixed(2)]];
+    cells.forEach(([l,v],i)=>{ const x=90+(i%3)*310, y=970+Math.floor(i/3)*250; c.fillStyle='rgba(255,255,255,.14)'; rr(c,x,y,280,220,32); c.fill();
+      c.fillStyle='#fff'; c.font=`900 92px ${F}`; c.fillText(String(v),x+140,y+120); c.font=`700 34px ${F}`; c.globalAlpha=.8; c.fillText(l.toUpperCase(),x+140,y+180); c.globalAlpha=1; });
+    let y=1530;
+    if(s.best){ const {g,b}=s.best; c.fillStyle='rgba(0,0,0,.22)'; rr(c,90,y-70,900,170,32); c.fill(); c.fillStyle='#fff';
+      c.font=`700 34px ${F}`; c.globalAlpha=.8; c.fillText(`🔥 ${T('cBest')} · ${fmtDate(g.date,{day:'numeric',month:'long'})}`,540,y-10); c.globalAlpha=1;
+      c.font=`800 46px ${F}`; c.fillText(`${b.rating.toFixed(2)} · ${b.H}/${b.AB} H${b.HR?` · ${b.HR} HR`:''}${b.RBI?` · ${b.RBI} RBI`:''}`,540,y+55); y+=180; }
+    if(s.ach.length){ c.font=`700 36px ${F}`; c.fillText('🏅 '+s.ach.slice(0,3).map(o=>achL(o.d.t)).join(' · '),540,y+20,960); }
+    c.font=`800 50px ${F}`; c.fillText('softball.az',540,1850);
+  }
+  const fileName=()=>`softball-${YEAR}-${W?W.p.id:'me'}.png`;
+  function blob(){ const cv=document.getElementById('wr-cv'); return new Promise(r=>cv?cv.toBlob(r,'image/png'):r(null)); }
+  window.wrShare=async()=>{ const b=await blob(); if(!b) return; const f=new File([b],fileName(),{type:'image/png'}), url=`https://softball.az/#wrapped-${W.p.id}`;
+    try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:`${T('wrIntro')} — ${url}`}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    wrSave(); };
+  window.wrSave=async()=>{ const b=await blob(); if(!b) return; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fileName(); document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); };
+  window.wrGo=i=>go(i);
+  window.wrClose=close; window.wrOpen=open;
+
+  /* ---------- точки входа ---------- */
+  (window.FEATURE_ROUTES=window.FEATURE_ROUTES||{}).wrapped=id=>{ if(!S.players[id]){ home(); return; } player(id); setTimeout(()=>open(id),60); };
+  const hasYear=p=>(p.logAll||[]).some(x=>inYear(x.game));
+  const _pe=window.playerExtras;
+  window.playerExtras=function(p){ const r=_pe?_pe(p):{top:'',bottom:''}; if(!hasYear(p)) return r;
+    const btn=`<a class="btn wr-open" href="#wrapped-${p.id}">🎁 ${T('wrBtn')}</a>`;
+    const top=/<\/div>\s*$/.test(r.top)?r.top.replace(/<\/div>\s*$/,btn+'</div>'):r.top+`<div class="btns pextra">${btn}</div>`;
+    return {top,bottom:r.bottom}; };
+  const season=()=>{ const d=new Date(), m=d.getMonth()+1, dd=d.getDate(), y=d.getFullYear(); return (y===YEAR&&m===12&&dd>=15)||(y===YEAR+1&&m===1); };
+  const myPid=()=>{ try{ const C=CL.ctx().C; return C&&C.profile&&C.profile.player_id||null; }catch(e){ return null; } };
+  function banner(){
+    const a=document.getElementById('app'); if(!a||!season()||!S.league) return;
+    const h=(location.hash||'').slice(1).split('-')[0]; if(h&&h!=='home') return;
+    a.querySelector('.wr-ban')?.remove();
+    const pid=myPid(), me=pid&&S.players[pid]&&hasYear(S.players[pid])?pid:null;
+    const el=document.createElement('a'); el.className='wr-ban'; el.href=me?`#wrapped-${me}`:'#records';
+    el.innerHTML=`<span class="wr-ban-g">🎁</span><span class="wr-ban-t"><b>${me?T('wrBanner'):T('wrBannerG')}</b><i>${me?T('wrBannerS'):T('wrBannerGS')}</i></span>${me?`<span class="wr-ban-go">${T('wrOpen')} ›</span>`:''}`;
+    if(!me){ el.removeAttribute('href'); el.classList.add('static'); }
+    const md=a.querySelector('.md-box'), after=a.querySelector('.cd-box')||a.querySelector('.gl-hero-box'); if(md) md.before(el); else if(after) after.after(el); else a.prepend(el);
+  }
+  const _route=route; route=function(){ _route(); try{ banner(); }catch(e){ console.warn('[wrapped]',e); } };
+  let tries=0; const iv=setInterval(()=>{ tries++; if(myPid()||tries>20){ clearInterval(iv); try{ banner(); }catch(e){} } },700);
+  window.addEventListener('hashchange',()=>{ if(W&&!/^#wrapped-/.test(location.hash)) close(true); });
+})();
+;
+/* ==== push.js ==== */
+/* Push-уведомления (22.12.2026): «Завтра игра — ты идёшь?», «Составы опубликованы», «Эфир начался», «Новое достижение!».
+   Каждый тип включается отдельно. Подписка хранится в Supabase (push_subs) через Edge Function push — ключи VAPID там же.
+   iPhone/iPad: только если сайт установлен на экран «Домой» (iOS 16.4+). Android / компьютер — прямо в браузере.
+   Где включить: меню → «🔔 Уведомления», страница «Мой профиль», полоска на главной (можно скрыть).
+   Админ: в админке карточка «📣 Уведомления» — разослать новые достижения после игры и своё сообщение всем. */
+(function(){
+  'use strict';
+  const L={
+    ru:{puNav:'Уведомления',puNavD:'игра, составы, эфир, достижения',puT:'🔔 Уведомления',puSub:'Сообщим о главном — без спама. Каждый тип можно выключить.',
+      puOn:'Включить уведомления',puOff:'Выключить все',puTest:'Прислать тестовое',puTestOk:'Отправили — проверь уведомления',puSaved:'Сохранено',
+      puGame:'Завтра игра — ты идёшь?',puGameD:'накануне в 18:00, если ты ещё не отметился',puLineup:'Составы опубликованы',puLineupD:'в какой ты команде и на какой позиции',
+      puLive:'Эфир начался',puLiveD:'когда игра пошла в прямой эфир',puAch:'Новое достижение!',puAchD:'когда после игры у тебя открылась награда',
+      puNo:'Этот браузер не поддерживает уведомления. Попробуй Chrome или Safari.',puIos:'На iPhone уведомления работают, только если сайт добавлен на экран «Домой» (iOS 16.4 и новее). Добавь иконку и открой сайт с неё.',puIosBtn:'Как добавить на экран',
+      puDenied:'Уведомления запрещены в настройках браузера. Разреши их для softball.az в настройках сайта (значок 🔒 в адресной строке) или в настройках телефона, потом вернись сюда.',
+      puErr:'Не получилось включить уведомления',puNoFn:'Уведомления ещё не настроены на сервере',puIsOn:'Уведомления включены',puIsOff:'Уведомления выключены',puAchLogin:'Достижения приходят, если ты вошёл на сайт как игрок',
+      puBar:'Включи уведомления — узнаешь о составах, эфире и своих наградах',puBarGo:'Включить',
+      puAdm:'📣 Уведомления',puAdmAch:g=>`Разослать новые достижения за игру ${g}`,puAdmAchN:n=>`${n} игроков с новыми наградами`,puAdmNone:'В последней игре новых достижений нет',puAdmSent:(s,g)=>`Отправлено: ${s}${g?`, удалено старых подписок: ${g}`:''}`,puAdmSkip:'Уже отправляли за эту игру',
+      puAdmMsg:'Сообщение всем подписчикам',puAdmTitle:'Заголовок',puAdmBody:'Текст',puAdmSend:'Отправить всем',puAdmConfirm:'Отправить это уведомление всем подписчикам?',puAdmHint:'Приходит всем, у кого включено «Завтра игра». Например: «Игра отменена из-за дождя».'},
+    az:{puNav:'Bildirişlər',puNavD:'oyun, heyətlər, yayım, nailiyyətlər',puT:'🔔 Bildirişlər',puSub:'Yalnız vacib şeylər — spam yoxdur. Hər növü ayrıca söndürmək olar.',
+      puOn:'Bildirişləri aç',puOff:'Hamısını söndür',puTest:'Test bildirişi göndər',puTestOk:'Göndərdik — bildirişlərə bax',puSaved:'Yadda saxlandı',
+      puGame:'Sabah oyun — gəlirsən?',puGameD:'bir gün əvvəl saat 18:00-da, hələ qeyd etməmisənsə',puLineup:'Heyətlər açıqlandı',puLineupD:'hansı komandada və hansı mövqedəsən',
+      puLive:'Canlı yayım başladı',puLiveD:'oyun canlı yayıma çıxanda',puAch:'Yeni nailiyyət!',puAchD:'oyundan sonra yeni mükafat açılanda',
+      puNo:'Bu brauzer bildirişləri dəstəkləmir. Chrome və ya Safari ilə yoxla.',puIos:'iPhone-da bildirişlər yalnız sayt «Əsas ekrana» əlavə olunanda işləyir (iOS 16.4 və yeni). İkonu əlavə et və saytı ondan aç.',puIosBtn:'Ekrana necə əlavə etmək',
+      puDenied:'Bildirişlər brauzer ayarlarında qadağandır. softball.az üçün sayt ayarlarında (ünvan sətrində 🔒) və ya telefon ayarlarında icazə ver, sonra bura qayıt.',
+      puErr:'Bildirişləri açmaq alınmadı',puNoFn:'Bildirişlər serverdə hələ qurulmayıb',puIsOn:'Bildirişlər açıqdır',puIsOff:'Bildirişlər söndürülüb',puAchLogin:'Nailiyyətlər sayta oyunçu kimi daxil olanda gəlir',
+      puBar:'Bildirişləri aç — heyətlər, yayım və mükafatların barədə xəbər tut',puBarGo:'Aç',
+      puAdm:'📣 Bildirişlər',puAdmAch:g=>`${g} oyununun yeni nailiyyətlərini göndər`,puAdmAchN:n=>`yeni mükafatlı ${n} oyunçu`,puAdmNone:'Son oyunda yeni nailiyyət yoxdur',puAdmSent:(s,g)=>`Göndərildi: ${s}${g?`, köhnə abunə silindi: ${g}`:''}`,puAdmSkip:'Bu oyun üçün artıq göndərilib',
+      puAdmMsg:'Bütün abunəçilərə mesaj',puAdmTitle:'Başlıq',puAdmBody:'Mətn',puAdmSend:'Hamıya göndər',puAdmConfirm:'Bu bildiriş bütün abunəçilərə göndərilsin?',puAdmHint:'«Sabah oyun» açıq olan hər kəsə gedir. Məsələn: «Yağışa görə oyun ləğv olundu».'},
+    en:{puNav:'Notifications',puNavD:'games, lineups, live, achievements',puT:'🔔 Notifications',puSub:'Only what matters — no spam. Each type can be turned off.',
+      puOn:'Turn on notifications',puOff:'Turn all off',puTest:'Send a test',puTestOk:'Sent — check your notifications',puSaved:'Saved',
+      puGame:'Game tomorrow — coming?',puGameD:'the day before at 18:00, if you haven’t answered yet',puLineup:'Lineups are out',puLineupD:'which team and position you’re playing',
+      puLive:'We’re live',puLiveD:'when the game starts streaming',puAch:'New achievement!',puAchD:'when you unlock an award after a game',
+      puNo:'This browser doesn’t support notifications. Try Chrome or Safari.',puIos:'On iPhone, notifications work only when the site is added to the Home Screen (iOS 16.4+). Add the icon and open the site from it.',puIosBtn:'How to add it',
+      puDenied:'Notifications are blocked in your browser settings. Allow them for softball.az in the site settings (🔒 in the address bar) or in your phone settings, then come back.',
+      puErr:'Couldn’t turn on notifications',puNoFn:'Notifications aren’t set up on the server yet',puIsOn:'Notifications are on',puIsOff:'Notifications are off',puAchLogin:'Achievements arrive when you’re signed in as a player',
+      puBar:'Turn on notifications — lineups, live games and your awards',puBarGo:'Turn on',
+      puAdm:'📣 Notifications',puAdmAch:g=>`Send new achievements for the ${g} game`,puAdmAchN:n=>`${n} players with new awards`,puAdmNone:'No new achievements in the last game',puAdmSent:(s,g)=>`Sent: ${s}${g?`, stale subscriptions removed: ${g}`:''}`,puAdmSkip:'Already sent for this game',
+      puAdmMsg:'Message to all subscribers',puAdmTitle:'Title',puAdmBody:'Text',puAdmSend:'Send to all',puAdmConfirm:'Send this notification to all subscribers?',puAdmHint:'Goes to everyone with “Game tomorrow” on. E.g. “Game cancelled due to rain”.'}};
+  for(const l of ['ru','az','en']) Object.assign(I18N[l],L[l]);
+
+  const TYPES=[['game','puGame','puGameD','⚾'],['lineup','puLineup','puLineupD','📋'],['live','puLive','puLiveD','🔴'],['ach','puAch','puAchD','🏅']];
+  const ok=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  const ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ls=(k,v)=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } };
+  const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
+  const sb=()=>{ const c=ctx(); return c&&c.C&&c.C.sb; };
+  const ICO=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>`;
+
+  let reg=null;
+  const ready=(async()=>{ if(!('serviceWorker' in navigator)) return null;
+    try{ reg=await navigator.serviceWorker.register('sw.js',{scope:'./'}); return reg; }catch(e){ console.warn('[push] sw',e); return null; } })();
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.nav){ const u=new URL(e.data.nav); location.hash=u.hash; } });
+
+  async function call(body){ const s=sb(); if(!s) throw new Error('no supabase');
+    const {data,error}=await s.functions.invoke('push',{body}); if(error) throw error; if(data&&data.error) throw new Error(data.error); return data; }
+  const b64=s=>{ const p='='.repeat((4-s.length%4)%4), r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r,c=>c.charCodeAt(0)); };
+  async function current(){ const r=await ready; if(!r||!ok()) return null; try{ return await r.pushManager.getSubscription(); }catch(e){ return null; } }
+
+  const P={sub:null,prefs:ls('sb.push.prefs')||{game:true,lineup:true,live:true,ach:true},busy:false};
+  async function subscribe(){
+    const perm=await Notification.requestPermission(); if(perm!=='granted'){ draw(); return; }
+    const r=await ready; if(!r) throw new Error('sw');
+    const {key}=await call({action:'key'});
+    let s=await r.pushManager.getSubscription();
+    if(!s) s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
+    const res=await call({action:'subscribe',sub:s.toJSON(),prefs:P.prefs,lang:LANG});
+    P.sub=s; if(res&&res.prefs){ P.prefs=res.prefs; ls('sb.push.prefs',P.prefs); }
+  }
+  async function unsubscribe(){ const s=await current(); if(s){ try{ await call({action:'unsubscribe',endpoint:s.endpoint}); }catch(e){} try{ await s.unsubscribe(); }catch(e){} } P.sub=null; }
+
+  /* ---------- окно настроек ---------- */
+  function body(){
+    if(ios()&&!standalone()) return `<p class="cl-p">${T('puIos')}</p><div class="pu-acts"><button class="btn pri" onclick="CL.close();openInstall&&openInstall('ios')">📲 ${T('puIosBtn')}</button></div>`;
+    if(!ok()) return `<p class="cl-p">${T('puNo')}</p>`;
+    if(Notification.permission==='denied') return `<p class="cl-p">${T('puDenied')}</p>`;
+    const on=!!P.sub, logged=!!(ctx()&&ctx().C&&ctx().C.profile&&ctx().C.profile.player_id);
+    return `<p class="cl-p">${T('puSub')}</p>
+      <div class="pu-list ${on?'':'off'}">${TYPES.map(([k,t,d,ic])=>`<label class="pu-row"><span class="pu-ic">${ic}</span><span class="pu-tx"><b>${T(t)}</b><i>${T(d)}${k==='ach'&&!logged?` · ${T('puAchLogin')}`:''}</i></span>
+        <input type="checkbox" class="pu-sw" ${P.prefs[k]!==false?'checked':''} ${on?'':'disabled'} onchange="PUSH.pref('${k}',this.checked)"></label>`).join('')}</div>
+      <div class="pu-acts">${on?`<button class="btn" onclick="PUSH.test()">🧪 ${T('puTest')}</button><button class="btn" onclick="PUSH.off()">${T('puOff')}</button>`:`<button class="btn pri pu-big" onclick="PUSH.on()">🔔 ${T('puOn')}</button>`}</div>
+      <div class="pu-st ${on?'on':''}">${on?'● '+T('puIsOn'):'○ '+T('puIsOff')}</div>`;
+  }
+  function draw(){ const el=document.getElementById('pu-body'); if(el) el.innerHTML=body(); drawMe(); drawBar(); }
+  async function open(){ const c=ctx(); if(!c) return;
+    P.sub=await current();
+    c.openModal(c.sheetHead(T('puT'))+`<div id="pu-body" class="pu">${body()}</div>`);
+    if(P.sub) try{ const r=await call({action:'status',endpoint:P.sub.endpoint}); if(r&&r.found&&r.prefs){ P.prefs=r.prefs; ls('sb.push.prefs',P.prefs); } else if(r&&r.found===false) await call({action:'subscribe',sub:P.sub.toJSON(),prefs:P.prefs,lang:LANG}); draw(); }catch(e){} }
+  const busy=async f=>{ if(P.busy) return; P.busy=true; try{ await f(); }catch(e){ console.warn('[push]',e); toast((/push_config|not found|404|Failed to send/i.test(String(e&&e.message))?T('puNoFn'):T('puErr'))); } P.busy=false; draw(); };
+  window.PUSH={ok:()=>ok()||ios(),ico:ICO,open,
+    on:()=>busy(async()=>{ await subscribe(); if(P.sub) toast(T('puIsOn')); }),
+    off:()=>busy(async()=>{ await unsubscribe(); toast(T('puIsOff')); }),
+    pref:(k,v)=>busy(async()=>{ P.prefs={...P.prefs,[k]:v}; ls('sb.push.prefs',P.prefs); const s=await current(); if(s) await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); toast(T('puSaved')); }),
+    test:()=>busy(async()=>{ const s=await current(); if(s){ await call({action:'test',endpoint:s.endpoint}); toast(T('puTestOk')); } })};
+
+  /* ---------- «Мой профиль»: карточка; главная: полоска-приглашение ---------- */
+  function drawMe(){ if(!/^#me\b/.test(location.hash)) return; const a=document.getElementById('app'); if(!a||!a.querySelector('.me-head')||!PUSH.ok()) return;
+    let el=a.querySelector('.pu-me'); if(!el){ el=document.createElement('div'); el.className='card pu-me'; a.querySelector('.me-head').after(el); }
+    el.innerHTML=`<span class="pu-me-ic">${ICO}</span><span class="pu-me-tx"><b>${T('puNav')}</b><i>${P.sub?'● '+T('puIsOn'):T('puNavD')}</i></span><button class="btn sm ${P.sub?'':'pri'}" onclick="PUSH.open()">${P.sub?'⚙':T('puBarGo')}</button>`; }
+  function drawBar(){ const a=document.getElementById('app'); if(!a) return; const h=(location.hash||'').slice(1).split('-')[0];
+    const show=(!h||h==='home'||h==='rating')&&PUSH.ok()&&!P.sub&&!ls('sb.push.hide')&&!(ok()&&Notification.permission==='denied')&&ctx()&&ctx().C&&ctx().C.user;
+    let el=a.querySelector('.pu-bar'); if(!show){ if(el) el.remove(); return; }
+    if(!el){ el=document.createElement('div'); el.className='pu-bar'; const wr=a.querySelector('.wr-ban'), md=a.querySelector('.md-box'), after=a.querySelector('.cd-box')||a.querySelector('.gl-hero-box'); if(wr) wr.after(el); else if(md) md.before(el); else if(after) after.after(el); else a.prepend(el); }
+    el.innerHTML=`<span class="pu-bar-ic">${ICO}</span><span class="pu-bar-tx">${T('puBar')}</span><button class="btn sm pri" onclick="PUSH.open()">${T('puBarGo')}</button><button class="pu-bar-x" aria-label="✕" onclick="localStorage.setItem('sb.push.hide','true');this.parentNode.remove()">✕</button>`; }
+
+  /* ---------- админка ---------- */
+  function lastGame(){ return [...S.games].filter(g=>g.stats).sort((a,b)=>a.date<b.date?1:-1)[0]; }
+  function achItems(g){ const items=[]; if(!g||typeof achOf!=='function') return items;
+    for(const p of Object.values(S.players)){ let A; try{ A=achOf(p); }catch(e){ continue; }
+      for(const e of A.ev) if(e.g===g||e.g.id===g.id){ const d=ACH_BY[e.id]; if(!d) continue;
+        const lv=d.lv?` · ${['','I','II','III','IV'][e.level]}`:''; items.push({player_id:p.id,text:{ru:(d.t.ru||d.t.en)+lv,az:(d.t.az||d.t.en)+lv,en:d.t.en+lv}}); } }
+    return items; }
+  function drawAdm(){ if(!/^#admin\b/.test(location.hash)) return; const host=document.getElementById('adm-media')||document.getElementById('adm-live'); if(!host) return;
+    let el=document.getElementById('adm-push'); if(!el){ el=document.createElement('div'); el.id='adm-push'; host.after(el); }
+    const g=lastGame(), items=achItems(g), n=new Set(items.map(i=>i.player_id)).size, gd=g?fmtDate(g.date,{day:'numeric',month:'long'}):'';
+    el.innerHTML=`<div class="card adm-live pu-adm"><b>${T('puAdm')}</b>
+      <div class="adm-live-row">${n?`<button class="btn sm pri" onclick="PUSH.admAch()">🏅 ${T('puAdmAch')(gd)}</button><span class="muted">${T('puAdmAchN')(n)}</span>`:`<span class="muted">${T('puAdmNone')}</span>`}</div>
+      <label class="adm-vlab">${T('puAdmMsg')}<input id="pu-t" maxlength="80" placeholder="${T('puAdmTitle')}"></label>
+      <textarea id="pu-b" maxlength="240" rows="2" placeholder="${T('puAdmBody')}"></textarea>
+      <p class="cl-p muted">${T('puAdmHint')}</p><div class="adm-live-row"><button class="btn sm" onclick="PUSH.admMsg()">📣 ${T('puAdmSend')}</button></div></div>`; }
+  PUSH.admAch=()=>busy(async()=>{ const g=lastGame(); const r=await call({action:'ach',game:g.id,items:achItems(g)}); toast(r.skipped?T('puAdmSkip'):T('puAdmSent')(r.sent||0,r.gone||0)); });
+  PUSH.admMsg=()=>{ const t=(document.getElementById('pu-t')||{}).value||'', b=(document.getElementById('pu-b')||{}).value||''; if(!t.trim()) return;
+    if(!confirm(T('puAdmConfirm'))) return;
+    busy(async()=>{ const r=await call({action:'broadcast',title:t.trim(),body:b.trim()}); toast(T('puAdmSent')(r.sent||0,r.gone||0)); document.getElementById('pu-t').value=''; document.getElementById('pu-b').value=''; }); };
+
+  const _route=route; route=function(){ _route(); setTimeout(()=>{ try{ drawMe(); drawBar(); drawAdm(); }catch(e){ console.warn('[push]',e); } },350); };
+  ready.then(async()=>{ P.sub=await current(); setTimeout(()=>{ try{ drawMe(); drawBar(); drawAdm(); }catch(e){} },1500); });
+  // при входе на сайт привязываем уже существующую подписку к игроку (чтобы приходили личные составы и награды)
+  let linked=false; setInterval(async()=>{ if(linked) return; const c=ctx(); if(!c||!c.C||!c.C.profile||!c.C.profile.player_id) return; linked=true;
+    const s=await current(); if(s) try{ await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); }catch(e){} drawBar(); },3000);
 })();
 ;

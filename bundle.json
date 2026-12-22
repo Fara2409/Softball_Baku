@@ -25,6 +25,9 @@
   "dark.css",
   "paper.css",
   "ach.css",
+  "myplayer.css",
+  "wrapped.css",
+  "push.css",
   "polish.css",
   "xmas.css"
  ],
@@ -55,6 +58,9 @@
   "scoresheet.js",
   "dues.js",
   "tips.js",
-  "xmas.js"
+  "xmas.js",
+  "myplayer.js",
+  "wrapped.js",
+  "push.js"
  ]
 }

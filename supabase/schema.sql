@@ -741,3 +741,90 @@ drop policy if exists "game_media: меняет админ" on public.game_media
 create policy "game_media: меняет админ" on public.game_media for all to authenticated using (public.is_admin()) with check (public.is_admin());
 grant select on public.game_media to anon, authenticated;
 grant insert, update, delete on public.game_media to authenticated;
+
+-- ---------- 6u. Push-уведомления (22.12.2026) ----------
+-- Подписки браузеров, ключи VAPID (создаёт функция push сама) и журнал «уже отправлено».
+-- Все три таблицы закрыты для сайта: работает только Edge Function push (service role).
+create extension if not exists pg_net with schema extensions;
+create extension if not exists pg_cron;
+
+create table if not exists public.push_subs (
+  endpoint   text primary key,
+  p256dh     text not null,
+  auth       text not null,
+  prefs      jsonb not null default '{"game":true,"lineup":true,"live":true,"ach":true}'::jsonb,
+  lang       text not null default 'ru',
+  user_id    uuid references public.profiles(id) on delete set null,
+  player_id  text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists push_subs_player on public.push_subs(player_id);
+create table if not exists public.push_config (
+  id          int primary key default 1 check (id = 1),
+  public_key  text not null,
+  private_key text not null,
+  secret      text not null,
+  fn_url      text
+);
+create table if not exists public.push_log (
+  key     text primary key,
+  sent_at timestamptz not null default now()
+);
+alter table public.push_subs   enable row level security;
+alter table public.push_config enable row level security;
+alter table public.push_log    enable row level security;
+revoke all on public.push_subs, public.push_config, public.push_log from anon, authenticated;
+
+-- вызов функции push из базы (триггеры и расписание); пока функция ни разу не запускалась — молчит
+create or replace function public.push_notify(payload jsonb) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+declare c record;
+begin
+  select fn_url, secret into c from public.push_config where id = 1;
+  if c.fn_url is null then return; end if;
+  perform net.http_post(url := c.fn_url, body := payload,
+    headers := jsonb_build_object('Content-Type','application/json','x-push-secret',c.secret));
+exception when others then
+  raise warning 'push_notify: %', sqlerrm;
+end $$;
+revoke all on function public.push_notify(jsonb) from public, anon, authenticated;
+
+-- «Составы опубликованы»: админ утвердил вариант в голосовании за составы
+create or replace function public.push_on_lineup() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.status = 'closed' and new.winner is not null
+     and (old.status is distinct from 'closed' or old.winner is distinct from new.winner) then
+    perform public.push_notify(jsonb_build_object('action','event','type','lineup','poll',new.id));
+  end if;
+  return new;
+end $$;
+drop trigger if exists push_lineup on public.lineup_polls;
+create trigger push_lineup after update on public.lineup_polls for each row execute function public.push_on_lineup();
+
+-- «Эфир начался»: включили видеоэфир или Табло начало вести счёт (не чаще раза в день)
+create or replace function public.push_on_live() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare was boolean := false; now_on boolean;
+begin
+  if tg_table_name = 'live_video' then
+    now_on := new.on_air;
+    if tg_op = 'UPDATE' then was := old.on_air; end if;
+  else
+    now_on := new.status = 'live';
+    if tg_op = 'UPDATE' then was := old.status = 'live'; end if;
+  end if;
+  if now_on and not coalesce(was, false) then
+    perform public.push_notify(jsonb_build_object('action','event','type','live',
+      'day', to_char(now() at time zone 'Asia/Baku','YYYY-MM-DD')));
+  end if;
+  return new;
+end $$;
+drop trigger if exists push_live on public.live_video;
+create trigger push_live after insert or update on public.live_video for each row execute function public.push_on_live();
+drop trigger if exists push_live on public.live_games;
+create trigger push_live after insert or update on public.live_games for each row execute function public.push_on_live();
+
+-- «Завтра игра — ты идёшь?»: каждый день в 18:00 по Баку (14:00 UTC); тем, кто ещё не ответил
+select cron.schedule('push-tomorrow-game', '0 14 * * *', $$select public.push_notify('{"action":"cron"}'::jsonb)$$);

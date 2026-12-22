@@ -1,0 +1,27 @@
+.my-hl,.du-card2{--acc:#1F5FBF}
+/* «Мои хайлайты» и «Дуэли» в профиле (22.12.2026) */
+.my-hl{padding:12px}
+.my-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.my-tabs button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.my-tabs button b{color:var(--text);margin-left:2px}
+.my-tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.my-tabs button.on b{color:#fff}
+.my-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.my-it{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.my-it:hover{transform:translateY(-1px);border-color:var(--acc)}
+.my-it.hr{border-color:color-mix(in srgb,#e8a400 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#e8a400 12%,var(--panel)),var(--panel))}
+.my-it.def .my-ic{background:color-mix(in srgb,#2f9e6b 16%,transparent)}
+.my-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.my-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.my-tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-tx b::first-letter{text-transform:uppercase}
+.my-tx i{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-pl{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:12px;padding-left:2px}
+.my-more{margin-top:10px;width:100%}
+.du-card2{padding:12px;display:grid;gap:14px}
+.du-blk h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.du-tb tbody tr{cursor:pointer}
+.du-tb td.du-hot b{color:var(--r-good)}
+.du-tb td.du-cold b{color:var(--r-low)}
+@media(min-width:900px){.du-card2{grid-template-columns:1fr 1fr}.du-card2>.du-blk:only-child{grid-column:1/-1}}
+@media(max-width:700px){.du-tb .pl .av,.du-tb .pl img{display:none}.du-tb th,.du-tb td{padding:8px 5px!important;font-size:13px}.du-tb .nm{font-size:13px;white-space:normal}.du-tb th:nth-child(6),.du-tb td:nth-child(6),.du-tb th:nth-child(8),.du-tb td:nth-child(8){display:none}.du-blk .tablewrap{overflow-x:auto}}
