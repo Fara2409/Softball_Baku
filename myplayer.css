@@ -9,7 +9,7 @@
 .my-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .my-it{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
 .my-it:hover{transform:translateY(-1px);border-color:var(--acc)}
-.my-it.hr{border-color:color-mix(in srgb,#e8a400 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#e8a400 12%,var(--panel)),var(--panel))}
+.my-it.hr{border-color:color-mix(in srgb,#e8a400 55%,var(--line));background:color-mix(in srgb,#e8a400 6%,var(--panel))}
 .my-it.def .my-ic{background:color-mix(in srgb,#2f9e6b 16%,transparent)}
 .my-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .my-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
@@ -21,7 +21,7 @@
 .du-card2{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .du-blk{min-width:0}
 table.lb.du-tb{min-width:0}
-.du-blk h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.du-blk h3{margin:0 0 8px;font-size:14px;color:var(--muted)}
 .du-tb tbody tr{cursor:pointer}
 .du-tb td.du-hot b{color:var(--r-good)}
 .du-tb td.du-cold b{color:var(--r-low)}

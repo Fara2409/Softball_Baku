@@ -15,8 +15,8 @@
 .sp-side{display:flex;flex-direction:column;gap:14px}
 .sp-bars{display:flex;flex-direction:column;gap:8px}
 .sp-bar{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
-.sp-bar i{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}
-.sp-bar b{display:block;height:100%;background:var(--amber);border-radius:5px}
+.sp-bar i{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.sp-bar b{display:block;height:100%;background:var(--amber);border-radius:6px}
 .sp-bar em{font-style:normal;color:var(--text);text-align:right}
 .sp-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700}
 .sp-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -41,7 +41,7 @@
 .sp-replay{margin-left:auto;font-size:13px}
 @media (prefers-reduced-motion:reduce){ .sp-svg .sp-tr,.sp-svg .sp-hop,.sp-svg .sp-dot{animation:none!important;opacity:.75} .sp-svg .sp-dot{opacity:1} }
 /* хоум-ран за забор / в поле (15.12.2026) */
-.pb-r.pb-ow{background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff!important;padding:2px 9px;border-radius:99px;font-weight:800;box-shadow:0 2px 8px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
+.pb-r.pb-ow{background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff!important;padding:2px 9px;border-radius:999px;font-weight:800;box-shadow:0 2px 8px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
 .pb-r.pb-ip{box-shadow:inset 0 -2px 0 #FFD23F}
 @keyframes owGlow{50%{box-shadow:0 2px 14px rgba(255,183,3,.75)}}
 .sp-ow{opacity:0}
@@ -56,7 +56,7 @@
 .kpi-ow-card{position:relative;overflow:hidden;border-color:#ffb703!important;background:radial-gradient(120% 140% at 100% 0%,rgba(255,183,3,.32),rgba(232,89,12,.12) 45%,var(--panel) 75%)!important}
 .kpi-ow-card .v{color:#E8590C;position:relative;z-index:1}
 .kpi-ow-card .k{position:relative;z-index:1}
-.kpi-ow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 10px;border-radius:99px;background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;box-shadow:0 3px 10px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
+.kpi-ow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#FFB703,#E8590C);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:0 3px 10px rgba(232,89,12,.35);animation:owGlow 2.4s ease-in-out infinite}
 .kpi-ow b{font-weight:900}
 .ow-scene{position:absolute;right:4px;bottom:4px;width:150px;height:88px;overflow:visible}
 .ow-rail rect{fill:#3b4656;opacity:.75}

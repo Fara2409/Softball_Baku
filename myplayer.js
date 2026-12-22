@@ -50,8 +50,8 @@
   }
   function label(m){
     const R=T('pbR')||{}, x=m.x, inn=`${x.i}${x.h==='T'?'▲':'▼'}`, d=fmtDate(m.g.date,{day:'numeric',month:'short'});
-    if(m.kind==='b'){ const ow=x.r==='HR'&&x.ow; return {ic:x.r==='HR'?(ow?'💥':'🚀'):x.r==='3B'?'⚡':x.r==='2B'?'✌️':'🏏', t:ow?T('pbOW'):(R[x.r]||x.r), sub:`${d} · ${inn}${x.rbi?` · ${x.rbi} RBI`:''}`, cls:x.r==='HR'?'hr':''}; }
-    return {ic:x.dp?'🔁':'🧤', t:x.dp?T('dDP'):x.r==='FO'?`${T('dCatch')}`:T('dOut'), sub:`${d} · ${inn} · ${esc(pname(S.players[x.b]||{first:x.b,last:''}))}`, cls:'def'};
+    if(m.kind==='b'){ const ow=x.r==='HR'&&x.ow; return {ic:x.r==='HR'||HIT.includes(x.r)?x.r:'RBI', t:ow?T('pbOW'):(R[x.r]||x.r), sub:`${d} · ${inn}${x.rbi?` · ${x.rbi} RBI`:''}`, cls:x.r==='HR'?'hr':''}; }
+    return {ic:x.dp?'DP':'PO', t:x.dp?T('dDP'):x.r==='FO'?`${T('dCatch')}`:T('dOut'), sub:`${d} · ${inn} · ${esc(pname(S.players[x.b]||{first:x.b,last:''}))}`, cls:'def'};
   }
   let hlState={pid:null,f:'a',n:12};
   function hlHTML(p){

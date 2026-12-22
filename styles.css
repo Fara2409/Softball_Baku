@@ -32,23 +32,23 @@ main{max-width:1180px;margin:0 auto;padding:28px clamp(14px,3vw,32px) 60px}
 .soc{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;transition:border-color .15s,transform .15s}
 .soc:hover{border-color:var(--amber);transform:translateY(-2px)}
 .soc svg{width:24px;height:24px}
-.foot-pill{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid #3a2a0b;background:#1d160a;color:var(--amber);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.foot-pill{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid #3a2a0b;background:#1d160a;color:var(--amber);font-size:12px;font-weight:800;}
 .foot-col{display:flex;flex-direction:column;gap:10px}
-.foot-col h4{margin:4px 0 4px;color:var(--text);font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.foot-col h4{margin:4px 0 4px;color:var(--text);font-size:12px;font-weight:800;}
 .foot-col a{color:var(--muted);font-weight:600;transition:color .15s;display:inline-flex;align-items:center;gap:8px}
 .foot-col a:hover{color:var(--amber)}
 .yt-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:16px;border-radius:4px;background:#c4302b;color:#fff;font-size:9px;padding-left:1px}
 .foot-diamond{width:150px;height:150px;justify-self:end;opacity:.9}
 .foot-bottom{max-width:1180px;margin:0 auto;padding:16px clamp(16px,3vw,32px) 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
 h1,h2,h3{margin:0}
-.eyebrow{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.eyebrow{color:var(--amber);font-size:12px;font-weight:700;}
 .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:36px 0 14px}
 .section-title h2{font-size:22px;font-weight:800;font-style:italic;letter-spacing:.5px}
 .section-title .hint{color:var(--muted);font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 
 /* rating badge */
-.rt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;padding:0 8px;border-radius:7px;font-weight:800;font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
+.rt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;padding:0 8px;border-radius:8px;font-weight:800;font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
 .rt.lg{min-width:74px;height:48px;font-size:26px;border-radius:10px}
 .rt.xl{min-width:110px;height:72px;font-size:40px;border-radius:14px;font-style:italic}
 .rt.na{background:var(--panel2);color:var(--dim)}
@@ -74,8 +74,8 @@ h1,h2,h3{margin:0}
 .ls td.z{color:var(--dim)}
 .ls tr.win td.R{color:var(--amber)}
 .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel2)}
-.btn.yt{background:#c4302b;border-color:#c4302b}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel2)}
+.btn.yt{background:var(--panel2);border-color:var(--line)}
 .mvp{padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#14233a 0%,#0f1b2d 60%)}
 .mvp .who{display:flex;align-items:center;gap:16px;margin:14px 0}
 .mvp .name{font-size:24px;font-weight:900;font-style:italic;line-height:1.1}
@@ -115,7 +115,7 @@ table.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;m
 .phead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .phead .rbox{text-align:center}
 .phead .rbox{position:relative;z-index:1}
-.phead .rbox .lbl{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:2px;margin-top:8px;max-width:220px;text-transform:uppercase}
+.phead .rbox .lbl{color:var(--muted);font-size:12px;font-weight:700;margin-top:8px;max-width:220px;}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 .kpi{padding:14px 16px}
 .kpi .v{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
@@ -143,7 +143,7 @@ table.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;m
 
 /* header right */
 .top .right{display:flex;align-items:center;gap:14px}
-.lang{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px}
+.lang{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
 .lang button{font:inherit;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);background:none;border:0;padding:6px 9px;border-radius:6px;cursor:pointer}
 .lang button.active{background:var(--amber);color:#0b1626}
 
@@ -156,9 +156,9 @@ table.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;m
 /* roster cards — compact */
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .pcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px 18px;transition:border-color .2s,transform .2s,box-shadow .2s}
-.pcard:hover{border-color:var(--amber);transform:scale(1.04);box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:2}
+.pcard:hover{border-color:var(--amber);box-shadow:0 4px 14px rgba(16,35,63,.10)}
 .pcard .av.m{border-color:var(--amber);transition:transform .2s}
-.pcard:hover .av.m{transform:scale(1.12)}
+
 .pc-num{position:absolute;right:10px;top:-14px;font-size:84px;font-weight:900;font-style:italic;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
 .pc-txt{min-width:0}
 .pc-txt .nm{font-weight:800;font-size:16px;line-height:1.2}
@@ -196,7 +196,7 @@ a.gmedia:hover .play{transform:translate(-50%,-50%) scale(1.08)}
 .pk-pos{color:var(--amber);font-weight:700;font-size:14px;margin-top:4px}
 .pk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pk-rt{display:flex;align-items:center;gap:12px;margin-top:14px}
-.pk-rt span{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.3}
+.pk-rt span{color:var(--muted);font-size:12px;font-weight:700;line-height:1.3}
 .pk-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
 .pk-stats b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
 .pk-stats i{font-style:normal;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1px}
@@ -205,7 +205,7 @@ a.gmedia:hover .play{transform:translate(-50%,-50%) scale(1.08)}
 /* разбивка рейтинга: нападение / защита */
 .rsplit{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .rs-i{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:96px}
-.rs-l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.rs-l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:800;}
 .rs-l svg{width:14px;height:14px;color:var(--amber)}
 .rs-hint{color:var(--dim);font-size:11px;margin-top:8px;max-width:230px;margin-left:auto;margin-right:auto;line-height:1.35}
 .pts{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -214,9 +214,9 @@ a.gmedia:hover .play{transform:translate(-50%,-50%) scale(1.08)}
 
 /* сезон / межсезонье */
 .per-tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 18px}
-.per-b{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px;cursor:pointer}
+.per-b{border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer}
 .per-b.on{background:var(--amber);color:#1a1205}
-.off-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(239,159,39,.14);color:var(--amber);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.off-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(239,159,39,.14);color:var(--amber);font-size:11px;font-weight:700;}
 .hero + .per-tabs{margin-top:24px}
 
 /* «В-П» не переносится на телефоне */

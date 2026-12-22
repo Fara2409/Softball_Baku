@@ -31,7 +31,7 @@
   function year(y){
     const gs=S.games.filter(g=>g.stats&&yr(g)===y), live=y>=new Date().getFullYear(), a=agg(g=>yr(g)===y), q=a.filter(x=>x.t.G>=3), {t,tie}=teams(gs), even=t[1]&&t[0].w===t[1].w;
     const nm=y<2027?T('haOff')(y):T('haSea')(y), top=best(q,t=>t.RAT,3), sum=k=>a.reduce((s,x)=>s+x.t[k],0);
-    const aw=[['🏏',T('haBat'),leaders(q,t=>t.OPS),v=>'OPS '+avg3(v),t=>t.OPS],['🚀',T('haHR'),leaders(a,t=>t.HR),v=>v+' HR',t=>t.HR],['🎯',T('haRBI'),leaders(a,t=>t.RBI),v=>v+' RBI',t=>t.RBI],['✋',T('haGl'),leaders(q,t=>t.DEF),(v,x)=>'PO+A '+(x.t.PO+x.t.A),t=>t.DEF],['💪',T('haH'),leaders(a,t=>t.H),v=>v+' H',t=>t.H]];
+    const aw=[['OPS',T('haBat'),leaders(q,t=>t.OPS),v=>avg3(v),t=>t.OPS],['HR',T('haHR'),leaders(a,t=>t.HR),v=>v,t=>t.HR],['RBI',T('haRBI'),leaders(a,t=>t.RBI),v=>v,t=>t.RBI],['DEF',T('haGl'),leaders(q,t=>t.DEF),(v,x)=>x.t.PO+x.t.A,t=>t.DEF],['H',T('haH'),leaders(a,t=>t.H),v=>v,t=>t.H]];
     return `<section class="ha-y"><div class="ha-yh"><h2>${nm}</h2><span class="ha-st${live?' live':''}">${live?T('haLive'):T('haDone')}</span></div>
       <div class="ha-top"><div class="ha-champ" style="--c:${even?'#1F5FBF':t[0].c}"><span class="ha-cup" aria-hidden="true">🏆</span><div class="ha-ct"><span>${even?T('haTie'):live?T('haLead'):T('haChamp')}</span><b>${even?t.map(x=>esc(x.n)).join(' · '):esc(t[0].n)}</b></div>
         <div class="ha-sc">${t.map(x=>`<div><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${x.w}</b><em>${x.r} ${T('haRuns')}</em></div>`).join('')}${tie?`<small>🤝 ${T('haTies')(tie)}</small>`:''}</div></div>

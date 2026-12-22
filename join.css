@@ -3,7 +3,7 @@
 .jn-i{padding:18px}
 .jn-ic{font-size:26px;line-height:1;margin-bottom:8px}
 .jn-i h3{margin:0 0 6px;font-size:17px}
-.jn-t{color:var(--muted);font-size:14.5px;line-height:1.5}
+.jn-t{color:var(--muted);font-size:15px;line-height:1.5}
 .jn-t .btn{margin-top:10px}
 .jn-links{display:flex;gap:8px;flex-wrap:wrap}
 .jn-next{color:var(--text,inherit);margin:8px 0 0}
@@ -21,7 +21,7 @@
 .jn-cta{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:18px;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,var(--amber,#D85A30) 40%,var(--line))}
 .jn-cta-ic{font-size:28px;flex:none}
 .jn-cta-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.jn-cta-t span{color:var(--muted);font-size:13.5px}
+.jn-cta-t span{color:var(--muted);font-size:14px}
 @media (max-width:560px){.jn-cta{flex-wrap:wrap}.jn-cta .btn{width:100%;text-align:center}}
 .foot-join{font-weight:700}
 .cl-join{display:block;margin-top:6px;font-weight:600}

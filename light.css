@@ -47,7 +47,7 @@ body *{font-style:normal!important}
 /* текст на акценте — белый */
 .lang button.active,.per-b.on,.btn.pri,.tm-check,.wx-best,.wd-tag,.nw-arr:hover,.ia-go,.ia-steps li::before{color:#FFFFFF!important}
 .btn.pri:hover{filter:brightness(1.08)}
-.btn.yt,.btn.yt:hover,.btn.wa{color:#FFFFFF}
+.btn.wa{color:#FFFFFF}
 .tm-p:hover{border-color:#B9C6DA}
 .tm-p.on{background:var(--tint)}
 .aw-ic{background:var(--tint);border-color:#C9D8F2}

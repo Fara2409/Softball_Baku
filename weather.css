@@ -45,7 +45,7 @@
 .wx-top{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:-4px 0 14px}
 .wx-top .wx-sub{margin:0;flex:1;min-width:240px}
 .wx-now{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
-.wx-now-l{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber)}
+.wx-now-l{font-size:11px;font-weight:800;color:var(--amber)}
 .wx-now-ic{font-size:24px;line-height:1}
 .wx-now b{font-family:var(--disp,inherit);font-size:28px;font-weight:900;font-style:italic;line-height:1}
 .wx-now .muted{font-size:12px}
