@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "source": "CBS",
+   "title": "International leagues open pathway for MLB players if lockout drags into regular season",
+   "link": "https://www.cbssports.com/mlb/news/mlb-lockout-international-leagues-mexico-venezuela/",
+   "summary": "The Mexican and Venezuelan leagues have introduced new avenues for MLB players to join their rosters",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/22/5444807e-23c6-41eb-bfac-755f6939ca2f/mexican-league-getty.png",
+   "date": "2026-12-22T15:59:55Z"
+  },
+  {
+   "source": "MLB",
+   "title": "A shortened career should not exclude Wright from HOF candidacy",
+   "link": "https://www.mlb.com/news/david-wright-is-a-legitimate-hall-of-fame-candidate",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1797951773/mlb/db5mqf5pyomqw7fkl3xp",
+   "date": "2026-12-22T15:41:28Z"
+  },
+  {
    "source": "MLB",
    "title": "The story behind one of the unlikeliest 3-HR games in MLB history",
    "link": "https://www.mlb.com/news/bill-mueller-grand-slams-both-sides-of-the-plate-red-sox",
@@ -73,29 +89,13 @@
    "date": "2026-12-21T22:14:28Z"
   },
   {
-   "source": "MLB",
-   "title": "7 farm systems that made the biggest strides in 2026",
-   "link": "https://www.mlb.com/news/mlb-most-improved-farm-systems-2026",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gqsqqeutbb8tzn9jnkuu",
-   "date": "2026-12-21T20:24:00Z"
-  },
-  {
    "source": "CBS",
    "title": "Why Shohei Ohtani isn't chasing a Cy Young anymore: 'Not the top priority'",
    "link": "https://www.cbssports.com/mlb/news/shohei-ohtani-cy-young-priority-dodgers/",
    "summary": "Ohtani is prioritizing his overall 'balance' and health, rather than hunting for awards, after an injury-riddled 2026 season",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/21/703b6ed7-62b3-4aee-a726-030ba4b10f58/ohtani-imagn.png",
    "date": "2026-12-21T19:00:39Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Baseball Hall of Fame: The holdover starting pitchers, from Félix Hernández to Mark Buehrle",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-starting-pitchers-felix-hernandez-mark-buehrle-cole-hamels-andy-pettitte/",
-   "summary": "Let's break down four cases that say more about the state of modern pitching than anything else",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/16/22ba1414-a653-4a53-bbee-0cd68f2c5b5a/felix-getty.png",
-   "date": "2026-12-21T14:00:38Z"
   }
  ],
- "updated": "2026-12-22T15:54:01Z"
+ "updated": "2026-12-22T21:29:02Z"
 }
