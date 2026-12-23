@@ -42,7 +42,7 @@
     ['admin','adm','🛠️','#admin',0,2,{ru:['Панель админа','Расписание, заявки, голосование «Игрок матча», эфир, видео игр и сообщение всем подписчикам.'],az:['Admin paneli','Cədvəl, müraciətlər, «Oyunun ən yaxşısı» səsverməsi, yayım, oyun videoları və bütün abunəçilərə mesaj.'],en:['Admin panel','Schedule, requests, player-of-the-game vote, live stream, game videos and messages to all subscribers.']}],
     ['admin','sheet','📷','#sheet',0,2,{ru:['Бланк → Excel','Сфотографируй бланк, проверь клетки и скачай готовый Excel.'],az:['Blank → Excel','Blankın şəklini çək, xanaları yoxla və hazır Excel-i yüklə.'],en:['Scoresheet → Excel','Photograph the sheet, check the cells and download the Excel file.']}]];
   const seen=()=>{ try{ return JSON.parse(localStorage.getItem('sb.guide')||'[]'); }catch(e){ return []; } };
-  const list=()=>{ const c=ctx(), adm=!!(c&&c.isAdmin()); return G.filter(x=>x[5]!==2||adm); };
+  const list=()=>{ const c=ctx(), adm=!!(c&&c.isAdmin()); return G.filter(x=>(x[5]!==2||adm)&&(x[1]!=='push'||window.PUSH&&PUSH.ok())); };
   function page(){
     const sn=seen(), gs=list(), n=gs.filter(x=>sn.includes(x[1])).length; 
     app().innerHTML=`<div class="pagehead"><span class="eyebrow">Softball Baku</span><h1>${T('guT')}</h1><p>${T('guSub')}</p></div>

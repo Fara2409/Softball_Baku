@@ -1,6 +1,6 @@
 /* Push-уведомления (22.12.2026): «Завтра игра — ты идёшь?», «Составы опубликованы», «Эфир начался», «Новый рейтинг и хайлайты».
    Каждый тип включается отдельно. Подписка хранится в Supabase (push_subs) через Edge Function push — ключи VAPID там же.
-   iPhone/iPad: только если сайт установлен на экран «Домой» (iOS 16.4+). Android / компьютер — прямо в браузере.
+   iPhone/iPad: только если сайт установлен на экран «Домой» (iOS 16.4+). Android — прямо в браузере. На компьютере не предлагаем (23.12.2026).
    Где включить: меню → «🔔 Уведомления», страница «Мой профиль», полоска на главной (можно скрыть).
    Админ: в админке карточка «📣 Уведомления» — своё сообщение всем подписчикам. */
 (function(){
@@ -41,6 +41,8 @@
   const TYPES=[['game','puGame','puGameD','⚾'],['lineup','puLineup','puLineupD','📋'],['live','puLive','puLiveD','🔴'],['fresh','puFresh','puFreshD','📊']];
   const ok=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
   const ios=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // только телефоны и планшеты (23.12.2026, просьба Фархада). Планшет на Android в режиме «версия для ПК» выдаёт себя за Linux — узнаём по сенсорному экрану
+  const mobile=()=>ios()||/Android/i.test(navigator.userAgent)||(/Linux/.test(navigator.userAgent)&&!/CrOS/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches);
   const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   const ls=(k,v)=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } };
   const ctx=()=>{ try{ return CL.ctx(); }catch(e){ return null; } };
@@ -82,12 +84,12 @@
       <div class="pu-st ${on?'on':''}">${on?'● '+T('puIsOn'):'○ '+T('puIsOff')}</div>`;
   }
   function draw(){ const el=document.getElementById('pu-body'); if(el) el.innerHTML=body(); drawMe(); drawBar(); }
-  async function open(){ const c=ctx(); if(!c) return;
+  async function open(){ const c=ctx(); if(!c||!mobile()) return;
     P.sub=await current();
     c.openModal(c.sheetHead(T('puT'))+`<div id="pu-body" class="pu">${body()}</div>`);
     if(P.sub) try{ const r=await call({action:'status',endpoint:P.sub.endpoint}); if(r&&r.found&&r.prefs){ P.prefs=r.prefs; ls('sb.push.prefs',P.prefs); } else if(r&&r.found===false) await call({action:'subscribe',sub:P.sub.toJSON(),prefs:P.prefs,lang:LANG}); draw(); }catch(e){} }
   const busy=async f=>{ if(P.busy) return; P.busy=true; try{ await f(); }catch(e){ console.warn('[push]',e); toast((/push_config|not found|404|Failed to send/i.test(String(e&&e.message))?T('puNoFn'):T('puErr')+(e&&e.message?': '+String(e.message).slice(0,120):''))); } P.busy=false; draw(); };
-  window.PUSH={ok:()=>ok()||ios(),ico:ICO,open,
+  window.PUSH={ok:()=>mobile()&&(ok()||ios()),ico:ICO,open,
     on:()=>busy(async()=>{ await subscribe(); if(P.sub) toast(T('puIsOn')); }),
     off:()=>busy(async()=>{ await unsubscribe(); toast(T('puIsOff')); }),
     pref:(k,v)=>busy(async()=>{ P.prefs={...P.prefs,[k]:v}; ls('sb.push.prefs',P.prefs); const s=await current(); if(s) await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); toast(T('puSaved')); }),
@@ -117,6 +119,8 @@
   const _route=route; route=function(){ _route(); setTimeout(()=>{ try{ drawMe(); drawBar(); drawAdm(); }catch(e){ console.warn('[push]',e); } },350); };
   ready.then(async()=>{ P.sub=await current(); setTimeout(()=>{ try{ drawMe(); drawBar(); drawAdm(); }catch(e){} },1500); });
   // при входе на сайт привязываем уже существующую подписку к игроку (чтобы приходили личные составы)
-  let linked=false; setInterval(async()=>{ if(linked) return; const c=ctx(); if(!c||!c.C||!c.C.profile||!c.C.profile.player_id) return; linked=true;
+  // на компьютере уведомлений больше нет: если раньше включали — отписываем этот браузер
+  if(!mobile()){ let n=0; const iv=setInterval(async()=>{ if(!sb()){ if(++n>20) clearInterval(iv); return; } clearInterval(iv); if(await current()) await unsubscribe(); },1500); }
+  let linked=!mobile(); setInterval(async()=>{ if(linked) return; const c=ctx(); if(!c||!c.C||!c.C.profile||!c.C.profile.player_id) return; linked=true;
     const s=await current(); if(s) try{ await call({action:'prefs',endpoint:s.endpoint,prefs:P.prefs,lang:LANG}); }catch(e){} drawBar(); },3000);
 })();
