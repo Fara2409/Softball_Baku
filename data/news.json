@@ -2,6 +2,14 @@
  "items": [
   {
    "source": "MLB",
+   "title": "Reds sign 3 pitchers to Minor League deals",
+   "link": "https://www.mlb.com/news/reds-sign-pitchers-to-minor-league-contracts",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/lxei8mfiaidhtmgeek5z",
+   "date": "2026-12-24T20:34:30Z"
+  },
+  {
+   "source": "MLB",
    "title": "Every MLB team's most recent no-hitter",
    "link": "https://www.mlb.com/news/every-mlb-team-s-last-no-hitter-c276325568",
    "summary": "",
@@ -81,14 +89,6 @@
    "date": "2026-12-24T02:22:00Z"
   },
   {
-   "source": "MLB",
-   "title": "Reds hire Wittgren as assistant pitching coach",
-   "link": "https://www.mlb.com/news/nick-wittgren-hired-as-reds-assistant-pitching-coach",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/u2ubuiym0qse2kiplpi8",
-   "date": "2026-12-23T21:45:54Z"
-  },
-  {
    "source": "CBS",
    "title": "Bobby Shantz dies at 101: 1952 American League MVP was the last living member of Philadelphia Athletics",
    "link": "https://www.cbssports.com/mlb/news/bobby-shantz-dies-101-mvp-philadelphia-athletics-yankees-world-series/",
@@ -97,5 +97,5 @@
    "date": "2026-12-23T17:11:54Z"
   }
  ],
- "updated": "2026-12-24T17:16:13Z"
+ "updated": "2026-12-24T22:56:58Z"
 }
