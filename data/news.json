@@ -1,12 +1,28 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Reds hire Wittgren as assistant pitching coach",
+   "link": "https://www.mlb.com/news/nick-wittgren-hired-as-reds-assistant-pitching-coach",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/u2ubuiym0qse2kiplpi8",
+   "date": "2026-12-23T21:45:54Z"
+  },
+  {
    "source": "CBS",
    "title": "MLB CBA negotiations timeline: League claims it's lost money in seven straight seasons in response to Congress",
    "link": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/",
    "summary": "With the 10th work stoppage in baseball history now underway, we're keeping tabs on all the major steps in negotiations",
    "image": "https://sportshub.cbsistatic.com/i/2026/06/19/4465432d-41bf-4ca8-bdde-cfd9724ed55a/manfred-tatis-getty.png",
-   "date": "2026-12-23T17:43:22Z"
+   "date": "2026-12-23T21:01:04Z"
+  },
+  {
+   "source": "MLB",
+   "title": "These are the most popular Minor Leaguers in each state",
+   "link": "https://www.mlb.com/news/most-popular-minor-league-players-in-each-state-2026",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/vvtbdm3ubh0xebdyryfk",
+   "date": "2026-12-23T20:30:00Z"
   },
   {
    "source": "MLB",
@@ -73,22 +89,6 @@
    "date": "2026-12-23T04:38:00Z"
   },
   {
-   "source": "MLB",
-   "title": "We can thank Bing Crosby for recording Game 7 of the 1960 World Series",
-   "link": "https://www.mlb.com/news/bing-crosby-1960-world-series-game-7",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/l1hhoi5wq8ukit2nabnv",
-   "date": "2026-12-23T04:35:46Z"
-  },
-  {
-   "source": "MLB",
-   "title": "250 for 250: Top 10 in-stadium traditions",
-   "link": "https://www.mlb.com/news/top-in-stadium-traditions-in-baseball-history",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/sxtfwjl5rmbniqpzsxpg",
-   "date": "2026-12-23T04:24:00Z"
-  },
-  {
    "source": "CBS",
    "title": "International leagues open pathway for MLB players if lockout drags into regular season",
    "link": "https://www.cbssports.com/mlb/news/mlb-lockout-international-leagues-mexico-venezuela/",
@@ -97,5 +97,5 @@
    "date": "2026-12-22T15:59:55Z"
   }
  ],
- "updated": "2026-12-23T19:00:02Z"
+ "updated": "2026-12-24T00:23:07Z"
 }
