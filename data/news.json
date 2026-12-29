@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "Here are the 12 top moments from the 2026 Minor League season",
+   "link": "https://www.mlb.com/news/12-top-moments-from-2026-milb-season",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ca9rhn0w45yqdgwshsdf",
+   "date": "2026-12-28T20:51:33Z"
+  },
+  {
    "source": "CBS",
    "title": "David Ortiz claims he was victim in loan scheme that used his name to target teenage baseball prospects",
    "link": "https://www.cbssports.com/mlb/news/david-ortiz-predatory-loan-scheme-interest-rates-dominican-republic/",
@@ -87,15 +95,7 @@
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/v1797030828/mlb/cmxxesj7wfgumccomatx",
    "date": "2026-12-27T20:38:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "They own baseball's longest winning streak. The story doesn't end there",
-   "link": "https://www.mlb.com/news/salt-lake-city-trappers-winning-streak-record",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/zhszvvbvylj6yhniotay",
-   "date": "2026-12-27T05:00:00Z"
   }
  ],
- "updated": "2026-12-28T19:02:51Z"
+ "updated": "2026-12-29T02:58:26Z"
 }
