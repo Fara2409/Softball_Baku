@@ -2,6 +2,22 @@
  "items": [
   {
    "source": "MLB",
+   "title": "20 exciting prospects set for professional debuts in 2027",
+   "link": "https://www.mlb.com/news/top-prospects-set-for-minor-league-debuts-in-2027",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/pe3ccdnrysxvivoneusy",
+   "date": "2026-12-29T20:00:08Z"
+  },
+  {
+   "source": "CBS",
+   "title": "Three MLB relievers expected to convert to starters in 2027, plus one wild card: Inside the experiments",
+   "link": "https://www.cbssports.com/mlb/news/mlb-relievers-to-starters-conversion-2027-didier-fuentes-luis-medina-grant-taylor-mason-miller/",
+   "summary": "The lockout and subsequent communication freeze between teams and players will make these conversions even trickier",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/17/30d2b454-4ee1-4033-8932-d49f4947e8e2/relievers-getty-1.png",
+   "date": "2026-12-29T14:30:10Z"
+  },
+  {
+   "source": "MLB",
    "title": "Acta, Espada, others give coaching advice at MLBPAA summit",
    "link": "https://www.mlb.com/news/mlbpaa-summit-includes-coaching-playbook-panel",
    "summary": "",
@@ -79,23 +95,7 @@
    "summary": "Montero crashed while riding with a friend in the Dominican Republic",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/28/c78788c5-0cc9-4cc0-a002-f698ce87e34e/marlins-getty.png",
    "date": "2026-12-28T15:09:06Z"
-  },
-  {
-   "source": "CBS",
-   "title": "Alex Rodriguez just running out the clock in Baseball Hall of Fame voting",
-   "link": "https://www.cbssports.com/mlb/news/baseball-hall-of-fame-alex-rodriguez-peds/",
-   "summary": "The Yankees legend has the on-field results to get him in, but his PED suspension seems doomed to haunt him forever",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/20/8245d32a-b160-481f-a05b-39adeb77d52e/a-rod-getty.png",
-   "date": "2026-12-28T14:18:05Z"
-  },
-  {
-   "source": "MLB",
-   "title": "How 'The Streak' documentary led to life-saving gift from batboy to former player",
-   "link": "https://www.mlb.com/news/salt-lake-city-trappers-player-kidney-transplant-from-batboy",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/kyg77jgz2fpprfxh0qgz",
-   "date": "2026-12-28T05:46:00Z"
   }
  ],
- "updated": "2026-12-29T12:35:17Z"
+ "updated": "2026-12-29T21:13:40Z"
 }
