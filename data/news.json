@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "source": "MLB",
+   "title": "These 10 prospects are one tool away",
+   "link": "https://www.mlb.com/news/potential-breakout-prospects-missing-one-tool",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/gbtswcnrlynt6q7fgcys",
+   "date": "2026-12-30T20:30:00Z"
+  },
+  {
    "source": "CBS",
    "title": "Ranking nine players who would have been free agents this offseason: Jesús Luzardo, Garrett Crochet and more",
    "link": "https://www.cbssports.com/mlb/news/mlb-free-agency-extensions-luzardo-crochet-kirk/",
@@ -73,14 +81,6 @@
    "date": "2026-12-29T05:00:05Z"
   },
   {
-   "source": "MLB",
-   "title": "33 innings. 8 hours. 3 fires. 1 call to the cops. The epic saga of baseball's longest game",
-   "link": "https://www.mlb.com/news/the-longest-professional-baseball-game-ever-played",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/u09mwq16yqxokof1oyqm",
-   "date": "2026-12-29T05:00:00Z"
-  },
-  {
    "source": "CBS",
    "title": "David Ortiz claims he was victim in loan scheme that used his name to target teenage baseball prospects",
    "link": "https://www.cbssports.com/mlb/news/david-ortiz-predatory-loan-scheme-interest-rates-dominican-republic/",
@@ -97,5 +97,5 @@
    "date": "2026-12-28T15:53:12Z"
   }
  ],
- "updated": "2026-12-30T19:34:01Z"
+ "updated": "2026-12-31T01:03:40Z"
 }
