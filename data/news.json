@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "source": "CBS",
+   "title": "Bold predictions for MLB in 2027: A shortened season (but not that short), an Aaron Judge surprise and more",
+   "link": "https://www.cbssports.com/mlb/news/mlb-bold-predictions-2027/",
+   "summary": "As the calendar flips to 2027, here's what Mike Axisa thinks the year has in store for baseball",
+   "image": "https://sportshub.cbsistatic.com/i/2026/12/27/6c63163a-ff55-43cc-8dfb-65c3d3735bd0/mlb-bold-predictions.jpg",
+   "date": "2027-01-01T14:45:43Z"
+  },
+  {
    "source": "MLB",
    "title": "Best baseball players born on New Year's",
    "link": "https://www.mlb.com/news/baseball-birthdays-for-january-1",
@@ -87,15 +95,7 @@
    "summary": "A moneylender in the Dominican Republic reportedly offered predatory loans with high interest rates to young players and their families before they were…",
    "image": "https://sportshub.cbsistatic.com/i/2026/12/28/4b28bd1f-a726-4924-a88d-0944ff9afecb/ortiz-imagn.png",
    "date": "2026-12-28T16:14:38Z"
-  },
-  {
-   "source": "CBS",
-   "title": "MLB rumors: Yankees fielded plenty of trade calls, plus Cubs' post-lockout targets and a Cardinals priority",
-   "link": "https://www.cbssports.com/mlb/news/mlb-rumors-yankees-will-warren-ryan-weathers-cubs-cardinals/",
-   "summary": "We're on Day 28 of baseball's owner-initiated lockout",
-   "image": "https://sportshub.cbsistatic.com/i/2026/12/28/45e9c4de-3c80-4db1-8a27-ae2556d47d1a/yankees-getty.png",
-   "date": "2026-12-28T15:53:12Z"
   }
  ],
- "updated": "2027-01-01T06:56:49Z"
+ "updated": "2027-01-01T16:42:37Z"
 }
