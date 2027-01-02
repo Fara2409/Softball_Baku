@@ -2,6 +2,14 @@
  "items": [
   {
    "source": "MLB",
+   "title": "The only pitcher-catcher battery to hit a slam in the same game",
+   "link": "https://www.mlb.com/news/buster-posey-madison-bumgarner-hit-grand-slams-in-the-same-game",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/ajin4ms0acn9ipoip281",
+   "date": "2027-01-02T18:56:47Z"
+  },
+  {
+   "source": "MLB",
    "title": "Edgar's career filled with singular moments",
    "link": "https://www.mlb.com/news/edgar-martinez-s-top-10-moments",
    "summary": "",
@@ -34,18 +42,18 @@
   },
   {
    "source": "MLB",
-   "title": "Coors Field or ... Jurassic Park? How we know dinosaurs roamed where the park now sits",
-   "link": "https://www.mlb.com/news/coors-field-had-dinosaur-bones-underneath-it",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xa5jx0qfwpy6ckkzewqu",
-   "date": "2027-01-02T04:03:00Z"
-  },
-  {
-   "source": "MLB",
    "title": "Why Andy Pettitte deserves to be a Hall of Famer",
    "link": "https://www.mlb.com/news/andy-pettitte-baseball-hall-of-fame-case",
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w1024/mlb/gaddvyfmvqvavs4kdjrm",
+   "date": "2027-01-02T04:03:00Z"
+  },
+  {
+   "source": "MLB",
+   "title": "Coors Field or ... Jurassic Park? How we know dinosaurs roamed where the park now sits",
+   "link": "https://www.mlb.com/news/coors-field-had-dinosaur-bones-underneath-it",
+   "summary": "",
+   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/xa5jx0qfwpy6ckkzewqu",
    "date": "2027-01-02T04:03:00Z"
   },
   {
@@ -55,14 +63,6 @@
    "summary": "",
    "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/g5vzgelz4svscsshjwrf",
    "date": "2027-01-02T04:02:00Z"
-  },
-  {
-   "source": "MLB",
-   "title": "1 fun (or weird) highlight for each 2027 first-time HOF candidate",
-   "link": "https://www.mlb.com/news/fun-highlights-of-2027-baseball-hall-of-fame-candidates",
-   "summary": "",
-   "image": "https://img.mlbstatic.com/mlb-images/image/upload/t_16x9/t_w1024/mlb/svrpxlnidl09zubjrjhr",
-   "date": "2027-01-02T02:54:13Z"
   },
   {
    "source": "CBS",
@@ -97,5 +97,5 @@
    "date": "2026-12-28T16:14:38Z"
   }
  ],
- "updated": "2027-01-02T15:21:16Z"
+ "updated": "2027-01-02T20:45:36Z"
 }
